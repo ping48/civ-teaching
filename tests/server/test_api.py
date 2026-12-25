@@ -4,7 +4,6 @@ from concurrent.futures import ThreadPoolExecutor
 import pytest
 from fastapi.testclient import TestClient
 
-from obc import bots
 from obc.bots.bot import crisis_choice, take_bot_turn
 from obc.engine import crisis, turn
 from obc.engine.actions import apply_action, parse_action
@@ -95,6 +94,29 @@ def test_illegal_action_is_400_with_reason_and_not_saved(client, store):
     assert store.load(game_id) == before
 
 
+@pytest.mark.parametrize("body", [
+    b"", b"{broken", b"[]", b"5", b"null", b"[" * 100_000, b"\xff\xfe",
+    b"{}", b'{"player": 5, "turn": "soon"}', b'{"player": "france", "seed": "x", "turn": null}'])
+def test_a_request_that_makes_no_sense_is_400_with_a_reason(client, body):
+    game_id = new_game(client)
+    for path in ("", f"/{game_id}/actions", f"/{game_id}/end-turn"):
+        response = client.post(f"/api/games{path}", content=body)
+        assert response.status_code == 400, path
+        assert response.json().keys() == {"error"} and response.json()["error"]
+
+
+def test_the_reason_names_the_field_that_is_wrong(client):
+    response = client.post("/api/games", json={"player": "france", "seed": "x"})
+    assert "seed" in response.json()["error"]
+
+
+def test_a_wrong_address_or_method_is_answered_in_the_same_form(client):
+    for response, status in ((client.get("/api/nothing"), 404),
+                             (client.delete("/api/games"), 405)):
+        assert response.status_code == status
+        assert response.json().keys() == {"error"} and response.json()["error"]
+
+
 def test_end_turn_in_the_crisis_is_refused(client):
     game_id = new_game(client)
     response = client.post(f"/api/games/{game_id}/end-turn", json={"turn": 0})
@@ -158,8 +180,44 @@ def test_view_holds_what_the_panels_need(client, store):
     assert {o["value"] for o in rationing["options"]} == {"none", "moderate", "strict"}
     france = view["countries"]["france"]
     assert (france["relation"], view["countries"]["austria"]["relation"]) == ("war", "ally")
-    assert france["trust"] in {"hostile", "wary", "neutral", "friendly", "trusting"}
     assert view["can_stop"] is False
+
+
+def test_trust_is_a_word_in_both_directions(client, store):
+    game_id = new_game(client)
+    state = store.load(game_id)
+    state.countries["france"].trust["germany"] = 24
+    state.countries["germany"].trust |= {"france": 25, "austria": 100}
+    store.save(game_id, state)
+    view = client.get(f"/api/games/{game_id}").json()
+    assert view["countries"]["france"]["trust"] == "hostile"
+    assert (view["you"]["trust"]["france"], view["you"]["trust"]["austria"]) == (
+        "wary", "trusting")
+    assert view["you"]["trust"].keys() == view["countries"].keys() - {"germany"}
+    assert all(isinstance(word, str) for word in view["you"]["trust"].values())
+
+
+def test_crisis_options_say_which_way_trust_goes_but_not_how_far(client, store):
+    game_id = new_game(client)
+    options = client.get(f"/api/games/{game_id}").json()["crisis"]["options"]
+    real = {o["id"]: o["trust"]
+            for o in crisis.crisis_view(store.load(game_id), "germany")["options"]}
+    changes = [(real[o["id"]][c], way) for o in options for c, way in o["trust"].items()]
+    assert {way for _, way in changes} == {"rises", "falls"}
+    assert all((change > 0) == (way == "rises") for change, way in changes)
+
+
+def test_the_view_offers_to_stop_exactly_when_stopping_is_allowed(client, store):
+    game_id = new_game(client)
+    to_war(client, store, game_id)
+    state = store.load(game_id)
+    for enemy in list(state.countries["germany"].at_war_with):
+        state.stop_fighting("germany", enemy)
+    store.save(game_id, state)
+    assert client.get(f"/api/games/{game_id}").json()["can_stop"] is True
+    response = client.post(f"/api/games/{game_id}/actions", json={"type": "stop"})
+    assert response.status_code == 200
+    assert response.json()["view"]["can_stop"] is False
 
 
 def test_a_changed_policy_says_it_is_cooling_down(client, store):
@@ -272,7 +330,6 @@ def some_orders(game: Resumed, view: dict) -> list[dict]:
 
 
 def test_resume_mid_crisis_and_mid_turn_matches_uninterrupted_play(tmp_path):
-    assert bots
     a = Uninterrupted("germany", 11)
     b = Resumed(str(tmp_path / "resume.db"), "germany", 11)
     while a.state.phase == "crisis":

@@ -188,6 +188,22 @@ def test_bot_storms_a_city_only_when_it_is_clearly_stronger():
     assert not beside_the_city(two, entrench=3)  # a trench is worth more armies
 
 
+def test_a_bot_never_attacks_with_its_last_shells():
+    reserve = RULES["munitions_reserve"]
+    assert reserve >= 1  # with none at all its armies defend much worse
+    s = tiny_state(["ppp", "ppp"], ["GGF", "GGF"],
+                   [("a", "germany", 1, 1), ("b", "germany", 1, 0), ("f", "france", 2, 0)],
+                   cities=[("paris", 2, 0)], war=[("germany", "france")])
+    s.date = "1914-01"  # nothing scripted
+    s.countries["germany"].munitions = reserve
+    twin = GameState.from_dict(s.to_dict())
+    twin.countries["germany"].munitions += 1
+    for state in (s, twin):
+        take_bot_turn(state, "germany")
+        assert state.countries["germany"].munitions == reserve
+    assert battles(twin, "germany") and not battles(s, "germany")
+
+
 def test_idle_armies_in_the_line_dig_in():
     s = tiny_state(["pppp"], ["GGFF"], [("g", "germany", 1, 0), ("f", "france", 2, 0)],
                    war=[("germany", "france")])

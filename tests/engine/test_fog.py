@@ -114,6 +114,5 @@ def test_own_view_holds_what_the_screens_need_and_no_bookkeeping():
     assert set(you) == {
         "id", "name", "playable", "government", "belligerent", "at_war_with", "allies",
         "ceasefires", "manpower", "industry", "munitions", "food", "army_morale", "will",
-        "stability", "policies", "research_current", "research_progress", "research_done",
-        "trust"}
+        "stability", "policies", "research_current", "research_progress", "research_done"}
     assert you["industry"] == 1

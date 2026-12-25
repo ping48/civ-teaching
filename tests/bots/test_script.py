@@ -156,9 +156,9 @@ def test_an_offensive_attacks_what_is_in_the_way():
 def test_an_offensive_makes_do_with_the_shells_there_are():
     s = front()
     s.units["g"].hex = at(5, 0)
-    s.countries["germany"].munitions = 1
+    s.countries["germany"].munitions = RULES["munitions_reserve"] + 1
     assert intent_to_actions(s, "germany", go_for("paris")) == [Attack("g", at(6, 0), "probe")]
-    s.countries["germany"].munitions = 0
+    s.countries["germany"].munitions = RULES["munitions_reserve"]
     assert not any(isinstance(a, Attack) for a in intent_to_actions(s, "germany", go_for("paris")))
 
 

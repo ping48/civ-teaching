@@ -9,6 +9,7 @@ from dataclasses import asdict
 from math import ceil
 
 from obc.engine import crisis, economy, homefront, judgement, research
+from obc.engine.actions import why_not_stop
 from obc.engine.content import load_json, load_rules, policies_of
 from obc.engine.fog import view_for
 from obc.engine.state import City, Event, GameState
@@ -30,8 +31,10 @@ def game_view(state: GameState) -> dict:
         "proposals": [p for p in state.proposals if player in (p["from"], p["to"])],
         "research": _research(state),
         "policy_options": _policy_options(state),
-        "can_stop": _can_stop(state),
+        "can_stop": state.phase == "war" and why_not_stop(state, player) is None,
     }
+    view["you"]["trust"] = {cid: _trust_word(trust)
+                            for cid, trust in state.countries[player].trust.items()}
     for cid, entry in view["countries"].items():
         if cid != player:
             entry["relation"] = _relation(state, cid)
@@ -40,6 +43,9 @@ def game_view(state: GameState) -> dict:
         view["cities"][city.id] |= {"effort": effort, "options": _queue_options(state, city, effort)}
     if state.phase == "crisis":
         view["crisis"] = crisis.crisis_view(state, player)
+        for option in view["crisis"]["options"]:
+            option["trust"] = {cid: "rises" if change > 0 else "falls"
+                               for cid, change in option["trust"].items()}
     if state.phase == "ended":
         verdict = judgement.judge(state, player)
         view["verdict"] = {"country": verdict.country, "measures": verdict.measures,
@@ -118,10 +124,5 @@ def _relation(state: GameState, other: str) -> str:
 
 
 def _trust_word(trust: int) -> str:
-    """How far another government trusts the player, in a word."""
+    """How far one government trusts another, in a word."""
     return [word for least, word in load_rules()["trust_bands"] if trust >= least][-1]
-
-
-def _can_stop(state: GameState) -> bool:
-    nation = state.countries[state.player]
-    return state.phase == "war" and nation.has_fought and not nation.belligerent

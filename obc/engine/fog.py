@@ -13,7 +13,7 @@ _PUBLIC_COUNTRY = ("id", "name", "playable", "belligerent", "at_war_with", "ceas
 # bookkeeping, some of which would give away the judgement at the end.
 _OWN_COUNTRY = (*_PUBLIC_COUNTRY, "allies", "manpower", "munitions", "food", "army_morale",
                 "will", "stability", "policies", "research_current", "research_progress",
-                "research_done", "trust")
+                "research_done")
 _PUBLIC_CITY = ("id", "name", "hex", "owner", "controller", "port", "capital")
 
 

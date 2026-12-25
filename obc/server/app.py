@@ -9,9 +9,11 @@ import threading
 from pathlib import Path
 
 from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
+from starlette.exceptions import HTTPException
 
 import obc.bots  # noqa: F401 -- lets the computer powers answer offers
 from obc.bots.bot import crisis_choice, take_bot_turn
@@ -59,6 +61,17 @@ def create_app(store: Store) -> FastAPI:
     @app.exception_handler(IllegalAction)
     def illegal(request: Request, error: IllegalAction) -> JSONResponse:
         return JSONResponse({"error": str(error)}, 400)
+
+    @app.exception_handler(RequestValidationError)
+    def malformed(request: Request, error: RequestValidationError) -> JSONResponse:
+        first = error.errors()[0]
+        where = ".".join(map(str, first["loc"]))  # such as body.turn
+        return JSONResponse(
+            {"error": f"The request was not understood. {where}: {first['msg']}."}, 400)
+
+    @app.exception_handler(HTTPException)
+    def refused_by_the_framework(request: Request, error: HTTPException) -> JSONResponse:
+        return JSONResponse({"error": error.detail}, error.status_code, error.headers)
 
     @app.get("/api/countries")
     def countries() -> list[dict]:
@@ -115,6 +128,5 @@ def create_app(store: Store) -> FastAPI:
             store.save(game_id, state)
             return {"events": visible_events(state, events), "view": game_view(state)}
 
-    if WEB_DIR.is_dir():
-        app.mount("/", StaticFiles(directory=WEB_DIR, html=True))
+    app.mount("/", StaticFiles(directory=WEB_DIR, html=True))
     return app

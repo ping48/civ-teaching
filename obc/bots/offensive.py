@@ -18,9 +18,10 @@ def can_attack(unit: Unit) -> bool:
 
 
 def commitment_for(state: GameState, country: str, wanted: str) -> str | None:
-    """The heaviest attack up to the one wanted for which there are shells."""
+    """The heaviest attack up to the one wanted for which there are shells, besides
+    those kept back: armies without any defend themselves much worse."""
     kinds = load_rules()["combat"]["commitment"]
-    stock = state.countries[country].munitions
+    stock = state.countries[country].munitions - load_rules()["bots"]["munitions_reserve"]
     affordable = [name for name, kind in kinds.items()
                   if kind["munitions"] <= min(stock, kinds[wanted]["munitions"])]
     return max(affordable, key=lambda name: kinds[name]["munitions"], default=None)

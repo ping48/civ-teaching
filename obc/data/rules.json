@@ -151,6 +151,7 @@
   "bots": {
     "attack_strength": 40,
     "attack_morale": 35,
+    "munitions_reserve": 1,
     "storm_ratio": 2.0,
     "storm_entrench": 0.5,
     "storm_commitment": "probe",

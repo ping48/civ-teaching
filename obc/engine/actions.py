@@ -282,15 +282,21 @@ def _answer_decision(state: GameState, country: str, action: AnswerDecision) -> 
     return homefront.take_decision(state, country, action.decision_id, action.option_id)
 
 
-def _stop(state: GameState, country: str) -> Event:
+def why_not_stop(state: GameState, country: str) -> str | None:
     if country != state.player:
-        raise IllegalAction("Only the player can stop the game.")
+        return "Only the player can stop the game."
     nation = state.countries[country]
     if not nation.has_fought:
-        raise IllegalAction("Your country has not been in the war. You can stop only after it has "
-                            "fought and come out of it.")
+        return ("Your country has not been in the war. You can stop only after it has "
+                "fought and come out of it.")
     if nation.belligerent:
-        raise IllegalAction("Your country is still at war. You can stop only once it is out of it.")
+        return "Your country is still at war. You can stop only once it is out of it."
+    return None
+
+
+def _stop(state: GameState, country: str) -> Event:
+    _check(why_not_stop(state, country))
     state.phase, state.ending = "ended", "player_stopped"
     return Event("player_stopped", state.turn, ["*"],
-                 f"The story of {nation.name} ends here, with the country out of the war.", {})
+                 f"The story of {state.countries[country].name} ends here, with the country "
+                 "out of the war.", {})
