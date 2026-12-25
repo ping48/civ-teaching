@@ -114,7 +114,9 @@ class GameState:
     us_war_since: int | None = None  # turn the United States joined over the submarines
     proposals_made: int = 0  # numbers the proposals
     ceasefire_notices: dict[str, int] = field(default_factory=dict)  # "a|b" -> turn notice was given
-    ceasefire_since: dict[str, int] = field(default_factory=dict)  # "a|b" -> turn it was agreed
+    agreed_ceasefires: list[str] = field(default_factory=list)  # "a|b"; not a revolution's
+    # "country|enemy|ally" -> month ends in a row the ally has fought on during the ceasefire
+    deserted_months: dict[str, int] = field(default_factory=dict)
     minor_rules_fired: list[str] = field(default_factory=list)  # ids of minors.json rules
 
     def rng(self) -> random.Random:

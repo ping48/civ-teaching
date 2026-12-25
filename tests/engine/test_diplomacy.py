@@ -265,6 +265,44 @@ def test_no_betrayal_when_the_ally_stops_within_the_grace():
     assert s.countries["germany"].allies == {"russia"}
 
 
+def test_an_ally_going_to_war_after_a_long_ceasefire_gives_time_to_react():
+    s = front(allies=[("germany", "russia")])
+    for nation in s.countries.values():
+        nation.trust = {other: 50 for other in s.countries if other != nation.id}
+    declare_war(s, "germany", "france")
+    says(True)
+    apply_action(s, "germany", Propose("france", "ceasefire", {}))
+    assert months(s, 6) == []
+    declare_war(s, "france", "russia")
+    assert months(s, RULES["ceasefire_grace"]) == []
+    assert s.countries["germany"].allies == {"russia"}
+    assert months(s, 1) == ["alliance_broken"]
+
+
+@pytest.mark.parametrize("months_waited", range(RULES["ceasefire_grace"] + 1))
+def test_ending_the_ceasefire_within_the_grace_avoids_betrayal(months_waited):
+    s = coalition()
+    apply_action(s, "germany", Propose("france", "ceasefire", {}))
+    assert months(s, months_waited) == []
+    apply_action(s, "germany", EndCeasefire("france"))
+    assert months(s, 4) == ["war_resumed"]
+    assert s.countries["germany"].allies == {"russia"}
+
+
+def test_the_grace_starts_again_when_the_ally_has_stopped_in_between():
+    s = coalition()
+    apply_action(s, "germany", Propose("france", "ceasefire", {}))
+    months(s, RULES["ceasefire_grace"])
+    apply_action(s, "russia", Propose("france", "ceasefire", {}))
+    months(s, 1)
+    declare_war(s, "france", "britain")  # nothing to do with Germany's allies
+    apply_action(s, "russia", EndCeasefire("france"))
+    assert months(s, 2) == ["war_resumed"]
+    assert months(s, RULES["ceasefire_grace"] - 1) == []
+    assert s.countries["germany"].allies == {"russia"}
+    assert months(s, 1) == ["alliance_broken"]
+
+
 def test_a_ceasefire_made_by_revolution_is_never_a_betrayal():
     s = coalition()
     s.countries["germany"].stability = 0
@@ -398,7 +436,8 @@ def test_state_round_trips_with_diplomacy_in_it():
     declare_war(s, "germany", "russia")
     s.ceasefire_notices["austria|italy"] = 3
     s.minor_rules_fired.append("x")
-    s.ceasefire_since["austria|italy"] = 2
+    s.agreed_ceasefires.append("austria|italy")
+    s.deserted_months["italy|austria|germany"] = 1
     s.countries["france"].cities_lost.add("lille")
     copy = type(s).from_dict(s.to_dict())
     assert copy.to_dict() == s.to_dict()
