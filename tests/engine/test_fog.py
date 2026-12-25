@@ -39,8 +39,9 @@ def test_view_is_json_and_keeps_other_countries_affairs_private():
     assert not {"seed", "rng_calls", "events"} & set(view)
 
 
-def test_view_of_the_real_map_holds_no_distant_armies():
+def test_view_of_the_real_map_holds_border_armies_but_no_distant_ones():
     s = build_start_state("germany", 1)
-    seen = view_for(s, "germany")["units"].values()
-    assert {u["owner"] for u in seen} >= {"germany"}
-    assert "ottoman_1" not in view_for(s, "germany")["units"]
+    seen = view_for(s, "germany")["units"]
+    assert {u for u in s.units if u.startswith("germany")} <= set(seen)
+    assert "france_3" in seen  # Verdun, two hexes from Metz
+    assert not {"britain", "ottoman", "greece"} & {u["owner"] for u in seen.values()}

@@ -17,7 +17,7 @@ def full_moves(unit: Unit) -> int:
 
 def is_open(country: Country, owner: str | None) -> bool:
     """Whether the country's units may enter land of this owner."""
-    return owner == country.id or owner in country.allies or owner in country.at_war_with
+    return owner in country.side or owner in country.at_war_with
 
 
 def unit_at(state: GameState, place: Hex) -> Unit | None:
@@ -103,7 +103,7 @@ def refresh_supply(state: GameState) -> None:
 
 
 def _supplied_hexes(state: GameState, country: Country) -> set[Hex]:
-    side = {country.id, *country.allies}
+    side = country.side
     found = {place for place in _supply_sources(state, country)
              if state.tiles[place].controller in side}
     frontier = list(found)
@@ -134,9 +134,9 @@ def _enemy_zone(state: GameState, owner: str) -> set[Hex]:
 def _sea_destinations(state: GameState, unit: Unit) -> list[Hex]:
     """Free friendly ports on a sea that also touches the port the unit is in."""
     country = state.countries[unit.owner]
-    friendly = {country.id, *country.allies}
+    side = country.side
     ports = {c.hex for c in state.cities.values()
-             if c.port and c.controller in friendly
+             if c.port and c.controller in side
              and is_open(country, state.tiles[c.hex].owner)}
     if unit.hex not in ports:
         return []

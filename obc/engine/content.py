@@ -78,13 +78,28 @@ def _require(condition: bool, message: str) -> None:
         raise ContentError(message)
 
 
+def _entries(file: str, key: str, fields: dict[str, type]) -> Any:
+    """The file's list or dict of entries under key, each holding these fields."""
+    entries = load_json(file)[key]
+    named = entries.items() if isinstance(entries, dict) else enumerate(entries, 1)
+    for name, entry in named:
+        _require(isinstance(entry, dict), f"{file}, {key} entry {name}: must be an object")
+        where = f"{file}, {key} entry {entry.get('id', name)}"
+        for field, kind in fields.items():
+            _require(field in entry, f"{where}: {field} is missing")
+            _require(type(entry[field]) is kind, f"{where}: {field} must be of type {kind.__name__}")
+    return entries
+
+
 def _build_countries(player: str, start: dict) -> dict[str, Country]:
-    entries = load_json("countries.json")["countries"]
+    entries = _entries("countries.json", "countries", {
+        "name": str, "playable": bool, "allies": list, "manpower": int, "munitions": int,
+        "food": int, "army_morale": int, "will": int, "stability": int})
     _require(player in entries and entries[player]["playable"], f"{player} is not playable")
     for cid, entry in entries.items():
         for ally in entry["allies"]:
-            _require(ally in entries and cid in entries[ally]["allies"],
-                     f"{cid}: allies must be known and mutual, but {ally} is not")
+            _require(isinstance(ally, str) and ally in entries and cid in entries[ally]["allies"],
+                     f"countries.json, {cid}: allies must be known and mutual, but {ally} is not")
     return {
         cid: _build_country(cid, entry, player, entries, start)
         for cid, entry in entries.items()
@@ -159,7 +174,10 @@ def _load_grid(name: str) -> tuple[str, ...]:
 def _build_cities(tiles: dict[Hex, Tile], countries: dict[str, Country]) -> dict[str, City]:
     """Also marks each city on its tile."""
     cities = {}
-    for entry in load_json("cities.json")["cities"]:
+    entries = _entries("cities.json", "cities", {
+        "id": str, "name": str, "col": int, "row": int, "owner": str, "industry": int,
+        "port": bool, "capital": bool})
+    for entry in entries:
         cid, owner = entry["id"], entry["owner"]
         place = offset_to_axial(entry["col"], entry["row"])
         _require(cid not in cities, f"duplicate city id {cid}")
@@ -194,10 +212,12 @@ def _is_coastal(place: Hex, tiles: dict[Hex, Tile]) -> bool:
 def _build_units(
     tiles: dict[Hex, Tile], countries: dict[str, Country], start: dict
 ) -> dict[str, Unit]:
-    kinds = load_json("units.json")["kinds"]
+    kinds = _entries("units.json", "kinds", {"moves": int})
+    entries = _entries("start_units.json", "units", {
+        "id": str, "owner": str, "kind": str, "col": int, "row": int})
     units: dict[str, Unit] = {}
     taken: set[Hex] = set()
-    for entry in load_json("start_units.json")["units"]:
+    for entry in entries:
         uid, owner, kind = entry["id"], entry["owner"], entry["kind"]
         place = offset_to_axial(entry["col"], entry["row"])
         _require(uid not in units, f"duplicate unit id {uid}")

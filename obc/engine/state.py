@@ -71,6 +71,11 @@ class Country:
     readiness: int  # set by the crisis
     aggressor: int  # set by the crisis
 
+    @property
+    def side(self) -> set[str]:
+        """The country and its allies."""
+        return {self.id, *self.allies}
+
 
 @dataclass
 class Event:

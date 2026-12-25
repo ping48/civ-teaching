@@ -14,7 +14,7 @@ def visible_hexes(state: GameState, country: str) -> set[Hex]:
     """The country's own land, and all that is near its own or allied units."""
     sight = load_rules()["movement"]["sight"]
     seen = {place for place, tile in state.tiles.items() if tile.owner == country}
-    side = {country, *state.countries[country].allies}
+    side = state.countries[country].side
     for unit in state.units.values():
         if unit.owner in side:
             q, r = unit.hex

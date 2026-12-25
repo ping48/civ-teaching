@@ -187,6 +187,28 @@ def test_sea_move_refusals():
     refused(s, "germany", Move("g1", at(3, 0)))
 
 
+def test_sea_move_to_an_allied_port_leaves_it_with_the_ally():
+    s = tiny_state(["p..p"], ["G  A"], [("g1", "germany", 0, 0)], allies=[("germany", "austria")],
+                   cities=[("kiel", 0, 0, "port"), ("pola", 3, 0, "port")])
+    apply_action(s, "germany", Move("g1", at(3, 0)))
+    assert (s.units["g1"].hex, s.units["g1"].moves_left) == (at(3, 0), 0)
+    assert s.cities["pola"].controller == s.tiles[at(3, 0)].controller == "austria"
+
+
+def test_a_port_on_two_seas_sails_to_both_but_does_not_join_them():
+    cities = [("bremen", 0, 0, "port"), ("kiel", 2, 0, "port"), ("danzig", 4, 0, "port")]
+    s = tiny_state(["p.p.p"], ["G G G"], [("g1", "germany", 2, 0)], cities=cities)
+    assert set(reachable(s, "g1")) == {at(0, 0), at(4, 0)}
+    s = tiny_state(["p.p.p"], ["G G G"], [("g1", "germany", 0, 0)], cities=cities)
+    assert set(reachable(s, "g1")) == {at(2, 0)}
+
+
+def test_cannot_sail_into_an_occupied_port():
+    s = coast(("kiel", 0, 0, "port"), ("danzig", 3, 0, "port"),
+              units=[("g1", "germany", 0, 0), ("g2", "germany", 3, 0)])
+    assert "already an army" in refused(s, "germany", Move("g1", at(3, 0)))
+
+
 def test_cut_off_unit_is_unsupplied():
     s = line("GGGG", units=[("g1", "germany", 3, 0)], cities=[("berlin", 0, 0)], war=WAR)
     refresh_supply(s)

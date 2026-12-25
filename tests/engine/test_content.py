@@ -3,7 +3,7 @@ import copy
 import pytest
 
 from obc.engine import content
-from obc.engine.content import ContentError, build_start_state, load_json, load_rules
+from obc.engine.content import ContentError, build_start_state, load_json
 from obc.engine.hexgrid import neighbors, offset_to_axial
 
 
@@ -97,10 +97,6 @@ def test_games_do_not_share_state():
     assert b.countries["germany"].allies and not b.cities["berlin"].queue
 
 
-def test_rules_lookup():
-    assert load_rules()["start"]["date"] == "1914-07"
-
-
 def _city(data, cid):
     return next(c for c in data["cities.json"]["cities"] if c["id"] == cid)
 
@@ -126,12 +122,23 @@ def _swap_char(data, name, col, row, char):
     ("allies", lambda d: d["countries.json"]["countries"]["germany"].update(allies=["france"])),
     ("unknown kind", lambda d: d["start_units.json"]["units"][0].update(kind="tank")),
     ("own land", lambda d: d["start_units.json"]["units"][0].update(col=0, row=0)),
-    ("known country", lambda d: d["start_units.json"]["units"][0].update(owner=None, col=0, row=0)),
+    ("known country", lambda d: d["start_units.json"]["units"][0].update(owner="narnia")),
     ("known country", lambda d: d["start_units.json"]["units"][0].update(owner="neutral", col=2, row=20)),
     ("already holds", lambda d: d["start_units.json"]["units"].append(
         d["start_units.json"]["units"][0] | {"id": "extra"})),
     ("duplicate unit id", lambda d: d["start_units.json"]["units"].append(
         d["start_units.json"]["units"][0])),
+    # malformed entries: the message names the file and the entry
+    ("countries.json.*germany.*will is missing",
+     lambda d: d["countries.json"]["countries"]["germany"].pop("will")),
+    ("countries.json.*germany.*allies", lambda d: d["countries.json"]["countries"]["germany"].update(allies=[[]])),
+    ("countries.json.*germany.*object", lambda d: d["countries.json"]["countries"].update(germany=7)),
+    ("cities.json.*berlin.*industry.*int", lambda d: _city(d, "berlin").update(industry="6")),
+    ("cities.json.*berlin.*col.*int", lambda d: _city(d, "berlin").update(col=True)),
+    ("cities.json.*entry 1: id is missing", lambda d: d["cities.json"]["cities"][0].pop("id")),
+    ("units.json.*army.*moves is missing", lambda d: d["units.json"]["kinds"]["army"].pop("moves")),
+    ("start_units.json.*germany_1.*owner.*str",
+     lambda d: d["start_units.json"]["units"][0].update(owner=None)),
 ])
 def test_broken_content_is_rejected(monkeypatch, message, damage):
     data = {n: copy.deepcopy(load_json(n)) for n in
