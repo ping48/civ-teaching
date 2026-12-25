@@ -90,7 +90,7 @@ def test_the_defenders_are_seen_as_defenders():
         assert s.countries[country].aggressor >= threshold
 
 
-def test_peace_only_if_every_power_stands_down():
+def test_peace_if_every_power_stands_down():
     s = play(restraint)
     assert (s.phase, s.ending) == ("ended", "peace_1914")
     assert diplomacy.all_at_peace(s)
@@ -103,6 +103,13 @@ def test_no_single_power_can_keep_the_peace(country):
     assert s.phase == "war"
     assert any(at_war(s, a, b) for a in POWERS for b in POWERS)
     assert s.proposals == []
+
+
+def test_germany_and_russia_together_can_still_keep_the_peace_at_the_last_step():
+    s = play(choosing({("declarations", "germany"): "hold_back",
+                       ("declarations", "russia"): "stand_down"}))
+    assert (s.phase, s.ending) == ("ended", "peace_1914")
+    assert at_war(s, "austria", "serbia")
 
 
 def test_a_war_of_austria_and_serbia_alone_is_no_general_war():
@@ -127,13 +134,16 @@ def test_attack_on_the_common_border_costs_readiness_and_does_not_bring_britain_
     assert s.countries["germany"].readiness == play().countries["germany"].readiness - 25
 
 
-def test_a_promise_to_france_brings_britain_in_without_belgium():
-    s = play(choosing({("declarations", "germany"): "common_border",
-                       ("mobilization", "britain"): "promise_france"}))
-    assert at_war(s, "britain", "germany")
+def test_a_promise_to_defend_belgium_does_not_cover_an_attack_on_france():
+    def britain(option):
+        return play(choosing({("declarations", "germany"): "common_border",
+                              ("mobilization", "britain"): "promise_france",
+                              ("declarations", "britain"): option}))
+    assert not britain("defend_belgium").countries["britain"].at_war_with
+    assert at_war(britain("beside_france"), "britain", "germany")
 
 
-def test_outrage_over_belgium_is_what_brings_britain_in():
+def test_the_outrage_over_belgium_comes_before_britain_enters():
     s = play()
     outrage = (load_rules()["diplomacy"]["belgium_outrage"]
                + RULES["attack_on_france_pressure"])
@@ -235,14 +245,14 @@ def test_backing_down_costs_more_when_the_tension_is_higher():
 
 
 def test_a_neighbours_mobilization_makes_waiting_dearer_in_the_same_step():
-    def france_after(germany):
-        s = build_start_state("france", 1)
+    def germany_after(russia):
+        s = build_start_state("germany", 1)
         for _ in range(2):
             play_step(s)
-        play_step(s, choosing({("mobilization", "germany"): germany}))
-        assert "france" not in s.crisis["mobilized"]
-        return s.countries["france"].stability
-    assert (france_after("prepare_quietly") - france_after("ultimatums")
+        play_step(s, choosing({("mobilization", "russia"): russia}))
+        assert "germany" not in s.crisis["mobilized"]
+        return s.countries["germany"].stability
+    assert (germany_after("stay_at_peace_strength") - germany_after("general_mobilization")
             == RULES["unmobilized_stability"])
 
 
@@ -282,6 +292,14 @@ def test_view_shows_the_step_and_does_not_give_history_away():
     assert "historical" not in json.dumps(view)
     apply_action(s, "austria", CrisisChoice("ask_berlin"))
     assert crisis_view(s, "austria")["chosen"] == "ask_berlin"
+
+
+def test_view_shows_what_an_option_costs_in_readiness():
+    s = build_start_state("germany", 1)
+    s.crisis["step"] = STEPS.index("declarations")
+    readiness = {o["id"]: o["readiness"] for o in crisis_view(s, "germany")["options"]}
+    assert readiness == {"through_belgium": 0, "common_border": -25, "east_first": -40,
+                         "hold_back": 0}
 
 
 def test_secret_moves_are_seen_only_by_those_who_knew():

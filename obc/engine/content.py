@@ -56,11 +56,12 @@ DECISION_CONDITIONS = {
 # whole-number changes to these (tension is the common one, not the country's):
 CRISIS_NUMBERS = frozenset({"tension", "aggressor", "stability", "readiness"})
 #   "trust": {country: n}  as in a decision
-#   "mobilize": "1914-07-30" the day it counts from; the earlier, the readier
+#   "mobilize": "1914-07-30" the day the order was given, in reality or in the game's
+#                          assumption for options not taken; the earlier, the readier
 #   "back": [countries]    promise them support
 #   "declare": [{"on": country, "aggressor": n, "when": ...}] declare war. "when" is
-#                          optional: {"at_war": [a, b]}, or {"british_pressure": true}
-#                          for enough of it. Only the last step may use "when".
+#                          optional: {"at_war": [a, b]}, these two are at war.
+#                          Only the last step may use "when".
 #   "honour": bool         whether it answers an ally's call; last step only, always there
 #   "ally": country        sign a secret alliance with it; last step only
 # "restraint": true marks backing down, which must cost stability and trust.
@@ -518,11 +519,12 @@ def _check_crisis_option(where: str, country: str, option: dict, countries: dict
             _require(CRISIS_DAY.fullmatch(value) is not None, f"{where}: mobilize must be a day")
         elif name == "declare":
             for declaration in value:
-                when = declaration.get("when", {})
+                pair = declaration.get("when", {}).get("at_war", [])
                 _require(declaration.get("on") in countries
                          and type(declaration.get("aggressor")) is int
-                         and (last or not when) and set(when) <= {"at_war", "british_pressure"}
-                         and all(c in countries for c in when.get("at_war", [])),
+                         and ("when" not in declaration
+                              or last and set(declaration["when"]) == {"at_war"}
+                              and len(pair) == 2 and all(c in countries for c in pair)),
                          f"{where}: a declaration is wrong")
         elif name == "ally":
             _require(last and value in countries, f"{where}: ally is wrong")

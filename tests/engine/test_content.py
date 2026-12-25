@@ -209,6 +209,9 @@ def _crisis(data):
      lambda d: _crisis(d)["options"]["germany"][1]["effects"].update(stability=0)),
     ("crisis.json.*full_support.*honour",
      lambda d: _crisis(d)["options"]["germany"][0]["effects"].update(honour=True)),
+    ("crisis.json.*declarations, austria, with_germany.*declaration",
+     lambda d: d["crisis.json"]["steps"][-1]["options"]["austria"][0]["effects"]["declare"][0]
+     .update(when={"at_war": ["germany"]})),
     ("rules.json.*neighbours.*mutual",
      lambda d: d["rules.json"]["crisis"]["neighbours"]["russia"].remove("ottoman")),
     ("outcomes.json.*each great power", lambda d: d["outcomes.json"]["countries"].pop("italy")),

@@ -24,7 +24,8 @@ from obc.engine.state import Country, Event, GameState
 def crisis_view(state: GameState, country: str) -> dict:
     """The current step as the country sees it; only while the crisis lasts.
 
-    "stability" and "trust" of an option are what it is sure to change at once.
+    "stability" and "trust" of an option are what it is sure to change at once;
+    "readiness" is what it adds to the country's readiness if war comes.
     A country still not mobilized after the step also loses unmobilized_cost
     stability for each neighbour that mobilizes in it.
     """
@@ -45,6 +46,7 @@ def crisis_view(state: GameState, country: str) -> dict:
             "mobilizes": "mobilize" in option["effects"],
             "stability": _stability_change(state, option),
             "trust": dict(option["effects"].get("trust", {})),
+            "readiness": option["effects"].get("readiness", 0),
         } for option in step["options"][country]],
     }
 
@@ -196,7 +198,7 @@ def _open_wars(state: GameState, chosen: dict[str, dict]) -> list[Event]:
         _push_britain(state, rules["attack_on_france_pressure"])
         if ["britain", "france"] in crisis["backing"]:
             _push_britain(state, rules["backing_france_pressure"])
-    # Lets Belgium answer an invasion now, which is what pushes Britain most.
+    # Lets Belgium answer an invasion now, so that the outrage weighs on Britain.
     events += minors.month_end_minors(state)
     for country in rules["order"]:
         targets = []
@@ -221,11 +223,8 @@ def _push_britain(state: GameState, pressure: int) -> None:
 
 
 def _holds(state: GameState, when: dict) -> bool:
-    if "at_war" in when:
-        a, b = when["at_war"]
-        return b in state.countries[a].at_war_with
-    return (state.crisis.get("british_pressure", 0)
-            >= load_rules()["crisis"]["british_entry_pressure"])
+    a, b = when["at_war"]
+    return b in state.countries[a].at_war_with
 
 
 def _declare(state: GameState, chosen: dict[str, dict], attacker: str,
