@@ -50,7 +50,52 @@
     "attrition": 15,
     "upkeep_food": 1,
     "food_shortage": 40,
-    "default_conscription": "general",
-    "conscription_growth": {"regulars": 0.5, "general": 1.0, "total": 1.5}
+    "conscription_growth": {"regulars": 0.5, "general": 1.0, "total": 1.5},
+    "conscription_industry": {"regulars": 0.0, "general": 0.0, "total": -0.1},
+    "rationing_saves": {"none": 0, "moderate": 1, "strict": 2}
+  },
+  "homefront": {
+    "will_per_dead_per_thousand": 1.5,
+    "heavy_censorship_dead": 0.7,
+    "heavy_censorship_stability_every": 4,
+    "strict_rationing_will_every": 2,
+    "defender_aggressor_below": 20,
+    "defender_will_every": 4,
+    "will_per_city_lost": 4,
+    "will_per_city_taken": 1,
+    "hunger": [
+      {"food_below": 40, "will": 1, "dead_per_thousand": 0.1},
+      {"food_below": 20, "will": 2, "dead_per_thousand": 0.4}
+    ],
+    "low_will": 40,
+    "low_will_step": 10,
+    "low_will_morale": 2,
+    "low_will_stability": 1,
+    "morale_failed_attack": 40,
+    "morale_rest": 1,
+    "morale_rest_cap": 75,
+    "peace_recovery": 1,
+    "peace_recovery_cap": 50,
+    "strike_will": 35,
+    "strike_industry": -0.2,
+    "mutiny_morale": 30,
+    "revolution_stability": 40
+  },
+  "peace": {
+    "base": 5,
+    "per_100k_dead": 2,
+    "per_city_gained": 4,
+    "per_city_ceded": 6
+  },
+  "naval": {
+    "blockade_food": 1,
+    "blockade_deepens_every": 6,
+    "blockade_food_max": 6,
+    "submarines": {
+      "restricted": {"food": 2, "industry": 0.05, "us_entry": 2},
+      "unrestricted": {"food": 6, "industry": 0.15, "us_entry": 8}
+    },
+    "us_entry_first_unrestricted": 15,
+    "us_army_delay": 6
   }
 }

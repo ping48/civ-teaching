@@ -124,7 +124,7 @@
      "cost": 24,
      "requires": [],
      "earliest": "1917-05",
-     "effects": {"blockade_resist": 0.5},
+     "effects": {"blockade_resist": 0.6},
      "blurb": "Merchant ships sail in groups protected by warships, which makes it far harder for submarines to sink them.",
      "review": "unreviewed",
      "sources": ["May 1917: the first trial convoy sails from Gibraltar to Britain"]},

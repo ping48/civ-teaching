@@ -12,6 +12,7 @@ from obc.engine import movement
 from obc.engine.content import SEA, load_rules
 from obc.engine.economy import lose_strength
 from obc.engine.hexgrid import Hex, distance, neighbors
+from obc.engine.homefront import is_in_mutiny
 from obc.engine.research import effect_total, offensive_modifier
 from obc.engine.state import Country, Event, GameState, Unit
 
@@ -123,7 +124,8 @@ def _artillery_support(state: GameState, attacker: Unit, defender: Unit) -> floa
     Guns can do this once a turn, and not after an attack of their own.
     """
     friends = {friend for friend in state.side(attacker.owner)
-               if defender.owner in state.countries[friend].at_war_with}
+               if defender.owner in state.countries[friend].at_war_with
+               and not is_in_mutiny(state.countries[friend])}
     guns = [u for u in state.units.values()
             if u.kind == "heavy_artillery" and u.owner in friends and not u.has_attacked
             and distance(u.hex, attacker.hex) == 1]

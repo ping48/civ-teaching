@@ -383,6 +383,16 @@ def test_heavy_artillery_of_an_ally_helps_only_if_it_is_in_the_war():
     assert losses(war=True) == duel(guns=[0])
 
 
+def test_heavy_artillery_of_an_ally_in_mutiny_does_not_help():
+    state = battlefield(guns=[0])
+    state.units["guns"].owner = "austria"
+    state.countries["germany"].allies = {"austria"}
+    state.countries["austria"].at_war_with = {"france"}
+    state.countries["austria"].army_morale = 0
+    [event] = apply_action(state, "germany", Attack("g1", offset_to_axial(2, 0), "assault"))
+    assert (event.data["attacker_loss"], event.data["defender_loss"]) == duel()
+
+
 def test_tank_corps_ignores_half_of_entrenchment():
     assert ECONOMY["tank_entrenchment_ignored"] == 0.5
     assert duel(kind="tank_corps", entrench=2) == duel(entrench=1)

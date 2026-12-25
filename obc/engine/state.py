@@ -2,7 +2,7 @@
 
 import copy
 import random
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 
 from obc.engine.hexgrid import Hex
 
@@ -71,6 +71,12 @@ class Country:
     government: str  # "original" | "successor"
     readiness: int  # set by the crisis
     aggressor: int  # set by the crisis
+    ceasefires: set[str] = field(default_factory=set)  # wars that have stopped; mutual, like at_war_with
+    decisions: dict[str, str] = field(default_factory=dict)  # decision id -> the option taken
+    dead_military_at_month_start: int = 0
+    cities_lost: int = 0  # own cities in other hands, as of the last month end
+    cities_taken: int = 0  # other countries' cities held, as of the last month end
+    blockaded_months: int = 0  # without a break
 
 
 @dataclass
@@ -98,9 +104,11 @@ class GameState:
     us_entry: int  # 0..100
     crisis: dict
     proposals: list[dict]
-    pending_decisions: list[dict]
+    pending_decisions: list[dict]  # {"id": of decisions.json, "country": who must answer}
     people: dict[str, dict]
     events: list[Event]
+    unrestricted_since: int | None = None  # turn unrestricted submarine warfare first began
+    us_war_since: int | None = None  # turn the United States joined over the submarines
 
     def rng(self) -> random.Random:
         """A fresh generator for one use; the next call gives a different one."""
@@ -111,11 +119,12 @@ class GameState:
     def side(self, country_id: str) -> set[str]:
         """Who is friendly to the country: itself, its allies and its
         co-belligerents (anyone at war with a country it is at war with), but
-        never a country it is itself at war with."""
+        never a country it is itself at war or in a ceasefire with."""
         country = self.countries[country_id]
         co_belligerents = {other.id for other in self.countries.values()
                            if other.at_war_with & country.at_war_with}
-        return ({country_id} | country.allies | co_belligerents) - country.at_war_with
+        return (({country_id} | country.allies | co_belligerents)
+                - country.at_war_with - country.ceasefires)
 
     def to_dict(self) -> dict:
         """A copy made only of JSON types."""
@@ -142,7 +151,7 @@ class GameState:
         return cls(**d)
 
 
-_COUNTRY_SETS = ("at_war_with", "allies", "research_done")
+_COUNTRY_SETS = ("at_war_with", "allies", "research_done", "ceasefires")
 
 
 def _parse_hex(key: str) -> Hex:

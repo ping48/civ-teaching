@@ -3,6 +3,7 @@
 import pytest
 
 from obc.engine.actions import Action, IllegalAction, apply_action
+from obc.engine.content import policies_of
 from obc.engine.hexgrid import offset_to_axial
 from obc.engine.state import City, Country, GameState, Tile, Unit
 
@@ -82,7 +83,9 @@ def _country(cid: str) -> Country:
         id=cid, name=cid.title(), playable=True,
         controller="human" if cid == "germany" else "bot",
         at_war_with=set(), allies=set(), belligerent=False, manpower=100, munitions=100,
-        food=80, army_morale=80, will=80, stability=80, policies={}, research_current=None,
-        research_progress=0, research_done=set(), trust={}, dead_military=0,
+        food=80, army_morale=80, will=80, stability=80,
+        policies={name: values[0] for name, values in policies_of(cid).items()}
+        | {"conscription": "general"},
+        research_current=None, research_progress=0, research_done=set(), trust={}, dead_military=0,
         dead_civilian=0, hunger_months=0, government="original", readiness=0, aggressor=0,
     )

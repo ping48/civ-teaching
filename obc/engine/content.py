@@ -21,6 +21,35 @@ MONTH = re.compile(r"19\d\d-(0[1-9]|1[0-2])")
 TECH_EFFECTS = frozenset({  # numbers; besides these, unlock_unit names a unit kind
     "offensive_modifier", "defensive_modifier", "sub_effect", "blockade_resist",
     "food_efficiency", "industry_bonus"})
+POLICIES = {
+    "rationing": ["none", "moderate", "strict"],
+    "conscription": ["regulars", "general", "total"],
+    "censorship": ["light", "heavy"],
+    "blockade": ["off", "on"],
+    "submarines": ["none", "restricted", "unrestricted"],
+}
+POLICY_COUNTRY = {"blockade": "britain", "submarines": "germany"}  # the others are for all
+
+# What an option of a decision may do. Changes to these Country fields:
+DECISION_RATINGS = frozenset({"food", "army_morale", "will", "stability"})  # stay in 0..100
+DECISION_STOCKS = frozenset({"manpower", "munitions"})  # stay at 0 or more
+# and three named effects:
+#   "us_entry": n             added to GameState.us_entry
+#   "trust": {country: n}     added to how far that country trusts the one deciding
+#   "policies": {name: value} sets the deciding country's own policies
+
+# What a decision may ask before it comes up; all of it must hold.
+DECISION_CONDITIONS = {
+    "at_war": bool,            # at war with anyone, or with no one
+    "at_war_with": str,        # a country
+    "not_at_war_with": str,
+    "allied_with": str,
+    "government": str,         # "original" or "successor"
+    "policies": dict,          # {name: [the values it may have now]}
+    "army_morale_below": int,
+    "food_below": int,
+    "city_lost": str,          # one of the country's own cities, held by another
+}
 
 
 class ContentError(Exception):
@@ -51,6 +80,12 @@ def load_rules() -> Rules:
     return Rules(load_json("rules.json"))
 
 
+def policies_of(country: str) -> dict[str, list[str]]:
+    """The policies the country has, with the values each may take."""
+    return {name: values for name, values in POLICIES.items()
+            if POLICY_COUNTRY.get(name, country) == country}
+
+
 def build_start_state(player: str, seed: int) -> GameState:
     """July 1914, before the first choice of the crisis."""
     start = load_rules()["start"]
@@ -59,6 +94,7 @@ def build_start_state(player: str, seed: int) -> GameState:
     cities = _build_cities(tiles, countries)
     _check_production()
     _check_research()
+    _check_decisions(countries, cities)
     return GameState(
         seed=seed,
         rng_calls=0,
@@ -102,12 +138,17 @@ def _build_countries(player: str, start: dict) -> dict[str, Country]:
     entries = _entries("countries.json", "countries", {
         "name": str, "playable": bool, "allies": list, "manpower": int, "munitions": int,
         "food": int, "army_morale": int, "will": int, "stability": int,
-        "manpower_growth": int, "farm_base": int})
+        "manpower_growth": int, "farm_base": int, "population_thousands": int, "policies": dict})
     _require(player in entries and entries[player]["playable"], f"{player} is not playable")
     for cid, entry in entries.items():
         for ally in entry["allies"]:
             _require(isinstance(ally, str) and ally in entries and cid in entries[ally]["allies"],
                      f"countries.json, {cid}: allies must be known and mutual, but {ally} is not")
+        _require(entry["population_thousands"] > 0,
+                 f"countries.json, {cid}: population_thousands must be above 0")
+        _require(set(entry["policies"]) == set(policies_of(cid)),
+                 f"countries.json, {cid}: policies must be {', '.join(policies_of(cid))}")
+        _check_policy_values(f"countries.json, {cid}", cid, entry["policies"])
     return {
         cid: _build_country(cid, entry, player, entries, start)
         for cid, entry in entries.items()
@@ -135,7 +176,7 @@ def _build_country(
         army_morale=entry["army_morale"],
         will=entry["will"],
         stability=entry["stability"],
-        policies={},
+        policies=dict(entry["policies"]),
         research_current=None,
         research_progress=0,
         research_done=set(),
@@ -287,3 +328,73 @@ def _check_research() -> None:
         for need in before:  # grows as it is read
             before.extend(n for n in needs[need] if n not in before)
         _require(tech not in before, f"research.json, {tech}: requires itself")
+
+
+def _check_policy_values(where: str, country: str, policies: dict[str, str]) -> None:
+    allowed = policies_of(country)
+    for name, value in policies.items():
+        _require(name in allowed, f"{where}: {country} has no policy {name}")
+        _require(value in allowed[name], f"{where}: {name} cannot be {value}")
+
+
+def _check_decisions(countries: dict[str, Country], cities: dict[str, City]) -> None:
+    entries = _entries("decisions.json", "decisions", {
+        "id": str, "country": str, "from": str, "until": str, "title": str, "text": str,
+        "default": str, "options": list, "review": str, "sources": list})
+    ids = [entry["id"] for entry in entries]
+    for entry in entries:
+        where = f"decisions.json, {entry['id']}"
+        country = entry["country"]
+        _require(ids.count(entry["id"]) == 1, f"{where}: duplicate decision id")
+        _require(country in countries, f"{where}: unknown country {country}")
+        _require(all(MONTH.fullmatch(entry[key]) for key in ("from", "until"))
+                 and entry["from"] <= entry["until"],
+                 f"{where}: from and until must be months in order")
+        _check_condition(where, entry, countries, cities)
+        for option in entry["options"]:
+            _require(isinstance(option, dict) and isinstance(option.get("id"), str)
+                     and isinstance(option.get("label"), str)
+                     and isinstance(option.get("effects"), dict),
+                     f"{where}: each option needs an id, a label and effects")
+            _check_effects(f"{where}, option {option['id']}", country, option["effects"], countries)
+        options = [option["id"] for option in entry["options"]]
+        _require(len(options) == len(set(options)), f"{where}: duplicate option id")
+        _require(entry["default"] in options, f"{where}: default is not one of its options")
+        _require(sum(option.get("historical") is True for option in entry["options"]) == 1,
+                 f"{where}: exactly one option must be historical")
+
+
+def _check_condition(where: str, entry: dict, countries: dict[str, Country],
+                     cities: dict[str, City]) -> None:
+    condition = entry.get("condition", {})
+    for key, value in condition.items():
+        _require(key in DECISION_CONDITIONS, f"{where}: unknown condition {key}")
+        kind = DECISION_CONDITIONS[key]
+        _require(type(value) is kind, f"{where}: {key} must be of type {kind.__name__}")
+        if key in ("at_war_with", "not_at_war_with", "allied_with"):
+            _require(value in countries, f"{where}: {key}: unknown country {value}")
+    _require(condition.get("government", "original") in ("original", "successor"),
+             f"{where}: government must be original or successor")
+    lost = condition.get("city_lost")
+    _require(lost is None or (lost in cities and cities[lost].owner == entry["country"]),
+             f"{where}: city_lost must be a city of {entry['country']}")
+    for name, values in condition.get("policies", {}).items():
+        for value in values:
+            _check_policy_values(where, entry["country"], {name: value})
+
+
+def _check_effects(where: str, country: str, effects: dict,
+                   countries: dict[str, Country]) -> None:
+    for name, value in effects.items():
+        if name == "policies":
+            _require(isinstance(value, dict), f"{where}: policies must be an object")
+            _check_policy_values(where, country, value)
+        elif name == "trust":
+            _require(isinstance(value, dict) and all(
+                other in countries and other != country and type(change) is int
+                for other, change in value.items()),
+                f"{where}: trust must give whole numbers for other countries")
+        else:
+            _require(name in DECISION_RATINGS | DECISION_STOCKS | {"us_entry"},
+                     f"{where}: unknown effect {name}")
+            _require(type(value) is int, f"{where}: {name} must be a whole number")

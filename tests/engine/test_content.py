@@ -105,6 +105,10 @@ def _tech(data, tid):
     return next(t for t in data["research.json"]["technologies"] if t["id"] == tid)
 
 
+def _decision(data, did):
+    return next(d for d in data["decisions.json"]["decisions"] if d["id"] == did)
+
+
 def _swap_char(data, name, col, row, char):
     line = data[name][row]
     data[name][row] = line[:col] + char + line[col + 1:]
@@ -159,11 +163,39 @@ def _swap_char(data, name, col, row, char):
      lambda d: _tech(d, "tanks").update(effects={"industry_bonus": "much"})),
     ("research.json.*tanks.*zeppelin",
      lambda d: _tech(d, "tanks").update(effects={"unlock_unit": "zeppelin"})),
+    ("countries.json.*germany.*policies must be",
+     lambda d: d["countries.json"]["countries"]["germany"]["policies"].pop("submarines")),
+    ("countries.json.*france.*rationing cannot be severe",
+     lambda d: d["countries.json"]["countries"]["france"]["policies"].update(rationing="severe")),
+    ("countries.json.*france.*population",
+     lambda d: d["countries.json"]["countries"]["france"].update(population_thousands=0)),
+    ("decisions.json.*russia_vodka.*sources is missing",
+     lambda d: _decision(d, "russia_vodka").pop("sources")),
+    ("decisions.json.*russia_land.*duplicate", lambda d: _decision(d, "russia_vodka").update(id="russia_land")),
+    ("decisions.json.*russia_vodka.*narnia", lambda d: _decision(d, "russia_vodka").update(country="narnia")),
+    ("decisions.json.*russia_vodka.*months", lambda d: _decision(d, "russia_vodka").update(until="1914-07")),
+    ("decisions.json.*russia_vodka.*default", lambda d: _decision(d, "russia_vodka").update(default="x")),
+    ("decisions.json.*russia_vodka.*historical",
+     lambda d: _decision(d, "russia_vodka")["options"][0].pop("historical")),
+    ("decisions.json.*russia_vodka.*condition weather",
+     lambda d: _decision(d, "russia_vodka").update(condition={"weather": "cold"})),
+    ("decisions.json.*russia_vodka.*unknown country narnia",
+     lambda d: _decision(d, "russia_vodka").update(condition={"at_war_with": "narnia"})),
+    ("decisions.json.*russia_vodka.*city of russia",
+     lambda d: _decision(d, "russia_vodka").update(condition={"city_lost": "berlin"})),
+    ("decisions.json.*russia_vodka.*ban.*effect luck",
+     lambda d: _decision(d, "russia_vodka")["options"][0].update(effects={"luck": 1})),
+    ("decisions.json.*russia_vodka.*ban.*will.*number",
+     lambda d: _decision(d, "russia_vodka")["options"][0].update(effects={"will": "up"})),
+    ("decisions.json.*russia_vodka.*ban.*no policy blockade",
+     lambda d: _decision(d, "russia_vodka")["options"][0].update(effects={"policies": {"blockade": "on"}})),
+    ("decisions.json.*russia_vodka.*ban.*trust",
+     lambda d: _decision(d, "russia_vodka")["options"][0].update(effects={"trust": {"narnia": 1}})),
 ])
 def test_broken_content_is_rejected(monkeypatch, message, damage):
     data = {n: copy.deepcopy(load_json(n)) for n in
             ("rules.json", "countries.json", "cities.json", "units.json", "start_units.json",
-             "buildings.json", "research.json")}
+             "buildings.json", "research.json", "decisions.json")}
     data |= {n: list(content.load_lines(n)) for n in ("map.txt", "map_owners.txt")}
     damage(data)
     monkeypatch.setattr(content, "load_json", data.__getitem__)

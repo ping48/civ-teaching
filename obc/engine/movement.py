@@ -126,10 +126,13 @@ def _supplied_hexes(state: GameState, country: str) -> set[Hex]:
 
 
 def _supply_sources(state: GameState, country: str) -> set[Hex]:
-    """The country's cities, and friendly ports on a sea where it holds a port."""
+    """The country's cities, and friendly ports on a sea where it holds a port.
+    A country whose home is off the map (the United States) can ship to them all."""
     friends = state.side(country) - {country}
+    if not any(c.owner == country for c in state.cities.values()):
+        return {c.hex for c in state.cities.values() if c.port and c.controller in friends}
     own = [c for c in state.cities.values() if c.controller == country]
-    home_seas = set().union(*(_sea_around(state, c.hex) for c in own if c.port))
+    home_seas = set().union(*(sea_around(state, c.hex) for c in own if c.port))
     overseas = {c.hex for c in state.cities.values()
                 if c.port and c.controller in friends
                 and not home_seas.isdisjoint(neighbors(c.hex))}
@@ -149,12 +152,12 @@ def _sea_destinations(state: GameState, unit: Unit) -> list[Hex]:
              and is_open(state, unit.owner, state.tiles[c.hex])}
     if unit.hex not in ports:
         return []
-    sea = _sea_around(state, unit.hex)
+    sea = sea_around(state, unit.hex)
     return sorted(p for p in ports
                   if not unit_at(state, p) and not sea.isdisjoint(neighbors(p)))
 
 
-def _sea_around(state: GameState, place: Hex) -> set[Hex]:
+def sea_around(state: GameState, place: Hex) -> set[Hex]:
     """All sea hexes connected to the sea that touches this hex."""
     found: set[Hex] = set()
     frontier = [place]

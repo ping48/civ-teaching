@@ -2,8 +2,8 @@
 
 from dataclasses import dataclass
 
-from obc.engine import combat, economy, movement, research
-from obc.engine.content import NEUTRAL, SEA, load_rules
+from obc.engine import combat, economy, homefront, movement, research
+from obc.engine.content import NEUTRAL, SEA, load_rules, policies_of
 from obc.engine.hexgrid import Hex, distance
 from obc.engine.state import Event, GameState, Unit
 
@@ -41,12 +41,25 @@ class SetResearch:
     tech_id: str
 
 
-Action = Move | Entrench | Attack | SetQueue | SetResearch
+@dataclass
+class SetPolicy:
+    name: str
+    value: str
+
+
+@dataclass
+class AnswerDecision:
+    decision_id: str
+    option_id: str
+
+
+Action = Move | Entrench | Attack | SetQueue | SetResearch | SetPolicy | AnswerDecision
 
 
 def parse_action(d: dict) -> Action:
     """An action from its JSON form,
-    {"type": "move" | "entrench" | "attack" | "set_queue" | "set_research", ...}."""
+    {"type": "move" | "entrench" | "attack" | "set_queue" | "set_research"
+     | "set_policy" | "answer_decision", ...}."""
     match d:
         case {"type": "move", "unit_id": str(unit_id), "to": [int(q), int(r)]}:
             return Move(unit_id, (q, r))
@@ -60,6 +73,11 @@ def parse_action(d: dict) -> Action:
             return SetQueue(city_id, items)
         case {"type": "set_research", "tech_id": str(tech_id)}:
             return SetResearch(tech_id)
+        case {"type": "set_policy", "name": str(name), "value": str(value)}:
+            return SetPolicy(name, value)
+        case {"type": "answer_decision", "decision_id": str(decision_id),
+              "option_id": str(option_id)}:
+            return AnswerDecision(decision_id, option_id)
     raise IllegalAction("That order was not understood.")
 
 
@@ -80,6 +98,10 @@ def apply_action(state: GameState, country: str, action: Action) -> list[Event]:
             _set_queue(state, country, action)
         case SetResearch():
             _set_research(state, country, action)
+        case SetPolicy():
+            _set_policy(state, country, action)
+        case AnswerDecision():
+            events.append(_answer_decision(state, country, action))
         case _:
             raise IllegalAction("That order was not understood.")
     state.events.extend(events)
@@ -138,7 +160,12 @@ def _attack(state: GameState, country: str, action: Attack) -> Event:
         raise IllegalAction("That army has no moves left this turn.")
     if distance(unit.hex, action.target) != 1:
         raise IllegalAction("An army can only attack the hex next to it.")
+    if homefront.is_in_mutiny(state.countries[country]):
+        raise IllegalAction("Your soldiers are refusing to attack. They will hold their lines, "
+                            "but their morale must recover first.")
     defender = movement.unit_at(state, action.target)
+    if defender is not None and defender.owner in state.countries[country].ceasefires:
+        raise IllegalAction(f"You have a ceasefire with {state.countries[defender.owner].name}.")
     if defender is None or defender.owner not in state.countries[country].at_war_with:
         raise IllegalAction("There is no enemy army there to attack.")
     result = combat.resolve_attack(state, unit, defender, action.commitment)
@@ -160,3 +187,21 @@ def _set_research(state: GameState, country: str, action: SetResearch) -> None:
     if reason:
         raise IllegalAction(reason)
     research.set_research(state, country, action.tech_id)
+
+
+def _set_policy(state: GameState, country: str, action: SetPolicy) -> None:
+    allowed = policies_of(country)
+    if action.name not in allowed:
+        raise IllegalAction("Your government has no such policy.")
+    if action.value not in allowed[action.name]:
+        raise IllegalAction(f"The choices for {action.name} are {', '.join(allowed[action.name])}.")
+    state.countries[country].policies[action.name] = action.value
+
+
+def _answer_decision(state: GameState, country: str, action: AnswerDecision) -> Event:
+    if {"id": action.decision_id, "country": country} not in state.pending_decisions:
+        raise IllegalAction("There is no such decision waiting for you.")
+    options = homefront.decisions()[action.decision_id]["options"]
+    if all(option["id"] != action.option_id for option in options):
+        raise IllegalAction("That is not one of the choices.")
+    return homefront.take_decision(state, country, action.decision_id, action.option_id)

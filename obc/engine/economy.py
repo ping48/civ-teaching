@@ -9,14 +9,17 @@ from collections.abc import Callable
 from obc.engine import research
 from obc.engine.content import SEA, load_json, load_rules
 from obc.engine.hexgrid import Hex, neighbors
+from obc.engine.homefront import is_on_strike
 from obc.engine.movement import full_moves
 from obc.engine.state import City, Event, GameState, Unit
 
 STOCKS = ("munitions", "food")  # queue items that are never finished
 
-# What the war at sea adds to a country's food each month (negative when it
-# starves): the blockade code replaces this.
+# What the war at sea adds to a country's food each month, and to its industry as
+# a share of the whole (both negative when it hurts). obc/engine/__init__.py
+# points these at naval.py, which cannot be imported here: it imports this module.
 food_modifier_hook: Callable[[GameState, str], int] = lambda state, country: 0
+industry_modifier_hook: Callable[[GameState, str], float] = lambda state, country: 0.0
 
 
 def industry_of(state: GameState, country: str) -> int:
@@ -93,6 +96,16 @@ def _city_industry(city: City) -> int:
     return city.industry + (bonus if "factory" in city.buildings else 0)
 
 
+def _industry_modifier(state: GameState, country: str) -> float:
+    """The share that research, conscription, strikes and submarines add or cut."""
+    nation = state.countries[country]
+    rules = load_rules()
+    return (research.effect_total(nation, "industry_bonus")
+            + rules["economy"]["conscription_industry"][nation.policies["conscription"]]
+            + (rules["homefront"]["strike_industry"] if is_on_strike(nation) else 0)
+            + industry_modifier_hook(state, country))
+
+
 def _city_efforts(state: GameState, country: str) -> list[tuple[City, int]]:
     """Each of the country's cities with its work for the month: its industry,
     raised or cut by the same share everywhere.
@@ -100,7 +113,7 @@ def _city_efforts(state: GameState, country: str) -> list[tuple[City, int]]:
     Points are whole. Those left over from rounding down go one each to the
     cities that came closest to earning another.
     """
-    factor = max(1 + research.effect_total(state.countries[country], "industry_bonus"), 0)
+    factor = max(1 + _industry_modifier(state, country), 0)
     earned = {city.id: _city_industry(city) * factor
               for city in state.cities.values() if city.controller == country}
     left = round(sum(earned.values())) - sum(map(int, earned.values()))
@@ -162,22 +175,19 @@ def _finish(state: GameState, city: City, item: str, events: list[Event]) -> boo
                              f"{city.name} has finished a new {_name(item).lower()}.",
                              city=city.id, building=item))
         return True
-    nation = state.countries[country]
-    manpower = load_rules()["economy"]["manpower_cost"][item]
-    if nation.manpower < manpower:
+    if state.countries[country].manpower < load_rules()["economy"]["manpower_cost"][item]:
         return False
-    place = _free_hex(state, country, city.hex)
+    place = nearest_free_hex(state, country, city.hex)
     if place is None:
         return False
-    nation.manpower -= manpower
-    unit = _new_unit(state, country, item, place)
+    unit = raise_unit(state, country, item, place)
     events.append(_event(state, country, "unit_built",
                          f"{city.name} has raised a new {_name(item).lower()}.",
                          city=city.id, unit=unit.id, hex=list(place)))
     return True
 
 
-def _free_hex(state: GameState, country: str, start: Hex) -> Hex | None:
+def nearest_free_hex(state: GameState, country: str, start: Hex) -> Hex | None:
     """The nearest hex with no unit, going from start over land the country holds."""
     occupied = {unit.hex for unit in state.units.values()}
     found = {start}
@@ -194,7 +204,9 @@ def _free_hex(state: GameState, country: str, start: Hex) -> Hex | None:
     return None
 
 
-def _new_unit(state: GameState, country: str, kind: str, place: Hex) -> Unit:
+def raise_unit(state: GameState, country: str, kind: str, place: Hex) -> Unit:
+    """Put a new unit on the map and take its men from the country's manpower."""
+    state.countries[country].manpower -= load_rules()["economy"]["manpower_cost"][kind]
     number = 1
     while (uid := f"{country}-{kind}-{state.turn}-{number}") in state.units:
         number += 1
@@ -215,6 +227,8 @@ def _feed(state: GameState, country: str, food_made: int, events: list[Event]) -
               - armies * rules["upkeep_food"]
               + food_modifier_hook(state, country)
               + food_made)
+    if change < 0:
+        change = min(change + rules["rationing_saves"][nation.policies["rationing"]], 0)
     nation.food = min(max(before + change, 0), 100)
     if nation.food < rules["food_shortage"] <= before:
         events.append(_event(state, country, "food_shortage",
@@ -224,6 +238,5 @@ def _feed(state: GameState, country: str, food_made: int, events: list[Event]) -
 def _raise_manpower(state: GameState, country: str) -> None:
     rules = load_rules()["economy"]
     nation = state.countries[country]
-    policy = nation.policies.get("conscription", rules["default_conscription"])
     growth = load_json("countries.json")["countries"][country]["manpower_growth"]
-    nation.manpower += round(growth * rules["conscription_growth"][policy])
+    nation.manpower += round(growth * rules["conscription_growth"][nation.policies["conscription"]])

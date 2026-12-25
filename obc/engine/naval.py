@@ -1,0 +1,155 @@
+"""The war at sea: Britain's blockade, Germany's submarines, and the American
+answer to them. There are no ships on the map, only policies.
+
+Every number is in rules.json -> naval.
+"""
+
+from obc.engine import economy
+from obc.engine.content import load_rules
+from obc.engine.hexgrid import axial_to_offset, neighbors
+from obc.engine.movement import sea_around
+from obc.engine.research import effect_total
+from obc.engine.state import City, Country, Event, GameState
+
+
+def food_modifier(state: GameState, country: str) -> int:
+    """What the war at sea adds to the country's food each month: 0 or less."""
+    if country == "britain":
+        return -round(_submarine_damage(state, "food"))
+    if not _is_blockaded(state, country):
+        return 0
+    nation = state.countries[country]
+    return -round(_blockade_depth(nation.blockaded_months) * _exposure(nation))
+
+
+def industry_modifier(state: GameState, country: str) -> float:
+    """What the war at sea adds to the country's industry, as a share: 0 or less."""
+    return -_submarine_damage(state, "industry") if country == "britain" else 0.0
+
+
+def month_end_naval(state: GameState) -> list[Event]:
+    """One month at sea, for all countries together, after their economies.
+
+    The events are returned, not added to state.events: the month loop does that.
+    """
+    events: list[Event] = []
+    _count_submarine_month(state, events)
+    _count_blockade_month(state, events)
+    _bring_in_america(state, events)
+    _land_american_army(state, events)
+    return events
+
+
+def _submarine_policy(state: GameState) -> str:
+    """What German submarines are doing to British trade: a policy, or "none"."""
+    germany = state.countries["germany"]
+    return germany.policies["submarines"] if "britain" in germany.at_war_with else "none"
+
+
+def _submarine_damage(state: GameState, target: str) -> float:
+    """The British food or industry that submarines cost each month."""
+    policy = _submarine_policy(state)
+    if policy == "none":
+        return 0.0
+    skill = 1 + effect_total(state.countries["germany"], "sub_effect")
+    return (load_rules()["naval"]["submarines"][policy][target] * skill
+            * _exposure(state.countries["britain"]))
+
+
+def _exposure(nation: Country) -> float:
+    """The share of a threat to its shipping that a country's research leaves."""
+    return max(1 - effect_total(nation, "blockade_resist"), 0)
+
+
+def _is_blockaded(state: GameState, country: str) -> bool:
+    britain = state.countries["britain"]
+    return britain.policies["blockade"] == "on" and country in britain.at_war_with
+
+
+def _blockade_depth(months: int) -> int:
+    """The food a blockade takes each month after it has lasted this long."""
+    rules = load_rules()["naval"]
+    return min(rules["blockade_food"] + months // rules["blockade_deepens_every"],
+               rules["blockade_food_max"])
+
+
+def _count_submarine_month(state: GameState, events: list[Event]) -> None:
+    policy = _submarine_policy(state)
+    if policy == "none":
+        return
+    rules = load_rules()["naval"]
+    anger = rules["submarines"][policy]["us_entry"]
+    events.append(Event(
+        "submarines", state.turn, ["britain", "germany"],
+        "German submarines have sunk ships bringing food and materials to Britain this month.",
+        {"policy": policy, "food": food_modifier(state, "britain")}))
+    if policy == "unrestricted" and state.unrestricted_since is None:
+        state.unrestricted_since = state.turn
+        anger += rules["us_entry_first_unrestricted"]
+        events.append(Event(
+            "unrestricted_submarines", state.turn, ["*"],
+            "Germany is sinking ships around Britain without warning, "
+            "and anger is growing in the United States.", {}))
+    state.us_entry = min(state.us_entry + anger, 100)
+
+
+def _count_blockade_month(state: GameState, events: list[Event]) -> None:
+    for nation in state.countries.values():
+        if not _is_blockaded(state, nation.id):
+            nation.blockaded_months = 0
+            continue
+        before = nation.blockaded_months
+        nation.blockaded_months += 1
+        if before == 0:
+            text = f"The British navy is stopping ships that carry food to {nation.name}."
+        elif _blockade_depth(before + 1) > _blockade_depth(before):
+            text = f"The British blockade is cutting deeper into the food of {nation.name}."
+        else:
+            continue
+        events.append(Event("blockade", state.turn, [nation.id, "britain"], text,
+                            {"country": nation.id}))
+
+
+def _bring_in_america(state: GameState, events: list[Event]) -> None:
+    usa, germany = state.countries["usa"], state.countries["germany"]
+    if state.us_entry < 100 or state.us_war_since is not None or not germany.at_war_with:
+        return
+    state.us_war_since = state.turn
+    for one, other in ((usa, germany), (germany, usa)):
+        one.at_war_with.add(other.id)
+        one.belligerent = True
+    events.append(Event("us_joined", state.turn, ["*"],
+                        "The United States has declared war on Germany.",
+                        {"country": usa.id, "target": germany.id}))
+
+
+def _land_american_army(state: GameState, events: list[Event]) -> None:
+    """A new American army each month, once the first have been trained and shipped."""
+    usa = state.countries["usa"]
+    rules = load_rules()
+    if (state.us_war_since is None or "germany" not in usa.at_war_with
+            or state.turn < state.us_war_since + rules["naval"]["us_army_delay"]
+            or usa.manpower < rules["economy"]["manpower_cost"]["army"]):
+        return
+    for port in _landing_ports(state):
+        place = economy.nearest_free_hex(state, port.controller, port.hex)
+        if place is not None:
+            unit = economy.raise_unit(state, usa.id, "army", place)
+            events.append(Event("us_army_landed", state.turn, ["*"],
+                                f"An American army has landed at {port.name}.",
+                                {"unit": unit.id, "city": port.id, "hex": list(place)}))
+            return
+
+
+def _landing_ports(state: GameState) -> list[City]:
+    """Where American armies can land: French-held ports on the sea around London,
+    then foreign ports there that Britain holds. The most westerly come first, as
+    the nearest to America."""
+    london = next((c for c in state.cities.values() if c.owner == "britain" and c.capital), None)
+    if london is None:
+        return []
+    ocean = sea_around(state, london.hex)
+    ports = [c for c in state.cities.values()
+             if c.port and not ocean.isdisjoint(neighbors(c.hex))
+             and (c.controller == "france" or c.controller == "britain" != c.owner)]
+    return sorted(ports, key=lambda c: (c.controller != "france", axial_to_offset(c.hex)[0], c.id))

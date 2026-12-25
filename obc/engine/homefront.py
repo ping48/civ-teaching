@@ -1,0 +1,254 @@
+"""Will at home, hunger, the army's morale, strikes, mutiny, revolution, and the
+decisions each government has to take.
+
+Every number is in rules.json -> homefront, except those of cost_of_peace, which
+are in rules.json -> peace. The decisions are in decisions.json; content.py says
+what their conditions and effects may be.
+"""
+
+# The policies are part of this module's interface.
+from obc.engine.content import DECISION_RATINGS, POLICIES as POLICIES, load_json, load_rules
+from obc.engine.state import Country, Event, GameState
+
+
+def is_on_strike(nation: Country) -> bool:
+    """Whether workers are striking, which cuts industry."""
+    return nation.will < load_rules()["homefront"]["strike_will"]
+
+
+def is_in_mutiny(nation: Country) -> bool:
+    """Whether the soldiers refuse to attack."""
+    return nation.army_morale < load_rules()["homefront"]["mutiny_morale"]
+
+
+def cost_of_peace(state: GameState, country: str, terms: dict) -> int:
+    """The stability a government loses by making peace. The dead demand a result:
+    the more there are, the dearer a peace that does not gain anything.
+
+    terms may hold "gain" and "cede", lists of city ids, as this country sees them.
+    """
+    rules = load_rules()["peace"]
+    cost = (rules["base"]
+            + rules["per_100k_dead"] * state.countries[country].dead_military / 100_000
+            + rules["per_city_ceded"] * len(terms.get("cede", []))
+            - rules["per_city_gained"] * len(terms.get("gain", [])))
+    return max(round(cost), 0)
+
+
+def month_end_homefront(state: GameState, country: str) -> list[Event]:
+    """One month at home for one country, after its economy.
+
+    The events are returned, not added to state.events: the month loop does that.
+    """
+    nation = state.countries[country]
+    events = [take_decision(state, country, pending["id"], decisions()[pending["id"]]["default"])
+              for pending in list(state.pending_decisions) if pending["country"] == country]
+    hunger = _go_hungry(state, nation, events)
+    _change(nation, "will", _will_change(state, nation) - hunger)
+    _change(nation, "army_morale", _morale_change(state, nation))
+    _change(nation, "stability", _stability_change(state, nation))
+    if not nation.at_war_with:
+        _recover(nation)
+    if is_on_strike(nation):
+        events.append(_event(state, country, "strike",
+                             f"Workers in {nation.name} are on strike, and its factories "
+                             "are making less."))
+    if is_in_mutiny(nation):
+        events.append(_event(state, country, "mutiny",
+                             f"Soldiers of {nation.name} are refusing to attack."))
+    if nation.stability == 0:
+        events.append(_revolution(state, nation))
+    nation.dead_military_at_month_start = nation.dead_military
+    return events
+
+
+def decisions() -> dict[str, dict]:
+    """Decisions by id, in the order of the file."""
+    return {entry["id"]: entry for entry in load_json("decisions.json")["decisions"]}
+
+
+def offer_decisions(state: GameState, country: str) -> None:
+    """Put the country's decisions that are due by state.date before its government.
+    Each comes up once."""
+    for did, entry in decisions().items():
+        pending = {"id": did, "country": country}
+        if (entry["country"] == country and entry["from"] <= state.date <= entry["until"]
+                and did not in state.countries[country].decisions
+                and pending not in state.pending_decisions
+                and _holds(state, state.countries[country], entry.get("condition", {}))):
+            state.pending_decisions.append(pending)
+
+
+def take_decision(state: GameState, country: str, decision_id: str, option_id: str) -> Event:
+    """Carry out one option of a pending decision."""
+    nation = state.countries[country]
+    entry = decisions()[decision_id]
+    option = next(o for o in entry["options"] if o["id"] == option_id)
+    state.pending_decisions.remove({"id": decision_id, "country": country})
+    nation.decisions[decision_id] = option_id
+    _apply_effects(state, nation, option["effects"])
+    return _event(state, country, "decision",
+                  f"{nation.name} has decided on \"{entry['title']}\": {option['label']}.",
+                  decision=decision_id, option=option_id)
+
+
+def _event(state: GameState, country: str, kind: str, text: str, *,
+           public: bool = False, **data) -> Event:
+    return Event(kind, state.turn, ["*"] if public else [country], text,
+                 {"country": country, **data})
+
+
+def _change(nation: Country, rating: str, change: int) -> None:
+    setattr(nation, rating, min(max(getattr(nation, rating) + change, 0), 100))
+
+
+def _is_month_of(state: GameState, every: int) -> bool:
+    """For slow effects: true once in this many months."""
+    return state.turn % every == 0
+
+
+def _go_hungry(state: GameState, nation: Country, events: list[Event]) -> int:
+    """The deaths of a month without enough food; returns what it costs in will."""
+    levels = [level for level in load_rules()["homefront"]["hunger"]
+              if nation.food < level["food_below"]]
+    if not levels:
+        return 0
+    worst = min(levels, key=lambda level: level["food_below"])
+    dead = round(_population_thousands(nation) * worst["dead_per_thousand"])
+    nation.hunger_months += 1
+    nation.dead_civilian += dead
+    events.append(_event(state, nation.id, "hunger",
+                         f"Hunger and the illnesses it brings killed about {dead:,} people "
+                         f"in {nation.name} this month.", dead=dead))
+    return worst["will"]
+
+
+def _will_change(state: GameState, nation: Country) -> int:
+    """What the month's dead, the cities lost and taken, the policies and the
+    country's cause do to will at home."""
+    rules = load_rules()["homefront"]
+    per_dead = rules["will_per_dead_per_thousand"] / _population_thousands(nation)
+    if nation.policies["censorship"] == "heavy":
+        per_dead *= rules["heavy_censorship_dead"]
+    # Whole points of the running total, so that small monthly losses still add up.
+    change = (int(nation.dead_military_at_month_start * per_dead)
+              - int(nation.dead_military * per_dead))
+
+    lost = sum(c.owner == nation.id != c.controller for c in state.cities.values())
+    taken = sum(c.controller == nation.id != c.owner for c in state.cities.values())
+    change -= rules["will_per_city_lost"] * (lost - nation.cities_lost)
+    change += rules["will_per_city_taken"] * (taken - nation.cities_taken)
+    nation.cities_lost, nation.cities_taken = lost, taken
+
+    if (nation.at_war_with and nation.aggressor < rules["defender_aggressor_below"]
+            and _is_month_of(state, rules["defender_will_every"])):
+        change += 1
+    if (nation.policies["rationing"] == "strict"
+            and _is_month_of(state, rules["strict_rationing_will_every"])):
+        change -= 1
+    return change
+
+
+def _morale_change(state: GameState, nation: Country) -> int:
+    """Losses in attacks that failed and low will wear an army down; armies that
+    did not attack recover."""
+    rules = load_rules()["homefront"]
+    units = [u for u in state.units.values() if u.owner == nation.id]
+    lost = sum(event.data["attacker_loss"] for event in state.events
+               if event.kind == "battle" and event.turn == state.turn
+               and event.data["attacker"] == nation.id and event.data["outcome"] == "held")
+    change = -rules["low_will_morale"] * _low_will_steps(nation)
+    if lost:
+        change -= round(rules["morale_failed_attack"] * lost
+                        / (lost + sum(u.strength for u in units)))
+    if nation.army_morale < rules["morale_rest_cap"]:
+        rested = sum(not u.has_attacked for u in units) / len(units) if units else 1
+        change += round(rules["morale_rest"] * rested)
+    return change
+
+
+def _stability_change(state: GameState, nation: Country) -> int:
+    rules = load_rules()["homefront"]
+    change = -rules["low_will_stability"] * _low_will_steps(nation)
+    if (nation.policies["censorship"] == "heavy"
+            and _is_month_of(state, rules["heavy_censorship_stability_every"])):
+        change -= 1
+    return change
+
+
+def _low_will_steps(nation: Country) -> int:
+    """How far will is below the danger line, in steps begun."""
+    rules = load_rules()["homefront"]
+    return -(-max(rules["low_will"] - nation.will, 0) // rules["low_will_step"])
+
+
+def _recover(nation: Country) -> None:
+    """At peace a tired country slowly settles down, up to a point."""
+    rules = load_rules()["homefront"]
+    for rating in ("will", "stability"):
+        if getattr(nation, rating) < rules["peace_recovery_cap"]:
+            _change(nation, rating, rules["peace_recovery"])
+
+
+def _revolution(state: GameState, nation: Country) -> Event:
+    """The government falls; the new one stops every war it was in."""
+    enemies = sorted(nation.at_war_with)
+    for enemy in (state.countries[e] for e in enemies):
+        enemy.at_war_with.remove(nation.id)
+        enemy.ceasefires.add(nation.id)
+        enemy.belligerent = bool(enemy.at_war_with)
+    nation.ceasefires |= nation.at_war_with
+    nation.at_war_with.clear()
+    nation.belligerent = False
+    nation.government = "successor"
+    nation.stability = load_rules()["homefront"]["revolution_stability"]
+    ending = ", and the new government has stopped fighting" if enemies else ""
+    return _event(state, nation.id, "revolution",
+                  f"Revolution in {nation.name}: the government has fallen{ending}.",
+                  public=True, ceasefires=enemies)
+
+
+def _population_thousands(nation: Country) -> int:
+    return load_json("countries.json")["countries"][nation.id]["population_thousands"]
+
+
+def _holds(state: GameState, nation: Country, condition: dict) -> bool:
+    """Whether all of a decision's condition is met."""
+    def met(key: str, value) -> bool:
+        match key:
+            case "at_war":
+                return bool(nation.at_war_with) == value
+            case "at_war_with":
+                return value in nation.at_war_with
+            case "not_at_war_with":
+                return value not in nation.at_war_with
+            case "allied_with":
+                return value in nation.allies
+            case "government":
+                return nation.government == value
+            case "policies":
+                return all(nation.policies[name] in values for name, values in value.items())
+            case "army_morale_below":
+                return nation.army_morale < value
+            case "food_below":
+                return nation.food < value
+            case "city_lost":
+                return state.cities[value].controller != nation.id
+        raise ValueError(f"unknown condition {key}")
+    return all(met(key, value) for key, value in condition.items())
+
+
+def _apply_effects(state: GameState, nation: Country, effects: dict) -> None:
+    for name, value in effects.items():
+        if name == "policies":
+            nation.policies.update(value)
+        elif name == "trust":
+            for other, change in value.items():
+                trust = state.countries[other].trust
+                trust[nation.id] = min(max(trust[nation.id] + change, 0), 100)
+        elif name == "us_entry":
+            state.us_entry = min(max(state.us_entry + value, 0), 100)
+        elif name in DECISION_RATINGS:
+            _change(nation, name, value)
+        else:
+            setattr(nation, name, max(getattr(nation, name) + value, 0))
