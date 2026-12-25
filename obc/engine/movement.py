@@ -7,8 +7,8 @@ checks that answer a player are in actions.py.
 from heapq import heappop, heappush
 
 from obc.engine.content import NEUTRAL, SEA, load_json, load_rules
-from obc.engine.hexgrid import Hex, neighbors
-from obc.engine.state import City, GameState, Tile, Unit
+from obc.engine.hexgrid import Hex, distance, neighbors
+from obc.engine.state import City, Event, GameState, Tile, Unit
 
 
 def full_moves(unit: Unit) -> int:
@@ -137,6 +137,32 @@ def _supply_sources(state: GameState, country: str) -> set[Hex]:
                 if c.port and c.controller in friends
                 and not home_seas.isdisjoint(neighbors(c.hex))}
     return overseas | {c.hex for c in own}
+
+
+def send_stranded_home(state: GameState) -> list[Event]:
+    """Armies on land that is closed to them go to the nearest free hex their
+    country holds, or are disbanded if it has none. To be called whenever two
+    countries stop being friends or enemies, or land changes hands by treaty."""
+    events = []
+    for unit in sorted(state.units.values(), key=lambda u: u.id):
+        if is_open(state, unit.owner, state.tiles[unit.hex]):
+            continue
+        occupied = {u.hex for u in state.units.values()}
+        free = [place for place, tile in state.tiles.items()
+                if tile.terrain != SEA and tile.controller == unit.owner and place not in occupied]
+        left = unit.hex
+        if free:
+            unit.hex = min(free, key=lambda place: (distance(left, place), place))
+            unit.entrench = 0
+            kind, text = "unit_withdrawn", ("One of your armies had to leave land that is now "
+                                            "closed to it, and has gone home.")
+        else:
+            del state.units[unit.id]
+            kind, text = "unit_disbanded", ("An army with nowhere to withdraw to has been "
+                                            "disbanded.")
+        events.append(Event(kind, state.turn, [unit.owner], text,
+                            {"unit": unit.id, "from": list(left), "hex": list(unit.hex)}))
+    return events
 
 
 def _enemy_zone(state: GameState, owner: str) -> set[Hex]:

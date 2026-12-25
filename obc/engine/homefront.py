@@ -7,6 +7,7 @@ what their conditions and effects may be.
 """
 
 from obc.engine.content import DECISION_RATINGS, POLICIES, load_json, load_rules, policies_of
+from obc.engine.movement import send_stranded_home
 from obc.engine.state import Country, Event, GameState, in_range
 
 
@@ -58,7 +59,7 @@ def month_end_homefront(state: GameState, country: str) -> list[Event]:
         events.append(_event(state, country, "mutiny",
                              f"Soldiers of {nation.name} are refusing to attack."))
     if has_fallen:
-        events.append(_revolution(state, nation))
+        events += _revolution(state, nation)
     nation.dead_military_at_month_start = nation.dead_military
     return events
 
@@ -229,7 +230,7 @@ def _recover(nation: Country) -> None:
             nation.change(rating, rules["peace_recovery"])
 
 
-def _revolution(state: GameState, nation: Country) -> Event:
+def _revolution(state: GameState, nation: Country) -> list[Event]:
     """The government falls; the new one stops every war it was in."""
     enemies = sorted(nation.at_war_with)
     for enemy in enemies:
@@ -237,9 +238,9 @@ def _revolution(state: GameState, nation: Country) -> Event:
     nation.government = "successor"
     nation.stability = load_rules()["homefront"]["revolution_stability"]
     ending = ", and the new government has stopped fighting" if enemies else ""
-    return _event(state, nation.id, "revolution",
-                  f"Revolution in {nation.name}: the government has fallen{ending}.",
-                  public=True, ceasefires=enemies)
+    return [_event(state, nation.id, "revolution",
+                   f"Revolution in {nation.name}: the government has fallen{ending}.",
+                   public=True, ceasefires=enemies), *send_stranded_home(state)]
 
 
 def _population_thousands(nation: Country) -> int:

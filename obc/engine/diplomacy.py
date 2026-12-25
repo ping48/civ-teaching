@@ -13,7 +13,7 @@ from collections.abc import Callable, Collection
 from obc.engine.content import SEA, load_rules
 from obc.engine.hexgrid import distance
 from obc.engine.homefront import cost_of_peace
-from obc.engine.movement import hand_over, is_open, unit_at
+from obc.engine.movement import hand_over, send_stranded_home
 from obc.engine.state import Event, GameState
 
 # The offers a government may make, with what the terms of each may hold.
@@ -82,6 +82,8 @@ def declare_war(state: GameState, attacker: str, target: str, *,
     The July Crisis passes the allies whom the treaty does not bind, and a
     responder that answers at once for every ally, the human one too."""
     aggressor, victim = state.countries[attacker], state.countries[target]
+    if state.phase == "war":  # what a declaration in the crisis counts for is in crisis.json
+        aggressor.change("aggressor", load_rules()["diplomacy"]["declare_aggressor"])
     events = break_alliance(state, attacker, target) if target in aggressor.allies else []
     start_war(state, attacker, target)
     events.append(_public(state, "war_declared",
@@ -120,7 +122,7 @@ def break_alliance(state: GameState, country: str, ally: str) -> list[Event]:
             other.change_trust(country, -rules["betrayal_trust"])
     return [_public(state, "alliance_broken",
                     f"{breaker.name} has broken its alliance with {left.name}.",
-                    country=country, ally=ally)]
+                    country=country, ally=ally), *send_stranded_home(state)]
 
 
 def _join(state: GameState, ally: str, attacker: str, target: str) -> Event:
@@ -255,7 +257,7 @@ def _carry_out(state: GameState, offer: dict) -> list[Event]:
             state.agreed_ceasefires.append(_pair(a, b))
             return [_public(state, "ceasefire",
                             f"{first.name} and {second.name} have agreed a ceasefire.",
-                            countries=[a, b])]
+                            countries=[a, b]), *send_stranded_home(state)]
         case "peace":
             return make_peace(state, a, b, offer["terms"])
     # A promise or a request binds no one by rule: the record of it is the point.
@@ -363,9 +365,13 @@ def make_peace(state: GameState, a: str, b: str, terms: dict) -> list[Event]:
 
     terms are a's: "cede" lists cities a gives to b, "gain" cities b gives to a.
     Land either has occupied and was not ceded goes back. A side that stops while
-    an ally of its own still fights the other betrays that ally.
+    an ally of its own still fights the other betrays that ally, unless a
+    revolution stopped the war: the government that fell has paid for that.
     """
+    by_revolution = (b in state.countries[a].ceasefires
+                     and _pair(a, b) not in state.agreed_ceasefires)
     events = [event for side, _, ally in _deserted_allies(state, a, b)
+              if not (by_revolution and state.countries[side].government == "successor")
               for event in break_alliance(state, side, ally)]
     first, second = state.countries[a], state.countries[b]
     state.stop_fighting(a, b)
@@ -374,9 +380,10 @@ def make_peace(state: GameState, a: str, b: str, terms: dict) -> list[Event]:
     _forget_ceasefire(state, a, b)
 
     cede, gain = terms.get("cede", []), terms.get("gain", [])
-    changed = _return_occupied_land(state, a, b)
-    changed |= _cede(state, a, b, cede) | _cede(state, b, a, gain)
-    events += _withdraw_units(state, a, b, changed)
+    _return_occupied_land(state, a, b)
+    _cede(state, a, b, cede)
+    _cede(state, b, a, gain)
+    events += send_stranded_home(state)
 
     for nation, seen in ((first, {"cede": cede, "gain": gain}),
                          (second, {"cede": gain, "gain": cede})):
@@ -386,23 +393,20 @@ def make_peace(state: GameState, a: str, b: str, terms: dict) -> list[Event]:
     return events
 
 
-def _return_occupied_land(state: GameState, a: str, b: str) -> set:
-    """Give each of the two back what the other holds of it; returns the hexes."""
+def _return_occupied_land(state: GameState, a: str, b: str) -> None:
+    """Give each of the two back what the other holds of it."""
     other = {a: b, b: a}
-    changed = set()
-    for place, tile in state.tiles.items():
+    for tile in state.tiles.values():
         if tile.owner in other and tile.controller == other[tile.owner]:
             tile.controller = tile.owner
-            changed.add(place)
     for city in state.cities.values():
         if city.owner in other and city.controller == other[city.owner]:
             hand_over(city, city.owner)
-    return changed
 
 
-def _cede(state: GameState, giver: str, taker: str, city_ids: list[str]) -> set:
-    """Pass the cities, and the giver's land around them, to the taker; returns
-    the hexes. A city that is not named stays, with its hex."""
+def _cede(state: GameState, giver: str, taker: str, city_ids: list[str]) -> None:
+    """Pass the cities, and the giver's land around them, to the taker. A city
+    that is not named stays, with its hex."""
     radius = load_rules()["diplomacy"]["cede_radius"]
     cities = [state.cities[cid] for cid in city_ids]
     changed = {
@@ -420,34 +424,6 @@ def _cede(state: GameState, giver: str, taker: str, city_ids: list[str]) -> set:
             nation.cities_taken.discard(city.id)
         city.owner = taker
         hand_over(city, taker)
-    return changed
-
-
-def _withdraw_units(state: GameState, a: str, b: str, changed: set) -> list[Event]:
-    """Armies left on land that has changed hands and is now closed to them go to
-    the nearest free hex their country holds, or are disbanded."""
-    events = []
-    stranded = []
-    for unit in state.units.values():
-        if unit.hex not in changed:
-            continue
-        tile = state.tiles[unit.hex]
-        partner = {a: b, b: a}.get(unit.owner)
-        if tile.controller == partner or not is_open(state, unit.owner, tile):
-            stranded.append(unit)
-    for unit in sorted(stranded, key=lambda u: u.id):
-        free = [place for place, tile in state.tiles.items()
-                if tile.terrain != SEA and tile.controller == unit.owner
-                and not unit_at(state, place)]
-        if free:
-            unit.hex = min(free, key=lambda place: (distance(unit.hex, place), place))
-            unit.entrench = 0
-            continue
-        del state.units[unit.id]
-        events.append(_private(state, "unit_disbanded", [unit.owner],
-                               "An army with nowhere to withdraw to has been disbanded.",
-                               unit=unit.id, hex=list(unit.hex)))
-    return events
 
 
 def _deserted_allies(state: GameState, a: str, b: str) -> list[tuple[str, str, str]]:

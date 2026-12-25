@@ -97,6 +97,7 @@
   "diplomacy": {
     "betrayal_stability": 10,
     "betrayal_trust": 20,
+    "declare_aggressor": 20,
     "cede_radius": 2,
     "ceasefire_notice_months": 1,
     "ceasefire_grace": 2,

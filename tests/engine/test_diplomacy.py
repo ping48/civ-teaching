@@ -313,6 +313,78 @@ def test_a_ceasefire_made_by_revolution_is_never_a_betrayal():
     assert s.countries["germany"].allies == {"russia"}
 
 
+def test_a_new_government_may_turn_its_ceasefire_into_peace():
+    s = coalition()
+    s.countries["germany"].stability = 0
+    month_end_homefront(s, "germany")
+    make_peace(s, "germany", "france", {})
+    assert s.countries["germany"].allies == {"russia"}
+
+
+def test_a_new_government_answers_for_the_ceasefires_it_agrees_itself():
+    s = coalition()
+    s.countries["germany"].government = "successor"
+    apply_action(s, "germany", Propose("france", "ceasefire", {}))
+    make_peace(s, "germany", "france", {})
+    assert not s.countries["germany"].allies
+
+
+def test_declaring_war_after_the_crisis_marks_the_aggressor():
+    s = war_start("germany", 1)
+    before = s.countries["italy"].aggressor
+    apply_action(s, "italy", DeclareWar("austria"))
+    assert s.countries["italy"].aggressor == before + RULES["declare_aggressor"]
+    assert s.countries["italy"].aggressor >= load_rules()["homefront"]["defender_aggressor_below"]
+    assert s.countries["austria"].aggressor == 0
+
+
+# Armies left on land that is closed to them
+
+
+def guest_army(**kwargs):
+    """A German army as a guest in Russia, which lies between Germany and France."""
+    return tiny_state(["pppppppp"], ["GGGRRRFF"],
+                      [("g", "germany", 4, 0), ("r", "russia", 5, 0)], **kwargs)
+
+
+def assert_sent_home(state, events):
+    assert state.units["g"].hex == at(2, 0)
+    [event] = [e for e in events if e.kind == "unit_withdrawn"]
+    assert event.visible_to == ["germany"] and event.data["unit"] == "g"
+    assert state.units["r"].hex == at(5, 0)
+
+
+def test_a_broken_alliance_sends_guest_armies_home():
+    s = guest_army(allies=[("germany", "russia")])
+    assert_sent_home(s, break_alliance(s, "russia", "germany"))
+
+
+def test_a_ceasefire_sends_home_the_armies_of_former_comrades():
+    s = guest_army(war=[("germany", "france"), ("russia", "france")])
+    says(True)
+    assert_sent_home(s, apply_action(s, "russia", Propose("france", "ceasefire", {})))
+
+
+def test_a_peace_sends_home_the_armies_of_former_comrades():
+    s = guest_army(war=[("germany", "france"), ("russia", "france")])
+    assert_sent_home(s, make_peace(s, "russia", "france", {}))
+
+
+def test_a_revolution_sends_home_the_armies_of_former_comrades():
+    s = guest_army(war=[("germany", "france"), ("russia", "france")])
+    s.countries["russia"].stability = 0
+    assert_sent_home(s, month_end_homefront(s, "russia"))
+
+
+def test_a_ceasefire_leaves_armies_on_the_land_they_have_taken():
+    s = front(war=[("germany", "france")])
+    s.units["g"].hex = at(5, 0)
+    s.tiles[at(5, 0)].controller = "germany"
+    says(True)
+    apply_action(s, "germany", Propose("france", "ceasefire", {}))
+    assert s.units["g"].hex == at(5, 0)
+
+
 def test_bot_proposal_waits_for_player_and_lapses():
     s = front(war=[("germany", "france")])
     events = apply_action(s, "france", Propose("germany", "ceasefire", {}))
