@@ -504,7 +504,7 @@
     {"id": "italy_article_seven", "country": "italy", "from": "1914-12", "until": "1915-01",
      "condition": {"at_war": false},
      "title": "The price of staying neutral",
-     "text": "Austria-Hungary has marched into Serbia. The treaty of the Triple Alliance says that if Austria-Hungary gains anything in the Balkans, Italy must get something in return. Italy could ask for land where Italians live, such as Trent and Trieste. Vienna does not want to give up any of its land.",
+     "text": "Austria-Hungary is at war with Serbia and hopes to grow stronger in the Balkans. The treaty of the Triple Alliance says that if Austria-Hungary gains anything in the Balkans, Italy must get something in return. Italy could ask for land where Italians live, such as Trent and Trieste. Vienna does not want to give up any of its land.",
      "default": "wait",
      "options": [
        {"id": "demand", "label": "Tell Vienna that it owes Italy something in return", "effects": {"trust": {"austria": -6, "germany": -2}}, "historical": true},
