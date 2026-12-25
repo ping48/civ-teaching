@@ -184,10 +184,10 @@ def _will_change(state: GameState, nation: Country) -> int:
         slow += rules["defender_will_per_month"]
     change = _whole_points(nation, "will", slow)
 
-    lost = sum(c.owner == nation.id != c.controller for c in state.cities.values())
-    taken = sum(c.controller == nation.id != c.owner for c in state.cities.values())
-    change -= rules["will_per_city_lost"] * (lost - nation.cities_lost)
-    change += rules["will_per_city_taken"] * (taken - nation.cities_taken)
+    lost = {c.id for c in state.cities.values() if c.owner == nation.id != c.controller}
+    taken = {c.id for c in state.cities.values() if c.controller == nation.id != c.owner}
+    change -= rules["will_per_city_lost"] * (len(lost) - len(nation.cities_lost))
+    change += rules["will_per_city_taken"] * (len(taken) - len(nation.cities_taken))
     nation.cities_lost, nation.cities_taken = lost, taken
     return change
 

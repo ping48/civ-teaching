@@ -71,23 +71,24 @@ def _outrage(state: GameState, country: str) -> Event:
     American trust."""
     rules = load_rules()["diplomacy"]
     nation = state.countries[country]
-    invaders = sorted(nation.at_war_with - {"britain"})
-    if invaders:
+    invaders = sorted(nation.at_war_with)
+    if set(invaders) - {"britain"}:
         state.crisis["british_pressure"] = (state.crisis.get("british_pressure", 0)
                                             + rules["belgium_outrage"])
     trust = state.countries["usa"].trust
     for invader in invaders:
         trust[invader] = max(trust[invader] - rules["belgium_usa_standing"], 0)
+    where = "the United States" if "britain" in invaders else "Britain and the United States"
     return Event("outrage", state.turn, ["*"],
-                 f"The invasion of neutral {nation.name} has caused outrage in Britain "
-                 "and the United States.", {"country": country, "invaders": invaders})
+                 f"The invasion of neutral {nation.name} has caused outrage in {where}.", {"country": country, "invaders": invaders})
 
 
 def _join(state: GameState, country: str, partners: list[str]) -> list[Event]:
     """Enter the war beside the partners that are fighting, against all their enemies."""
     nation = state.countries[country]
     fighting = [p for p in partners if state.countries[p].at_war_with]
-    enemies = set().union(*(state.countries[p].at_war_with for p in fighting)) - {country}
+    enemies = set().union(*(state.countries[p].at_war_with for p in fighting))
+    enemies -= {country, *fighting}
     events = []
     for partner in fighting:
         nation.allies.add(partner)

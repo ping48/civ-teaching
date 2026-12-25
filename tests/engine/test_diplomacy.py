@@ -7,7 +7,7 @@ from obc.engine.content import build_start_state, load_rules
 from obc.engine.diplomacy import (all_at_peace, break_alliance, declare_war, make_peace,
                                   month_end_diplomacy)
 from obc.engine.hexgrid import offset_to_axial as at
-from obc.engine.homefront import cost_of_peace
+from obc.engine.homefront import cost_of_peace, month_end_homefront
 from obc.engine.minors import month_end_minors
 from tests.helpers import refused, tiny_state
 
@@ -155,6 +155,32 @@ def test_peace_transfers_ceded_city_and_charges_cost_of_peace():
     assert not s.countries["germany"].at_war_with and not s.countries["france"].belligerent
 
 
+@pytest.mark.parametrize("held_by", ["germany", "france"])
+def test_ceding_a_city_brings_no_swing_in_will_from_old_counts(held_by):
+    s = front(war=[("germany", "france")], cities=[("lyon", 6, 0), ("lille", 7, 0)])
+    s.cities["lyon"].controller = s.tiles[at(6, 0)].controller = held_by
+    for country in ("france", "germany"):
+        month_end_homefront(s, country)  # the home front takes note of who holds what
+    will = {c: s.countries[c].will for c in ("france", "germany")}
+    make_peace(s, "france", "germany", {"cede": ["lyon"]})
+    for country in ("france", "germany"):
+        assert not s.countries[country].cities_lost and not s.countries[country].cities_taken
+        month_end_homefront(s, country)
+    assert {c: s.countries[c].will for c in will} == will
+
+
+def test_ceding_one_occupied_city_leaves_the_others_counted():
+    s = front(war=[("germany", "france")], cities=[("lyon", 6, 0), ("lille", 7, 0)])
+    s.cities["lyon"].controller = "germany"
+    month_end_homefront(s, "france")
+    s.cities["lille"].controller = "russia"  # taken since, by someone outside this peace
+    make_peace(s, "france", "germany", {"cede": ["lyon"]})
+    will = s.countries["france"].will
+    month_end_homefront(s, "france")
+    assert s.countries["france"].cities_lost == {"lille"}
+    assert s.countries["france"].will == will - load_rules()["homefront"]["will_per_city_lost"]
+
+
 def test_units_on_ceded_land_move_to_the_nearest_hex_their_country_holds():
     s = tiny_state(["pppppppp"], ["GGGGGGFF"], [("g", "germany", 1, 0), ("f", "france", 6, 0)],
                    war=[("germany", "france")], cities=[("metz", 1, 0)])
@@ -196,6 +222,56 @@ def test_ending_a_ceasefire_takes_a_months_notice():
     assert s.countries["germany"].at_war_with == {"france"}
     assert not s.countries["germany"].ceasefires and s.countries["france"].belligerent
     assert s.ceasefire_notices == {}
+
+
+def coalition():
+    """Germany and Russia, allies, both at war with France."""
+    s = front(war=[("germany", "france"), ("russia", "france")], allies=[("germany", "russia")])
+    for nation in s.countries.values():
+        nation.trust = {other: 50 for other in s.countries if other != nation.id}
+    says(True)
+    return s
+
+
+def months(state, count):
+    """Close this many months; returns the kinds of the events."""
+    kinds = []
+    for _ in range(count):
+        kinds += [e.kind for e in month_end_diplomacy(state)]
+        state.turn += 1
+    return kinds
+
+
+def test_a_ceasefire_without_an_ally_becomes_a_separate_peace_after_the_grace():
+    s = coalition()
+    apply_action(s, "germany", Propose("france", "ceasefire", {}))
+    assert months(s, RULES["ceasefire_grace"]) == []
+    assert s.countries["germany"].allies == {"russia"}
+    stability, trust = s.countries["germany"].stability, trust_in(s, "germany")
+    assert months(s, 3) == ["alliance_broken"]
+    assert not s.countries["germany"].allies
+    assert s.countries["germany"].stability == stability - RULES["betrayal_stability"]
+    assert s.countries["france"].stability == 80
+    assert trust_in(s, "germany") == {c: max(t - RULES["betrayal_trust"], 0)
+                                      for c, t in trust.items()}
+
+
+def test_no_betrayal_when_the_ally_stops_within_the_grace():
+    s = coalition()
+    apply_action(s, "germany", Propose("france", "ceasefire", {}))
+    months(s, 1)
+    apply_action(s, "russia", Propose("france", "ceasefire", {}))
+    assert months(s, 5) == []
+    assert s.countries["germany"].allies == {"russia"}
+
+
+def test_a_ceasefire_made_by_revolution_is_never_a_betrayal():
+    s = coalition()
+    s.countries["germany"].stability = 0
+    month_end_homefront(s, "germany")
+    assert s.countries["germany"].ceasefires == {"france"}
+    assert months(s, RULES["ceasefire_grace"] + 3) == []
+    assert s.countries["germany"].allies == {"russia"}
 
 
 def test_bot_proposal_waits_for_player_and_lapses():
@@ -322,5 +398,7 @@ def test_state_round_trips_with_diplomacy_in_it():
     declare_war(s, "germany", "russia")
     s.ceasefire_notices["austria|italy"] = 3
     s.minor_rules_fired.append("x")
+    s.ceasefire_since["austria|italy"] = 2
+    s.countries["france"].cities_lost.add("lille")
     copy = type(s).from_dict(s.to_dict())
     assert copy.to_dict() == s.to_dict()

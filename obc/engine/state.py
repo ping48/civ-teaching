@@ -77,8 +77,8 @@ class Country:
     will_fraction: float = 0.0  # change in will not yet amounting to a whole point
     stability_fraction: float = 0.0
     dead_military_at_month_start: int = 0
-    cities_lost: int = 0  # own cities in other hands, as of the last month end
-    cities_taken: int = 0  # other countries' cities held, as of the last month end
+    cities_lost: set[str] = field(default_factory=set)  # own, in other hands at the last month end
+    cities_taken: set[str] = field(default_factory=set)  # others', held at the last month end
     blockaded_months: int = 0  # without a break
 
 
@@ -114,6 +114,7 @@ class GameState:
     us_war_since: int | None = None  # turn the United States joined over the submarines
     proposals_made: int = 0  # numbers the proposals
     ceasefire_notices: dict[str, int] = field(default_factory=dict)  # "a|b" -> turn notice was given
+    ceasefire_since: dict[str, int] = field(default_factory=dict)  # "a|b" -> turn it was agreed
     minor_rules_fired: list[str] = field(default_factory=list)  # ids of minors.json rules
 
     def rng(self) -> random.Random:
@@ -157,7 +158,8 @@ class GameState:
         return cls(**d)
 
 
-_COUNTRY_SETS = ("at_war_with", "allies", "research_done", "ceasefires")
+_COUNTRY_SETS = ("at_war_with", "allies", "research_done", "ceasefires",
+                 "cities_lost", "cities_taken")
 
 
 def _parse_hex(key: str) -> Hex:

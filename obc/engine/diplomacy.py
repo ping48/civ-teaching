@@ -133,7 +133,7 @@ def start_war(state: GameState, a: str, b: str) -> None:
         nation.at_war_with.add(other)
         nation.ceasefires.discard(other)
         nation.belligerent = True
-    state.ceasefire_notices.pop(_pair(a, b), None)
+    _forget_ceasefire(state, a, b)
 
 
 def _stop_war(state: GameState, a: str, b: str) -> None:
@@ -254,6 +254,7 @@ def _carry_out(state: GameState, offer: dict) -> list[Event]:
             _stop_war(state, a, b)
             first.ceasefires.add(b)
             second.ceasefires.add(a)
+            state.ceasefire_since[_pair(a, b)] = state.turn
             return [_public(state, "ceasefire",
                             f"{first.name} and {second.name} have agreed a ceasefire.",
                             countries=[a, b])]
@@ -303,11 +304,16 @@ def end_ceasefire(state: GameState, country: str, target: str) -> list[Event]:
 
 
 def month_end_diplomacy(state: GameState) -> list[Event]:
-    """Drop the offers no one answered and restart the wars whose notice has run out.
+    """Drop the offers no one answered, restart the wars whose notice has run out,
+    and count an old ceasefire as a separate peace.
 
     An offer lapses at the end of the turn after it was made, so that one made
     after the player's own turn can still be answered. Not answering a call to
     arms is refusing it.
+
+    A ceasefire agreed with an enemy that an ally is still fighting betrays that
+    ally once it has lasted ceasefire_grace months. One that a revolution made
+    does not: the government that fell has paid for it.
     """
     events: list[Event] = []
     for offer in [p for p in state.proposals if p["turn"] < state.turn]:
@@ -318,17 +324,22 @@ def month_end_diplomacy(state: GameState) -> list[Event]:
                                    proposal=offer["id"]))
         elif _still_stands(state, offer):
             events += break_alliance(state, offer["to"], offer["from"])
-    notice = load_rules()["diplomacy"]["ceasefire_notice_months"]
+    rules = load_rules()["diplomacy"]
     for pair, given in list(state.ceasefire_notices.items()):
         a, b = pair.split("|")
         if b not in state.countries[a].ceasefires:
             del state.ceasefire_notices[pair]
-        elif state.turn >= given + notice:
+        elif state.turn >= given + rules["ceasefire_notice_months"]:
             start_war(state, a, b)
             events.append(_public(
                 state, "war_resumed",
                 f"The ceasefire is over: {state.countries[a].name} and "
                 f"{state.countries[b].name} are fighting again.", countries=[a, b]))
+    # Only ceasefires that were agreed are listed here, never a revolution's.
+    for pair, since in state.ceasefire_since.items():
+        a, b = pair.split("|")
+        if b in state.countries[a].ceasefires and state.turn >= since + rules["ceasefire_grace"]:
+            events += _desert_allies(state, a, b)
     return events
 
 
@@ -339,16 +350,12 @@ def make_peace(state: GameState, a: str, b: str, terms: dict) -> list[Event]:
     Land either has occupied and was not ceded goes back. A side that stops while
     an ally of its own still fights the other betrays that ally.
     """
-    events: list[Event] = []
-    for side, enemy in ((a, b), (b, a)):
-        for ally in sorted(state.countries[side].allies):
-            if enemy in state.countries[ally].at_war_with:
-                events += break_alliance(state, side, ally)
+    events = _desert_allies(state, a, b)
     first, second = state.countries[a], state.countries[b]
     _stop_war(state, a, b)
     first.ceasefires.discard(b)
     second.ceasefires.discard(a)
-    state.ceasefire_notices.pop(_pair(a, b), None)
+    _forget_ceasefire(state, a, b)
 
     cede, gain = terms.get("cede", []), terms.get("gain", [])
     changed = _return_occupied_land(state, a, b)
@@ -390,12 +397,11 @@ def _cede(state: GameState, giver: str, taker: str, city_ids: list[str]) -> set:
     for place in changed:
         state.tiles[place].owner = state.tiles[place].controller = taker
     for city in cities:
-        # Keep the home front's count of lost and taken cities from reading a
-        # cession as a city won back.
-        if city.controller != city.owner:
-            loser, holder = state.countries[city.owner], state.countries[city.controller]
-            loser.cities_lost = max(loser.cities_lost - 1, 0)
-            holder.cities_taken = max(holder.cities_taken - 1, 0)
+        # A ceded city is neither lost nor taken: forget it, so that the home
+        # front does not read the cession as a city won back.
+        for nation in state.countries.values():
+            nation.cities_lost.discard(city.id)
+            nation.cities_taken.discard(city.id)
         city.owner = taker
         _hand_over(city, taker)
     return changed
@@ -433,6 +439,22 @@ def _withdraw_units(state: GameState, a: str, b: str, changed: set) -> list[Even
                                "An army with nowhere to withdraw to has been disbanded.",
                                unit=unit.id, hex=list(unit.hex)))
     return events
+
+
+def _desert_allies(state: GameState, a: str, b: str) -> list[Event]:
+    """Each of the two that stops fighting the other breaks with every ally of
+    its own that is still at war with it."""
+    events = []
+    for side, enemy in ((a, b), (b, a)):
+        for ally in sorted(state.countries[side].allies):
+            if enemy in state.countries[ally].at_war_with:
+                events += break_alliance(state, side, ally)
+    return events
+
+
+def _forget_ceasefire(state: GameState, a: str, b: str) -> None:
+    state.ceasefire_since.pop(_pair(a, b), None)
+    state.ceasefire_notices.pop(_pair(a, b), None)
 
 
 def _pair(a: str, b: str) -> str:

@@ -3,7 +3,7 @@ import copy
 import pytest
 
 from obc.engine import content
-from obc.engine.content import ContentError, build_start_state, load_json
+from obc.engine.content import ContentError, build_start_state, load_json, load_rules
 from obc.engine.diplomacy import declare_war
 from obc.engine.minors import month_end_minors
 
@@ -127,3 +127,23 @@ def test_an_invaded_minor_does_not_change_sides():
     declare_war(s, "germany", "france")
     month_end_minors(s)
     assert s.countries["greece"].at_war_with == {"france"}
+
+
+def test_britain_invading_belgium_loses_american_trust_but_is_not_outraged():
+    s = game("1914-08")
+    standing = s.countries["usa"].trust["britain"]
+    declare_war(s, "britain", "belgium")
+    [event] = month_end_minors(s)
+    assert s.countries["usa"].trust["britain"] == (
+        standing - load_rules()["diplomacy"]["belgium_usa_standing"])
+    assert "british_pressure" not in s.crisis
+    assert event.data["invaders"] == ["britain"]
+    assert "Britain" not in event.text and "United States" in event.text
+
+
+def test_a_joining_minor_does_not_fight_its_own_partners():
+    s = game("1917-06")
+    declare_war(s, "france", "britain")
+    declare_war(s, "germany", "france")
+    month_end_minors(s)
+    assert s.countries["greece"].at_war_with == {"germany"}
