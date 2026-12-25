@@ -3,8 +3,12 @@
 // kept here are what the player has picked and whether an order is under way.
 
 import * as api from "./api.js";
+import { byId, button, element, monthName } from "./dom.js";
 import { distance } from "./hex.js";
 import { COUNTRY_COLOURS, canAct, createMap } from "./map.js";
+import { holderOf, placeName, sameHex } from "./places.js";
+import { describeSelection } from "./selection.js";
+import { openStart } from "./start.js";
 
 const FIGURES = [
   ["manpower", "Manpower", "Men who can still be called up, in thousands"],
@@ -15,22 +19,6 @@ const FIGURES = [
   ["will", "Will at home", "How willing the people at home are to go on"],
   ["stability", "Government stability", "How firmly the government holds on to power"],
 ];
-const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
-  "September", "October", "November", "December"];
-const TERRAINS = { ".": "Sea", p: "Plain", f: "Forest", h: "Hills", m: "Mountains", s: "Marsh",
-  d: "Desert" };
-const HARD_GROUND = "fhms"; // the ground that shelters a defender
-const UNIT_KINDS = { army: "Army", heavy_artillery: "Heavy artillery", tank_corps: "Tank corps" };
-const COMMITMENTS = [
-  ["probe", "Probe", "A small attack to test their line. It costs the fewest men and shells, "
-    + "and seldom takes any ground."],
-  ["assault", "Assault", "A full attack. Expect thousands of dead and wounded, even if it works."],
-  ["all_out", "All-out attack", "Everything you have, and by far the most men and shells lost. "
-    + "Against a dug-in enemy it will usually cost many times what it gains."],
-];
-
-const byId = (id) => document.getElementById(id);
-
 let gameId = null; // null on the start screen
 let view = null;
 let busy = false; // an order is with the server
@@ -79,50 +67,6 @@ async function openFromAddress() {
 function homeOf({ country, cities }) {
   const all = Object.values(cities);
   return all.find((city) => city.capital && city.owner === country).hex;
-}
-
-async function openStart(problem = null) {
-  byId("start").hidden = false;
-  showStartError(problem);
-  try {
-    const [countries, games] = await Promise.all([api.listCountries(), api.listGames()]);
-    const names = Object.fromEntries(countries.map(({ id, name }) => [id, name]));
-    byId("countries").replaceChildren(...countries.map(countryCard));
-    byId("saved").hidden = !games.length;
-    byId("saved-games").replaceChildren(...games.map((game) => element("li", {},
-      element("a", { href: `#${game.id}` }, `${names[game.player]}, ${monthName(game.date)}`),
-      element("span", { className: "hint" },
-        ` last played ${new Date(game.updated).toLocaleString("en-GB",
-          { dateStyle: "medium", timeStyle: "short" })}`))));
-  } catch (error) {
-    showStartError(error);
-  }
-}
-
-function countryCard({ id, name, briefing }) {
-  const card = element("li", {},
-    element("h3", {}, name),
-    element("p", {}, briefing),
-    button(`Choose ${name}`, () => startGame(id)));
-  card.style.setProperty("--country", COUNTRY_COLOURS[id]);
-  return card;
-}
-
-async function startGame(country) {
-  if (busy) return;
-  busy = true;
-  try {
-    location.hash = (await api.createGame(country)).id;
-  } catch (error) {
-    showStartError(error);
-  } finally {
-    busy = false;
-  }
-}
-
-function showStartError(error) {
-  byId("start-error").hidden = !error;
-  byId("start-error").textContent = error?.message ?? "";
 }
 
 // ---- Orders
@@ -313,80 +257,12 @@ function ending({ summary, measures }) {
   ];
 }
 
-// ---- The drawer's account of what is picked
-
+/** Describe in the drawer what is picked. */
 function showSelection() {
-  const unit = view.units[unitId];
-  let content;
-  if (unit && target) content = commitmentChooser(unit, unitAt(target));
-  else if (unit) content = ownArmy(unit);
-  else if (lookedAt) content = place(lookedAt);
-  else {
-    content = [element("h2", {}, "Map"), element("p", { className: "hint" },
-      "Drag to move the map and scroll to zoom."
-      + (view.phase === "war" ? " Click one of your armies to give it orders; a pale dot marks "
-        + "those that can still act this month." : ""))];
-  }
-  byId("selection").replaceChildren(...content);
+  const picked = { unit: view.units[unitId], target, lookedAt, busy, enemies: attackable().length };
+  byId("selection").replaceChildren(...describeSelection(view, picked,
+    { attack, cancelAttack, entrench, deselect: () => pick({}) }));
   byId("feed").hidden = Boolean(target); // so that all three commitments fit on a small screen
-}
-
-function ownArmy(unit) {
-  const able = canAct(unit, view);
-  const enemies = attackable().length;
-  let hint = "This army has no moves left this month.";
-  if (able) {
-    hint = "Click a marked hex to move there."
-      + (enemies ? " Click an enemy army ringed in red to attack it." : "");
-  } else if (view.phase !== "war") hint = "";
-  return [
-    element("h2", {}, UNIT_KINDS[unit.kind]),
-    facts([...armyFacts(unit), ["Moves left", unit.moves_left], ["Where", placeName(unit.hex)]]),
-    unit.supplied ? "" : element("p", { className: "warning" },
-      "Cut off from supply. It fights far worse until your side holds land all the way to it."),
-    element("p", { className: "hint" }, hint),
-    element("div", { className: "buttons" },
-      button("Dig in (E)", entrench, { disabled: !able || busy }),
-      button("Deselect (Esc)", () => pick({}))),
-  ];
-}
-
-function place(hex) {
-  const unit = unitAt(hex);
-  return [
-    element("h2", {}, placeName(hex)),
-    element("p", {}, holderOf(hex)),
-    ...(unit ? [element("h3", {}, `${UNIT_KINDS[unit.kind]} of ${view.countries[unit.owner].name}`),
-      facts(armyFacts(unit))] : []),
-  ];
-}
-
-/** How hard to attack, with an honest word on the cost. The server makes no
- *  forecast, so there are no figures but those of the enemy that can be seen. */
-function commitmentChooser(unit, enemy) {
-  const tile = tileAt(enemy.hex);
-  const warnings = [enemy.entrench
-    ? "This enemy is dug in. Men attacking trenches are cut down in the open: expect to lose "
-      + "many more men than you kill, and probably to gain no ground."
-    : "This enemy is not dug in, but attacking is still costly: expect to lose about as many men "
-      + "as you kill, or more."];
-  if (HARD_GROUND.includes(tile.terrain)) {
-    warnings.push(`The ground (${TERRAINS[tile.terrain].toLowerCase()}) shelters the defender.`);
-  }
-  if (tile.city) {
-    warnings.push(`If ${view.cities[tile.city].name} has a fortress, its walls protect the `
-      + "defender too.");
-  }
-  return [
-    element("h2", {}, `Attack the army of ${view.countries[enemy.owner].name}?`),
-    facts([["Enemy strength", enemy.strength], ["Dug in", digging(enemy)],
-      ["Your strength", unit.strength], ["Your munitions", view.you.munitions]]),
-    element("p", { className: "warning" }, warnings.join(" ")),
-    element("ul", { className: "commitments" }, ...COMMITMENTS.map(([id, name, meaning]) =>
-      element("li", {}, button([element("strong", {}, name), element("span", {}, meaning)],
-        () => attack(id), { disabled: busy })))),
-    button("Do not attack (Esc)", cancelAttack),
-  ];
 }
 
 function cancelAttack() {
@@ -394,52 +270,14 @@ function cancelAttack() {
   showSelection();
 }
 
-function armyFacts(unit) {
-  return [["Strength", unit.strength], ["Dug in", digging(unit)]];
-}
-
-function digging(unit) {
-  return unit.entrench ? `Yes, level ${unit.entrench}` : "No";
-}
-
-// ---- Places and names
-
-function tileAt(hex) {
-  return view.tiles[hex.join(",")];
-}
-
-function unitAt(hex) {
-  return Object.values(view.units).find((unit) => sameHex(unit.hex, hex));
-}
-
-function sameHex([aq, ar], [bq, br]) {
-  return aq === bq && ar === br;
-}
-
-function placeName(hex) {
-  const { city, terrain } = tileAt(hex);
-  return city ? `${view.cities[city].name} (${TERRAINS[terrain].toLowerCase()})` : TERRAINS[terrain];
-}
-
-function holderOf(hex) {
-  const { owner, controller, terrain } = tileAt(hex);
-  if (terrain === ".") return "";
-  if (owner === "neutral") return "Neutral country, closed to all armies";
-  const name = view.countries[owner].name;
-  return controller === owner ? name : `${name}, held by ${view.countries[controller].name}`;
-}
-
-function monthName(date) {
-  const [year, month] = date.split("-");
-  return `${MONTHS[month - 1]} ${year}`;
-}
+// ---- The name of the place under the pointer
 
 function showTooltip(hex, at) {
   const tooltip = byId("tooltip");
   tooltip.hidden = !hex || !view;
   if (tooltip.hidden) return;
   const spot = [hex.q, hex.r];
-  tooltip.textContent = [holderOf(spot), placeName(spot)].filter(Boolean).join(" \u2013 ");
+  tooltip.textContent = [holderOf(view, spot), placeName(view, spot)].filter(Boolean).join(" \u2013 ");
   // Keep it clear of the pointer and inside the window.
   const { width, height } = tooltip.getBoundingClientRect();
   tooltip.style.left = `${Math.min(at.x + 16, innerWidth - width - 4)}px`;
@@ -479,23 +317,3 @@ document.addEventListener("keydown", (event) => {
     endTurn();
   }
 });
-
-// ---- Building the page
-
-/** An element with these properties, holding these elements or texts. */
-function element(tag, properties = {}, ...children) {
-  const made = Object.assign(document.createElement(tag), properties);
-  made.append(...children.map((child) => (child instanceof Node ? child : String(child))));
-  return made;
-}
-
-function button(label, onClick, properties = {}) {
-  const made = element("button", { type: "button", ...properties }, ...[label].flat());
-  made.addEventListener("click", onClick);
-  return made;
-}
-
-function facts(entries) {
-  return element("dl", { className: "facts" }, ...entries.flatMap(([name, value]) =>
-    [element("dt", {}, name), element("dd", {}, value)]));
-}
