@@ -87,11 +87,12 @@ def _join(state: GameState, country: str, partners: list[str]) -> list[Event]:
     for partner in fighting:
         nation.allies.add(partner)
         state.countries[partner].allies.add(country)
-    names = " and ".join(state.countries[p].name for p in fighting)
+    names = " and ".join(state.countries[p].in_text() for p in fighting)
     events.append(Event("minor_joins", state.turn, ["*"],
-                        f"{nation.name} has joined the war on the side of {names}.",
+                        f"{nation.in_text(True)} has joined the war on the side of {names}.",
                         {"country": country, "allies": fighting}))
     # Not declare_war: these countries are all in the war already, so no one is called.
     for enemy in sorted(enemies):
         diplomacy.start_war(state, country, enemy)
+        events += diplomacy.lapse_alliances(state, country, enemy)
     return events

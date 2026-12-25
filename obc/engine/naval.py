@@ -111,9 +111,9 @@ def _count_blockade_month(state: GameState, events: list[Event]) -> None:
         before = nation.blockaded_months
         nation.blockaded_months += 1
         if before == 0:
-            text = f"The British navy is stopping ships that carry food to {nation.name}."
+            text = f"The British navy is stopping ships that carry food to {nation.in_text()}."
         elif _blockade_share(before + 1) > _blockade_share(before):
-            text = f"The British blockade is cutting deeper into the food of {nation.name}."
+            text = f"The British blockade is cutting deeper into the food of {nation.in_text()}."
         else:
             continue
         events.append(Event("blockade", state.turn, [nation.id, "britain"], text,
@@ -132,6 +132,7 @@ def _bring_in_america(state: GameState, events: list[Event]) -> None:
         events.append(Event("us_joined", state.turn, ["*"],
                             "The United States has declared war on Germany.",
                             {"country": "usa", "target": "germany"}))
+        events += diplomacy.lapse_alliances(state, "usa", "germany")
     state.us_war_since = state.turn
 
 

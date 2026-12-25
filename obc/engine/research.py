@@ -69,6 +69,34 @@ def set_research(state: GameState, country: str, tech_id: str) -> None:
         nation.research_progress = 0
 
 
+def monthly_work(state: GameState, country: str) -> int:
+    """The research done in a month, as the country's industry stands."""
+    return round(economy.industry_of(state, country) * load_rules()["research"]["share"])
+
+
+def months_to_finish(state: GameState, country: str, tech_id: str) -> int | None:
+    """How many months the technology would still take at the present rate, waiting for
+    its earliest month included. None if no research is being done at all."""
+    nation, tech = state.countries[country], technologies()[tech_id]
+    work = monthly_work(state, country)
+    if work <= 0:
+        return None
+    done = nation.research_progress if nation.research_current == tech_id else 0
+    # Work is counted at the end of a month, so this month is one of them.
+    return max(-(-(tech["cost"] - done) // work), _months_until(state, tech["earliest"]) + 1, 1)
+
+
+def is_far_off(state: GameState, tech_id: str) -> bool:
+    """Whether it will be long before the technology can be finished at all."""
+    return (_months_until(state, technologies()[tech_id]["earliest"])
+            > load_rules()["research"]["far_off_months"])
+
+
+def _months_until(state: GameState, date: str) -> int:
+    (year, month), (now_year, now_month) = (map(int, d.split("-")) for d in (date, state.date))
+    return (year - now_year) * 12 + month - now_month
+
+
 def month_end_research(state: GameState, country: str) -> list[Event]:
     """One month of work. A technology is not finished before the month it first
     appeared in the real war, however much work has gone into it.
@@ -79,13 +107,13 @@ def month_end_research(state: GameState, country: str) -> list[Event]:
     if nation.research_current is None:
         return []
     tech = technologies()[nation.research_current]
-    points = round(economy.industry_of(state, country) * load_rules()["research"]["share"])
-    nation.research_progress = min(nation.research_progress + points, tech["cost"])
+    nation.research_progress = min(nation.research_progress + monthly_work(state, country),
+                                   tech["cost"])
     if nation.research_progress < tech["cost"] or state.date < tech["earliest"]:
         return []
     nation.research_done.add(tech["id"])
     nation.research_current = None
     nation.research_progress = 0
-    text = f"Researchers in {nation.name} have finished their work on {tech['name'].lower()}."
+    text = f"Researchers in {nation.in_text()} have finished their work on {tech['name'].lower()}."
     return [Event("research_done", state.turn, [country], text,
                   {"country": country, "tech_id": tech["id"]})]

@@ -15,6 +15,11 @@ def full_moves(unit: Unit) -> int:
     return load_json("units.json")["kinds"][unit.kind]["moves"]
 
 
+def is_fresh(unit: Unit) -> bool:
+    """Whether the unit has done nothing yet this month."""
+    return not unit.has_moved and unit.moves_left >= full_moves(unit)
+
+
 def is_open(state: GameState, country: str, tile: Tile) -> bool:
     """Whether the country's units may enter this land: it must be held by a
     friend or an enemy, and never belong to a neutral."""
@@ -59,7 +64,7 @@ def routes(state: GameState, unit: Unit,
     the way (the destination last), keeping as many moves as possible."""
     if unit.moves_left <= 0:
         return {}
-    fresh = not unit.has_moved and unit.moves_left >= full_moves(unit)
+    fresh = is_fresh(unit)
     enemy_zone = _enemy_zone(state, unit.owner, seen)
     best = {unit.hex: (unit.moves_left, [])}
     frontier = [(-unit.moves_left, unit.hex)]
@@ -83,6 +88,19 @@ def routes(state: GameState, unit: Unit,
         for port in _sea_destinations(state, unit, seen):
             best.setdefault(port, (0, [port]))
     return best
+
+
+def rail_destinations(state: GameState, unit: Unit, seen: set[Hex] | None = None) -> list[Hex]:
+    """The cities the unit can go to by rail: from one city of its country to another, over
+    land held by friends, with no enemy army next to either. seen as in move_cost."""
+    enemy_zone = _enemy_zone(state, unit.owner, seen)
+    own = {c.hex for c in state.cities.values() if c.controller == unit.owner}
+    if not is_fresh(unit) or unit.hex not in own or unit.hex in enemy_zone:
+        return []
+    line = _connected_land(state, state.side(unit.owner), {unit.hex})
+    return sorted(place for place in own & line - enemy_zone - {unit.hex}
+                  if distance(unit.hex, place) <= load_rules()["movement"]["rail_range"]
+                  and not _army_in_the_way(state, place, seen))
 
 
 def walk(state: GameState, unit: Unit, path: list[Hex]) -> tuple[list[Hex], int]:
@@ -140,9 +158,12 @@ def refresh_supply(state: GameState) -> None:
 
 
 def _supplied_hexes(state: GameState, country: str) -> set[Hex]:
-    side = state.side(country)
-    found = {place for place in _supply_sources(state, country)
-             if state.tiles[place].controller in side}
+    return _connected_land(state, state.side(country), _supply_sources(state, country))
+
+
+def _connected_land(state: GameState, side: set[str], start: set[Hex]) -> set[Hex]:
+    """All land the side holds that can be reached over its land from the starting hexes."""
+    found = {place for place in start if state.tiles[place].controller in side}
     frontier = list(found)
     while frontier:
         for place in neighbors(frontier.pop()):

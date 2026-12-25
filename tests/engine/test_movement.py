@@ -127,10 +127,17 @@ def test_everyone_hears_of_a_city_that_is_taken_or_won_back():
              units=[("g1", "germany", 0, 0), ("f1", "france", 2, 0)])
     def news(country, unit, column):
         s.units[unit].moves_left = 2
-        [event] = apply_action(s, country, Move(unit, at(column, 0)))
-        assert (event.kind, event.visible_to) == ("city_taken", ["*"])
-        assert event in s.events
-        return event.text.replace(s.cities["lille"].name, "Lille").replace(
+        events = apply_action(s, country, Move(unit, at(column, 0)))
+        assert all(e.kind == "city_taken" and e in s.events for e in events)
+        heard = [e.visible_to for e in events]
+        if len(events) == 1:
+            assert heard == [["*"]]
+        else:  # everyone hears it once, and only the two whose army it was
+            assert heard[0] == ["germany", "austria"]
+            assert sorted(heard[0] + heard[1]) == sorted(s.countries)
+            assert "Germany" not in events[1].text and "germany" not in events[1].data.values()
+            assert events[1].text.endswith(" is back in the hands of Austria.")
+        return events[0].text.replace(s.cities["lille"].name, "Lille").replace(
             s.cities["wien"].name, "Vienna")
     assert news("germany", "g1", 1) == "Germany has taken Lille."
     assert news("france", "f1", 3) == "France has taken Vienna."

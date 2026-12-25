@@ -673,3 +673,130 @@ def test_fast_forward_stops_when_the_game_ends(client, store, monkeypatch):
     body = client.post(f"/api/games/{game_id}/end-turn?fast=9", json={"turn": 1}).json()
     assert body["view"]["phase"] == "ended" and body["view"]["date"] == "1918-11"
     assert body["view"]["verdict"]["summary"]
+
+
+def test_the_view_leaves_out_the_newspapers_on_a_war_of_ones_own(client, store):
+    game_id = new_game(client)
+    state = store.load(game_id)
+    for pair in (["germany", "france"], ["russia", "austria"]):
+        state.events.append(Event("war_news", 0, ["*"], "News.", {"countries": pair}))
+    store.save(game_id, state)
+    events = client.get(f"/api/games/{game_id}").json()["events"]
+    assert [e["data"] for e in events] == [{"countries": ["russia", "austria"]}]
+
+
+def test_a_player_reads_of_the_wars_of_others_and_no_number_in_them(client, store):
+    game_id = new_game(client, "italy")
+    view = to_war(client, store, game_id)
+    assert len({e["data"]["step"] for e in view["events"] if e["kind"] == "crisis_move"}) == 1
+    news = []
+    for month in (1, 2):
+        body = client.post(f"/api/games/{game_id}/end-turn", json={"turn": month}).json()
+        assert not any(e["kind"] == "battle" for e in body["events"])
+        news += [e for e in body["events"] if e["kind"] == "war_news"]
+    assert news and all(e["data"].keys() == {"countries"} for e in news)
+    assert not any(ch.isdigit() for e in news for ch in e["text"])
+
+
+def test_a_city_won_back_for_an_ally_does_not_tell_whose_army_did_it(client, store):
+    game_id = new_game(client, "italy")
+    to_war(client, store, game_id)
+    state = store.load(game_id)
+    lille = state.cities["lille"]
+    lille.controller = state.tiles[lille.hex].controller = "germany"
+    army = next(u for u in state.units.values() if u.owner == "britain")
+    for unit in [u for u in state.units.values() if u is not army]:
+        del state.units[unit.id]
+    army.hex = next(h for h in neighbors(lille.hex) if state.tiles[h].terrain != ".")
+    state.tiles[army.hex].controller = "france"
+    events = apply_action(state, "britain", parse_action(
+        {"type": "move", "unit_id": army.id, "to": list(lille.hex)}))
+    assert len(events) == 2
+    store.save(game_id, state)
+    [heard] = [e for e in client.get(f"/api/games/{game_id}").json()["events"]
+               if e["kind"] == "city_taken"]
+    assert heard["text"] == "Lille is back in the hands of France."
+    assert heard["data"] == {"city": "lille", "from": "germany", "holder": "france"}
+
+
+def test_rail_destinations_and_a_journey(client, store):
+    game_id = new_game(client, "russia")
+    to_war(client, store, game_id)
+    state = store.load(game_id)
+    petrograd = state.cities["petrograd"]
+    unit = next(u for u in state.units.values() if u.owner == "russia")
+    others = [u for u in state.units.values() if u.hex == petrograd.hex and u is not unit]
+    for other in others:
+        del state.units[other.id]
+    unit.hex = petrograd.hex
+    store.save(game_id, state)
+    places = client.get(f"/api/games/{game_id}/rail/{unit.id}").json()
+    assert places and all(state.tiles[tuple(p)].city for p in places)
+    assert client.get(f"/api/games/{game_id}/rail/france_1").status_code == 404
+    body = client.post(f"/api/games/{game_id}/actions",
+                       json={"type": "rail", "unit_id": unit.id, "to": places[0]}).json()
+    assert body["view"]["units"][unit.id]["hex"] == places[0]
+    assert client.get(f"/api/games/{game_id}/rail/{unit.id}").json() == []
+
+
+def test_the_view_says_which_armies_can_dig_in(client, store):
+    game_id = new_game(client)
+    to_war(client, store, game_id)
+    state = store.load(game_id)
+    fresh, done, moved = [u for u in state.units.values() if u.owner == "germany"][:3]
+    done.entrench, moved.has_moved = 3, True
+    store.save(game_id, state)
+    units = client.get(f"/api/games/{game_id}").json()["units"]
+    assert [units[u.id]["can_entrench"] for u in (fresh, done, moved)] == [True, False, False]
+    assert not any("can_entrench" in u for u in units.values() if u["owner"] != "germany")
+
+
+def test_research_says_how_long_and_what_is_far_off(client, store):
+    game_id = new_game(client)
+    techs = {t["id"]: t for t in to_war(client, store, game_id)["research"]["techs"]}
+    assert techs["heavy_artillery"]["months"] >= 1 and not techs["heavy_artillery"]["far_off"]
+    assert techs["defence_in_depth"]["far_off"]
+    assert all((t["months"] is None) == (t["status"] != "available") for t in techs.values())
+
+
+def test_every_figure_says_what_it_is_counted_in(client):
+    view = client.get(f"/api/games/{new_game(client)}").json()
+    assert view["measured_in"]["manpower"] == "thousand men"
+    assert {"manpower", "industry", "munitions", "food", "army_morale", "will",
+            "stability", "strength", "work"} == view["measured_in"].keys()
+
+
+def test_a_refused_offer_tells_the_player_why(client, store):
+    game_id = new_game(client, "italy")
+    to_war(client, store, game_id)
+    body = client.post(f"/api/games/{game_id}/actions", json={
+        "type": "propose", "to": "britain", "kind": "alliance", "terms": {}}).json()
+    [event] = body["events"]
+    assert event["kind"] == "proposal_declined" and ": it " in event["text"]
+    response = client.post(f"/api/games/{game_id}/actions", json={
+        "type": "propose", "to": "france", "kind": "territory_promise",
+        "terms": {"cede": ["trieste"]}})
+    assert response.status_code == 400
+    assert response.json()["error"] == "You cannot promise Trieste: it is held by Austria-Hungary."
+
+
+@pytest.mark.parametrize("player, months", [
+    ("italy", ["1914-10", "1914-12", "1915-03", "1915-04"]),
+    ("ottoman", ["1914-08", "1914-09", "1914-10"])])
+def test_a_neutral_player_has_decisions_to_take(player, months):
+    state = turn.new_game(player, 1)
+    while state.phase == "crisis":
+        apply_action(state, player, parse_action(historical(state)))
+        turn.continue_crisis(state, crisis_choice)
+    due = []
+    while state.date <= months[-1]:
+        for event in game_view(state)["events"]:
+            if event["kind"] == "decision_due":
+                due.append(state.date)
+        turn.end_turn(state, take_bot_turn)
+    assert due == months
+
+
+def test_a_sentence_names_the_empire_with_its_article():
+    assert consequences({"trust": {"ottoman": 3, "usa": -2}}, {}) == [
+        "the Ottoman Empire trusts you more", "the United States trusts you less"]

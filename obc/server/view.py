@@ -9,10 +9,10 @@ from hashlib import sha256
 from math import ceil
 
 from obc.engine import crisis, economy, homefront, judgement, research
-from obc.engine.actions import why_not_stop
+from obc.engine.actions import why_not_entrench, why_not_stop
 from obc.engine.content import load_json, load_rules, policies_of
 from obc.engine.fog import view_for
-from obc.engine.state import City, Event, GameState
+from obc.engine.state import City, Event, GameState, in_text
 
 # What of an event's data goes to the browser, by kind. An event carries more than
 # its readers may know: which option another government took, what a country's
@@ -21,16 +21,19 @@ from obc.engine.state import City, Event, GameState
 _EVENT_DATA = {
     "alliance": ("countries",),
     "alliance_broken": ("country", "ally"),
+    "alliance_lapsed": ("countries",),
     "battle": ("attacker", "defender", "target", "outcome", "took_hex", "attacker_destroyed",
                "defender_destroyed"),
     "blockade": ("country",),
     "building_built": ("country", "city", "building"),
     "ceasefire": ("countries",),
     "ceasefire_ending": ("country", "target"),
-    "city_taken": ("country", "city"),
+    "city_taken": ("city", "from", "holder"),
     "crisis_move": ("country", "step"),
     "decision": ("country", "decision", "option"),  # the player's own only
+    "decision_due": ("country", "decision"),  # the player's own only
     "hunger": ("country", "dead"),  # the player's own only
+    "left_war": ("country",),
     "minor_joins": ("country", "allies"),
     "minor_news": ("country",),
     "move_stopped": ("unit", "hex"),
@@ -51,9 +54,15 @@ _EVENT_DATA = {
     "us_army_landed": ("city",),
     "us_joined": ("country", "target"),
     "war_declared": ("country", "target"),
+    "war_news": ("countries",),
     "war_resumed": ("countries",),
     "war_spreads": ("countries",),
 }
+
+# What the figures on the screens are counted in, to be read after the number.
+_MEASURED_IN = {"manpower": "thousand men", "industry": "work a month", "munitions": "shell loads",
+                "food": "of 100", "army_morale": "of 100", "will": "of 100", "stability": "of 100",
+                "strength": "thousand men", "work": "work"}
 
 # A decision's effects on the tracked figures, as a figure with "rises" or "falls".
 _FIGURES = {"manpower": ("manpower", "rises", "falls"),
@@ -86,6 +95,7 @@ def game_view(state: GameState) -> dict:
         # What each way to attack uses of the munitions.
         "attack_shells": {name: way["munitions"] for name, way
                           in load_rules()["combat"]["commitment"].items()},
+        "measured_in": _MEASURED_IN,
         "can_stop": state.phase == "war" and why_not_stop(state, player) is None,
     }
     view["units"] = _units(state, view["units"])
@@ -112,9 +122,12 @@ def game_view(state: GameState) -> dict:
 
 
 def visible_events(state: GameState, events: list[Event]) -> list[dict]:
-    """The events the player hears of, each with only the data listed for its kind."""
+    """The events the player hears of, each with only the data listed for its kind.
+    Of a war of its own the player has better news than the newspapers'."""
     seen = []
     for event in events:
+        if event.kind == "war_news" and state.player in event.data["countries"]:
+            continue
         if {"*", state.player} & set(event.visible_to):
             data = {key: event.data[key] for key in _EVENT_DATA.get(event.kind, ())
                     if key in event.data}
@@ -128,7 +141,9 @@ def _units(state: GameState, units: dict[str, dict]) -> dict[str, dict]:
     """The armies in sight, the foreign ones under other ids and sorted by them. The real
     ids, and the order of the armies in the state, tell when each was raised. Only the
     player's own armies are ever named in an order, so no id needs to be read back."""
-    own = {uid: unit for uid, unit in units.items() if unit["owner"] == state.player}
+    own = {uid: unit | {"can_entrench": state.phase == "war"
+                        and why_not_entrench(state.units[uid]) is None}
+           for uid, unit in units.items() if unit["owner"] == state.player}
     foreign = {}
     for uid in units.keys() - own.keys():
         alias = sha256(f"{state.seed}:unit:{uid}".encode()).hexdigest()[:12]
@@ -166,15 +181,20 @@ def _queue_options(state: GameState, city: City, effort: int) -> list[dict]:
 
 
 def _research(state: GameState) -> dict:
+    """"months" is how long a technology that can be worked on would take from now, and
+    "far_off" marks those that cannot be finished for a long time, however hard one works."""
     nation = state.countries[state.player]
     available = set(research.available_techs(state, state.player))
     techs = []
     for tech_id, tech in research.technologies().items():
         done = tech_id in nation.research_done
         progress = nation.research_progress if tech_id == nation.research_current else 0
+        is_open = tech_id in available
         techs.append({
             **{key: tech[key] for key in ("id", "name", "blurb", "cost", "requires", "earliest")},
-            "status": "done" if done else "available" if tech_id in available else "locked",
+            "status": "done" if done else "available" if is_open else "locked",
+            "months": research.months_to_finish(state, state.player, tech_id) if is_open else None,
+            "far_off": not done and research.is_far_off(state, tech_id),
             "progress": tech["cost"] if done else progress,
         })
     return {"current": nation.research_current, "techs": techs}
@@ -222,7 +242,8 @@ def consequences(effects: dict, policies: dict[str, str]) -> list[str]:
                 words.append(f"{verb} {_POLICY_WORDS.get(policy, policy)} {at} "
                              f"{_POLICY_WORDS.get(setting, setting)}")
         elif key == "trust":
-            words += [f"{names[other]['name']} trusts you {'more' if change > 0 else 'less'}"
+            words += [f"{in_text(names[other]['name'])} trusts you "
+                      f"{'more' if change > 0 else 'less'}"
                       for other, change in value.items() if change]
         elif value and key == "us_entry":
             words.append(f"{'angers' if value > 0 else 'calms'} the United States")

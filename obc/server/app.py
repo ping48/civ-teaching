@@ -23,7 +23,7 @@ from obc.engine import movement, turn
 from obc.engine.actions import IllegalAction, apply_action, parse_action
 from obc.engine.content import load_json
 from obc.engine.fog import visible_hexes
-from obc.engine.state import GameState
+from obc.engine.state import GameState, Unit
 from obc.server.store import Store
 from obc.server.view import game_view, visible_events
 
@@ -70,6 +70,15 @@ def create_app(store: Store) -> FastAPI:
         except KeyError:
             raise Refused(404, "There is no such saved game.") from None
 
+    def load_with_army(game_id: str, unit_id: str) -> tuple[GameState, Unit]:
+        """The game, and one of the player's armies in it."""
+        with lock(game_id):
+            state = load(game_id)
+        unit = state.units.get(unit_id)
+        if unit is None or unit.owner != state.player:
+            raise Refused(404, "You have no such army.")
+        return state, unit
+
     @app.exception_handler(Refused)
     def refused(request: Request, error: Refused) -> JSONResponse:
         return JSONResponse({"error": error.reason}, error.status)
@@ -114,14 +123,18 @@ def create_app(store: Store) -> FastAPI:
 
     @app.get("/api/games/{game_id}/reachable/{unit_id}")
     def reachable(game_id: str, unit_id: str) -> list[tuple[int, int]]:
-        with lock(game_id):
-            state = load(game_id)
-        unit = state.units.get(unit_id)
-        if unit is None or unit.owner != state.player:
-            raise Refused(404, "You have no such army.")
+        state, _ = load_with_army(game_id, unit_id)
         if state.phase != "war":
             return []
         return sorted(movement.reachable(state, unit_id, visible_hexes(state, state.player)))
+
+    @app.get("/api/games/{game_id}/rail/{unit_id}")
+    def rail(game_id: str, unit_id: str) -> list[tuple[int, int]]:
+        """The cities the army could be sent to by train."""
+        state, unit = load_with_army(game_id, unit_id)
+        if state.phase != "war":
+            return []
+        return movement.rail_destinations(state, unit, visible_hexes(state, state.player))
 
     @app.post("/api/games/{game_id}/actions")
     def act(game_id: str, action: dict) -> dict:

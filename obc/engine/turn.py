@@ -8,7 +8,7 @@ in rules.json -> turn.
 from collections.abc import Callable
 
 from obc.engine import (crisis, diplomacy, economy, homefront, minors, movement, naval,
-                        research)
+                        news, research)
 from obc.engine.actions import Entrench, IllegalAction, apply_action
 from obc.engine.content import build_start_state, load_rules
 from obc.engine.state import Event, GameState
@@ -26,9 +26,10 @@ def continue_crisis(state: GameState,
                     bot_choice: Callable[[GameState, str], str]) -> list[Event]:
     """Carry out one step of the crisis, as crisis.advance_crisis does, and set up
     August 1914 if that step brought the war."""
+    state.events_at_end_turn = len(state.events)
     events = crisis.advance_crisis(state, bot_choice)
     if state.phase == "war":
-        _open_month(state)
+        events += _open_month(state)
     return events
 
 
@@ -82,19 +83,25 @@ def _close_month(state: GameState) -> None:
     for month_end in (naval.month_end_naval, diplomacy.month_end_diplomacy,
                       minors.month_end_minors):
         state.events.extend(month_end(state))
+    state.events.extend(news.month_end_news(state))
     recovery = load_rules()["turn"]["readiness_recovery"]
     for nation in state.countries.values():
         if nation.belligerent:
             nation.change("readiness", recovery)
 
 
-def _open_month(state: GameState) -> None:
+def _open_month(state: GameState) -> list[Event]:
     """Everyone's armies are made ready here, together and only here. Guns that
     support an ally's attack are then spent for the month, whoever acts first."""
     movement.refresh_supply(state)
+    events = []
     for country in TURN_ORDER:
         movement.reset_moves(state, country)
-        homefront.offer_decisions(state, country)
+        nation = state.countries[country]
+        nation.fighting_at_month_start = nation.belligerent
+        events += homefront.offer_decisions(state, country)
+    state.events += events
+    return events
 
 
 def _end_game(state: GameState, ending: str, text: str) -> None:

@@ -251,39 +251,57 @@ def _follow_up_human_ceasefires(state: GameState, country: str) -> None:
 
 
 def respond_to_proposal(state: GameState, country: str, proposal: dict) -> bool:
-    """Whether the government accepts an offer or a call to arms. Terms are written
-    as the other side sees them: what it gains, this country gives up."""
+    """Whether the government accepts an offer or a call to arms."""
+    return why_not_accept(state, country, proposal) is None
+
+
+def why_not_accept(state: GameState, country: str, proposal: dict) -> str | None:
+    """Why the government turns an offer or a call to arms down, as the end of a sentence
+    about it, or None if it accepts. Terms are written as the other side sees them: what
+    it gains, this country gives up. The reason is read by the government that made the
+    offer, so it may not name what that government does not know, such as a secret ally."""
     rules, nation = load_rules()["bots"], state.countries[country]
     sender, terms = proposal["from"], proposal["terms"]
     trust = nation.trust[sender]
+    distrust = "does not trust you enough"
     match proposal["kind"]:
         case "alliance_call":
-            return trust >= rules["call_trust"]
+            return None if trust >= rules["call_trust"] else distrust
         case "alliance":
             other = state.countries[sender]
             if other.at_war_with & (nation.allies | {country}):
-                return False
+                return "does not want to be drawn into your war"
             if other.at_war_with & nation.at_war_with:
                 trust += rules["common_enemy_trust"]
-            return trust >= rules["alliance_trust"]
+            return None if trust >= rules["alliance_trust"] else distrust
         case "ceasefire":
             # The small countries have no script.
-            return (ready_to_stop(state, country, sender, {})
+            if (ready_to_stop(state, country, sender, {})
                     or nation.playable and seeks_armistice(country, state.date, sender)
-                    and ready_to_stop(state, sender, country, {}))
+                    and ready_to_stop(state, sender, country, {})):
+                return None
+            return "is not ready to stop fighting"
         case "peace":
             given_up = terms.get("gain", [])
             seen = {"cede": given_up, "gain": terms.get("cede", [])}
             if any(state.cities[c].capital for c in given_up):
-                return False
+                return "will not give up its capital"
             if sender in nation.at_war_with:
-                return ready_to_stop(state, country, sender, seen)
+                if ready_to_stop(state, country, sender, seen):
+                    return None
+                return ("does not accept these terms" if ready_to_stop(state, country, sender, {})
+                        else "is not ready to stop fighting")
             # The fighting has stopped already; what counts is what peace costs at home.
-            return can_bear_peace(state, country, seen)
+            return (None if can_bear_peace(state, country, seen)
+                    else "fears what its own people would say to these terms")
         case "territory_promise":
-            return trust >= rules["promise_trust"] and not nation.at_war_with
+            if trust < rules["promise_trust"]:
+                return distrust
+            return "makes no such bargains while it is at war" if nation.at_war_with else None
         case "help_request":
-            return trust >= rules["help_trust"] and sender in state.side(country)
+            if trust < rules["help_trust"]:
+                return distrust
+            return None if sender in state.side(country) else "is not fighting on your side"
     raise ValueError(f"unknown offer {proposal['kind']}")
 
 

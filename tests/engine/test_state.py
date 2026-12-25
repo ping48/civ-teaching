@@ -45,7 +45,7 @@ def test_every_field_that_starts_empty_survives_saving():
     france.decisions, france.policies_changed = {"france_joffre": "petain"}, {"rationing": 5}
     france.will_fraction, france.stability_fraction = -0.35, 0.25
     france.dead_military_at_month_start, france.blockaded_months = 1000, 7
-    france.has_fought = True
+    france.has_fought = france.fighting_at_month_start = True
     for kind, filled in ((GameState, s), (Country, france)):
         for f in fields(kind):  # a field added later has to be filled above
             default = f.default if f.default_factory is MISSING else f.default_factory()

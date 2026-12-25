@@ -14,7 +14,7 @@ from obc.engine.economy import lose_strength
 from obc.engine.hexgrid import Hex, distance, neighbors
 from obc.engine.homefront import is_in_mutiny
 from obc.engine.research import effect_total, offensive_modifier
-from obc.engine.state import Country, Event, GameState, Unit
+from obc.engine.state import City, Country, Event, GameState, Unit
 
 
 @dataclass
@@ -85,8 +85,8 @@ def resolve_attack(state: GameState, attacker: Unit, defender: Unit,
     return CombatResult(attacker_loss, defender_loss, took_hex, destroyed)
 
 
-def _nearest_city(state: GameState, place: Hex) -> str:
-    return min(state.cities.values(), key=lambda city: (distance(city.hex, place), city.id)).name
+def nearest_city(state: GameState, place: Hex) -> City:
+    return min(state.cities.values(), key=lambda city: (distance(city.hex, place), city.id))
 
 
 def battle_event(state: GameState, attacker: Unit, defender: Unit, target: Hex,
@@ -95,11 +95,11 @@ def battle_event(state: GameState, attacker: Unit, defender: Unit, target: Hex,
     men = load_rules()["combat"]["men_per_strength"]
     ours, theirs = state.countries[attacker.owner], state.countries[defender.owner]
     if result.defender_destroyed:
-        outcome, ending = "destroyed", f"destroyed the army of {theirs.name}"
+        outcome, ending = "destroyed", f"destroyed the army of {theirs.in_text()}"
     elif defender.hex != target:
-        outcome, ending = "retreated", f"drove the army of {theirs.name} back"
+        outcome, ending = "retreated", f"drove the army of {theirs.in_text()} back"
     else:
-        outcome, ending = "held", f"failed to break the army of {theirs.name}"
+        outcome, ending = "held", f"failed to break the army of {theirs.in_text()}"
     attacker_destroyed = attacker.id not in state.units
     cost = (f"at a cost of {result.attacker_loss * men:,} men "
             f"against {result.defender_loss * men:,}")
@@ -109,7 +109,8 @@ def battle_event(state: GameState, attacker: Unit, defender: Unit, target: Hex,
         kind="battle",
         turn=state.turn,
         visible_to=[ours.id, theirs.id],
-        text=f"{ours.name} attacked near {_nearest_city(state, target)} and {ending}, {cost}.",
+        text=(f"{ours.in_text(True)} attacked near {nearest_city(state, target).name} and "
+              f"{ending}, {cost}."),
         data={
             "attacker": ours.id, "defender": theirs.id,
             "attacker_unit": attacker.id, "defender_unit": defender.id,

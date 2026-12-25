@@ -53,11 +53,11 @@ def month_end_homefront(state: GameState, country: str) -> list[Event]:
         _recover(nation)
     if is_on_strike(nation):
         events.append(_event(state, country, "strike",
-                             f"Workers in {nation.name} are on strike, and its factories "
+                             f"Workers in {nation.in_text()} are on strike, and its factories "
                              "are making less."))
     if is_in_mutiny(nation):
         events.append(_event(state, country, "mutiny",
-                             f"Soldiers of {nation.name} are refusing to attack."))
+                             f"Soldiers of {nation.in_text()} are refusing to attack."))
     if has_fallen:
         events += _revolution(state, nation)
     nation.dead_military_at_month_start = nation.dead_military
@@ -104,9 +104,10 @@ def decisions() -> dict[str, dict]:
     return {entry["id"]: entry for entry in load_json("decisions.json")["decisions"]}
 
 
-def offer_decisions(state: GameState, country: str) -> None:
+def offer_decisions(state: GameState, country: str) -> list[Event]:
     """Put the country's decisions that are due by state.date before its government.
-    Each comes up once."""
+    Each comes up once. The events are returned, not added to state.events."""
+    events = []
     for did, entry in decisions().items():
         pending = {"id": did, "country": country}
         if (entry["country"] == country and entry["from"] <= state.date <= entry["until"]
@@ -114,6 +115,9 @@ def offer_decisions(state: GameState, country: str) -> None:
                 and pending not in state.pending_decisions
                 and _holds(state, state.countries[country], entry.get("condition", {}))):
             state.pending_decisions.append(pending)
+            events.append(_event(state, country, "decision_due",
+                                 f"Your government has to decide: {entry['title']}", decision=did))
+    return events
 
 
 def take_decision(state: GameState, country: str, decision_id: str, option_id: str, *,
@@ -130,7 +134,7 @@ def take_decision(state: GameState, country: str, decision_id: str, option_id: s
                if unanswered and turn == state.turn}
     _apply_effects(state, nation, option["effects"], settled)
     return _event(state, country, "decision",
-                  f"{nation.name} has decided on \"{entry['title']}\": {option['label']}.",
+                  f"{nation.in_text(True)} has decided on \"{entry['title']}\": {option['label']}.",
                   decision=decision_id, option=option_id)
 
 
@@ -168,7 +172,7 @@ def _go_hungry(state: GameState, nation: Country, events: list[Event]) -> int:
     nation.dead_civilian += dead
     events.append(_event(state, nation.id, "hunger",
                          f"Hunger and the illnesses it brings killed about {dead:,} people "
-                         f"in {nation.name} this month.", dead=dead))
+                         f"in {nation.in_text()} this month.", dead=dead))
     return worst["will"]
 
 
@@ -239,7 +243,7 @@ def _revolution(state: GameState, nation: Country) -> list[Event]:
     nation.stability = load_rules()["homefront"]["revolution_stability"]
     ending = ", and the new government has stopped fighting" if enemies else ""
     return [_event(state, nation.id, "revolution",
-                   f"Revolution in {nation.name}: the government has fallen{ending}.",
+                   f"Revolution in {nation.in_text()}: the government has fallen{ending}.",
                    public=True, ceasefires=enemies), *send_stranded_home(state)]
 
 

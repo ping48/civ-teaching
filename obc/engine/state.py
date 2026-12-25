@@ -7,6 +7,14 @@ from dataclasses import asdict, dataclass, field
 from obc.engine.hexgrid import Hex
 
 
+def in_text(name: str, at_start: bool = False) -> str:
+    """A country's name as it stands in a sentence, or at the start of one: plain
+    "Germany", but "the Ottoman Empire". Every text about a country goes by this."""
+    if not name.endswith(("Empire", "States")):
+        return name
+    return f"{'The' if at_start else 'the'} {name}"
+
+
 @dataclass
 class Tile:
     terrain: str  # a letter of map.txt: . sea, p plain, f forest, h hills, m mountain, s marsh, d desert
@@ -81,6 +89,10 @@ class Country:
     cities_taken: set[str] = field(default_factory=set)  # others', held at the last month end
     blockaded_months: int = 0  # without a break
     has_fought: bool = False  # has been belligerent at some time in this game
+    fighting_at_month_start: bool = False
+
+    def in_text(self, at_start: bool = False) -> str:
+        return in_text(self.name, at_start)
 
     def change(self, rating: str, by: int) -> None:
         """Move one of the ratings that run from 0 to 100."""
@@ -133,7 +145,9 @@ class GameState:
     deserted_months: dict[str, int] = field(default_factory=dict)
     minor_rules_fired: list[str] = field(default_factory=list)  # ids of minors.json rules
     secret_alliances: list[str] = field(default_factory=list)  # "a|b" of allies who hide it
-    events_at_end_turn: int = 0  # length of events when End Turn was last pressed
+    # Length of events when End Turn was last pressed, or before the last step of the
+    # crisis: from there on is what the player has not read yet.
+    events_at_end_turn: int = 0
 
     def rng(self) -> random.Random:
         """A fresh generator for one use; the next call gives a different one."""

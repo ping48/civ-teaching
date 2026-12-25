@@ -20,6 +20,12 @@ class Move:
 
 
 @dataclass
+class Rail:
+    unit_id: str
+    to: Hex  # a city
+
+
+@dataclass
 class Entrench:
     unit_id: str
 
@@ -35,6 +41,12 @@ class Attack:
 class SetQueue:
     city_id: str
     items: list[str]  # unit kinds, buildings, "munitions" or "food"
+
+
+@dataclass
+class SetIdleCities:
+    """The same order for every city that has none."""
+    item: str  # "munitions" or "food"
 
 
 @dataclass
@@ -92,18 +104,21 @@ class Stop:
     """The player ends the game, once out of the war."""
 
 
-Action = (Move | Entrench | Attack | SetQueue | SetResearch | SetPolicy | AnswerDecision
-          | DeclareWar | BreakAlliance | Propose | Respond | EndCeasefire | CrisisChoice | Stop)
+Action = (Move | Rail | Entrench | Attack | SetQueue | SetIdleCities | SetResearch | SetPolicy
+          | AnswerDecision | DeclareWar | BreakAlliance | Propose | Respond | EndCeasefire
+          | CrisisChoice | Stop)
 
 
 def parse_action(d: dict) -> Action:
     """An action from its JSON form,
-    {"type": "move" | "entrench" | "attack" | "set_queue" | "set_research"
-     | "set_policy" | "answer_decision" | "declare_war" | "break_alliance"
+    {"type": "move" | "rail" | "entrench" | "attack" | "set_queue" | "set_idle_cities"
+     | "set_research" | "set_policy" | "answer_decision" | "declare_war" | "break_alliance"
      | "propose" | "respond" | "end_ceasefire" | "crisis_choice" | "stop", ...}."""
     match d:
         case {"type": "move", "unit_id": str(unit_id), "to": [int(q), int(r)]}:
             return Move(unit_id, (q, r))
+        case {"type": "rail", "unit_id": str(unit_id), "to": [int(q), int(r)]}:
+            return Rail(unit_id, (q, r))
         case {"type": "entrench", "unit_id": str(unit_id)}:
             return Entrench(unit_id)
         case {"type": "attack", "unit_id": str(unit_id), "target": [int(q), int(r)],
@@ -112,6 +127,8 @@ def parse_action(d: dict) -> Action:
         case {"type": "set_queue", "city_id": str(city_id), "items": list(items)} if all(
                 isinstance(item, str) for item in items):
             return SetQueue(city_id, items)
+        case {"type": "set_idle_cities", "item": str(item)}:
+            return SetIdleCities(item)
         case {"type": "set_research", "tech_id": str(tech_id)}:
             return SetResearch(tech_id)
         case {"type": "set_policy", "name": str(name), "value": str(value)}:
@@ -147,6 +164,8 @@ def apply_action(state: GameState, country: str, action: Action) -> list[Event]:
     match action:
         case Move():
             events = _move(state, country, action) + _cities_taken(state, country, held)
+        case Rail():
+            events = _go_by_rail(state, country, action)
         case Entrench():
             _entrench(state, country, action)
         case Attack():
@@ -154,6 +173,8 @@ def apply_action(state: GameState, country: str, action: Action) -> list[Event]:
             events += _cities_taken(state, country, held)
         case SetQueue():
             _set_queue(state, country, action)
+        case SetIdleCities():
+            _set_idle_cities(state, country, action)
         case SetResearch():
             _check(research.why_not_research(state, country, action.tech_id))
             research.set_research(state, country, action.tech_id)
@@ -237,20 +258,60 @@ def _move(state: GameState, country: str, action: Move) -> list[Event]:
     return [_stopped_short(state, unit)]
 
 
+def _go_by_rail(state: GameState, country: str, action: Rail) -> list[Event]:
+    """Send the army by train. As in _move, a human is not told of unseen armies by a
+    refusal: the train is held up on the way instead."""
+    unit = _own_unit(state, country, action.unit_id)
+    seen = visible_hexes(state, country) if state.countries[country].controller == "human" else None
+    if action.to not in movement.rail_destinations(state, unit, seen):
+        raise IllegalAction(_why_not_rail(state, unit, action.to, seen))
+    if action.to not in movement.rail_destinations(state, unit):
+        unit.moves_left = 0
+        return [_stopped_short(state, unit)]
+    movement.move_unit(state, unit, [action.to], moves_left=0)
+    return []
+
+
+def _why_not_rail(state: GameState, unit: Unit, to: Hex, seen: set[Hex] | None) -> str:
+    if not movement.is_fresh(unit):
+        return "Only an army that has not already moved this month can go by rail."
+    own = {city.hex for city in state.cities.values() if city.controller == unit.owner}
+    if unit.hex not in own or to not in own or to == unit.hex:
+        return "Trains run only from one city your country holds to another."
+    if (seen is None or to in seen) and movement.unit_at(state, to):
+        return "There is already an army there."
+    if distance(unit.hex, to) > load_rules()["movement"]["rail_range"]:
+        return "That is too far to go by rail in one month."
+    enemies = state.countries[unit.owner].at_war_with
+    if any(other.owner in enemies and (seen is None or other.hex in seen)
+           and 1 in (distance(other.hex, unit.hex), distance(other.hex, to))
+           for other in state.units.values()):
+        return "No train can leave or reach a city with an enemy army next to it."
+    return "The railway line there does not run over friendly land all the way."
+
+
 def _cities_taken(state: GameState, country: str, held: dict[str, str]) -> list[Event]:
     """News of each city an army has just marched into, for everyone: who holds the map
-    is no secret. held: who controlled each city before."""
+    is no secret. If the city went back to an ally, only the ally hears whose army it was.
+    held: who controlled each city before."""
     events = []
+    taker = state.countries[country].in_text(True)
     for city in state.cities.values():
         if city.controller == held[city.id]:
             continue
-        if city.controller != country:  # it goes back to an ally
-            text = f"won back {city.name} for {state.countries[city.controller].name}"
-        else:
-            text = f"{'won back' if city.owner == country else 'taken'} {city.name}"
-        events.append(Event("city_taken", state.turn, ["*"],
-                            f"{state.countries[country].name} has {text}.",
-                            {"country": country, "city": city.id}))
+        holder = state.countries[city.controller]
+        data = {"city": city.id, "from": held[city.id], "holder": holder.id}
+        if holder.id == country:
+            text = f"{taker} has {'won back' if city.owner == country else 'taken'} {city.name}."
+            events.append(Event("city_taken", state.turn, ["*"], text, data))
+            continue
+        in_the_know = [country, holder.id]
+        events += [
+            Event("city_taken", state.turn, in_the_know,
+                  f"{taker} has won back {city.name} for {holder.in_text()}.", data),
+            Event("city_taken", state.turn,
+                  [other for other in state.countries if other not in in_the_know],
+                  f"{city.name} is back in the hands of {holder.in_text()}.", data)]
     return events
 
 
@@ -281,12 +342,17 @@ def _why_not(state: GameState, unit: Unit, to: Hex, seen: set[Hex] | None) -> st
     return "That army cannot get there with the moves it has left."
 
 
+def why_not_entrench(unit: Unit) -> str | None:
+    if unit.entrench >= load_rules()["movement"]["max_entrench"]:
+        return "That army is already fully dug in."
+    if not movement.is_fresh(unit):
+        return "An army needs all its moves to dig in."
+    return None
+
+
 def _entrench(state: GameState, country: str, action: Entrench) -> None:
     unit = _own_unit(state, country, action.unit_id)
-    if unit.entrench >= load_rules()["movement"]["max_entrench"]:
-        raise IllegalAction("That army is already fully dug in.")
-    if unit.has_moved or unit.moves_left < movement.full_moves(unit):
-        raise IllegalAction("An army needs all its moves to dig in.")
+    _check(why_not_entrench(unit))
     movement.entrench_unit(unit)
 
 
@@ -305,7 +371,8 @@ def _attack(state: GameState, country: str, action: Attack) -> Event:
                             "but their morale must recover first.")
     defender = movement.unit_at(state, action.target)
     if defender is not None and defender.owner in state.countries[country].ceasefires:
-        raise IllegalAction(f"You have a ceasefire with {state.countries[defender.owner].name}.")
+        raise IllegalAction("You have a ceasefire with "
+                            f"{state.countries[defender.owner].in_text()}.")
     if defender is None or defender.owner not in state.countries[country].at_war_with:
         raise IllegalAction("There is no enemy army there to attack.")
     result = combat.resolve_attack(state, unit, defender, action.commitment)
@@ -318,6 +385,16 @@ def _set_queue(state: GameState, country: str, action: SetQueue) -> None:
         raise IllegalAction("You have no such city.")
     _check(economy.why_not_queue(state, city, action.items))
     economy.set_queue(city, action.items)
+
+
+def _set_idle_cities(state: GameState, country: str, action: SetIdleCities) -> None:
+    if action.item not in economy.STOCKS:
+        raise IllegalAction("Only munitions or food can be made month after month.")
+    idle = [c for c in state.cities.values() if c.controller == country and not c.queue]
+    if not idle:
+        raise IllegalAction("All your cities have orders already.")
+    for city in idle:
+        economy.set_queue(city, [action.item])
 
 
 def _answer_decision(state: GameState, country: str, action: AnswerDecision) -> Event:
@@ -345,5 +422,5 @@ def _stop(state: GameState, country: str) -> Event:
     _check(why_not_stop(state, country))
     state.phase, state.ending = "ended", "player_stopped"
     return Event("player_stopped", state.turn, ["*"],
-                 f"The story of {state.countries[country].name} ends here, with the country "
+                 f"The story of {state.countries[country].in_text()} ends here, with the country "
                  "out of the war.", {})

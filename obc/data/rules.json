@@ -9,7 +9,12 @@
   "movement": {
     "terrain_cost": {"p": 1, "f": 2, "h": 2, "m": 3, "s": 2, "d": 2},
     "max_entrench": 3,
-    "sight": 2
+    "sight": 2,
+    "rail_range": 6
+  },
+  "news": {
+    "heavy_fighting": 35,
+    "very_heavy_fighting": 85
   },
   "combat": {
     "commitment": {
@@ -38,7 +43,8 @@
     "men_per_strength": 1000
   },
   "research": {
-    "share": 0.35
+    "share": 0.35,
+    "far_off_months": 12
   },
   "economy": {
     "costs": {"army": 12, "heavy_artillery": 18, "tank_corps": 24, "factory": 24, "fortress": 18, "rail_depot": 12, "munitions": 1, "food": 5},

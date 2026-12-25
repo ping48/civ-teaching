@@ -245,3 +245,37 @@ def test_effect_total_does_not_depend_on_the_order_of_addition(monkeypatch):
     total = effect_total(germany, "food_efficiency")
     assert total == 0.3
     assert round(5 * (1 + total)) == round(5 * 1.3)
+
+
+def test_months_to_finish_agrees_with_what_happens():
+    for tech_id, date in (("heavy_artillery", "1914-08"), ("poison_gas", "1914-12")):
+        s = home()
+        s.date = date
+        research.set_research(s, "germany", tech_id)
+        s.countries["germany"].research_progress = 1
+        expected = research.months_to_finish(s, "germany", tech_id)
+        months_taken = 0
+        while tech_id not in s.countries["germany"].research_done:
+            month_end_research(s, "germany")
+            s.date = next_month(s.date)
+            months_taken += 1
+        assert months_taken == expected > 1
+
+
+def test_months_to_finish_counts_only_work_that_would_be_kept():
+    s = home(industry=10)
+    s.countries["germany"].research_current = "heavy_artillery"
+    s.countries["germany"].research_progress = 11
+    assert (research.months_to_finish(s, "germany", "heavy_artillery")
+            < research.months_to_finish(s, "germany", "war_industry_boards"))
+    s.cities["town"].industry = 0
+    assert research.months_to_finish(s, "germany", "heavy_artillery") is None
+
+
+def test_a_technology_is_far_off_if_more_than_a_year_away():
+    s = home()
+    year, month = map(int, TREE["tanks"]["earliest"].split("-"))
+    s.date = f"{year - 1}-{month:02d}"
+    assert not research.is_far_off(s, "tanks")
+    s.date = f"{year - 2}-{month:02d}"
+    assert research.is_far_off(s, "tanks")

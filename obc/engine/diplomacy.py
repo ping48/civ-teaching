@@ -9,8 +9,10 @@ that attacks does not. Every number is in rules.json -> diplomacy.
 """
 
 from collections.abc import Callable, Collection
+from hashlib import sha256
 
 from obc.engine.content import SEA, load_rules
+from obc.engine.fog import is_secret_alliance
 from obc.engine.hexgrid import distance
 from obc.engine.homefront import cost_of_peace
 from obc.engine.movement import hand_over, send_stranded_home
@@ -34,6 +36,12 @@ _OFFERS = {
 }
 
 Responder = Callable[[GameState, str, dict], bool]
+
+# Why a computer power turns an offer down, as the end of a sentence about it: "does not
+# trust you enough". obc/bots/__init__.py points this at bot.py. It only explains the
+# responder's answer and does not change it.
+refusal_reason_hook: Callable[[GameState, str, dict], str | None] = (
+    lambda state, country, proposal: None)
 
 
 def _default_responder(state: GameState, country: str, proposal: dict) -> bool:
@@ -65,7 +73,7 @@ def why_not_declare(state: GameState, attacker: str, target: str) -> str | None:
         return "There is no such country."
     if target == attacker:
         return "You cannot declare war on your own country."
-    name = state.countries[target].name
+    name = state.countries[target].in_text()
     if target in state.countries[attacker].at_war_with:
         return f"You are already at war with {name}."
     if target in state.countries[attacker].ceasefires:
@@ -89,7 +97,7 @@ def declare_war(state: GameState, attacker: str, target: str, *,
     events = break_alliance(state, attacker, target) if target in aggressor.allies else []
     start_war(state, attacker, target)
     events.append(_public(state, "war_declared",
-                          f"{aggressor.name} has declared war on {victim.name}.",
+                          f"{aggressor.in_text(True)} has declared war on {victim.in_text()}.",
                           country=attacker, target=target))
     for ally in sorted(victim.allies):
         nation = state.countries[ally]
@@ -102,13 +110,13 @@ def declare_war(state: GameState, attacker: str, target: str, *,
             state.proposals.append(call)
             events.append(_private(
                 state, "proposal", [ally, target],
-                f"{victim.name} has been attacked by {aggressor.name} and calls on "
-                f"{nation.name} to honour their alliance.", proposal=call["id"]))
+                f"{victim.in_text(True)} has been attacked by {aggressor.in_text()} and calls on "
+                f"{nation.in_text()} to honour their alliance.", proposal=call["id"]))
         elif (responder or _responder)(state, ally, call):
-            events.append(_join(state, ally, attacker, target))
+            events += _join(state, ally, attacker, target)
         else:
             events += break_alliance(state, ally, target)
-    return events
+    return events + lapse_alliances(state, attacker, target)
 
 
 def _answers_invasion(state: GameState, country: str, target: str) -> bool:
@@ -136,16 +144,41 @@ def break_alliance(state: GameState, country: str, ally: str) -> list[Event]:
         if other is not breaker:
             other.change_trust(country, -rules["betrayal_trust"])
     return [_public(state, "alliance_broken",
-                    f"{breaker.name} has broken its alliance with {left.name}.",
+                    f"{breaker.in_text(True)} has broken its alliance with {left.in_text()}.",
                     country=country, ally=ally), *send_stranded_home(state)]
 
 
-def _join(state: GameState, ally: str, attacker: str, target: str) -> Event:
+def _join(state: GameState, ally: str, attacker: str, target: str) -> list[Event]:
     start_war(state, ally, attacker)
     nation = state.countries[ally]
-    return _public(state, "war_declared",
-                   f"{nation.name} stands by {state.countries[target].name} and is now at war "
-                   f"with {state.countries[attacker].name}.", country=ally, target=attacker)
+    return [_public(state, "war_declared",
+                    f"{nation.in_text(True)} stands by {state.countries[target].in_text()} and is "
+                    f"now at war with {state.countries[attacker].in_text()}.",
+                    country=ally, target=attacker), *lapse_alliances(state, ally, attacker)]
+
+
+def lapse_alliances(state: GameState, a: str, b: str) -> list[Event]:
+    """Two countries have gone to war, a against b, and some are allied to both. Such a
+    country cannot stay the friend of both: it keeps the alliance with the one it is
+    already fighting beside, and otherwise with b. The other alliance lapses. That is no
+    betrayal and costs nothing."""
+    one, other = state.countries[a], state.countries[b]
+    events = []
+    for ally in sorted(one.allies & other.allies):
+        wars = state.countries[ally].at_war_with
+        left = b if wars & one.at_war_with and not wars & other.at_war_with else a
+        pair = pair_key(left, ally)
+        hidden = is_secret_alliance(state, left, ally)
+        state.countries[left].allies.discard(ally)
+        state.countries[ally].allies.discard(left)
+        if pair in state.secret_alliances:
+            state.secret_alliances.remove(pair)
+        events.append(Event(
+            "alliance_lapsed", state.turn, [left, ally] if hidden else ["*"],
+            f"The alliance between {state.countries[left].in_text()} and "
+            f"{state.countries[ally].in_text()} is over, now that {one.in_text()} and "
+            f"{other.in_text()} are at war.", {"countries": [left, ally]}))
+    return events + (send_stranded_home(state) if events else [])
 
 
 def start_war(state: GameState, a: str, b: str) -> None:
@@ -176,7 +209,7 @@ def why_not_propose(state: GameState, country: str, to: str, kind: str,
 
 def _why_not_offer(state: GameState, country: str, to: str, kind: str, terms: dict) -> str | None:
     """Whether the offer makes sense as things stand."""
-    nation, name = state.countries[country], state.countries[to].name
+    nation, name = state.countries[country], state.countries[to].in_text()
     if not set(terms) <= PROPOSAL_TERMS[kind]:
         return "Those terms do not belong in such an offer."
     for key in ("cede", "gain"):
@@ -201,13 +234,35 @@ def _why_not_offer(state: GameState, country: str, to: str, kind: str, terms: di
                 return "You can only give up cities that are yours."
             if any(state.cities[c].owner != to for c in terms.get("gain", [])):
                 return f"You can only ask {name} for cities that are theirs."
+            if nation.controller == "human":
+                return (_why_not_held(state, terms.get("cede", []), {country, to},
+                                      "You cannot give up {city}")
+                        or _why_not_held(state, terms.get("gain", []), {country, to},
+                                         "You cannot ask for {city}"))
         case "territory_promise":
             if not terms.get("cede") and not terms.get("gain"):
                 return "A promise of territory must name a city."
+            # The computer powers' scripts hold promises of conquests still to be made,
+            # as the real governments did. The player deals in what is there.
+            if nation.controller == "human":
+                return (_why_not_held(state, terms.get("cede", []), {country},
+                                      "You cannot promise {city}")
+                        or _why_not_held(state, terms.get("gain", []), {to},
+                                         f"You cannot ask {name} for {{city}}"))
         case "help_request":
             front = terms.get("front_city")
             if not isinstance(front, str) or front not in state.cities:
                 return "Say which city's front needs help."
+    return None
+
+
+def _why_not_held(state: GameState, city_ids: list[str], holders: set[str],
+                  refusal: str) -> str | None:
+    """The refusal for the first of the cities that none of the holders holds."""
+    for city in (state.cities[c] for c in city_ids):
+        if city.controller not in holders:
+            holder = state.countries[city.controller].in_text()
+            return f"{refusal.format(city=city.name)}: it is held by {holder}."
     return None
 
 
@@ -218,7 +273,8 @@ def propose(state: GameState, country: str, to: str, kind: str, terms: dict) -> 
     if receiver.controller == "human":
         state.proposals.append(offer)
         return [_private(state, "proposal", [country, to],
-                         f"{sender.name} has made {receiver.name} an offer: {_OFFERS[kind]}.",
+                         f"{sender.in_text(True)} has made {receiver.in_text()} an offer: "
+                         f"{_OFFERS[kind]}.",
                          proposal=offer["id"])]
     if _responder(state, to, offer):
         return _carry_out(state, offer)
@@ -261,39 +317,49 @@ def _carry_out(state: GameState, offer: dict) -> list[Event]:
     first, second = state.countries[a], state.countries[b]
     match offer["kind"]:
         case "alliance_call":
-            return [_join(state, b, offer["terms"]["against"], a)]
+            return _join(state, b, offer["terms"]["against"], a)
         case "alliance":
             if pair_key(a, b) in state.secret_alliances:  # an old one, made anew in the open
                 state.secret_alliances.remove(pair_key(a, b))
             first.allies.add(b)
             second.allies.add(a)
-            return [_public(state, "alliance", f"{first.name} and {second.name} are now allies.",
+            return [_public(state, "alliance",
+                            f"{first.in_text(True)} and {second.in_text()} are now allies.",
                             countries=[a, b])]
         case "ceasefire":
             state.stop_fighting(a, b)
             return [_public(state, "ceasefire",
-                            f"{first.name} and {second.name} have agreed a ceasefire.",
+                            f"{first.in_text(True)} and {second.in_text()} have agreed a ceasefire.",
                             countries=[a, b]), *send_stranded_home(state)]
         case "peace":
             return make_peace(state, a, b, offer["terms"])
     # A promise or a request binds no one by rule: the record of it is the point.
     return [_private(state, "proposal_accepted", [a, b],
-                     f"{second.name} has agreed to {_OFFERS[offer['kind']]} from {first.name}.",
+                     f"{second.in_text(True)} has agreed to {_OFFERS[offer['kind']]} from "
+                     f"{first.in_text()}.",
                      proposal=offer["id"], offer=offer["kind"], terms=offer["terms"])]
 
 
 def _declined(state: GameState, offer: dict) -> Event:
+    """A computer power tells a human why."""
     sender, receiver = state.countries[offer["from"]], state.countries[offer["to"]]
+    reason = None
+    if sender.controller == "human" and receiver.controller != "human":
+        reason = refusal_reason_hook(state, receiver.id, offer)
+    because = f": it {reason}" if reason else ""
     return _private(state, "proposal_declined", [sender.id, receiver.id],
-                    f"{receiver.name} has turned down {_OFFERS[offer['kind']]} from {sender.name}.",
+                    f"{receiver.in_text(True)} has turned down {_OFFERS[offer['kind']]} from "
+                    f"{sender.in_text()}{because}.",
                     proposal=offer["id"])
 
 
 def _new_proposal(state: GameState, kind: str, sender: str, to: str, terms: dict) -> dict:
     state.proposals_made += 1
-    return {"id": f"p{state.proposals_made}", "kind": kind, "from": sender, "to": to,
-            "terms": {key: list(v) if isinstance(v, list) else v for key, v in terms.items()},
-            "turn": state.turn}
+    # A plain number would tell the player how many offers the others have made.
+    number = f"{state.seed}:proposal:{state.proposals_made}"
+    return {"id": sha256(number.encode()).hexdigest()[:12], "kind": kind, "from": sender,
+            "to": to, "turn": state.turn,
+            "terms": {key: list(v) if isinstance(v, list) else v for key, v in terms.items()}}
 
 
 def _waiting(state: GameState, proposal_id: str) -> dict | None:
@@ -315,8 +381,8 @@ def end_ceasefire(state: GameState, country: str, target: str) -> list[Event]:
     """Give notice. The fighting resumes when the notice has run out."""
     state.ceasefire_notices[pair_key(country, target)] = state.turn
     return [_public(state, "ceasefire_ending",
-                    f"{state.countries[country].name} has given notice that its ceasefire with "
-                    f"{state.countries[target].name} will end.", country=country, target=target)]
+                    f"{state.countries[country].in_text(True)} has given notice that its "
+                    f"ceasefire with {state.countries[target].in_text()} will end.", country=country, target=target)]
 
 
 def month_end_diplomacy(state: GameState) -> list[Event]:
@@ -339,8 +405,8 @@ def month_end_diplomacy(state: GameState) -> list[Event]:
         if offer["kind"] != "alliance_call":
             sender, receiver = state.countries[offer["from"]], state.countries[offer["to"]]
             events.append(_private(state, "proposal_lapsed", [sender.id, receiver.id],
-                                   f"{receiver.name} has let an offer from {sender.name} lapse: "
-                                   f"{_OFFERS[offer['kind']]}.",
+                                   f"{receiver.in_text(True)} has let an offer from "
+                                   f"{sender.in_text()} lapse: {_OFFERS[offer['kind']]}.",
                                    proposal=offer["id"]))
         elif _still_stands(state, offer):
             events += break_alliance(state, offer["to"], offer["from"])
@@ -353,8 +419,9 @@ def month_end_diplomacy(state: GameState) -> list[Event]:
             start_war(state, a, b)
             events.append(_public(
                 state, "war_resumed",
-                f"The ceasefire is over: {state.countries[a].name} and "
-                f"{state.countries[b].name} are fighting again.", countries=[a, b]))
+                f"The ceasefire is over: {state.countries[a].in_text()} and "
+                f"{state.countries[b].in_text()} are fighting again.", countries=[a, b]))
+            events += lapse_alliances(state, a, b)
     events += _count_deserted_allies(state)
     return events
 
@@ -405,7 +472,8 @@ def make_peace(state: GameState, a: str, b: str, terms: dict) -> list[Event]:
     for nation, seen in ((first, {"cede": cede, "gain": gain}),
                          (second, {"cede": gain, "gain": cede})):
         nation.change("stability", -cost_of_peace(state, nation.id, seen))
-    events.append(_public(state, "peace", f"{first.name} and {second.name} have made peace.",
+    events.append(_public(state, "peace",
+                          f"{first.in_text(True)} and {second.in_text()} have made peace.",
                           countries=[a, b], cede=list(cede), gain=list(gain)))
     return events
 

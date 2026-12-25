@@ -1,3 +1,5 @@
+import re
+
 import pytest
 
 from obc.engine import diplomacy
@@ -112,10 +114,66 @@ def test_declaring_war_on_an_ally_breaks_the_alliance_first():
     s = war_start("italy", 1)
     stability = s.countries["italy"].stability
     apply_action(s, "italy", DeclareWar("austria"))
-    assert s.countries["italy"].allies == {"germany"}
+    assert s.countries["italy"].allies == set()
     assert s.countries["italy"].stability == stability - RULES["betrayal_stability"]
     # Germany is Italy's ally and Austria's: it takes neither side.
     assert not s.countries["germany"].at_war_with
+
+
+def lapsed(state):
+    return [e for e in state.events if e.kind == "alliance_lapsed"]
+
+
+def test_an_alliance_with_the_friend_of_a_new_enemy_lapses_at_no_cost():
+    # May 1915: Germany fights beside Austria-Hungary, Italy is allied to both.
+    s = war_start("italy", 1)
+    for one, other in (("germany", "france"), ("austria", "france")):
+        start_war(s, one, other)
+    stability, trust = s.countries["italy"].stability, trust_in(s, "italy")
+    apply_action(s, "italy", DeclareWar("austria"))
+    assert s.countries["italy"].allies == set()
+    assert "italy" not in s.countries["germany"].allies
+    assert "austria" in s.countries["germany"].allies
+    # Attacking an ally costs what it did; the alliance that lapses adds nothing.
+    assert s.countries["italy"].stability == stability - RULES["betrayal_stability"]
+    assert trust_in(s, "italy") == {c: t - RULES["betrayal_trust"] for c, t in trust.items()}
+    [event] = lapsed(s)
+    assert (event.visible_to, event.data) == (["*"], {"countries": ["italy", "germany"]})
+    assert event.text == ("The alliance between Italy and Germany is over, now that Italy and "
+                          "Austria-Hungary are at war.")
+
+
+def test_a_common_ally_keeps_faith_with_the_one_it_fights_beside():
+    # The other way round: Austria-Hungary attacks Italy, and Germany stays with it.
+    s = war_start("italy", 1)
+    for one, other in (("germany", "france"), ("austria", "france")):
+        start_war(s, one, other)
+    apply_action(s, "austria", DeclareWar("italy"))
+    assert "germany" in s.countries["austria"].allies
+    assert "germany" not in s.countries["italy"].allies
+
+
+def test_no_alliance_lapses_that_no_new_enemy_shares():
+    s = front(war=[("france", "austria")], allies=[("germany", "austria"), ("france", "russia")])
+    apply_action(s, "germany", DeclareWar("france"))
+    assert s.countries["germany"].allies == {"austria"}
+    assert not lapsed(s)
+
+
+def test_the_end_of_a_secret_alliance_is_told_only_to_the_two():
+    s = front(allies=[("germany", "russia"), ("france", "russia")])
+    s.secret_alliances = ["germany|russia"]
+    apply_action(s, "germany", DeclareWar("france"))
+    [event] = lapsed(s)
+    assert sorted(event.visible_to) == ["germany", "russia"]
+    assert s.secret_alliances == []
+
+
+def test_an_alliance_that_lapses_sends_guest_armies_home():
+    s = tiny_state(["pppp"], ["GRFF"], [("g", "germany", 1, 0)],
+                   allies=[("germany", "russia"), ("france", "russia")])
+    apply_action(s, "germany", DeclareWar("france"))
+    assert s.units["g"].hex == at(0, 0)
 
 
 def test_declarations_that_are_refused():
@@ -461,6 +519,53 @@ def test_proposal_ids_are_the_same_every_time():
         apply_action(s, "russia", Propose("germany", "alliance", {}))
         ids.append([p["id"] for p in s.proposals])
     assert ids[0] == ids[1] and len(set(ids[0])) == 2
+
+
+def test_the_id_of_a_proposal_does_not_count_the_offers_others_have_made():
+    ids = []
+    for others in range(3):
+        s = front()
+        for _ in range(others):
+            apply_action(s, "russia", Propose("austria", "alliance", {}))
+        apply_action(s, "russia", Propose("germany", "alliance", {}))
+        ids.append(s.proposals[0]["id"])
+    assert all(re.fullmatch("[0-9a-f]{12}", pid) for pid in ids) and len(set(ids)) == 3
+
+
+def test_a_human_is_told_why_an_offer_is_turned_down(monkeypatch):
+    monkeypatch.setattr(diplomacy, "refusal_reason_hook",
+                        lambda state, country, offer: "does not trust you enough")
+    s = front()
+    [event] = apply_action(s, "germany", Propose("russia", "alliance", {}))
+    assert event.text == ("Russia has turned down an alliance from Germany: "
+                          "it does not trust you enough.")
+    [event] = apply_action(s, "france", Propose("russia", "alliance", {}))
+    assert event.text == "Russia has turned down an alliance from France."
+
+
+def test_the_player_deals_only_in_cities_the_two_hold():
+    s = tiny_state(["pppppp"], ["GGRRFF"], [], war=[("germany", "france")],
+                   cities=[("metz", 0, 0), ("posen", 1, 0), ("riga", 2, 0), ("lyon", 4, 0)])
+    s.cities["posen"].controller = "france"
+    assert "held by France" in refused(
+        s, "germany", Propose("russia", "territory_promise", {"cede": ["posen"]}))
+    assert "held by France" in refused(
+        s, "germany", Propose("russia", "territory_promise", {"cede": ["lyon"]}))
+    assert "held by France" in refused(
+        s, "germany", Propose("russia", "territory_promise", {"gain": ["lyon"]}))
+    apply_action(s, "germany", Propose(
+        "russia", "territory_promise", {"cede": ["metz"], "gain": ["riga"]}))
+    # In a peace, what the enemy has taken may be given up, but not what a third holds.
+    apply_action(s, "germany", Propose("france", "peace", {"cede": ["posen"]}))
+    s.cities["posen"].controller = "russia"
+    assert "held by Russia" in refused(
+        s, "germany", Propose("france", "peace", {"cede": ["posen"]}))
+
+
+def test_a_computer_power_may_promise_what_it_has_yet_to_win():
+    s = tiny_state(["pppp"], ["GGFF"], [], cities=[("metz", 0, 0), ("lyon", 2, 0)])
+    [event] = apply_action(s, "russia", Propose("germany", "territory_promise", {"cede": ["lyon"]}))
+    assert event.kind == "proposal"
 
 
 def test_the_default_responder_declines_offers():

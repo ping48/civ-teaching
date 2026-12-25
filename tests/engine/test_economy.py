@@ -1,8 +1,8 @@
 import pytest
 
 from obc.engine import economy, movement, research
-from obc.engine.actions import (Attack, Entrench, IllegalAction, Move, SetQueue, apply_action,
-                                parse_action)
+from obc.engine.actions import (Attack, Entrench, IllegalAction, Move, SetIdleCities, SetQueue,
+                                apply_action, parse_action)
 from obc.engine.content import build_start_state, load_json, load_rules
 from obc.engine.hexgrid import offset_to_axial
 from tests.helpers import refused, tiny_state
@@ -403,3 +403,16 @@ def test_heavy_artillery_of_an_ally_in_mutiny_does_not_help():
 def test_tank_corps_ignores_half_of_entrenchment():
     assert ECONOMY["tank_entrenchment_ignored"] == 0.5
     assert duel(kind="tank_corps", entrench=2) == duel(entrench=1)
+
+
+def test_one_order_for_every_city_that_has_none():
+    state = tiny_state(["pppp"], ["GGGF"], [],
+                       cities=[("a", 0, 0), ("b", 1, 0), ("c", 2, 0), ("lyon", 3, 0)])
+    apply_action(state, "germany", SetQueue("b", ["army"]))
+    assert apply_action(state, "germany", SetIdleCities("food")) == []
+    assert [state.cities[c].queue for c in ("a", "b", "c", "lyon")] == [
+        ["food"], ["army"], ["food"], []]
+    assert "orders already" in refused(state, "germany", SetIdleCities("munitions"))
+    for item in ("army", "factory", "gold"):
+        assert "month after month" in refused(state, "france", SetIdleCities(item))
+    assert parse_action({"type": "set_idle_cities", "item": "food"}) == SetIdleCities("food")

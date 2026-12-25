@@ -106,7 +106,37 @@ def test_every_event_of_the_month_is_logged_once_and_returned():
     events = end_turn(state, lambda s, c: c == "italy" and apply_action(s, c, DeclareWar("greece")))
     assert state.events == before + events
     assert "war_declared" in kinds(events)
-    assert all(event.turn == 1 for event in events)
+    # What there is to decide belongs to the month that begins.
+    assert all(event.turn == (2 if event.kind == "decision_due" else 1) for event in events)
+
+
+def test_the_first_news_of_the_war_begins_with_the_last_step_of_the_crisis():
+    state = new_game("ottoman", 1)
+    while state.phase == "crisis":
+        last = state.crisis["step"]
+        apply_action(state, "ottoman", CrisisChoice(crisis.historical_choice(state, "ottoman")))
+        events = continue_crisis(state, crisis.historical_choice)
+    unread = state.events[state.events_at_end_turn:]
+    assert unread == events
+    assert len({e.data["step"] for e in unread if e.kind == "crisis_move"}) == 1 and last == 3
+    assert "war_declared" in kinds(unread)
+    [due] = [e for e in unread if e.kind == "decision_due" and e.visible_to == ["ottoman"]]
+    assert due.text == "Your government has to decide: Two German warships"
+
+
+def test_a_month_ends_with_news_of_the_wars_of_others():
+    state = historical_war("italy")
+
+    def attack(s, country):
+        for unit in [u for u in s.units.values() if u.owner == country]:
+            for enemy in [u for u in s.units.values() if u.hex in neighbors(unit.hex)]:
+                try:
+                    apply_action(s, country, Attack(unit.id, enemy.hex, "probe"))
+                except IllegalAction:
+                    pass
+
+    news = [e for _ in range(3) for e in end_turn(state, attack) if e.kind == "war_news"]
+    assert news and all(e.visible_to == ["*"] for e in news)
 
 
 def test_supply_is_judged_after_everyone_has_moved_and_again_for_the_new_month():

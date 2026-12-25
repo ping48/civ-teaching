@@ -279,8 +279,10 @@ def _share_enemies(state: GameState) -> list[Event]:
                     diplomacy.start_war(state, one.id, enemy)
                     events.append(Event(
                         "war_spreads", state.turn, ["*"],
-                        f"The war has spread: {one.name} and {state.countries[enemy].name} "
-                        "are now at war as well.", {"countries": [one.id, enemy]}))
+                        f"The war has spread: {one.in_text()} and "
+                        f"{state.countries[enemy].in_text()} are now at war as well.",
+                        {"countries": [one.id, enemy]}))
+                    events += diplomacy.lapse_alliances(state, one.id, enemy)
                     spread = True
     return events
 
@@ -314,7 +316,7 @@ def _sign_alliance(state: GameState, country: str, partner: str) -> Event:
     first.allies.add(partner)
     second.allies.add(country)
     return Event("alliance", state.turn, [country, partner],
-                 f"{first.name} and {second.name} have signed a secret alliance.",
+                 f"{first.in_text(True)} and {second.in_text()} have signed a secret alliance.",
                  {"countries": [country, partner]})
 
 

@@ -4,7 +4,7 @@ import sys
 
 import pytest
 
-from obc.bots.bot import crisis_choice, respond_to_proposal, take_bot_turn
+from obc.bots.bot import crisis_choice, respond_to_proposal, take_bot_turn, why_not_accept
 from obc.engine import crisis, diplomacy
 from obc.engine.actions import BreakAlliance, CrisisChoice, Propose, apply_action, parse_action
 from obc.engine.content import load_json, load_rules
@@ -632,3 +632,34 @@ def test_germany_starts_no_war_once_the_balkan_quarrel_is_settled():
 def test_a_feint_does_not_talk_france_and_britain_out_of_the_war():
     s = play_crisis("germany", {"mobilization": "halt_in_belgrade"})
     assert s.countries["germany"].at_war_with >= {"france", "britain", "russia"}
+
+
+def test_a_refusal_has_a_reason_and_an_acceptance_none():
+    def reason(state, kind, **terms):
+        why = why_not_accept(state, "france", offer(kind, **terms))
+        assert (why is None) == respond_to_proposal(state, "france", offer(kind, **terms))
+        return why
+
+    s = two_sides(80)
+    assert reason(s, "ceasefire") == "is not ready to stop fighting"
+    assert reason(s, "peace") == "is not ready to stop fighting"
+    assert reason(s, "peace", gain=["paris"]) == "will not give up its capital"
+    assert reason(two_sides(RULES["peace_will"] - 1), "ceasefire") is None
+
+    calm = tiny_state(["pp"], ["GF"], [], allies=[("france", "austria")])
+    trust = calm.countries["france"].trust
+    trust["germany"] = 0
+    for kind in ("alliance", "territory_promise", "help_request"):
+        assert reason(calm, kind) == "does not trust you enough"
+    trust["germany"] = 100
+    assert reason(calm, "alliance") is None
+    assert reason(calm, "help_request") == "is not fighting on your side"
+    calm.countries["france"].at_war_with.add("russia")
+    assert reason(calm, "territory_promise") == "makes no such bargains while it is at war"
+
+
+def test_a_reason_does_not_name_a_secret_ally():
+    s = tiny_state(["pp"], ["GF"], [], war=[("germany", "austria")], allies=[("france", "austria")])
+    s.secret_alliances = ["austria|france"]
+    why = why_not_accept(s, "france", offer("alliance"))
+    assert why == "does not want to be drawn into your war"
