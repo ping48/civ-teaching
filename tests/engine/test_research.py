@@ -3,9 +3,9 @@ import pytest
 from obc.engine import economy, research
 from obc.engine.actions import SetQueue, SetResearch, apply_action, parse_action
 from obc.engine.combat import offensive_modifier, resolve_attack
-from obc.engine.content import build_start_state, load_json, load_rules
+from obc.engine.content import load_json, load_rules
 from obc.engine.research import available_techs, effect_total, month_end_research
-from tests.helpers import refused, tiny_state
+from tests.helpers import refused, tiny_state, war_start
 
 TREE = {entry["id"]: entry for entry in load_json("research.json")["technologies"]}
 REQUIRED = {"heavy_artillery", "creeping_barrage", "poison_gas", "gas_masks",
@@ -137,7 +137,7 @@ def test_offensive_modifier_sums_completed_effects_and_caps_at_rule_max(monkeypa
 @pytest.mark.parametrize("country", ["germany", "britain", "france", "russia"])
 def test_offensive_research_reaches_the_breakthrough_level_in_early_1918(country):
     """Choosing only what leads to attack, from the opening industry."""
-    state = build_start_state(country, seed=1)
+    state = war_start(country, seed=1)
     nation = state.countries[country]
     order = ["heavy_artillery", "air_reconnaissance", "poison_gas", "creeping_barrage",
              "tanks", "infiltration_tactics", "combined_arms"]

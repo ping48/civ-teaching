@@ -8,7 +8,7 @@ Alliances are defensive: a country that is attacked calls its allies, a country
 that attacks does not. Every number is in rules.json -> diplomacy.
 """
 
-from collections.abc import Callable
+from collections.abc import Callable, Collection
 
 from obc.engine.content import SEA, load_rules
 from obc.engine.hexgrid import distance
@@ -72,10 +72,15 @@ def why_not_declare(state: GameState, attacker: str, target: str) -> str | None:
     return None
 
 
-def declare_war(state: GameState, attacker: str, target: str) -> list[Event]:
+def declare_war(state: GameState, attacker: str, target: str, *,
+                not_called: Collection[str] = (),
+                responder: Responder | None = None) -> list[Event]:
     """Open a war and call in the target's allies. Attacking an ally breaks the
     alliance first. A human ally is asked in state.proposals and stays at peace
-    until answering."""
+    until answering.
+
+    The July Crisis passes the allies whom the treaty does not bind, and a
+    responder that answers at once for every ally, the human one too."""
     aggressor, victim = state.countries[attacker], state.countries[target]
     events = break_alliance(state, attacker, target) if target in aggressor.allies else []
     start_war(state, attacker, target)
@@ -86,16 +91,16 @@ def declare_war(state: GameState, attacker: str, target: str) -> list[Event]:
         nation = state.countries[ally]
         # An ally of both sides stays out, and a ceasefire is not broken this way.
         if (ally in aggressor.allies | aggressor.at_war_with | aggressor.ceasefires
-                or ally == attacker):
+                or ally == attacker or ally in not_called):
             continue
         call = _new_proposal(state, "alliance_call", target, ally, {"against": attacker})
-        if nation.controller == "human":
+        if nation.controller == "human" and responder is None:
             state.proposals.append(call)
             events.append(_private(
                 state, "proposal", [ally, target],
                 f"{victim.name} has been attacked by {aggressor.name} and calls on "
                 f"{nation.name} to honour their alliance.", proposal=call["id"]))
-        elif _responder(state, ally, call):
+        elif (responder or _responder)(state, ally, call):
             events.append(_join(state, ally, attacker, target))
         else:
             events += break_alliance(state, ally, target)

@@ -3,7 +3,7 @@
 import pytest
 
 from obc.engine.actions import Action, IllegalAction, apply_action
-from obc.engine.content import policies_of
+from obc.engine.content import build_start_state, policies_of
 from obc.engine.hexgrid import offset_to_axial
 from obc.engine.state import City, Country, GameState, Tile, Unit
 
@@ -67,6 +67,13 @@ def tiny_state(
         countries=countries, us_entry=0, crisis={}, proposals=[], pending_decisions=[],
         people={}, events=[],
     )
+
+
+def war_start(player: str, seed: int) -> GameState:
+    """The opening state with the July Crisis skipped and no one at war."""
+    state = build_start_state(player, seed)
+    state.phase = "war"
+    return state
 
 
 def refused(state: GameState, country: str, action: Action) -> str:

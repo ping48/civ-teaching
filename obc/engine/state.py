@@ -105,7 +105,11 @@ class GameState:
     units: dict[str, Unit]
     countries: dict[str, Country]
     us_entry: int  # 0..100
-    crisis: dict  # "british_pressure": int, how hard Britain is pushed to join (0 if absent)
+    # "step": index in crisis.json; "choices": country -> option id, in this step;
+    # "tension": 0..100; "mobilized": countries, the first first; "backing": [who, whom];
+    # "declared": [attacker, target]; "readiness": country -> change to its readiness;
+    # "british_pressure": how hard Britain is pushed to join (0 if absent)
+    crisis: dict
     proposals: list[dict]
     pending_decisions: list[dict]  # {"id": of decisions.json, "country": who must answer}
     people: dict[str, dict]

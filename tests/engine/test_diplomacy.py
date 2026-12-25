@@ -3,13 +3,13 @@ import pytest
 from obc.engine import diplomacy
 from obc.engine.actions import (Attack, DeclareWar, EndCeasefire, IllegalAction, Propose, Respond,
                                 apply_action, parse_action)
-from obc.engine.content import build_start_state, load_rules
+from obc.engine.content import load_rules
 from obc.engine.diplomacy import (all_at_peace, break_alliance, declare_war, make_peace,
                                   month_end_diplomacy)
 from obc.engine.hexgrid import offset_to_axial as at
 from obc.engine.homefront import cost_of_peace, month_end_homefront
 from obc.engine.minors import month_end_minors
-from tests.helpers import refused, tiny_state
+from tests.helpers import refused, tiny_state, war_start
 
 RULES = load_rules()["diplomacy"]
 
@@ -42,7 +42,7 @@ def front(**kwargs):
 
 
 def test_declaring_war_calls_in_allies():
-    s = build_start_state("britain", 1)
+    s = war_start("britain", 1)
     events = apply_action(s, "germany", DeclareWar("russia"))
     germany, russia, france = (s.countries[c] for c in ("germany", "russia", "france"))
     assert germany.at_war_with == {"russia", "france"}
@@ -55,7 +55,7 @@ def test_declaring_war_calls_in_allies():
 
 
 def test_human_ally_is_asked_and_stays_at_peace_until_answering():
-    s = build_start_state("france", 1)
+    s = war_start("france", 1)
     apply_action(s, "germany", DeclareWar("russia"))
     [call] = s.proposals
     assert (call["kind"], call["from"], call["to"]) == ("alliance_call", "russia", "france")
@@ -67,7 +67,7 @@ def test_human_ally_is_asked_and_stays_at_peace_until_answering():
 
 
 def test_refusing_the_call_costs_stability_and_everyones_trust():
-    s = build_start_state("france", 1)
+    s = war_start("france", 1)
     apply_action(s, "germany", DeclareWar("russia"))
     stability, trust = s.countries["france"].stability, trust_in(s, "france")
     apply_action(s, "france", Respond(s.proposals[0]["id"], False))
@@ -79,7 +79,7 @@ def test_refusing_the_call_costs_stability_and_everyones_trust():
 
 
 def test_a_bot_ally_may_refuse():
-    s = build_start_state("germany", 1)
+    s = war_start("germany", 1)
     says(False)
     apply_action(s, "germany", DeclareWar("russia"))
     assert not s.countries["france"].at_war_with
@@ -87,7 +87,7 @@ def test_a_bot_ally_may_refuse():
 
 
 def test_an_unanswered_call_lapses_into_a_refusal_after_a_full_turn():
-    s = build_start_state("france", 1)
+    s = war_start("france", 1)
     declare_war(s, "germany", "russia")
     assert month_end_diplomacy(s) == [] and s.proposals
     s.turn += 1
@@ -97,7 +97,7 @@ def test_an_unanswered_call_lapses_into_a_refusal_after_a_full_turn():
 
 
 def test_declaring_war_on_an_ally_breaks_the_alliance_first():
-    s = build_start_state("italy", 1)
+    s = war_start("italy", 1)
     stability = s.countries["italy"].stability
     apply_action(s, "italy", DeclareWar("austria"))
     assert s.countries["italy"].allies == {"germany"}
@@ -397,7 +397,7 @@ def test_all_at_peace_true_only_when_no_wars_remain():
 
 
 def test_invading_belgium_makes_it_fight_and_raises_british_pressure():
-    s = build_start_state("germany", 1)
+    s = war_start("germany", 1)
     standing = s.countries["usa"].trust["germany"]
     apply_action(s, "germany", DeclareWar("belgium"))
     assert s.countries["belgium"].at_war_with == {"germany"}
@@ -412,7 +412,7 @@ def test_invading_belgium_makes_it_fight_and_raises_british_pressure():
 
 
 def test_break_alliance_keeps_ratings_in_range():
-    s = build_start_state("germany", 1)
+    s = war_start("germany", 1)
     s.countries["germany"].stability = 1
     s.countries["france"].trust["germany"] = 1
     break_alliance(s, "germany", "austria")
@@ -432,7 +432,7 @@ def test_actions_parse():
 
 
 def test_state_round_trips_with_diplomacy_in_it():
-    s = build_start_state("france", 1)
+    s = war_start("france", 1)
     declare_war(s, "germany", "russia")
     s.ceasefire_notices["austria|italy"] = 3
     s.minor_rules_fired.append("x")

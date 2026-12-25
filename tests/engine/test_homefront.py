@@ -3,11 +3,11 @@ import pytest
 from obc.engine import economy, homefront
 from obc.engine.actions import (AnswerDecision, Attack, IllegalAction, SetPolicy, apply_action,
                                 parse_action)
-from obc.engine.content import build_start_state, load_json, load_rules, policies_of
+from obc.engine.content import load_json, load_rules, policies_of
 from obc.engine.hexgrid import offset_to_axial as at
 from obc.engine.homefront import cost_of_peace, month_end_homefront, offer_decisions
 from obc.engine.state import GameState
-from tests.helpers import refused, tiny_state
+from tests.helpers import refused, tiny_state, war_start
 
 RULES = load_rules()["homefront"]
 COUNTRIES = load_json("countries.json")["countries"]
@@ -33,7 +33,7 @@ def lose_men(state, country, per_thousand):
 def pressed(country, *, per_thousand=0.8, food=30, months=80):
     """Run a country at war through equal months of losses and hunger, up to its
     revolution. Returns the state and, by kind of event, the month it first came."""
-    state = at_war(build_start_state("germany", 1),
+    state = at_war(war_start("germany", 1),
                    (country, "france" if country != "france" else "germany"))
     first = {}
     for month in range(1, months + 1):
@@ -211,7 +211,7 @@ def test_a_mutinous_army_will_not_attack():
 
 
 def test_revolution_ends_wars_as_ceasefires_and_installs_successor():
-    state = at_war(build_start_state("germany", 1),
+    state = at_war(war_start("germany", 1),
                    ("russia", "germany"), ("russia", "austria"), ("france", "germany"))
     russia, germany = state.countries["russia"], state.countries["germany"]
     russia.stability, russia.will = 1, 0
@@ -272,7 +272,7 @@ def test_policy_restricted_to_its_country():
 
 
 def test_every_country_starts_with_a_valid_value_for_each_of_its_policies():
-    state = build_start_state("germany", 1)
+    state = war_start("germany", 1)
     for cid, nation in state.countries.items():
         allowed = policies_of(cid)
         assert set(nation.policies) == set(allowed)
@@ -398,7 +398,7 @@ def test_total_conscription_raises_manpower_and_cuts_industry():
 # --- the price of peace
 
 def test_cost_of_peace_grows_with_the_dead():
-    s_1914, s_1916 = build_start_state("france", 1), build_start_state("france", 1)
+    s_1914, s_1916 = war_start("france", 1), war_start("france", 1)
     s_1916.countries["france"].dead_military = 900_000
     assert cost_of_peace(s_1916, "france", {}) > cost_of_peace(s_1914, "france", {}) > 0
     giving = cost_of_peace(s_1916, "france", {"cede": ["lille"]})
@@ -412,7 +412,7 @@ def test_cost_of_peace_grows_with_the_dead():
 def decision_state(did):
     """The month the decision comes up, with everything its condition asks for."""
     entry = next(d for d in DECISIONS if d["id"] == did)
-    state = build_start_state("germany", 1)
+    state = war_start("germany", 1)
     nation = state.countries[entry["country"]]
     state.date = entry["from"]
     condition = entry.get("condition", {})
@@ -581,4 +581,4 @@ def test_decisions_content_valid():
         assert entry["review"] == "unreviewed" and entry["sources"]
         assert all(any(year in s for year in ("1914", "1915", "1916", "1917", "1918"))
                    for s in entry["sources"])
-    build_start_state("germany", 1)  # the loader checks conditions and effects
+    war_start("germany", 1)  # the loader checks conditions and effects

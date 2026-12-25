@@ -114,6 +114,10 @@ def _swap_char(data, name, col, row, char):
     data[name][row] = line[:col] + char + line[col + 1:]
 
 
+def _crisis(data):
+    return data["crisis.json"]["steps"][0]
+
+
 @pytest.mark.parametrize("message, damage", [
     ("36 lines", lambda d: d["map.txt"].pop()),
     ("50 characters", lambda d: d["map.txt"].__setitem__(3, "p" * 49)),
@@ -191,11 +195,28 @@ def _swap_char(data, name, col, row, char):
      lambda d: _decision(d, "russia_vodka")["options"][0].update(effects={"set_policy": {"blockade": "on"}})),
     ("decisions.json.*russia_vodka.*ban.*trust",
      lambda d: _decision(d, "russia_vodka")["options"][0].update(effects={"trust": {"narnia": 1}})),
+    ("crisis.json.*blank_cheque.*every great power",
+     lambda d: _crisis(d)["options"].pop("italy")),
+    ("crisis.json.*blank_cheque, germany.*historical",
+     lambda d: _crisis(d)["options"]["germany"][0].pop("historical")),
+    ("crisis.json.*blank_cheque, germany.*2 to 4",
+     lambda d: _crisis(d)["options"].update(germany=_crisis(d)["options"]["germany"][:1])),
+    ("crisis.json.*full_support.*effect luck",
+     lambda d: _crisis(d)["options"]["germany"][0]["effects"].update(luck=1)),
+    ("crisis.json.*full_support.*sources",
+     lambda d: _crisis(d)["options"]["germany"][0].update(sources=[])),
+    ("crisis.json.*treaty_only.*restraint must cost",
+     lambda d: _crisis(d)["options"]["germany"][1]["effects"].update(stability=0)),
+    ("crisis.json.*full_support.*honour",
+     lambda d: _crisis(d)["options"]["germany"][0]["effects"].update(honour=True)),
+    ("rules.json.*neighbours.*mutual",
+     lambda d: d["rules.json"]["crisis"]["neighbours"]["russia"].remove("ottoman")),
 ])
 def test_broken_content_is_rejected(monkeypatch, message, damage):
     data = {n: copy.deepcopy(load_json(n)) for n in
             ("rules.json", "countries.json", "cities.json", "units.json", "start_units.json",
-             "buildings.json", "research.json", "decisions.json", "minors.json")}
+             "buildings.json", "research.json", "decisions.json", "minors.json",
+             "crisis.json")}
     data |= {n: list(content.load_lines(n)) for n in ("map.txt", "map_owners.txt")}
     damage(data)
     monkeypatch.setattr(content, "load_json", data.__getitem__)

@@ -104,6 +104,31 @@
     "belgium_outrage": 50,
     "belgium_usa_standing": 20
   },
+  "crisis": {
+    "war_date": "1914-08",
+    "starting_tension": 10,
+    "tension_per_stability": 25,
+    "unmobilized_stability": 2,
+    "neighbours": {
+      "germany": ["austria", "france", "russia", "britain"],
+      "austria": ["germany", "russia", "italy"],
+      "russia": ["germany", "austria", "ottoman"],
+      "france": ["germany", "italy", "britain"],
+      "britain": ["france", "germany"],
+      "italy": ["france", "austria"],
+      "ottoman": ["russia"]
+    },
+    "order": ["germany", "austria", "russia", "france", "italy", "ottoman", "britain"],
+    "readiness_full": 100,
+    "readiness_per_rank": 10,
+    "readiness_unmobilized": 30,
+    "minor_readiness": 100,
+    "broken_backing": {"stability": 5, "trust": 10},
+    "british_entry_pressure": 50,
+    "attack_on_france_pressure": 30,
+    "backing_france_pressure": 20,
+    "pressure_per_stability": 10
+  },
   "naval": {
     "blockade_food": 1,
     "blockade_deepens_every": 6,

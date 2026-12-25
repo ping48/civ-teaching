@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 
-from obc.engine import combat, diplomacy, economy, homefront, movement, research
+from obc.engine import combat, crisis, diplomacy, economy, homefront, movement, research
 from obc.engine.content import NEUTRAL, SEA, load_rules
 from obc.engine.hexgrid import Hex, distance
 from obc.engine.state import Event, GameState, Unit
@@ -76,15 +76,20 @@ class EndCeasefire:
     target: str
 
 
+@dataclass
+class CrisisChoice:
+    option_id: str
+
+
 Action = (Move | Entrench | Attack | SetQueue | SetResearch | SetPolicy | AnswerDecision
-          | DeclareWar | Propose | Respond | EndCeasefire)
+          | DeclareWar | Propose | Respond | EndCeasefire | CrisisChoice)
 
 
 def parse_action(d: dict) -> Action:
     """An action from its JSON form,
     {"type": "move" | "entrench" | "attack" | "set_queue" | "set_research"
      | "set_policy" | "answer_decision" | "declare_war" | "propose" | "respond"
-     | "end_ceasefire", ...}."""
+     | "end_ceasefire" | "crisis_choice", ...}."""
     match d:
         case {"type": "move", "unit_id": str(unit_id), "to": [int(q), int(r)]}:
             return Move(unit_id, (q, r))
@@ -111,6 +116,8 @@ def parse_action(d: dict) -> Action:
             return Respond(proposal_id, accept)
         case {"type": "end_ceasefire", "target": str(target)}:
             return EndCeasefire(target)
+        case {"type": "crisis_choice", "option_id": str(option_id)}:
+            return CrisisChoice(option_id)
     raise IllegalAction("That order was not understood.")
 
 
@@ -119,6 +126,7 @@ def apply_action(state: GameState, country: str, action: Action) -> list[Event]:
 
     What happened is returned and also added to the game's event log.
     """
+    _check(_why_not_now(state, action))
     events: list[Event] = []
     match action:
         case Move():
@@ -148,10 +156,24 @@ def apply_action(state: GameState, country: str, action: Action) -> list[Event]:
         case EndCeasefire():
             _check(diplomacy.why_not_end_ceasefire(state, country, action.target))
             events = diplomacy.end_ceasefire(state, country, action.target)
+        case CrisisChoice():
+            _check(crisis.why_not_choose(state, country, action.option_id))
+            events = crisis.apply_crisis_choice(state, country, action.option_id)
         case _:
             raise IllegalAction("That order was not understood.")
     state.events.extend(events)
     return events
+
+
+def _why_not_now(state: GameState, action: Action) -> str | None:
+    """Whether this is the part of the game the action belongs to."""
+    if state.phase == "ended":
+        return "The game is over."
+    if state.phase == "crisis" and not isinstance(action, CrisisChoice):
+        return "The July Crisis comes first. Decide what your government will do."
+    if state.phase == "war" and isinstance(action, CrisisChoice):
+        return "The July Crisis is over."
+    return None
 
 
 def _check(reason: str | None) -> None:
