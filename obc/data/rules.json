@@ -197,6 +197,20 @@
     "armies_per_gun": 5,
     "armies_per_tank": 6
   },
+  "people": {
+    "risk": 0.5,
+    "spared_months": 3,
+    "heavy_loss": 12,
+    "front_distance": 2,
+    "transfer_distance": 4,
+    "hungry_food_below": 30,
+    "entrenched_long_months": 4,
+    "threat_distance": 3,
+    "long_casualty_list": 35,
+    "revolution_months": 3,
+    "usual_silence": 2,
+    "longest_silence": 3
+  },
   "judgement": {
     "hunger_levels": [1, 7.5, 15],
     "same_hunger_margin": 0.1,

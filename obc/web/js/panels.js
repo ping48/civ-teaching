@@ -6,13 +6,15 @@ import { cityPanel } from "./panels/city.js";
 import { diplomacyPanel } from "./panels/diplomacy.js";
 import { feedPanel } from "./panels/feed.js";
 import { homefrontPanel } from "./panels/homefront.js";
+import { lettersPanel } from "./panels/letters.js";
 import { researchPanel } from "./panels/research.js";
 import { endOfMonth, outstanding } from "./panels/strip.js";
 
 // "map" is the account of what is picked on the map, which main.js fills in.
 const TABS = [["map", "Map"], ["cities", "Cities", cityPanel],
   ["research", "Research", researchPanel], ["home", "Home front", homefrontPanel],
-  ["diplomacy", "Diplomacy", diplomacyPanel], ["month", "This month", feedPanel]];
+  ["diplomacy", "Diplomacy", diplomacyPanel], ["month", "This month", feedPanel],
+  ["letters", "Letters", lettersPanel]];
 // Where each thing that needs attention is dealt with. Armies are on the map.
 const PLACES = { decisions: "home", proposals: "diplomacy", research: "research" };
 
@@ -20,9 +22,10 @@ const PLACES = { decisions: "home", proposals: "diplomacy", research: "research"
  * giveOrder(action, report): send an order; report(text, isError) is called with what
  * came of it, if there is anything to say.
  * nextArmy(): select an army that is waiting for orders.
+ * showArmy(id): select this army of the player's and bring it into sight.
  * endTurn(): end the month, whatever is outstanding.
  */
-export function createPanels({ giveOrder, nextArmy, endTurn }) {
+export function createPanels({ giveOrder, nextArmy, showArmy, endTurn }) {
   let view = null;
   let busy = false;
   let tab = "map";
@@ -137,7 +140,7 @@ export function createPanels({ giveOrder, nextArmy, endTurn }) {
     const place = [tab, ui.cities.city].join();
     const scrolled = place === drawn ? body.scrollTop : 0;
     body.replaceChildren(...build({ view, locked: busy || view.phase !== "war", send, messageAt,
-      refresh }, ui[tab]));
+      refresh, showArmy }, ui[tab]));
     drawn = place;
     body.scrollTop = scrolled;
     if (focused && document.activeElement === document.body) {

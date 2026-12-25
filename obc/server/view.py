@@ -8,7 +8,7 @@ judgement only once the game is over.
 from hashlib import sha256
 from math import ceil
 
-from obc.engine import crisis, economy, homefront, judgement, research
+from obc.engine import crisis, economy, homefront, judgement, letters, research
 from obc.engine.actions import why_not_entrench, why_not_stop
 from obc.engine.content import load_json, load_rules, policies_of
 from obc.engine.fog import view_for
@@ -30,10 +30,12 @@ _EVENT_DATA = {
     "ceasefire_ending": ("country", "target"),
     "city_taken": ("city", "from", "holder"),
     "crisis_move": ("country", "step"),
+    "death_notice": ("person", "letter"),  # of the player's own people only, like "letter"
     "decision": ("country", "decision", "option"),  # the player's own only
     "decision_due": ("country", "decision"),  # the player's own only
     "hunger": ("country", "dead"),  # the player's own only
     "left_war": ("country",),
+    "letter": ("person", "letter"),
     "minor_joins": ("country", "allies"),
     "minor_news": ("country",),
     "move_stopped": ("unit", "hex"),
@@ -86,7 +88,10 @@ def game_view(state: GameState) -> dict:
         "turn": state.turn,
         # Since the player last pressed End Turn.
         "events": visible_events(state, state.events[state.events_at_end_turn:]),
-        "letters": [],
+        # Those of the month that has just ended, and all since the war began.
+        "letters": letters.letters_for_player(state),
+        "letters_received": letters.letters_received(state),
+        "people": _people(state),
         "realwar": None,
         "decisions": _decisions(state),
         "proposals": [p for p in state.proposals if player in (p["from"], p["to"])],
@@ -135,6 +140,17 @@ def visible_events(state: GameState, events: list[Event]) -> list[dict]:
             seen.append({"kind": event.kind, "turn": event.turn, "text": event.text,
                          "data": data})
     return seen
+
+
+def _people(state: GameState) -> list[dict]:
+    """The people the player's country follows. Whether one is dead is known here only
+    since the notice came: until then the state has him living too."""
+    return [{key: person[key] for key in ("id", "role", "name", "age", "from", "occupation",
+                                          "bio", "composite")}
+            | {"alive": record["alive"],
+               "unit": record["unit"] if record["unit"] in state.units else None,
+               "cut_off": letters.is_cut_off(state, person)}
+            for person in letters.followed(state) for record in [state.people[person["id"]]]]
 
 
 def _units(state: GameState, units: dict[str, dict]) -> dict[str, dict]:

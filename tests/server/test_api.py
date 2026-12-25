@@ -12,6 +12,7 @@ from obc.engine import crisis, economy, homefront, naval, turn
 from obc.engine.actions import apply_action, parse_action
 from obc.engine.fog import visible_hexes
 from obc.engine.hexgrid import neighbors
+from obc.engine.letters import people
 from obc.engine.state import Event
 from obc.server.app import create_app
 from obc.server.store import Store
@@ -60,7 +61,8 @@ def test_create_then_view_is_crisis_for_chosen_country(client):
     view = client.get(f"/api/games/{game_id}").json()
     assert (view["phase"], view["country"], view["turn"]) == ("crisis", "france", 0)
     assert view["crisis"]["options"] and view["crisis"]["chosen"] is None
-    assert view["letters"] == [] and view["realwar"] is None
+    assert view["letters"] == view["letters_received"] == view["people"] == []
+    assert view["realwar"] is None
     assert view["events"] == [] and view["decisions"] == [] and view["proposals"] == []
     assert [g["id"] for g in client.get("/api/games").json()] == [game_id]
 
@@ -800,3 +802,55 @@ def test_a_neutral_player_has_decisions_to_take(player, months):
 def test_a_sentence_names_the_empire_with_its_article():
     assert consequences({"trust": {"ottoman": 3, "usa": -2}}, {}) == [
         "the Ottoman Empire trusts you more", "the United States trusts you less"]
+
+
+def test_letters_come_with_the_month_and_stay_to_be_read(client, store):
+    game_id = new_game(client, "germany")
+    view = to_war(client, store, game_id)
+    assert view["letters"] == view["letters_received"] == []
+    assert [(p["name"], p["alive"]) for p in view["people"]] == [
+        ("Paul Hentschel", True), ("Martha Hentschel", True)]
+    soldier = view["people"][0]
+    assert view["units"][soldier["unit"]]["owner"] == "germany"
+
+    received = []
+    for _ in range(3):
+        body = client.post(f"/api/games/{game_id}/end-turn", json={"turn": view["turn"]}).json()
+        view = body["view"]
+        received += view["letters"]
+        told = [e["data"] for e in body["events"] if e["kind"] in ("letter", "death_notice")]
+        assert sorted((d["person"], d["letter"]) for d in told) == sorted(
+            (one["person"], one["letter"]) for one in view["letters"])
+    assert received and view["letters_received"] == received
+    names = {p["name"] for p in view["people"]}
+    for one in received:
+        assert one["name"] in names and one["composite"] is True and one["text"]
+        assert one["place"] and one["date"] and "{" not in one["text"]
+
+
+def test_nothing_is_said_of_the_people_of_other_countries(client, store):
+    game_id = new_game(client, "france")
+    to_war(client, store, game_id)
+    text = client.get(f"/api/games/{game_id}").text
+    for turn_number in range(4):
+        view = client.get(f"/api/games/{game_id}").json()
+        answer = client.post(f"/api/games/{game_id}/end-turn", json={"turn": view["turn"]})
+        assert answer.status_code == 200
+        text += answer.text
+    others = [p for p in people().values() if p["country"] != "france"]
+    assert len(others) == 12
+    for person in others:
+        assert person["name"] not in text and person["id"] not in text
+
+
+def test_a_soldier_is_not_reported_dead_before_the_notice_comes(client, store):
+    game_id = new_game(client, "germany")
+    to_war(client, store, game_id)
+    state = store.load(game_id)
+    del state.units[state.people["paul_hentschel"]["unit"]]  # lost in the player's own turn
+    store.save(game_id, state)
+    view = client.get(f"/api/games/{game_id}").json()
+    assert view["people"][0]["alive"] is True and view["letters"] == []
+    view = client.post(f"/api/games/{game_id}/end-turn", json={"turn": view["turn"]}).json()["view"]
+    assert view["people"][0]["alive"] is False
+    assert view["letters"][-1]["kind"] == "notice"

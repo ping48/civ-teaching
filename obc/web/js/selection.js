@@ -37,6 +37,8 @@ function ownArmy(view, { unit, busy, enemies, stations }, { entrench, deselect, 
   } else if (view.phase !== "war") hint = "";
   return [
     element("h2", {}, UNIT_KINDS[unit.kind]),
+    ...view.people.filter((person) => person.unit === unit.id).map((person) =>
+      element("p", { className: "followed" }, `${person.name} serves in this army.`)),
     facts([...armyFacts(view, unit), ["Moves left", unit.moves_left],
       ["Where", placeName(view, unit.hex)]]),
     unit.supplied ? "" : element("p", { className: "warning" },
@@ -75,6 +77,8 @@ function commitmentChooser(view, { unit, target, busy }, { attack, cancelAttack 
     facts([["Enemy strength", strength(view, enemy)], ["Dug in", digging(enemy)],
       ["Your strength", strength(view, unit)],
       ["Your munitions", `${view.you.munitions} ${view.measured_in.munitions}`]]),
+    ...view.people.filter((person) => person.unit === unit.id).map((person) =>
+      element("p", { className: "followed" }, `${person.name} will go with it.`)),
     element("p", { className: "warning" }, attackWarning({ unit, enemy, terrain, cityName })),
     element("ul", { className: "commitments" }, ...commitmentsAgainst(unit, enemy, view).map(
       ({ id, name, meaning, warning }) => element("li", {}, button([

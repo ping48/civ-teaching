@@ -1,0 +1,1309 @@
+{
+ "notice": {
+  "text": "IMPERIAL OTTOMAN ARMY\nRecruiting Office, {home}\n\nTo the headman of the quarter\n\nPrivate {name}, coppersmith, has attained martyrdom near {near}.\n\nInform the family. Strike him from the register of living men of the quarter. If the widow claims the allowance she must bring two witnesses and her marriage paper to this office.\n\nSeal of the office",
+  "review": "unreviewed",
+  "sources": [
+   "Written for this game. How Ottoman families were told is not well documented; more soldiers died of disease than in battle, and many families never received word. To be checked"
+  ]
+ },
+ "letters": [
+  {
+   "id": "yusuf_nahhas_first",
+   "person": "yusuf_nahhas",
+   "earliest": "1914-08",
+   "latest": "1918-11",
+   "when": [
+    "first_month"
+   ],
+   "form": "letter",
+   "text": "To Salma, my wife, peace be upon you.\n\nI am near {near} and in health, God be praised. Let Nabil read this to you slowly, and let him not improve it.\n\nThe sergeant commands in Turkish and I obey in Arabic, half a step behind. We are sixty from Damascus and we make our coffee together, and for as long as the pot is on the fire we are still in the Street of the Coppersmiths.\n\nI left the big tray half finished. Tell my master that the pattern is in my head, and he must wait for it.\n\nKiss Karim on both his feet.\n\nYusuf",
+   "review": "unreviewed",
+   "sources": [
+    "Arab conscripts in the Ottoman army; Turkish as language of command; the call-up known in Syria as \"seferberlik\""
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_heavy1",
+   "person": "yusuf_nahhas",
+   "earliest": "1914-10",
+   "latest": "1915-12",
+   "when": [
+    "unit_attacked_heavy_loss",
+    "unit_attacked"
+   ],
+   "form": "letter",
+   "text": "To Salma, peace be upon you.\n\nI am alive, praise God. Have a loaf given to the poor on my behalf, today if possible.\n\nThey sent us forward, and there were very many of us, and it was as when one spills lentils. Of the sixty from Damascus we were twenty-two at the coffee this evening. No one knew how much water to put in the pot. The one who always made it was Abu Riyad, the barber.\n\nHis brother has the shop by the bath. Do not go there yet. Let them have the feast first.\n\nYusuf",
+   "review": "unreviewed",
+   "sources": [
+    "Ottoman offensives of the first winter and 1915, with very heavy losses"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_heavy2",
+   "person": "yusuf_nahhas",
+   "earliest": "1914-12",
+   "latest": "1917-01",
+   "when": [
+    "unit_attacked_heavy_loss",
+    "unit_attacked"
+   ],
+   "form": "diary",
+   "text": "I write this at the back of my prayer book, where there are empty pages.\n\nThey shouted \"Allah, Allah,\" and I shouted too, and I was thinking of a kettle. When one hammers copper too long without putting it back in the fire it cracks. Everyone in the trade knows that. You have to soften it again.\n\nThey are hammering us and hammering us, and there is no fire.\n\nAn old man from Homs lay by me. He asked which way Mecca was. There was smoke everywhere and I did not know, so I turned him the way the wind was coming from. God will know what I meant.",
+   "review": "unreviewed",
+   "sources": [
+    "Ottoman infantry attacks, soldiers' accounts"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_heavy3",
+   "person": "yusuf_nahhas",
+   "earliest": "1916-10",
+   "latest": "1918-02",
+   "when": [
+    "unit_attacked_heavy_loss",
+    "unit_attacked"
+   ],
+   "form": "letter",
+   "text": "To Salma, peace be upon you.\n\nI have come through it again, and I do not understand by what right.\n\nWe are four now from Damascus. We still sit in a ring, as if we were sixty, with the gaps between. The Turks beside us are peasants from Konya and they have the same kind of gaps. Yesterday one of them pushed up his blanket next to mine without a word. He says \"su\" and I say \"mai\". It is water.\n\nIf they come from the office and tell you something, ask to see it in writing, with the seal.\n\nYusuf",
+   "review": "unreviewed",
+   "sources": [
+    "Depleted Ottoman units in the later war; Arab soldiers far from home"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_heavy4",
+   "person": "yusuf_nahhas",
+   "earliest": "1917-10",
+   "latest": "1918-11",
+   "when": [
+    "unit_attacked_heavy_loss",
+    "unit_attacked"
+   ],
+   "form": "diary",
+   "text": "They call it a regiment. I counted us at the well. A wedding would have had more guests.\n\nWe went forward this morning because the officer went forward. He is a boy from Salonika with a cough, and he has no home now, he says, so it is all one to him where he walks to. I went after him because I was sorry for him. It is as good a reason as any I have heard in four years.\n\nHe asked me afterwards what I used to make. \"Trays,\" I said. He wanted to know what was on them. I drew it for him in the sand, and the sand kept it for an hour.",
+   "review": "unreviewed",
+   "sources": [
+    "Last battles of exhausted Ottoman armies, 1917-18"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_attack1",
+   "person": "yusuf_nahhas",
+   "earliest": "1914-10",
+   "latest": "1916-01",
+   "when": [
+    "unit_attacked"
+   ],
+   "form": "letter",
+   "text": "To Salma, peace be upon you.\n\nThere has been fighting and I am unhurt. I have a burn on my hand, but you know that I always have a burn on my hand.\n\nBefore it, the imam spoke, and I listened, and I looked at the buckle of the man before me. It was bad work, stamped and not cast. I could have made him a better one. This is what one thinks of. I had expected that I should think of Paradise.\n\nWe were given dates afterwards. I have kept three stones. I shall plant them behind the house, and we shall see.\n\nYusuf",
+   "review": "unreviewed",
+   "sources": [
+    "First engagements of Arab conscripts"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_attack2",
+   "person": "yusuf_nahhas",
+   "earliest": "1915-09",
+   "latest": "1917-05",
+   "when": [
+    "unit_attacked"
+   ],
+   "form": "letter",
+   "text": "To Salma, peace be upon you.\n\nWe went against them, and we came back, and God was generous.\n\nI had no boots for it. I have wrapped my feet in sacking, and over that a piece of goat hide, with the hair inside. The Turk from Konya showed me how to do it. He has seven children, and he told me all of their names while he was tying the knots, and he tested me on them.\n\nI have repaired forty water bottles. That is what I should like to be known for, if anybody asks what Yusuf did in the war. No drop was lost from them.\n\nYusuf",
+   "review": "unreviewed",
+   "sources": [
+    "Ottoman soldiers' equipment and mutual help"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_attack3",
+   "person": "yusuf_nahhas",
+   "earliest": "1917-03",
+   "latest": "1918-11",
+   "when": [
+    "unit_attacked"
+   ],
+   "form": "diary",
+   "text": "We attacked before sunrise. By sunrise it was finished. The sun came up all the same, very large, like a tray that has just been polished. I was angry with it.\n\nI had a man's canteen in my hand, one of theirs. It was well made, seamless, covered in felt. I sat down and studied how the neck had been joined on. I was so much taken up with it that I had not noticed I was sitting beside the man that it belonged to.\n\nI closed his eyes and I put it back.",
+   "review": "unreviewed",
+   "sources": [
+    "Fatigue of long-serving Ottoman soldiers"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_defended1",
+   "person": "yusuf_nahhas",
+   "earliest": "1914-10",
+   "latest": "1916-01",
+   "when": [
+    "unit_defended"
+   ],
+   "form": "letter",
+   "text": "To Salma, peace be upon you.\n\nThey came against us and they were not able to pass. We are praised for it. I have been given a cigarette by a pasha, and I am keeping it, it has a gold tip.\n\nWhen they fell they called out like ours do. There was then an agreement, for some hours, so that each might fetch his own. One of theirs gave me tobacco, and I gave him bread, and we both said \"Good.\" It was the only word we had. Then somebody blew a whistle.\n\nI do not tell this here. I tell it to you.\n\nYusuf",
+   "review": "unreviewed",
+   "sources": [
+    "Ottoman defence in 1915; no particular battle is meant"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_defended2",
+   "person": "yusuf_nahhas",
+   "earliest": "1916-01",
+   "latest": "1917-08",
+   "when": [
+    "unit_defended"
+   ],
+   "form": "diary",
+   "text": "Shells since the morning prayer. The earth is jumping like water in a pan. In the workshop there were fifteen hammers going, and my master used to say, \"Do not listen to the noise, listen for your own hammer.\" So I tapped with my spoon on my bowl. Tik, tik, tik. I could hear it if I put my teeth to it.\n\nThen the man from Konya did it as well, on his. When they came running we still had the spoons in our hands.\n\nI hold that it saved my reason. I do not know what saved the rest of me.",
+   "review": "unreviewed",
+   "sources": [
+    "Shelling, Ottoman soldiers' experience"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_defended3",
+   "person": "yusuf_nahhas",
+   "earliest": "1917-06",
+   "latest": "1918-11",
+   "when": [
+    "unit_defended"
+   ],
+   "form": "letter",
+   "text": "To Salma, peace be upon you.\n\nThey have come at us again and we are still there, more or less where we were.\n\nThey have everything. They have aeroplanes, and water in pipes, and biscuits with a hole in the middle. We have the officer with the cough. Many of ours go off in the night, and in the morning their blankets are lying there neatly folded, and nobody says who it was. I do not blame them. I have measured out the road to you myself, by the stars.\n\nBut the man from Konya sleeps with his back to mine. If I went, his back would get cold.\n\nYusuf",
+   "review": "unreviewed",
+   "sources": [
+    "Outnumbered Ottoman defenders, 1917-18; desertion"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_advance1",
+   "person": "yusuf_nahhas",
+   "earliest": "1914-10",
+   "latest": "1916-06",
+   "when": [
+    "advancing"
+   ],
+   "form": "letter",
+   "text": "To Salma, peace be upon you.\n\nWe are going forward. The land here is strange to me. The mountains have snow on them, or the plains have no end to them, one or the other every day.\n\nWe rested in a village near {near} where the people had gone, and there was a cooking pot on a hearth, tinned very badly, with the copper showing through. That is poison, Salma, they could have fallen ill of it. I got out my things and tinned it for them. It took me the whole of the evening. The sergeant asked me if I was mad.\n\nThey will come back some day and be surprised.\n\nYusuf",
+   "review": "unreviewed",
+   "sources": [
+    "Ottoman advances of the early war"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_advance2",
+   "person": "yusuf_nahhas",
+   "earliest": "1916-05",
+   "latest": "1918-11",
+   "when": [
+    "advancing"
+   ],
+   "form": "diary",
+   "text": "Forward. They tell us that all this will belong to the Sultan. I looked at it. Stones, a thorn bush, a boy with three goats who did not get up when we came by.\n\nI gave him good day in Arabic, then in Turkish, and he answered in something else. He was plaiting a string. He had put his foot on the end of it, as Karim must do by now, if he has learned to plait.\n\nI worked it out as I went along. I have walked, since they called us, as far as from Damascus to China. It is an odd thing to have done without wishing to.",
+   "review": "unreviewed",
+   "sources": [
+    "Ottoman advances late in the war"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_retreat1",
+   "person": "yusuf_nahhas",
+   "earliest": "1914-11",
+   "latest": "1916-10",
+   "when": [
+    "retreating"
+   ],
+   "form": "letter",
+   "text": "To Salma, peace be upon you.\n\nWe have been obliged to withdraw. I tell you quite openly, because you would hear it in the bath-house in any case.\n\nIt was a long way and we left many by the roadside. There was an old water-carrier with us, from Aleppo, and he went back along the column again and again with his skin of water, to the last ones, though no one had told him to. On the third day he did not come forward any more.\n\nI do not know his name. I have asked. Have Nabil write it like this in the book: The water-carrier.\n\nYusuf",
+   "review": "unreviewed",
+   "sources": [
+    "Ottoman retreats in winter and in 1916"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_retreat2",
+   "person": "yusuf_nahhas",
+   "earliest": "1916-10",
+   "latest": "1918-11",
+   "when": [
+    "retreating"
+   ],
+   "form": "diary",
+   "text": "We go back, and back, by night, for in the daytime the aeroplanes come. The road is full of things that one once needed. I saw a printing press lying in the ditch, with the letters scattered about in the dust. I picked up a yaa and a sin, for they are in my name.\n\nThe officer with the cough rode on my shoulders for the length of two prayers. He weighs less than the big tray.\n\nHe said, \"Leave me, Yusuf.\" I said that I was from the bazaar, and that we do not leave goods lying about.",
+   "review": "unreviewed",
+   "sources": [
+    "Collapse and retreat of Ottoman forces, 1917-18"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_quiet1",
+   "person": "yusuf_nahhas",
+   "earliest": "1914-10",
+   "latest": "1916-01",
+   "when": [
+    "quiet"
+   ],
+   "form": "letter",
+   "text": "To Salma, peace be upon you.\n\nIt is quiet here near {near}. I have become the regiment's tinsmith. They bring me pots, lanterns, a trumpet. I mended the trumpet too well, and now it wakes us an hour earlier.\n\nAt night we tell stories. A Kurd has one that has been going on for nine nights, about a king's daughter in a well. We have offered him bribes to let her out.\n\nDoes the boy have teeth? How many? Write the number down. I want to draw it for myself.\n\nYusuf",
+   "review": "unreviewed",
+   "sources": [
+    "Camp life of Arab soldiers in the Ottoman army"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_quiet2",
+   "person": "yusuf_nahhas",
+   "earliest": "1915-10",
+   "latest": "1917-01",
+   "when": [
+    "quiet"
+   ],
+   "form": "letter",
+   "text": "To Salma, peace be upon you.\n\nYour letter was four months on the way, and it has been opened and shut so often that it has become as soft as cloth. I have it by heart now. You write that the jasmine is in flower. It will have finished long ago. For me it came into flower on Tuesday.\n\nThere is nothing to tell. Flies. The dust stands in the tent like a visitor who does not notice that it is late. I have had the fever, but it has gone on to someone else.\n\nI am hammering you a coffee cup out of a shell case, when nobody is looking.\n\nYusuf",
+   "review": "unreviewed",
+   "sources": [
+    "Heat, flies, fevers and slow post in the Ottoman army"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_quiet3",
+   "person": "yusuf_nahhas",
+   "earliest": "1916-10",
+   "latest": "1917-12",
+   "when": [
+    "quiet"
+   ],
+   "form": "diary",
+   "text": "Quiet. They watch us now, the Arabs. We are not to sit together in numbers of more than five. We are four, so it is allowed.\n\nA paper came down out of the sky, in good Arabic, and it said, brothers, what are you fighting for? The officer collected them up. He asked me if I had read it. I said that I could not read. He knows that I can. He looked at me for a while and then he said, \"Neither can I.\"\n\nThe man from Konya wanted to know what was in it. I said, \"It is an offer.\" He asked, \"Is it a good price?\"",
+   "review": "unreviewed",
+   "sources": [
+    "Mixed loyalties of Arab soldiers in the Ottoman army in the later war"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_quiet4",
+   "person": "yusuf_nahhas",
+   "earliest": "1917-11",
+   "latest": "1918-11",
+   "when": [
+    "quiet"
+   ],
+   "form": "letter",
+   "text": "To Salma, peace be upon you.\n\nAll is quiet. In the evening one could think that it was only an evening.\n\nI have been trying to picture Karim. When I left he was as long as my forearm. Now he walks, he talks, he will have opinions. When I come in at the door, do not say, \"This is your father.\" Say, \"This man has come to mend the lamp.\" Let me sit there for a bit and hammer. He will come of his own accord. I always came, when somebody was hammering.\n\nThen we shall see.\n\nYusuf",
+   "review": "unreviewed",
+   "sources": [
+    "Late-war longing for home among Ottoman soldiers"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_dug1",
+   "person": "yusuf_nahhas",
+   "earliest": "1915-02",
+   "latest": "1916-12",
+   "when": [
+    "quiet",
+    "entrenched_long"
+   ],
+   "form": "letter",
+   "text": "To Salma, peace be upon you.\n\nWe have been in the same trench for so long that a hen has moved in with us. No one knows whom she belongs to. She is under the protection of the regiment. She lays, though not regularly, and we have drawn up a list. I am on the nineteenth of the month.\n\nI have beaten a small pattern into the tin over the entrance, the eight-pointed star, as on the big tray. The Turk from Konya looked at it for a long time and then he said that his mother has it on a carpet. The very same.\n\nSo I must have made it properly.\n\nYusuf",
+   "review": "unreviewed",
+   "sources": [
+    "Long-held Ottoman positions"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_dug2",
+   "person": "yusuf_nahhas",
+   "earliest": "1916-08",
+   "latest": "1918-11",
+   "when": [
+    "quiet",
+    "entrenched_long"
+   ],
+   "form": "diary",
+   "text": "The same hole. In front of it is the same thorn bush. I know every thorn. Twice a year it has a flower, yellow, no bigger than a lentil, and for that one day I am in love with it.\n\nWe do not have shirts any longer. We have what used to be shirts. The lice carry the fever about from the one to the other, and there are more who die of that than of the others over there.\n\nI still wash for the prayers, with sand if there is no water. It is allowed. I rub my hands with it, and they are the hands of somebody older.",
+   "review": "unreviewed",
+   "sources": [
+    "Static fronts, disease and neglect in the Ottoman army"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_winter1",
+   "person": "yusuf_nahhas",
+   "earliest": "1914-11",
+   "latest": "1915-02",
+   "when": [
+    "winter"
+   ],
+   "form": "letter",
+   "text": "To Salma, peace be upon you.\n\nI had believed that I knew what cold was, from the mornings when we broke the ice on the fountain in the courtyard. That was a joke by comparison.\n\nMany of us are in summer clothes, those who came up from the south. We sleep back to back and in turn, and wake one another every hour, for he who is not woken will not wake. I woke a boy from Hama seven times. The eighth time was for nothing.\n\nPut wood on the fire, Salma. Put on one piece for me and watch it.\n\nYusuf",
+   "review": "unreviewed",
+   "sources": [
+    "Winter campaign of 1914-15; soldiers from warm provinces in the cold"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_winter2",
+   "person": "yusuf_nahhas",
+   "earliest": "1915-12",
+   "latest": "1916-02",
+   "when": [
+    "winter"
+   ],
+   "form": "letter",
+   "text": "To Salma, peace be upon you.\n\nThe rain is falling sideways here, the bread is wet, and the tobacco is wet, and the officer's temper is wet as well.\n\nI have made a stove from a petrol can. It has got a little door, with a latch, and a chimney with a hat on. They come from three companies to look at it. A captain wanted to buy it from me. I said that it was not for sale, but that one could sit beside it, and then he did sit there for half the night, and he told me about his mother's quince jam.\n\nI am warm on the one side. I turn round.\n\nYusuf",
+   "review": "unreviewed",
+   "sources": [
+    "Winter in the Ottoman army, second year"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_winter3",
+   "person": "yusuf_nahhas",
+   "earliest": "1916-12",
+   "latest": "1918-02",
+   "when": [
+    "winter"
+   ],
+   "form": "diary",
+   "text": "The cold has come down again. They have issued one blanket for every two men, and so I have been married to the man from Konya, as he puts it. He complains that I pull.\n\nA mule was standing outside, white all over, with ice on her lashes. In the morning she was still standing. We only found out when somebody tried to lead her off.\n\nI hold the coffee cup that I made for Salma. There is no coffee. I put hot water in it, and hold it, and it does what it can.",
+   "review": "unreviewed",
+   "sources": [
+    "Winter 1916-18; frostbite and lack of clothing"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_hungry1",
+   "person": "yusuf_nahhas",
+   "earliest": "1914-10",
+   "latest": "1916-12",
+   "when": [
+    "hungry"
+   ],
+   "form": "letter",
+   "text": "To Salma, peace be upon you.\n\nYou ask if we are eating. We are fasting, though it is not the month for it, and so the reward for it will be all the greater, the imam says. He is getting thin too, he is an honest man.\n\nA handful of wheat for each man in the day. We parch it on my tin, and everyone does it his own way and swears that it is the best. The Kurd has found some kind of thistle. We are all still alive, so it was the right one.\n\nDo not send anything. It would only make somebody on the road fat.\n\nYusuf",
+   "review": "unreviewed",
+   "sources": [
+    "Ottoman supply failures"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_hungry2",
+   "person": "yusuf_nahhas",
+   "earliest": "1917-01",
+   "latest": "1918-11",
+   "when": [
+    "hungry"
+   ],
+   "form": "diary",
+   "text": "Broad beans with weevils, a ladle. We count the beans. I had fourteen and the man from Konya had nine, so I gave him two of mine and he gave me one back, because of the insult.\n\nThe camels are lying along the track with their ribs showing, like boats that somebody has begun on. We boiled the leather of a saddle.\n\nI dreamed that I had tinned the big copper cauldron from the mosque, and it was full of rice up to the rim, and the entire quarter was there, and Salma said, \"Now stop polishing and eat.\"",
+   "review": "unreviewed",
+   "sources": [
+    "Hunger and disease in Ottoman armies in 1917-18"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_mutiny",
+   "person": "yusuf_nahhas",
+   "earliest": "1915-10",
+   "latest": "1918-11",
+   "when": [
+    "mutiny"
+   ],
+   "form": "diary",
+   "text": "They gave the order, and nobody got up. They gave it again in Arabic so as to be sure.\n\nThe officer with the cough walked along the row. He did not hit anybody. He bent down and felt my forehead, as if I were a child who does not want to go to school. Then he felt his own.\n\n\"What shall I write in the report?\" he asked. The man from Konya said, \"Write that we are tired, sir.\" He really did write that. He held it up to the lamp to dry, and I could see that his handwriting was very fine.",
+   "review": "unreviewed",
+   "sources": [
+    "Mass desertion and refusal in the Ottoman army, by 1918 several hundred thousand men; E. J. Zürcher and M. Beşikçi, general knowledge, to be checked"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_moved",
+   "person": "yusuf_nahhas",
+   "earliest": "1914-08",
+   "latest": "1918-11",
+   "when": [
+    "transferred"
+   ],
+   "form": "letter",
+   "text": "To Salma, peace be upon you.\n\nThey have sent us to another place, at the other end of the world from the first. It was by train, and where there is no railway it was on foot, and where there is no road it was on foot as well.\n\nNabil has an atlas at school. Let him put one finger on Damascus and another on the edge of the page. I am there somewhere.\n\nIn the train, a man was singing \"Ya layl\", and everybody in the wagon wept, even those who do not understand it. A camel put its head in at the window at a halt, looked at us, and drew it out again.\n\nYusuf",
+   "review": "unreviewed",
+   "sources": [
+    "Long marches and railway journeys between distant Ottoman fronts"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_any1",
+   "person": "yusuf_nahhas",
+   "earliest": "1914-10",
+   "latest": "1915-08",
+   "when": [],
+   "form": "letter",
+   "text": "To Salma, peace be upon you.\n\nHas the headman been to see you about the allowance? He is a friend of my master's. Send my master, do not go alone, and let him take a small gift along, not too small.\n\nI have met here the son of the man who sells pomegranates at the Gate of Thomas. We never greeted each other at home, on account of some old affair with a donkey. Now we share one spoon. We have agreed that the donkey was in the wrong.\n\nI am in health. Say the boy's name aloud in the house, so that it does not forget him.\n\nYusuf",
+   "review": "unreviewed",
+   "sources": [
+    "Letters between Damascus and the army; exemption payments and unequal burdens"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_any2",
+   "person": "yusuf_nahhas",
+   "earliest": "1915-06",
+   "latest": "1916-04",
+   "when": [],
+   "form": "letter",
+   "text": "To Salma, peace be upon you.\n\nI must tell you about the man from Konya. He is called Mehmed, as they all are, and he is a head taller than the others. He believed that Arabs live in tents. I told him about our fountain, and the orange tree, and the ceiling with the painted stars, and he thought that I was lying.\n\nHe ploughs. He showed me, with a stick, how one keeps a straight furrow: you do not look at the plough, you look at the tree on the far side.\n\nI am looking at the tree on the far side, Salma.\n\nYusuf",
+   "review": "unreviewed",
+   "sources": [
+    "Turks and Arabs side by side in the ranks"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_any3",
+   "person": "yusuf_nahhas",
+   "earliest": "1916-03",
+   "latest": "1917-01",
+   "when": [],
+   "form": "letter",
+   "text": "To Salma, peace be upon you.\n\nYou ask when they will let me come. They let nobody come. Those who go home do not return, so they have become careful.\n\nI shall tell you what I do. After the evening prayer I go home. I come in by the Eastern Gate, for I like that way best. I greet the man with the tamarind juice. I turn off at the bath. I do not hurry. By the time I put my hand on the door they have usually called me for the watch.\n\nI have never got as far as inside. Leave the door on the latch.\n\nYusuf",
+   "review": "unreviewed",
+   "sources": [
+    "No home leave for most Ottoman soldiers; general knowledge, to be checked"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_any4",
+   "person": "yusuf_nahhas",
+   "earliest": "1916-11",
+   "latest": "1917-09",
+   "when": [],
+   "form": "diary",
+   "text": "There are three blank pages left in the prayer book. I must write small, or live quickly.\n\nThings I have learned: how to sleep on my feet, forty words of Turkish, and that one can tell by a man's hands and by nothing else what he was. The hands stay the same the longest. I look at them when they are lying there. This one was a baker. That one had a pen.\n\nNobody will be able to tell from mine any more. The hammer calluses are gone. I have been rubbing them with a stone, to keep a bit.",
+   "review": "unreviewed",
+   "sources": [
+    "Private notes of an Arab soldier, 1917; diaries of the kind exist, e.g. from Jerusalem (Salim Tamari, Year of the Locust), general approach only"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_any5",
+   "person": "yusuf_nahhas",
+   "earliest": "1917-07",
+   "latest": "1918-04",
+   "when": [],
+   "form": "letter",
+   "text": "To Salma, peace be upon you.\n\nYou write that I sound like my own father. He was always silent at table. I used to think that he was angry. I believe now that he was counting us.\n\nThere is not much to write. So I will write this: I am sorry about the blue dish. I said at the time that it had been the cat. It was me. I was hammering in the house, although you had forbidden it.\n\nI have carried that about with me now through this whole war. I feel lighter. If you want to be angry, then be angry, it is a good thing to have waiting.\n\nYusuf",
+   "review": "unreviewed",
+   "sources": [
+    "Fewer letters, changed tone"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_any6",
+   "person": "yusuf_nahhas",
+   "earliest": "1918-02",
+   "latest": "1918-11",
+   "when": [],
+   "form": "diary",
+   "text": "Mehmed has asked me what will become of us, of him and of me, if it comes to an end and there is a frontier between Konya and Damascus. I said there is no such thing. He said, \"There was no such thing as this, either,\" and waved his hand round at everything.\n\nI scratched a star on the back of his belt buckle, small, where the sergeant cannot see it. He has given me a button from his mother's jacket.\n\n\"So that we know each other,\" he said, \"in case they give us new coats.\"",
+   "review": "unreviewed",
+   "sources": [
+    "Ottoman soldiers in 1918"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_neutral1",
+   "person": "yusuf_nahhas",
+   "earliest": "1914-08",
+   "latest": "1915-02",
+   "when": [
+    "neutral"
+   ],
+   "form": "letter",
+   "text": "To Salma, peace be upon you.\n\nI am near {near}, in a tent, and there is no war. They have beaten the drum and called us all up \"as a precaution\". The precaution has fleas.\n\nWe are sixty men from Damascus and they have given us forty blankets and twenty rifles, and so far we have quarrelled only about the blankets.\n\nThey took the donkey of the pomegranate man, and the horses of the coachmen, and gave them a paper for it. Has anybody been to our door with a paper? Say that your husband has already been taken, and that they must not take the pots.\n\nYusuf",
+   "review": "unreviewed",
+   "sources": [
+    "The Ottoman general mobilisation of August 1914 while the empire was still neutral"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_neutral2",
+   "person": "yusuf_nahhas",
+   "earliest": "1914-09",
+   "latest": "1916-06",
+   "when": [
+    "neutral"
+   ],
+   "form": "diary",
+   "text": "In the back of my prayer book.\n\nDrill. We march to a palm tree and then we march back from it. In the evening the talk is that the Sultan is going to war, and the next evening it is that he is not. The Kurd says that when kings are thinking the grass should lie flat.\n\nI have hammered out a lantern from an oil tin. When it is lit it throws a pattern on the tent wall, and there was silence among sixty men, and then one said, \"That is the Street of the Coppersmiths, by night.\"",
+   "review": "unreviewed",
+   "sources": [
+    "As above; life in the camps before the Ottoman entry into the war"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_neutral3",
+   "person": "yusuf_nahhas",
+   "earliest": "1915-02",
+   "latest": "1918-11",
+   "when": [
+    "neutral"
+   ],
+   "form": "letter",
+   "text": "To Salma, peace be upon you.\n\nStill neither war nor home. They are afraid that it will begin on the very day on which they let us go.\n\nThe great ones are fighting each other, and here we get the ships that do not come. No sugar, no paraffin, and tea only by hearsay. The officer reads to us from the newspaper. He reads out how many have fallen, and then he goes back and reads it again, because he believes that he has put in one nought too many.\n\nI am polishing the regiment's samovar. One can see one's face in it. It is not a hero's face, God be praised.\n\nYusuf",
+   "review": "unreviewed",
+   "sources": [
+    "Composite for a game in which the Ottoman Empire stays neutral"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_peace1",
+   "person": "yusuf_nahhas",
+   "earliest": "1914-10",
+   "latest": "1918-11",
+   "when": [
+    "peace"
+   ],
+   "form": "letter",
+   "text": "To Salma, peace be upon you, and this time I mean it as it is written.\n\nIt is over. They told us in Turkish and in Arabic, and then the Kurd told it to himself in Kurdish.\n\nMehmed threw down his rifle, took his plough stick, and drew a furrow, straight across the whole parade ground. No one stopped him.\n\nIt will be a long way, and I think that I shall have to walk the most of it. Do not cook anything. Do not tell the quarter. Put the lamp in the window that needs mending.\n\nYusuf",
+   "review": "unreviewed",
+   "sources": [
+    "Ottoman soldiers at the end of the fighting; no particular armistice is meant"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_peace2",
+   "person": "yusuf_nahhas",
+   "earliest": "1914-12",
+   "latest": "1918-11",
+   "when": [
+    "peace"
+   ],
+   "form": "diary",
+   "text": "On the road. We are not an army any longer, we are only a lot of men going in the same direction.\n\nAt the fork Mehmed had to go to the right. We had not thought about it beforehand. He gave me his spoon and I gave him mine, and so now each of us eats with the wrong one.\n\nI turned round after a hundred paces. He was turning round as well. We did that until the hill came.\n\nIn every village there are women standing at the roadside, looking into our faces, each of us, one after the other. I hold mine up so that they can see it properly.",
+   "review": "unreviewed",
+   "sources": [
+    "Ottoman soldiers walking home; new borders in prospect"
+   ]
+  },
+  {
+   "id": "salma_nahhas_first",
+   "person": "salma_nahhas",
+   "earliest": "1914-08",
+   "latest": "1918-11",
+   "when": [
+    "first_month"
+   ],
+   "form": "letter",
+   "while_alive": true,
+   "text": "To my husband Yusuf, from Salma. Written by Nabil, son of the schoolmaster. I am writing down exactly what she says.\n\nThey beat the drum in every quarter, and by evening there were no men on the street, only the very old ones and the cats. In the coppersmiths' street it was so quiet that your master came out to the door, to hear what was wrong.\n\nKarim is sleeping with your cap. I tried to take it away from him.\n\nWe have oil, bulgur and two sacks of charcoal. Do not think about us at night. Think about us in the daytime, when it does no harm.",
+   "review": "unreviewed",
+   "sources": [
+    "Mobilisation in Damascus; soldiers' wives; a neighbour's boy as scribe"
+   ]
+  },
+  {
+   "id": "salma_nahhas_any1",
+   "person": "salma_nahhas",
+   "earliest": "1914-10",
+   "latest": "1915-06",
+   "when": [],
+   "form": "letter",
+   "while_alive": true,
+   "text": "To Yusuf from Salma, by the hand of Nabil.\n\nHe has four teeth. I have pressed his mouth on to the paper, here, you can see it. Nabil says that it is not the proper way to write a letter.\n\nI am weaving again, for Abu Salim, by the piece. I have set the loom up under the orange tree, and Karim sits in the basket and shouts at the shuttle.\n\nYour master has kept your place for you, with your apron hung over the stool. He is taking on no one. He says that he is too old to get used to another hammer.",
+   "review": "unreviewed",
+   "sources": [
+    "Women's textile piecework in Damascus"
+   ]
+  },
+  {
+   "id": "salma_nahhas_any2",
+   "person": "salma_nahhas",
+   "earliest": "1915-04",
+   "latest": "1915-10",
+   "when": [],
+   "form": "diary",
+   "text": "Spoken by Salma, written by Nabil in his school book.\n\nFirst we thought it was a cloud, and we were glad because of the rain. Then the light went brown and it began to rattle on the roofs. Locusts. The whole sky. They sat on the orange tree so thickly that the branches hung down to the ground, and one heard them eating, like scissors.\n\nWe beat on pots, all of us, the whole street, on all the copper there was. It was like the old days, for noise. It did not help.\n\nIn the morning the tree was white. They had eaten even the bark. Karim was looking for the leaves.",
+   "review": "unreviewed",
+   "sources": [
+    "The locust plague in Syria and Palestine, March to October 1915"
+   ]
+  },
+  {
+   "id": "salma_nahhas_any3",
+   "person": "salma_nahhas",
+   "earliest": "1915-10",
+   "latest": "1916-07",
+   "when": [],
+   "form": "letter",
+   "while_alive": true,
+   "text": "To Yusuf from Salma, by the hand of Nabil.\n\nThey came for copper. They have been through the whole of the bazaar and carried it out by weight, trays, ewers, the big cauldrons. Your master stood there, and he did not say anything until they picked up the tray with the star. Then he sat down on it. He is seventy-one years old. They went away.\n\nIt is in our house now, under the bed. I sleep over it.\n\nThe orange tree has put out one shoot. I am not telling anybody.\n\nKarim says \"tik tik tik\". It is the first thing that he has said.",
+   "review": "unreviewed",
+   "sources": [
+    "Requisitioning in Damascus; women running households alone"
+   ]
+  },
+  {
+   "id": "salma_nahhas_any4",
+   "person": "salma_nahhas",
+   "earliest": "1916-06",
+   "latest": "1917-04",
+   "when": [],
+   "form": "diary",
+   "text": "Spoken by Salma, written by Nabil.\n\nThey pay me in paper now. It has the Sultan's signature on it. The grain dealer says that he has the greatest respect for the Sultan, and that the price is so much in gold, and in paper it is four times that.\n\nA soldier was made to stand there in the market so that everybody should take the paper at its value. They all did so. Only, nobody had anything left to sell.\n\nI have papered over the crack in the wall with two of the small ones. Nabil says that it is forbidden. It keeps out the draught.",
+   "review": "unreviewed",
+   "sources": [
+    "Ottoman paper money and its fall in value in Syria (Ottoman Bank Museum; 1917 decree of Cemal Pasha on paper and gold prices)"
+   ]
+  },
+  {
+   "id": "salma_nahhas_any5",
+   "person": "salma_nahhas",
+   "earliest": "1917-03",
+   "latest": "1917-12",
+   "when": [],
+   "form": "letter",
+   "while_alive": true,
+   "text": "To Yusuf from Salma, by the hand of Nabil.\n\nThey are felling the trees in the gardens outside the city, for the railway, because there is no coal. Walnut trees, as old as the mosque. All day long one hears it, and then the trunk goes by on a cart, with the leaves still on.\n\nWhen they came into our courtyard, I sat down on the edge of the fountain with Karim on my lap, and told them that my husband was at the front, and that he was coming home to this tree. The one with the axe drank a glass of water, and wrote down: No tree.\n\nIt has nineteen leaves.",
+   "review": "unreviewed",
+   "sources": [
+    "Trees around Damascus felled for the railway's locomotives; general knowledge, to be checked"
+   ]
+  },
+  {
+   "id": "salma_nahhas_any6",
+   "person": "salma_nahhas",
+   "earliest": "1917-10",
+   "latest": "1918-06",
+   "when": [],
+   "form": "diary",
+   "text": "Spoken by Salma, written by Nabil.\n\nThe city is full of people that no one knows. They sleep in the doorways and in the courts of the mosques, and they have come from every direction. One does not ask any longer from where, one asks if they still have somebody.\n\nThere is typhus. The washer of the dead told me that he has bought a second donkey.\n\nI have taken in a girl, she is about nine. She does not say what she is called, so we call her Nour. She will not let the lamp be put out. So it stays on, and I weave by it. It comes cheaper than having her scream.",
+   "review": "unreviewed",
+   "sources": [
+    "Refugees, typhus and exhaustion in Damascus in the last year of the war"
+   ]
+  },
+  {
+   "id": "salma_nahhas_any7",
+   "person": "salma_nahhas",
+   "earliest": "1918-05",
+   "latest": "1918-11",
+   "when": [],
+   "form": "diary",
+   "text": "Spoken by Salma, written by Nabil. He has a moustache now, or he says that it is one.\n\nEveryone is whispering. One says that they are coming, another that they are going, and nobody says who. The officers are sending their carpets home.\n\nYour master died in his sleep, with his hand like this, closed. They could not get it open. I said, leave it so, he is holding a hammer.\n\nKarim sat for three hours in the empty workshop today. When I found him he had beaten a piece of tin quite flat, and he said, \"I am not finished.\"",
+   "review": "unreviewed",
+   "sources": [
+    "Damascus in 1918: rumours, illness, waiting"
+   ]
+  },
+  {
+   "id": "salma_nahhas_casualty1",
+   "person": "salma_nahhas",
+   "earliest": "1914-10",
+   "latest": "1916-01",
+   "when": [
+    "casualty_lists_long"
+   ],
+   "form": "letter",
+   "while_alive": true,
+   "text": "To Yusuf from Salma, by the hand of Nabil.\n\nThey do not tell us anything. A paper comes to the headman, and he puts it in his sleeve and walks about with it for days, as he has not the heart. So when he goes by we all look at his sleeve.\n\nIn the bath-house on Thursday there were seven of us in white. Nobody asked. We poured the water over one another's hands.\n\nAbu Riyad's wife is still keeping his dinner for him each night. Write something. Write only \"I\". Nabil says that that is one stroke, and that you could manage it even in the dark.",
+   "review": "unreviewed",
+   "sources": [
+    "Uncertain news of Ottoman soldiers; families left without word"
+   ]
+  },
+  {
+   "id": "salma_nahhas_casualty2",
+   "person": "salma_nahhas",
+   "earliest": "1915-11",
+   "latest": "1917-04",
+   "when": [
+    "casualty_lists_long"
+   ],
+   "form": "diary",
+   "text": "Spoken by Salma, written by Nabil.\n\nThe women went to the government house. We did not shout. We sat down on the steps, some two hundred of us, and each one said a name. Then the next one, and then all over again from the beginning.\n\nAn official came out, and he said that it was with God. An old woman said, \"With God, I know. I am asking you, with whom did you leave him?\"\n\nThey brought us out water in the end. We went home for the evening prayer. Tomorrow we go again. My voice has gone, but the name is short.",
+   "review": "unreviewed",
+   "sources": [
+    "Losses among soldiers from Syria"
+   ]
+  },
+  {
+   "id": "salma_nahhas_casualty3",
+   "person": "salma_nahhas",
+   "earliest": "1917-02",
+   "latest": "1918-11",
+   "when": [
+    "casualty_lists_long"
+   ],
+   "form": "diary",
+   "text": "Spoken by Salma, written by Nabil.\n\nThere is a word here now for being taken for the army, the Turkish word, the one that they shouted out with the drum. The children use it. If something is lost, a ball or a shoe, then they say, \"It has gone to the seferberlik.\"\n\nKarim said it about the moon, when it went behind the roof.\n\nI counted in our street. Of the men who went there are three about whom we know that they are living. We keep a watch on their wives. We do not mean any harm by it. One warms oneself at them.",
+   "review": "unreviewed",
+   "sources": [
+    "The word \"seferberlik\" in Syrian memory as a journey from which men did not return"
+   ]
+  },
+  {
+   "id": "salma_nahhas_mild1",
+   "person": "salma_nahhas",
+   "earliest": "1914-10",
+   "latest": "1916-03",
+   "when": [
+    "hunger_mild"
+   ],
+   "form": "diary",
+   "text": "Spoken by Salma, written by Nabil.\n\nA measure of flour costs what a whole sack cost when Karim was born. I sold the bracelets, the thin ones. The dealer weighed them, and then he put his thumb on the scales, and I put mine on the other side. We looked at each other. He is not a bad man. He took his thumb off.\n\nI cook lentils with water, and I cook the water again the next day, with an onion, so that it shall smell like something.\n\nKarim still laughs. When he laughs he holds on to his belly, as his father does.",
+   "review": "unreviewed",
+   "sources": [
+    "Food prices in Damascus in the first war years"
+   ]
+  },
+  {
+   "id": "salma_nahhas_mild2",
+   "person": "salma_nahhas",
+   "earliest": "1916-02",
+   "latest": "1917-06",
+   "when": [
+    "hunger_mild"
+   ],
+   "form": "diary",
+   "text": "Spoken by Salma, written by Nabil.\n\nThe bread is made of barley, millet and, God forgive them, sweepings. It crunches. Umm Riyad says that it is good for the teeth, and she has only two.\n\nWe women have put our ovens together. It takes one fire instead of nine. Each of us makes a mark in her dough, so that there shall be no quarrel. Mine is the star. Last week there was one loaf too few, and nobody said anything, and we all broke a piece off ours, and at the end there was one too many.\n\nWe gave it to the porter's children. They had been standing there all the time.",
+   "review": "unreviewed",
+   "sources": [
+    "Barley and substitutes in Syrian bread, 1916-17"
+   ]
+  },
+  {
+   "id": "salma_nahhas_mild3",
+   "person": "salma_nahhas",
+   "earliest": "1917-05",
+   "latest": "1918-11",
+   "when": [
+    "hunger_mild"
+   ],
+   "form": "diary",
+   "text": "Spoken by Salma, written by Nabil.\n\nThere is grain. I have seen it. The door of Abu Salim's store was open, and there it lay up to the ceiling, and he saw that I saw it. From then on he has been greeting me first.\n\nThe next morning there was a small bag on our doorstep. No one had seen anything.\n\nI thought about whether I should give it back. I thought about it for as long as the pot took to boil. Then I sent Nabil with a bowlful to Umm Riyad, and one to the porter, so that the sin might be spread out thin.",
+   "review": "unreviewed",
+   "sources": [
+    "Shortage in Damascus, hoarding by merchants"
+   ]
+  },
+  {
+   "id": "salma_nahhas_severe1",
+   "person": "salma_nahhas",
+   "earliest": "1914-11",
+   "latest": "1916-12",
+   "when": [
+    "hunger_severe"
+   ],
+   "form": "diary",
+   "text": "Spoken by Salma, written by Nabil.\n\nThey come down from the mountains on foot, with whole families, to us, and we have nothing. They sit along the wall in the sun. In the evening fewer of them get up.\n\nI go past there with my cloth over my face. I had a crust in my sleeve, for Karim. A woman held out her hand, she did not say a word. I went by, Nabil, write it down, I went by, as far as the corner.\n\nThen I turned round. She had already closed her eyes. I put it into her hand all the same.",
+   "review": "unreviewed",
+   "sources": [
+    "Famine in greater Syria, 1915-18, worst in Mount Lebanon and on the coast; between a quarter and half a million deaths are estimated"
+   ]
+  },
+  {
+   "id": "salma_nahhas_severe2",
+   "person": "salma_nahhas",
+   "earliest": "1916-10",
+   "latest": "1918-11",
+   "when": [
+    "hunger_severe"
+   ],
+   "form": "diary",
+   "text": "Spoken by Salma, written by Nabil.\n\nKarim no longer asks. He used to ask all day long, now he sits and watches me when I have something in my hand, and if it is not food he looks away.\n\nI boil grass, mallow, the peel of the oranges from the time when there were oranges. I sold the loom, but not the shuttle. I sold the door of the inner room.\n\nNabil fell down while he was writing. He is fifteen years old. I gave him the pot to lick out. He said, \"Where were we?\" I said, \"We were at the door.\"",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "salma_nahhas_strikes",
+   "person": "salma_nahhas",
+   "earliest": "1915-06",
+   "latest": "1918-11",
+   "when": [
+    "strikes"
+   ],
+   "form": "diary",
+   "text": "Spoken by Salma, written by Nabil.\n\nThe weavers have stopped. The dyers too, and the saddlers, who are making only for the army. There is nobody in charge, everyone has simply let go of whatever he had in his hands. The whole bazaar had its shutters down at midday, and it was so quiet that one heard the pigeons.\n\nWe women went along in front with empty pots, and beat on them with spoons. The gendarmes did not know where to look, for one of them had his mother there.\n\nI beat on Yusuf's kettle. It has a good tone. One could tell it from all the rest.",
+   "review": "unreviewed",
+   "sources": [
+    "Women's bread protests in Ottoman cities; general knowledge, to be checked"
+   ]
+  },
+  {
+   "id": "salma_nahhas_threat",
+   "person": "salma_nahhas",
+   "earliest": "1914-10",
+   "latest": "1918-11",
+   "when": [
+    "city_threatened"
+   ],
+   "form": "diary",
+   "text": "Spoken by Salma, written by Nabil.\n\nThere was thunder in the south for the whole of the night, and not a cloud. The hens did not go in. In the station they are fighting for the trains, the officials have got their ladders with them, and their lamps.\n\nUmm Riyad says that it is all one to her who comes, so long as he can bake. The others told her to be quiet.\n\nI have put the tray down the well, on a rope. I have put the money, the marriage paper and Karim's first shoes in a bag round my neck. I have swept the courtyard. Let whoever comes find it swept.",
+   "review": "unreviewed",
+   "sources": [
+    "Damascus as the front approached; modelled on September 1918, written to fit any date"
+   ]
+  },
+  {
+   "id": "salma_nahhas_strict",
+   "person": "salma_nahhas",
+   "earliest": "1916-01",
+   "latest": "1918-11",
+   "when": [
+    "rationing_strict"
+   ],
+   "form": "diary",
+   "text": "Spoken by Salma, written by Nabil.\n\nThe headman has a list now, and each house gets a wooden tally with notches on it, and for each notch there is a loaf. It is a small loaf, but it is the same for the rich house with the two doors as it is for ours. I should not have thought that I would live to see that.\n\nThe clerk had put us down as two. I held up Karim. \"He is small,\" the clerk said. I said, \"He is not going to stay small, if God wills, and if you write it down.\"\n\nHe wrote three. It was for Yusuf, I think.",
+   "review": "unreviewed",
+   "sources": [
+    "Bread distribution by municipal ticket in Ottoman cities; general knowledge, to be checked"
+   ]
+  },
+  {
+   "id": "salma_nahhas_revolution",
+   "person": "salma_nahhas",
+   "earliest": "1914-11",
+   "latest": "1918-11",
+   "when": [
+    "revolution",
+    "peace"
+   ],
+   "form": "diary",
+   "text": "Spoken by Salma, written by Nabil.\n\nThe pashas in Constantinople have fallen, or fled. The portrait in the government house is hanging with its face to the wall. They say that the new ones have made an end of the war.\n\nIn the square one was reading something out, and each one had understood it differently. Somebody had a flag, with colours that I do not know. Children were running about with it, for it was so light.\n\nI asked the headman, \"Does that mean that they will come back?\" He took both his hands out of his sleeves and showed them to me. They were empty. \"I do not know, my daughter. Nobody has written to me.\"",
+   "review": "unreviewed",
+   "sources": [
+    "Fall of the Ottoman government; written to fit any date"
+   ]
+  },
+  {
+   "id": "salma_nahhas_peace1",
+   "person": "salma_nahhas",
+   "earliest": "1914-11",
+   "latest": "1918-11",
+   "when": [
+    "peace"
+   ],
+   "form": "letter",
+   "while_alive": true,
+   "text": "To Yusuf from Salma, by the hand of Nabil.\n\nThey are saying that it is finished. I have put the lamp in the window. Then I took it away again, for it might bring bad luck, and then I put it back. Nabil is laughing at me.\n\nKarim has asked what you look like. I said, like him, only with less dirt on. He went off and washed himself.\n\nI have drawn up the tray from the well. It is black. I have not touched it. You said that the pattern was in your head, so bring your head here, Yusuf, and everything that belongs to it.",
+   "review": "unreviewed",
+   "sources": [
+    "End of the fighting in Damascus; no particular armistice is meant"
+   ]
+  },
+  {
+   "id": "salma_nahhas_peace2",
+   "person": "salma_nahhas",
+   "earliest": "1914-12",
+   "latest": "1918-11",
+   "when": [
+    "peace"
+   ],
+   "form": "diary",
+   "text": "Spoken by Salma, written by Nabil.\n\nThey come in through the southern gate, and through the eastern one, in rags, barefoot, and they walk as if they were still in a column. We are standing there with water. Each of us has her jug, and looks first at the face, and only then pours.\n\nI have given water to ninety-one. I counted them. One of them did not want to drink, he said, \"Where is this?\" \"Damascus,\" I said. He said, \"Then I have come too far,\" and sat down.\n\nWe take them in turn to our houses. One night each.",
+   "review": "unreviewed",
+   "sources": [
+    "Return of soldiers to Syria on foot"
+   ]
+  },
+  {
+   "id": "salma_nahhas_neutral1",
+   "person": "salma_nahhas",
+   "earliest": "1914-08",
+   "latest": "1915-03",
+   "when": [
+    "neutral"
+   ],
+   "form": "letter",
+   "while_alive": true,
+   "text": "To Yusuf from Salma, by the hand of Nabil.\n\nYou are in a tent and I am in your house, and there is no war. Explain that to me. Nabil says that it is politics.\n\nThey have been here for the pots, as you foretold. I had put the big ones in the well, and set Karim down on the lid. He screamed so that they went off to the neighbours.\n\nPrices have been climbing since the drum. The merchants are saying \"the war\", and when I say to them, \"What war?\", they shrug their shoulders and say, \"The next one.\"",
+   "review": "unreviewed",
+   "sources": [
+    "Damascus in autumn 1914, mobilised but not yet at war"
+   ]
+  },
+  {
+   "id": "salma_nahhas_neutral2",
+   "person": "salma_nahhas",
+   "earliest": "1914-09",
+   "latest": "1916-10",
+   "when": [
+    "neutral"
+   ],
+   "form": "diary",
+   "text": "Spoken by Salma, written by Nabil.\n\nThe silk has nowhere to go. It used to go to the Franks, and the Franks are shooting one another. So Abu Salim has it lying in bales to the ceiling, and pays us with bad jokes.\n\nThe storks came over, early, and in great disorder. Umm Riyad says that they have flown over something and are frightened. I told her that storks are always like that.\n\nBut then I stood on the roof until it grew dark. They were still coming. And not one of them was making that noise with its beak.",
+   "review": "unreviewed",
+   "sources": [
+    "As above; loss of trade in Syrian ports when Europe went to war"
+   ]
+  },
+  {
+   "id": "salma_nahhas_neutral3",
+   "person": "salma_nahhas",
+   "earliest": "1915-04",
+   "latest": "1918-11",
+   "when": [
+    "neutral"
+   ],
+   "form": "diary",
+   "text": "Spoken by Salma, written by Nabil.\n\nAnother year without a war, and I say to God every evening, do not trouble Yourself on our account, we are content.\n\nIt is not a fat peace. There is no sugar, no paraffin, and the men are still away \"as a precaution\". But in the coppersmiths' street four hammers are going, I counted them, from the fountain.\n\nKarim stands in front of the old master and does it after him with a spoon. He hits his thumb, he looks at it, he hits it again to see if it was really that.",
+   "review": "unreviewed",
+   "sources": [
+    "Composite for a game in which the Ottoman Empire stays neutral"
+   ]
+  },
+  {
+   "id": "salma_nahhas_mourn1",
+   "person": "salma_nahhas",
+   "earliest": "1914-11",
+   "latest": "1918-11",
+   "when": [
+    "bereaved",
+    "newly_bereaved"
+   ],
+   "form": "diary",
+   "text": "Spoken by Salma, written by Nabil.\n\nThe headman came. He stood in the courtyard and he looked at the tree. He had his hands in his sleeves. I said, \"Take it out, Abu Khaled. Your arm must be tired.\"\n\nHe read it. It is a word that they have for it, a great word, and I am supposed to be proud.\n\nI went inside and put on the lentils. The women were all here before the water boiled. I do not know how they always know. They put out the fire, they took the spoon from my hand, and then one of them began, and then I could.",
+   "review": "unreviewed",
+   "sources": [
+    "News brought by the headman of the quarter; composite"
+   ]
+  },
+  {
+   "id": "salma_nahhas_mourn2",
+   "person": "salma_nahhas",
+   "earliest": "1914-12",
+   "latest": "1916-10",
+   "when": [
+    "bereaved"
+   ],
+   "form": "diary",
+   "text": "Spoken by Salma, written by Nabil.\n\nOn the fortieth day we had bread given out, as he would have wished. It was not much. Your master, I say \"your\" still, his master came and brought the apron with him, folded up. He said, \"Shall I keep the stool for the little one?\"\n\nAt the office they wanted two witnesses that I am his widow. I brought forty. We filled up the staircase. The clerk said, \"Two are enough.\" Umm Riyad said to him, \"For you, perhaps.\"\n\nNabil is blotting the page. No, write it, Nabil. Write that you are blotting it.",
+   "review": "unreviewed",
+   "sources": [
+    "Mourning customs in Damascus; composite"
+   ]
+  },
+  {
+   "id": "salma_nahhas_mourn3",
+   "person": "salma_nahhas",
+   "earliest": "1916-05",
+   "latest": "1917-12",
+   "when": [
+    "bereaved"
+   ],
+   "form": "diary",
+   "text": "Spoken by Salma, written by Nabil.\n\nI have found out something. There are days on which I forget it. I hear hammering from the street, and I think, he is late today. That is the whole of it, only for as long as one breath. And then I have to be told again, by myself.\n\nUmm Riyad says that this lasts for some years, and that afterwards one misses even that.\n\nKarim asked where his father was. The others say \"in Paradise\". I said, \"He is in the pattern.\" I pulled out the tray and showed him where it leaves off.",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "salma_nahhas_mourn4",
+   "person": "salma_nahhas",
+   "earliest": "1917-08",
+   "latest": "1918-11",
+   "when": [
+    "bereaved"
+   ],
+   "form": "diary",
+   "text": "Spoken by Salma, written by Nabil.\n\nThere was a giant at the door, a Turk, in rags. He said, \"Salma. Karim. Orange tree.\" It was all the Arabic that he had. He had walked round the quarter for two days and had said it to everyone.\n\nHe stood in the courtyard and looked up at the ceiling with the stars, for so long that I thought he was ill. Then he put a small cup into my hand, made from a shell, with the star on it. He said, \"Not lie. He, not lie.\"\n\nHe slept on the threshold. In the morning he had dug over the bed beneath the tree, in straight rows.",
+   "review": "unreviewed",
+   "sources": [
+    "A comrade from another province visits; composite"
+   ]
+  },
+  {
+   "id": "salma_nahhas_mourn5",
+   "person": "salma_nahhas",
+   "earliest": "1914-11",
+   "latest": "1918-11",
+   "when": [
+    "bereaved",
+    "peace"
+   ],
+   "form": "diary",
+   "text": "Spoken by Salma, written by Nabil.\n\nThey are going up to the roofs and trilling. I went up too. One ought not to grudge it to them. From up there one sees all of the lamps, in every window, for all those who are on their way.\n\nI had put ours out a good while ago. I went down again and lit it. Nabil asked, \"Whom is it for?\" I said, \"There will be somebody who does not find his house.\"\n\nKarim has the big tray before him, and his father's hammer. He has begun at the place where it leaves off. It is crooked. I am letting him do it.",
+   "review": "unreviewed",
+   "sources": [
+    "Peace for the bereaved in Damascus; no particular armistice is meant"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_b1",
+   "person": "yusuf_nahhas",
+   "earliest": "1914-10",
+   "latest": "1915-07",
+   "when": [],
+   "form": "letter",
+   "peacetime": true,
+   "text": "To Salma, peace be upon you.\n\nThere is an argument here as to which has the best sweets, Damascus, Aleppo or Hama. It has been going on for a week, and it has become so bitter that the sergeant has forbidden the word \"pistachio\".\n\nI held my tongue. I thought of the shop beside the big mosque and of how you always say that you want nothing, and then eat mine.\n\nIn health, thanks be to God. The boots are pinching, but they are boots.\n\nYusuf",
+   "review": "unreviewed",
+   "sources": [
+    "Everyday life of soldiers from Damascus"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_b2",
+   "person": "yusuf_nahhas",
+   "earliest": "1915-04",
+   "latest": "1916-01",
+   "when": [],
+   "form": "letter",
+   "peacetime": true,
+   "text": "To Salma, peace be upon you.\n\nThey have asked who can write a fine hand, and a boy came forward who had been apprenticed to a calligrapher. He paints names on boxes now. \"Soap\", he writes, \"Nails\", and so beautifully that people stop in front of them.\n\nI asked him for your name. He wrote it on the inside of my belt, in the big style, with the long tail on the meem. He would not take anything for it. He said that it was a rest for him after all the nails.\n\nSo I am wearing you.\n\nYusuf",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_b3",
+   "person": "yusuf_nahhas",
+   "earliest": "1915-08",
+   "latest": "1916-05",
+   "when": [],
+   "form": "diary",
+   "peacetime": true,
+   "text": "I have been watching the ants. They have a road that goes right past my foot. Each one that comes stops before each one that goes and touches it, and then goes on. They do not leave out anybody. It must cost them half of the day.\n\nMehmed asked me what I was looking at. I showed him. He lay down on his belly beside me, the great ox, and we looked at it together until the evening call.\n\n\"So polite,\" he said.",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_b4",
+   "person": "yusuf_nahhas",
+   "earliest": "1916-03",
+   "latest": "1916-12",
+   "when": [],
+   "form": "letter",
+   "peacetime": true,
+   "text": "To Salma, peace be upon you.\n\nA merchant came through the camp with mirrors, small round ones. Everyone bought one, and then for a whole hour nobody spoke. I had not seen my face since I left you.\n\nI look like my uncle Hasan, the one who quarrelled with everyone. I made a friendly face at him. It did not suit him.\n\nPractise with Karim, so that he does not get a fright. Put flour in your eyebrows and pull in your cheeks, and say, \"Peace be upon you, little one.\"\n\nYusuf",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_b5",
+   "person": "yusuf_nahhas",
+   "earliest": "1916-11",
+   "latest": "1917-08",
+   "when": [],
+   "form": "letter",
+   "peacetime": true,
+   "text": "To Salma, peace be upon you.\n\nI have a pupil. He is a drummer, from Homs, some sixteen years old, though he says twenty. I am showing him how one draws a circle on tin with a string and a nail, and how one divides it into eight.\n\nHe did not believe that it would come out. When the last line met the first one he shouted aloud, and looked at me as if I had done it. I told him that it is always there. One only has to go round carefully.\n\nYusuf",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_b6",
+   "person": "yusuf_nahhas",
+   "earliest": "1917-04",
+   "latest": "1918-01",
+   "when": [],
+   "form": "diary",
+   "text": "Today I could not find the word. I was talking to Mehmed and I wanted to say it in Arabic, the thing on which one strikes the metal, and it was gone. He waited. I showed him with my hands.\n\n\"Örs,\" he said, in Turkish. Yes. Örs. I went about with this the whole day like a man who has put down his keys somewhere.\n\nIt came to me in the night. Sindan. Sindan, sindan. I said it so loudly that they threw a shoe at me.",
+   "review": "unreviewed",
+   "sources": [
+    "As above, 1917"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_b7",
+   "person": "yusuf_nahhas",
+   "earliest": "1917-12",
+   "latest": "1918-09",
+   "when": [],
+   "form": "letter",
+   "text": "To Salma, peace be upon you.\n\nA blind man came to the well with his grandson, and he asked who we were. The boy said, \"Soldiers, Grandfather.\" He put out his hand and felt my sleeve, and then my face, and he said, \"This one is a craftsman, he keeps still.\"\n\nI had not spoken a word. I do not know how he knew it.\n\nI have been thinking of it since the morning. I wanted to tell someone, and you are the someone that I have.\n\nYusuf",
+   "review": "unreviewed",
+   "sources": [
+    "As above, 1918"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_b8",
+   "person": "yusuf_nahhas",
+   "earliest": "1918-04",
+   "latest": "1918-11",
+   "when": [],
+   "form": "diary",
+   "text": "On the inside of the cover, for there is no other place left.\n\nIt was my watch, the last one before dawn. I counted the stars in the big tray, that is, I laid it over the sky and looked to see if it fitted. The centre is a little to the left of where I used to have it. I should like to change that.\n\nThen the light came, first grey, then like brass, then like copper just before it is ready. I said, \"Now,\" out loud, quite by myself.",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "salma_nahhas_c1",
+   "person": "salma_nahhas",
+   "earliest": "1914-10",
+   "latest": "1915-06",
+   "when": [],
+   "form": "diary",
+   "peacetime": true,
+   "text": "Spoken by Salma, written by Nabil.\n\nUmm Riyad has taught Karim to blow kisses, and he now does it to everybody, to the porter, the donkey, and the tax collector. The tax collector did not know what he should do. He looked round to see if anybody had noticed, and then he blew one back.\n\nI have dyed yarn, in the big basin, indigo. My arms are blue up to the elbow. It takes nine days to go off. One is easy to recognise, in the bath.\n\nNabil says that he now has a blue thumb on the page as well.",
+   "review": "unreviewed",
+   "sources": [
+    "Courtyard life in Damascus; composite"
+   ]
+  },
+  {
+   "id": "salma_nahhas_c2",
+   "person": "salma_nahhas",
+   "earliest": "1915-05",
+   "latest": "1915-10",
+   "when": [],
+   "form": "diary",
+   "peacetime": true,
+   "text": "Spoken by Salma, written by Nabil.\n\nIt was very hot, and we all slept up on the roof, the whole street, roof beside roof. One hears everyone breathing. Somebody said something funny, over by the saddler's, and it went on from roof to roof, and by the time that it had reached us it was a different joke altogether.\n\nI lay on my back. There is a star that stands exactly over our tree at midnight. I do not know what it is called.\n\nNabil says that it is called Vega. I shall go on calling it ours.",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "salma_nahhas_c3",
+   "person": "salma_nahhas",
+   "earliest": "1915-07",
+   "latest": "1916-03",
+   "when": [],
+   "form": "diary",
+   "peacetime": true,
+   "text": "Spoken by Salma, written by Nabil.\n\nI have asked Nabil to show me how my name is written. I only wanted to see it. He drew it in the sand with a stick. Salma. It looks like a small boat with a mast, and somebody sitting in it.\n\nKarim walked through it. So he had to do it again, and I did it after him, with my finger. It was crooked. The mast fell over.\n\nNow I do it each morning, before I sweep. Then I sweep, and it is gone, and nobody need know about it.",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "salma_nahhas_c4",
+   "person": "salma_nahhas",
+   "earliest": "1916-01",
+   "latest": "1916-09",
+   "when": [],
+   "form": "diary",
+   "text": "Spoken by Salma, written by Nabil.\n\nA new pattern. I dreamed it, it is a stripe that runs along by itself for a while, and then another one comes and goes beside it. Abu Salim looked at the cloth, he turned it over, and he felt it. \"Who will buy that?\" he said. I said, \"Somebody who is waiting.\"\n\nHe sold the whole piece in one morning. He is now asking me for more. I told him that I would have to sleep first.\n\nHe really did send me home early.",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "salma_nahhas_c5",
+   "person": "salma_nahhas",
+   "earliest": "1916-05",
+   "latest": "1917-02",
+   "when": [],
+   "form": "diary",
+   "peacetime": true,
+   "text": "Spoken by Salma, written by Nabil.\n\nThe fountain in our street stopped. In Damascus! People stood in front of it as if somebody had died. The old men said that it had not done so since the year of the earthquake.\n\nThen we women took up the stones, since there was nobody else, and three streets further on we found a dead cat and a root in the pipe. It was not nice.\n\nWhen the water came back it was brown at first and it coughed. All the children cheered. I had mud in my hair, and I was so proud that I went home by the longer way.",
+   "review": "unreviewed",
+   "sources": [
+    "Water-carriers and fountains of Damascus"
+   ]
+  },
+  {
+   "id": "salma_nahhas_c6",
+   "person": "salma_nahhas",
+   "earliest": "1916-10",
+   "latest": "1917-07",
+   "when": [],
+   "form": "diary",
+   "peacetime": true,
+   "text": "Spoken by Salma, written by Nabil.\n\nKarim is lying. He told Umm Riyad that a lion lives in our well. She asked what it ate. He thought about that. \"Buckets,\" he said.\n\nI ought to scold him for it. But then I lowered the bucket down and it came up without its handle, for that has been loose since the spring. He looked at me with his eyebrows raised.\n\nNow we both say good evening to the well. It costs nothing, and one never knows.",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "salma_nahhas_c7",
+   "person": "salma_nahhas",
+   "earliest": "1917-04",
+   "latest": "1918-01",
+   "when": [],
+   "form": "diary",
+   "text": "Spoken by Salma, written by Nabil.\n\nThere was a wedding. The first one in two years. The bridegroom has one leg, and he is thirty-five, and the bride is my cousin Hind, who has a sharp tongue. We had no musicians. We had the pots.\n\nHe danced. He held on to the doorpost and he danced with the one leg, and Hind stood there with her hand over her mouth, and then she went and got hold of him by the other side.\n\nWe all looked down at our hands and we clapped.",
+   "review": "unreviewed",
+   "sources": [
+    "As above, 1917"
+   ]
+  },
+  {
+   "id": "salma_nahhas_c8",
+   "person": "salma_nahhas",
+   "earliest": "1917-12",
+   "latest": "1918-03",
+   "when": [],
+   "form": "diary",
+   "text": "Spoken by Salma, written by Nabil.\n\nIt snowed. In the morning it lay on the fountain, on the wall and on the tree, and Karim stood in the doorway and would not go out, because somebody had taken away the ground.\n\nI put a handful into his palm. He looked at it, he waited, and then it was water. He looked at me as though I had done it to him.\n\n\"Where is it?\" he asked me. I said, \"It has gone home.\" He wiped his hand on my skirt, very seriously. Then he fetched the next one.",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "salma_nahhas_c9",
+   "person": "salma_nahhas",
+   "earliest": "1918-02",
+   "latest": "1918-09",
+   "when": [],
+   "form": "diary",
+   "peacetime": true,
+   "text": "Spoken by Salma, written by Nabil.\n\nI can read. Only a little. I read a sign, the one over the pharmacy, I have been going past underneath it for all these years. \"Enter in health.\" I stood there and read it once more. All that time it had been saying this to me.\n\nNabil is making a face. He is afraid that I shall not need him any longer. I need you, Nabil. Who else would argue with me about every word?\n\nHe has blotted it. That one was on purpose.",
+   "review": "unreviewed",
+   "sources": [
+    "As above, 1918"
+   ]
+  },
+  {
+   "id": "salma_nahhas_c10",
+   "person": "salma_nahhas",
+   "earliest": "1918-05",
+   "latest": "1918-11",
+   "when": [],
+   "form": "diary",
+   "text": "Spoken by Salma, written by Nabil.\n\nKarim is afraid of a scarecrow in the garden by the river. He walks all the way round it. I told him that it was only a coat and a stick.\n\nHe said, \"Then where is the man?\"\n\nI had no answer to that. We went back there, and I tied my blue kerchief on it, so that it might look more like somebody's aunt. He considered it for a long while. Then he went up to it and took hold of its sleeve, and wished it good evening.",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_spare",
+   "person": "yusuf_nahhas",
+   "earliest": "1914-12",
+   "latest": "1918-11",
+   "when": [],
+   "form": "letter",
+   "peacetime": true,
+   "text": "To Salma, peace be upon you.\n\nThere is a man here going past with a mule, who says that he will take letters, so I am writing quickly.\n\nI am in health. I have mended a pair of spectacles with a wire so fine that the owner could not find the place. He walked about the camp and told everybody what he could see. \"That is a bird,\" he said. \"That is Yusuf.\"\n\nThe man with the mule says that I must make an end. I never know how. So I just stop.\n\nYusuf",
+   "review": "unreviewed",
+   "sources": [
+    "Everyday letter, not tied to a date"
+   ]
+  },
+  {
+   "id": "salma_nahhas_spare",
+   "person": "salma_nahhas",
+   "earliest": "1914-12",
+   "latest": "1918-11",
+   "when": [],
+   "form": "diary",
+   "peacetime": true,
+   "text": "Spoken by Salma, written by Nabil.\n\nI had lost the key to the chest. We looked everywhere, in the flour jar, in the bed, in Karim. Umm Riyad came with a prayer that is meant specially for keys.\n\nIn the evening I put up my hair, and it fell out.\n\nI laughed so much that I had to sit down on the ground, and she laughed, and Karim ran round us in a circle and shouted. Nabil is asking whether he ought to write such things. Yes, Nabil. Write it down large.",
+   "review": "unreviewed",
+   "sources": [
+    "Everyday entry, not tied to a date"
+   ]
+  }
+ ]
+}

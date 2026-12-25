@@ -1,0 +1,235 @@
+{
+  "people": [
+    {
+      "id": "paul_hentschel",
+      "country": "germany",
+      "role": "soldier",
+      "name": "Paul Hentschel",
+      "age": 22,
+      "from": "Dresden",
+      "home_city": "dresden",
+      "occupation": "tram conductor",
+      "starts_with": "germany_4",
+      "composite": true,
+      "bio": "Paul punches tickets on the Dresden trams and can tell you every stop on the line with his eyes shut. He did his two years of army service before the war and was called back in the first week. He writes to his mother, Martha, and leaves out what would worry her.",
+      "review": "unreviewed",
+      "sources": [
+        "Composite. German reservists were recalled to their regiments in the first days of August 1914; Dresden was the capital of Saxony and home of Saxon regiments. General knowledge, to be checked"
+      ]
+    },
+    {
+      "id": "martha_hentschel",
+      "country": "germany",
+      "role": "home",
+      "name": "Martha Hentschel",
+      "age": 47,
+      "from": "Dresden",
+      "home_city": "dresden",
+      "occupation": "washerwoman",
+      "composite": true,
+      "bio": "Martha is a widow who takes in washing in a back-court flat in Dresden. Paul is her elder son. Her younger boy, Fritz, is thirteen when the war begins. She left school at twelve and keeps a household book in which she writes down prices, and later other things.",
+      "review": "unreviewed",
+      "sources": [
+        "Composite. Working-class households in German cities: Belinda Davis, Home Fires Burning (2000), general approach only; to be checked"
+      ]
+    },
+    {
+      "id": "vaclav_beran",
+      "country": "austria",
+      "role": "soldier",
+      "name": "Václav Beran",
+      "age": 25,
+      "from": "Prague",
+      "home_city": "prague",
+      "occupation": "cooper in a brewery",
+      "starts_with": "austria_5",
+      "composite": true,
+      "bio": "Václav is a Czech and makes barrels in a Prague brewery. The army he is called into gives its orders in German and speaks a dozen languages in the ranks. He writes to his father, Antonín, and turns things into jokes when he can.",
+      "review": "unreviewed",
+      "sources": [
+        "Composite. Czechs were one of about a dozen nationalities in the Austro-Hungarian army, which gave its commands in German. General knowledge, to be checked"
+      ]
+    },
+    {
+      "id": "antonin_beran",
+      "country": "austria",
+      "role": "home",
+      "name": "Antonín Beran",
+      "age": 58,
+      "from": "Prague",
+      "home_city": "prague",
+      "occupation": "grocer",
+      "composite": true,
+      "bio": "Antonín has kept a small grocer's shop in Prague for thirty-four years. His wife Božena is dead and Václav is his only son. At night he writes up the shop book, and by and by he writes down more than what he has sold.",
+      "review": "unreviewed",
+      "sources": [
+        "Composite. Food supply, queues and coal shortage in wartime Prague: Museum of Prague online exhibition \"The Great War in the Life of Prague Citizens\"; to be checked"
+      ]
+    },
+    {
+      "id": "yusuf_nahhas",
+      "country": "ottoman",
+      "role": "soldier",
+      "name": "Yusuf al-Nahhas",
+      "age": 26,
+      "from": "Damascus",
+      "home_city": "damascus",
+      "occupation": "coppersmith",
+      "starts_with": "ottoman_4",
+      "composite": true,
+      "bio": "Yusuf is an Arab from Damascus who hammers patterns into copper trays. He is a Muslim like the Turks beside him in the ranks, but he does not speak their language. He has a wife, Salma, and a son, Karim, who was born this year.",
+      "review": "unreviewed",
+      "sources": [
+        "Composite. Arabs from Syria served in the Ottoman army on every front. General knowledge, to be checked"
+      ]
+    },
+    {
+      "id": "salma_nahhas",
+      "country": "ottoman",
+      "role": "home",
+      "name": "Salma al-Nahhas",
+      "age": 22,
+      "from": "Damascus",
+      "home_city": "damascus",
+      "occupation": "weaver",
+      "composite": true,
+      "bio": "Salma is Yusuf's wife and weaves cloth at home in Damascus, paid by the piece. She cannot write. Nabil, the schoolmaster's son next door, writes down what she says, both her letters and the things she wants remembered.",
+      "review": "unreviewed",
+      "sources": [
+        "Composite. Women's textile work and low literacy in Ottoman Syria. General knowledge, to be checked"
+      ]
+    },
+    {
+      "id": "emile_vidal",
+      "country": "france",
+      "role": "soldier",
+      "name": "Émile Vidal",
+      "age": 30,
+      "from": "Toulouse",
+      "home_city": "toulouse",
+      "occupation": "schoolteacher",
+      "starts_with": "france_2",
+      "composite": true,
+      "bio": "Émile teaches the younger boys at a state school in Toulouse and is a sergeant of the reserve. He is used to explaining things. His wife is Louise and they have a daughter, Lucie, who is four.",
+      "review": "unreviewed",
+      "sources": [
+        "Composite. State schoolteachers were called up in large numbers as reservists and many served as sergeants and junior officers. General knowledge, to be checked"
+      ]
+    },
+    {
+      "id": "louise_vidal",
+      "country": "france",
+      "role": "home",
+      "name": "Louise Vidal",
+      "age": 27,
+      "from": "Toulouse",
+      "home_city": "toulouse",
+      "occupation": "seamstress, later a powder worker",
+      "composite": true,
+      "bio": "Louise sews at home in Toulouse and looks after Lucie. When the war goes on she takes work at the state powder factory, as thousands of women in the city did. She writes to Émile, and also in the back of his old marking book.",
+      "review": "unreviewed",
+      "sources": [
+        "Composite. The powder works at Toulouse grew to about 20,000 employees by 1918 (Société chimique de France)"
+      ]
+    },
+    {
+      "id": "tom_kearney",
+      "country": "britain",
+      "role": "soldier",
+      "name": "Tom Kearney",
+      "age": 20,
+      "from": "Dublin",
+      "home_city": "dublin",
+      "occupation": "docker",
+      "starts_with": "britain_1",
+      "composite": true,
+      "bio": "Tom unloaded ships in Dublin until the great Lockout of 1913 cost him his work. He joined the British Army that winter for the pay and the meals. Not everyone on his street approves. He writes to his sister Nora.",
+      "review": "unreviewed",
+      "sources": [
+        "Composite. The Dublin Lockout of 1913-14 and poverty as reasons for enlisting: History Ireland; drb.ie"
+      ]
+    },
+    {
+      "id": "nora_kearney",
+      "country": "britain",
+      "role": "home",
+      "name": "Nora Kearney",
+      "age": 24,
+      "from": "Manchester",
+      "home_city": "manchester",
+      "occupation": "probationer nurse",
+      "composite": true,
+      "bio": "Nora left Dublin to train as a nurse in Manchester. She is Tom's elder sister and the one the army has down as his next of kin, because their mother cannot read. She keeps a diary when she is too tired to pray.",
+      "review": "unreviewed",
+      "sources": [
+        "Composite. The 2nd Western General Hospital opened in 1914 in a Manchester school with 520 beds and spread to many other schools (Rusholme and Victoria Park Archive)"
+      ]
+    },
+    {
+      "id": "stanislaw_wojcik",
+      "country": "russia",
+      "role": "soldier",
+      "name": "Stanisław Wójcik",
+      "age": 24,
+      "from": "Warsaw",
+      "home_city": "warsaw",
+      "occupation": "joiner",
+      "starts_with": "russia_4",
+      "composite": true,
+      "bio": "Stanisław is a Pole from Warsaw, which in 1914 belongs to the Russian Empire. So he serves the Tsar, while other Poles are called up on the opposite side. He makes furniture. He is engaged to Helena and has begun a table for her.",
+      "review": "unreviewed",
+      "sources": [
+        "Composite. More than two million Poles served in the three armies of the empires that ruled them (P. Latawski, British Journal for Military History)"
+      ]
+    },
+    {
+      "id": "helena_nowak",
+      "country": "russia",
+      "role": "home",
+      "name": "Helena Nowak",
+      "age": 21,
+      "from": "Petrograd",
+      "home_city": "petrograd",
+      "occupation": "weaver in a cotton mill",
+      "composite": true,
+      "bio": "Helena is Polish too, but she came to the Russian capital at fourteen to work in a cotton mill. She shares a rented room with other girls from the looms. She has a quick tongue and has been fined for it. She is engaged to Stanisław.",
+      "review": "unreviewed",
+      "sources": [
+        "Composite. Women textile workers in the Vyborg district of the Russian capital; 1914-1918-online and B. Engel, \"Subsistence riots in Russia during World War I\""
+      ]
+    },
+    {
+      "id": "salvatore_greco",
+      "country": "italy",
+      "role": "soldier",
+      "name": "Salvatore Greco",
+      "age": 21,
+      "from": "Palermo",
+      "home_city": "palermo",
+      "occupation": "fisherman",
+      "starts_with": "italy_1",
+      "composite": true,
+      "bio": "Salvatore fishes for tuna and sardines out of Palermo and had never left Sicily. He had three winters of school and is proud that he can write. His mother cannot read, so he sends his letters to his old teacher, Concetta, to be read aloud.",
+      "review": "unreviewed",
+      "sources": [
+        "Composite. Many Italian soldiers had little schooling, and letters were often written or read by someone else (Stiaccini, 1914-1918-online, \"War Letters (Italy)\")"
+      ]
+    },
+    {
+      "id": "concetta_amato",
+      "country": "italy",
+      "role": "home",
+      "name": "Concetta Amato",
+      "age": 34,
+      "from": "Palermo",
+      "home_city": "palermo",
+      "occupation": "schoolteacher",
+      "composite": true,
+      "bio": "Concetta teaches a class of forty-one children in a harbour district of Palermo. She taught Salvatore to write. She reads his letters to his mother, Rosalia, and writes the answers. She believes with all her heart that Italy ought to be a great nation.",
+      "review": "unreviewed",
+      "sources": [
+        "Composite. Many Italian teachers supported Italy's entry into the war. General knowledge, to be checked"
+      ]
+    }
+  ]
+}

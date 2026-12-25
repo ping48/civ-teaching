@@ -114,8 +114,8 @@ button:disabled { opacity: 0.55; cursor: default; }
   border-left: 1px solid var(--ink);
   background: var(--sheet);
 }
-#tabs { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--ink); }
-#tabs button { padding: 0.38em 0.2em; border: 0; border-radius: 0; background: #ebe1c9; font-size: 0.92rem; }
+#tabs { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--ink); }
+#tabs button { padding: 0.38em 0.1em; border: 0; border-radius: 0; background: #ebe1c9; font-size: 0.88rem; }
 #tabs button[aria-pressed="true"] { background: var(--sheet); font-weight: 600; box-shadow: inset 0 3px var(--accent); }
 #tabs .urgent::after { content: " !"; color: var(--warning); font-weight: 700; }
 #selection, #panels { flex: 1; min-height: 0; padding: 12px 16px; overflow-y: auto; }
@@ -181,6 +181,34 @@ select { padding: 0.35em; font: inherit; }
 
 #stop:not(:empty) { padding: 0 16px 12px; }
 #stop button { padding: 0.3em 0.7em; }
+
+.events button { padding: 0.25em 0.6em; text-align: left; }
+.followed { padding-left: 10px; border-left: 4px solid var(--accent); }
+
+/* Letters. A person's words are on writing paper, an official notice is a printed form. */
+
+#letter-card {
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  border: 1px solid var(--ink);
+  background: var(--sheet);
+  color: var(--ink);
+  box-shadow: 0 10px 40px rgb(47 42 34 / 45%);
+}
+#letter-card::backdrop { background: rgb(47 42 34 / 40%); }
+#letter-card > .buttons { align-items: center; justify-content: flex-end; padding: 10px 20px; border-top: 1px solid var(--line); }
+.paper { padding: 22px 34px 14px; background: #fbf5e3; }
+.paper h2 { margin: 0; font-size: 1.15rem; }
+.paper h2:focus { outline: none; }
+.paper .who { margin: 2px 0 0; color: var(--faded); font-size: 0.9rem; }
+.paper .place { margin: 16px 0 12px; font: italic 1rem Georgia, "Times New Roman", serif; text-align: right; }
+.paper .words { font: 1.1rem/1.6 Georgia, "Times New Roman", serif; }
+.paper .words p { margin: 0 0 0.75em; white-space: pre-line; }
+.paper footer { margin-top: 16px; padding-top: 8px; border-top: 1px solid var(--line); color: var(--faded); font-size: 0.82rem; }
+.paper footer p { margin: 0 0 4px; }
+.paper.notice { margin: 14px; padding: 18px 26px 10px; border: 2px solid var(--ink); outline: 1px solid var(--ink); outline-offset: 3px; background: #ecebe4; }
+.paper.notice .place, .paper.notice .words { font: 0.95rem/1.55 "Courier New", Courier, monospace; }
 
 /* The crisis, the beginning of the war and the ending */
 

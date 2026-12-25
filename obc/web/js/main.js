@@ -8,6 +8,7 @@ import { byId, button, element, monthName, questionOpen, takeBackQuestion } from
 import { endingPage } from "./ending.js";
 import { distance } from "./hex.js";
 import { keyAction } from "./keys.js";
+import { closeLetters, isReading, openLetters } from "./letters.js";
 import { COUNTRY_COLOURS, createMap } from "./map.js";
 import { canAct, describeArmy, holderOf, homeOf, placeName, sameHex, unitAt } from "./places.js";
 import { describeSelection } from "./selection.js";
@@ -41,7 +42,7 @@ const map = createMap(byId("map"), {
 });
 let destinations = new Set(); // where the selected army can march or sail, as "q,r"
 let stations = new Set(); // and where only the railway takes it
-const panels = createPanels({ giveOrder, nextArmy, endTurn });
+const panels = createPanels({ giveOrder, nextArmy, showArmy, endTurn });
 
 // ---- Opening a game. Its id is in the address, so reloading the page resumes it.
 
@@ -54,6 +55,7 @@ async function openFromAddress() {
   view = null;
   underWay = null; // an order for a game that was left is no longer waited for
   clearNotice();
+  closeLetters();
   showTooltip(null);
   byId("game").hidden = true;
   byId("page").hidden = true;
@@ -79,8 +81,9 @@ async function openFromAddress() {
 
 // ---- Orders
 
-/** Send an order, and show what came of it. report(text, isError) is told of it in words. */
-async function order(send, report = notify) {
+/** Send an order, and show what came of it. report(text, isError) is told of it in words.
+ *  monthEnded: the order is to end the month, which brings letters. */
+async function order(send, report = notify, monthEnded = false) {
   if (underWay || !view) return;
   const id = gameId;
   const mine = {};
@@ -93,6 +96,7 @@ async function order(send, report = notify) {
     if (underWay !== mine) return;
     const sameMonth = view.phase === "war" && changed.turn === view.turn;
     show(changed);
+    if (monthEnded) openLetters(view.letters);
     if (!sameMonth && view.phase === "war") panels.open("month");
     else if (sameMonth && events.length) report(events.map(({ text }) => text).join(" "), false);
   } catch (error) {
@@ -125,7 +129,7 @@ function giveOrder(action, report) {
 function endTurn() {
   if (view?.phase !== "war") return;
   const { turn } = view;
-  order((id) => api.endTurn(id, turn));
+  order((id) => api.endTurn(id, turn), notify, true);
 }
 
 function entrench() {
@@ -164,6 +168,12 @@ function nextArmy() {
   if (!next || underWay) return;
   map.lookAt(next.hex);
   pick({ unit: next.id });
+}
+
+function showArmy(id) {
+  if (underWay || !view.units[id]) return;
+  map.lookAt(view.units[id].hex);
+  pick({ unit: id });
 }
 
 /** Select an army, or look at a hex, or neither. */
@@ -315,7 +325,7 @@ function clearNotice() {
 byId("end-turn").addEventListener("click", (event) => panels.askToEnd({ clicks: event.detail }));
 
 document.addEventListener("keydown", (event) => {
-  if (!view) return;
+  if (!view || isReading()) return;
   const control = event.target.closest("button, a, input, select");
   const action = keyAction({
     key: event.key,

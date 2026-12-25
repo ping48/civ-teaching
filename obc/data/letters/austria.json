@@ -1,0 +1,1282 @@
+{
+ "notice": {
+  "text": "IMPERIAL AND ROYAL INFANTRY REGIMENT\nReserve Battalion, Records\n\nTo Mr Antonín Beran, shopkeeper, {home}\n\nSubject: {name}, private, cooper by trade.\n\nThe above fell before the enemy near {near}. The entry has been made in the casualty list. The cost of any memorial service is to be borne by the family.\n\nTranslated from the German. Signature illegible.",
+  "review": "unreviewed",
+  "sources": [
+   "Written for this game. Austro-Hungarian losses were published in printed casualty lists and families were informed by the regiment's reserve unit; general knowledge, to be checked"
+  ]
+ },
+ "letters": [
+  {
+   "id": "vaclav_beran_first",
+   "person": "vaclav_beran",
+   "earliest": "1914-08",
+   "latest": "1918-11",
+   "when": [
+    "first_month"
+   ],
+   "form": "letter",
+   "text": "Dear Father,\n\nI am near {near} and in good health. There are eighty German words that one has to know in this army and I know seventy-six. As for the other four, I look at what my neighbour is doing.\n\nOn my right I have a Hungarian and on my left a Ruthenian, and we converse with our hands, chiefly about food.\n\nYou said at the station, \"Come back the way you left.\" I am trying to. I have lost only the comb so far.\n\nPlease tell them at the brewery that the big vat needs a new hoop, the second from the bottom.\n\nVáclav",
+   "review": "unreviewed",
+   "sources": [
+    "Czech soldiers in the multilingual Austro-Hungarian army; some eighty German words of command"
+   ]
+  },
+  {
+   "id": "vaclav_beran_heavy1",
+   "person": "vaclav_beran",
+   "earliest": "1914-08",
+   "latest": "1915-07",
+   "when": [
+    "unit_attacked_heavy_loss",
+    "unit_attacked"
+   ],
+   "form": "letter",
+   "text": "Dear Father,\n\nI am not wounded. Please sit down, though.\n\nThey sent us against them uphill, in rows, with the officers in front in yellow gaiters, so that they were the first. When it was over a Hungarian sergeant was giving orders to Czechs and a Croat was praying for a Pole. We no longer had enough of any one kind.\n\nMrs Novotná will come into the shop and ask about Jarda. Tell her that you do not know anything yet. I shall write to her. I only have to find out how one does it.\n\nVáclav",
+   "review": "unreviewed",
+   "sources": [
+    "Losses of the Austro-Hungarian army in 1914-15"
+   ]
+  },
+  {
+   "id": "vaclav_beran_heavy2",
+   "person": "vaclav_beran",
+   "earliest": "1914-10",
+   "latest": "1916-11",
+   "when": [
+    "unit_attacked_heavy_loss",
+    "unit_attacked"
+   ],
+   "form": "diary",
+   "text": "Attack at seven. At half past seven it was over. I had not known that so much would go into thirty minutes.\n\nI roll barrels in my dreams. They come down the ramp and I must stop them, and there are more and more of them. Today it was like that, only that it was not barrels that came rolling back down the hill.\n\nThe colonel has telegraphed that the regiment has covered itself in honour. The Hungarian asked me what that meant. I looked for a gesture. I pulled a blanket up over my face.",
+   "review": "unreviewed",
+   "sources": [
+    "Austro-Hungarian offensives, soldiers' accounts"
+   ]
+  },
+  {
+   "id": "vaclav_beran_heavy3",
+   "person": "vaclav_beran",
+   "earliest": "1916-06",
+   "latest": "1917-11",
+   "when": [
+    "unit_attacked_heavy_loss",
+    "unit_attacked"
+   ],
+   "form": "letter",
+   "text": "Dear Father,\n\nI am alive, and that is about the size of it.\n\nThere were forty from our streets when we marched out behind the band. I could seat the rest of us round your counter, and you would not need to bring a chair from the kitchen.\n\nThe censor is a man too, so I will put it in a way that he can let by. You remember the year with the hail, when Uncle went out to look at the hops the next morning. He looked, and then he came in and hung his hat up and said nothing. It was that kind of day.\n\nVáclav",
+   "review": "unreviewed",
+   "sources": [
+    "Heavy losses of Austria-Hungary in 1916; censorship"
+   ]
+  },
+  {
+   "id": "vaclav_beran_heavy4",
+   "person": "vaclav_beran",
+   "earliest": "1917-06",
+   "latest": "1918-11",
+   "when": [
+    "unit_attacked_heavy_loss",
+    "unit_attacked"
+   ],
+   "form": "diary",
+   "text": "They gave us a double ration of rum and half a ration of bread, and sent us forward. Many went for what the others might have in their packs. I say it as it is. Men were shot with their mouths full of the enemy's jam.\n\nI got a tin of beef and two bullets through my coat.\n\nThe Hungarian is dead. We never had a language, he and I. In all that time I learned thirty words of his and he learned \"beer\", \"Sunday\" and \"idiot\". I do not know when I last talked so well with anyone.",
+   "review": "unreviewed",
+   "sources": [
+    "Austro-Hungarian attacks of the last two years with starved units"
+   ]
+  },
+  {
+   "id": "vaclav_beran_attack1",
+   "person": "vaclav_beran",
+   "earliest": "1914-08",
+   "latest": "1915-10",
+   "when": [
+    "unit_attacked"
+   ],
+   "form": "letter",
+   "text": "Dear Father,\n\nWe have been in an attack, and I have come out of it with a bruise from my own rifle butt.\n\nOne is told a great deal beforehand about the Emperor. When it starts one thinks about one's laces. Mine were undone. I ran the entire way with small steps, like Mrs Kratochvílová on the ice, and the Ruthenian behind me copied it, for he believed that it was some kind of tactics.\n\nI hope that I did not hit anyone. I shut my eyes a little when I fired. Do not read this one out in the shop.\n\nVáclav",
+   "review": "unreviewed",
+   "sources": [
+    "First attacks of Austro-Hungarian infantry"
+   ]
+  },
+  {
+   "id": "vaclav_beran_attack2",
+   "person": "vaclav_beran",
+   "earliest": "1915-08",
+   "latest": "1917-03",
+   "when": [
+    "unit_attacked"
+   ],
+   "form": "letter",
+   "text": "Dear Father,\n\nForward and back again, no harm done to me. My cap has been shot through, exactly where the Emperor's initials are. The corporal says that it is damage to government property, and that I will have to fill in a form.\n\nI did fill it in. Under \"Cause\" I wrote \"War\". It came back to me with a remark that this was not precise enough.\n\nI tell you only the funny things. You will have noticed that by now. You did the same when Mother was ill.\n\nVáclav",
+   "review": "unreviewed",
+   "sources": [
+    "Middle years of the war in the Austro-Hungarian army"
+   ]
+  },
+  {
+   "id": "vaclav_beran_attack3",
+   "person": "vaclav_beran",
+   "earliest": "1917-01",
+   "latest": "1918-11",
+   "when": [
+    "unit_attacked"
+   ],
+   "form": "diary",
+   "text": "We went over because it was easier than not going over. I should not like to have to explain it to anyone at home.\n\nSomebody has scratched into the wall of the dugout, in Czech, \"What have we to do with it?\" Under that in German, \"Quite so.\" Then there is something in Hungarian, I got it translated. It says, \"Whoever is the last to leave, put the lamp out.\"\n\nI had a good look at the wall while they were counting us. They count more quickly nowadays.",
+   "review": "unreviewed",
+   "sources": [
+    "Czech soldiers' estrangement from the imperial cause, 1917-18"
+   ]
+  },
+  {
+   "id": "vaclav_beran_defended1",
+   "person": "vaclav_beran",
+   "earliest": "1914-09",
+   "latest": "1916-02",
+   "when": [
+    "unit_defended"
+   ],
+   "form": "letter",
+   "text": "Dear Father,\n\nThis time they were running uphill and we were sitting on top. I had always imagined that I would prefer this.\n\nThey cried \"Hurrah\" and it sounded almost the same as with us. Among them was someone who called out a word that I understood, it was nearly our word. I am a Slav shooting at Slavs, or so the schoolmaster would put it. At that moment he was a man with a bayonet, and I was a man without a hole in him.\n\nI am quite well. My ears are ringing. Send tobacco.\n\nVáclav",
+   "review": "unreviewed",
+   "sources": [
+    "Austro-Hungarian defence, 1914-15"
+   ]
+  },
+  {
+   "id": "vaclav_beran_defended2",
+   "person": "vaclav_beran",
+   "earliest": "1916-01",
+   "latest": "1917-08",
+   "when": [
+    "unit_defended"
+   ],
+   "form": "diary",
+   "text": "Shells the whole night long, and then they came.\n\nA barrel that is well made does not break when you drop it, it rolls. I made myself round. I put my knees to my chin and my hands about my neck, and thought about staves, how they hold one another up and there is no nail anywhere, it is only the pressure.\n\nBeside me the Ruthenian had made himself round as well. He was humming. When it stopped we could not get ourselves straight again, and had to pull each other's legs out.",
+   "review": "unreviewed",
+   "sources": [
+    "Bombardment on rocky ground, splinters, Austro-Hungarian accounts"
+   ]
+  },
+  {
+   "id": "vaclav_beran_defended3",
+   "person": "vaclav_beran",
+   "earliest": "1917-06",
+   "latest": "1918-11",
+   "when": [
+    "unit_defended"
+   ],
+   "form": "letter",
+   "text": "Dear Father,\n\nThey were here and they have gone away again. I am whole.\n\nWe are holding out, it says so in the army report too, so it must be true. What we are holding is a wall of stones and about four hundred men in paper underwear. Yes, paper. It rustles. On night patrol we have to take it off.\n\nIf they knew over there how few we are, they would come over with a broom.\n\nI think that this will be blacked out. In that case: the weather is lovely.\n\nVáclav",
+   "review": "unreviewed",
+   "sources": [
+    "Austro-Hungarian army on the defensive, last years"
+   ]
+  },
+  {
+   "id": "vaclav_beran_advance1",
+   "person": "vaclav_beran",
+   "earliest": "1914-08",
+   "latest": "1915-12",
+   "when": [
+    "advancing"
+   ],
+   "form": "letter",
+   "text": "Dear Father,\n\nWe are moving forward and I have seen the sea, or else it was a very large river, we marched past it at night.\n\nNear {near} there was a brewery. The kettles had gone, but there was a cooperage, and in it stood a barrel three quarters done, with the hoop on loose. The man must have run from it in the middle of a blow. I looked at it. He had a good hand. I knocked the hoop down for him.\n\nThe corporal asked what the noise was. I said: allied trade.\n\nVáclav",
+   "review": "unreviewed",
+   "sources": [
+    "Austro-Hungarian advance in the first two years"
+   ]
+  },
+  {
+   "id": "vaclav_beran_advance2",
+   "person": "vaclav_beran",
+   "earliest": "1916-01",
+   "latest": "1918-11",
+   "when": [
+    "advancing"
+   ],
+   "form": "diary",
+   "text": "We are winning, it seems. We have been running forward for three days, and behind us come the wagons, empty, to be filled.\n\nIn a cellar we found wine. I tasted it as I was taught, on the tongue and then spat out. The others did not spit it out. The major stood on the steps and shouted, and then someone gave him a jug.\n\nThere was a boy of ten or so in the corner, with a cat in his arms, looking at us. It was his father's cellar. I stood in front of him until they had finished.",
+   "review": "unreviewed",
+   "sources": [
+    "Captured stores and the hunger of advancing troops, 1917-18"
+   ]
+  },
+  {
+   "id": "vaclav_beran_retreat1",
+   "person": "vaclav_beran",
+   "earliest": "1914-09",
+   "latest": "1916-10",
+   "when": [
+    "retreating"
+   ],
+   "form": "letter",
+   "text": "Dear Father,\n\nThere has been a change of position. In plain Czech, we have run for it. It rained for five days, and the road was so soft that it kept my left boot. I went on for a bit with only one, and then I came by another. It is also a left one.\n\nSo if you should hear that your son has two left feet, then for once it is true.\n\nWe passed people who were sitting on their bundles. They thought that we had come to help them. I took off my cap.\n\nI am well, and I shall dry out.\n\nVáclav",
+   "review": "unreviewed",
+   "sources": [
+    "Austro-Hungarian retreats of 1914-16"
+   ]
+  },
+  {
+   "id": "vaclav_beran_retreat2",
+   "person": "vaclav_beran",
+   "earliest": "1916-06",
+   "latest": "1918-11",
+   "when": [
+    "retreating"
+   ],
+   "form": "diary",
+   "text": "The front has moved, we are told. I was on it at the time. It moved like a tablecloth, with everything that was on it.\n\nAt the crossroads was a lieutenant with a list who wanted to send the Czechs to the left, the Hungarians to the right and the Germans straight ahead. No one would go. We had all been together for too long. We went off along the railway line, all of us, and someone began to sing, and everybody joined in with his own words.\n\nIt was the only time I ever heard that the Empire could sing.",
+   "review": "unreviewed",
+   "sources": [
+    "Withdrawals and dissolution, Austro-Hungarian army"
+   ]
+  },
+  {
+   "id": "vaclav_beran_quiet1",
+   "person": "vaclav_beran",
+   "earliest": "1914-09",
+   "latest": "1916-06",
+   "when": [
+    "quiet"
+   ],
+   "form": "letter",
+   "text": "Dear Father,\n\nNothing to report from near {near}, except that I have become the company cooper. I mend the water barrels. A Tyrolean who saw me do it nodded, once. From a Tyrolean that is a speech.\n\nWe have a system for the post. The Ruthenian brings mine, I read the German orders to the Hungarian, and he cooks. If the monarchy were run in that way it would have no debts.\n\nThe lice speak all of the languages.\n\nIs it true that Lada has got married, and to the one with the ears?\n\nVáclav",
+   "review": "unreviewed",
+   "sources": [
+    "Daily life in multilingual units, humour"
+   ]
+  },
+  {
+   "id": "vaclav_beran_quiet2",
+   "person": "vaclav_beran",
+   "earliest": "1916-09",
+   "latest": "1917-06",
+   "when": [
+    "quiet"
+   ],
+   "form": "letter",
+   "text": "Dear Father,\n\nIf you get a green card from me on which it says in nine languages, \"I am well and all goes well with me,\" then do not be frightened. They have had it printed, and one is not allowed to add anything to it, not even a full stop. The Hungarian has sent home seven of them already. He says that it is the first time that he has been well in Romanian.\n\nIt is quiet here. I really am well. I am writing it by hand so that you will see the difference.\n\nVáclav",
+   "review": "unreviewed",
+   "sources": [
+    "From 28 August 1916 the army issued pre-printed cards with \"I am well and all goes well with me\" in nine languages (ww1.habsburger.net)"
+   ]
+  },
+  {
+   "id": "vaclav_beran_quiet3",
+   "person": "vaclav_beran",
+   "earliest": "1916-10",
+   "latest": "1917-12",
+   "when": [
+    "quiet"
+   ],
+   "form": "diary",
+   "text": "Quiet. They have put a sergeant from another regiment over us, who writes things down in a notebook. If three Czechs are standing together, he comes to ask what the joke was.\n\nI explained the joke to him. It took a quarter of an hour. By the end of it he was the one who looked unhappy.\n\nI do not know what I am. When I was a boy I put on my Sunday suit for the Emperor's birthday, and there were sausages. I had nothing against him. I have nothing against anybody. That will be of no use to me, I fear, whichever way it goes.",
+   "review": "unreviewed",
+   "sources": [
+    "Waiting and mistrust of Czech units"
+   ]
+  },
+  {
+   "id": "vaclav_beran_quiet4",
+   "person": "vaclav_beran",
+   "earliest": "1917-10",
+   "latest": "1918-11",
+   "when": [
+    "quiet"
+   ],
+   "form": "letter",
+   "text": "Dear Father,\n\nYou write that the shop is \"tidy\". I know you. \"Tidy\" means that there is nothing on the shelves.\n\nWe are in the same position, very tidy too. We have been issued with a leaflet about victory. One can do a number of things with a leaflet.\n\nI have begun to carve a barrel, a small one, as big as my thumb, with twelve staves and real hoops of wire. It does not leak. I tried it with a drop of coffee. If all goes to pieces, then I shall at least have made something that holds.\n\nVáclav",
+   "review": "unreviewed",
+   "sources": [
+    "Late-war letters between Prague and the front"
+   ]
+  },
+  {
+   "id": "vaclav_beran_dug1",
+   "person": "vaclav_beran",
+   "earliest": "1915-01",
+   "latest": "1916-10",
+   "when": [
+    "quiet",
+    "entrenched_long"
+   ],
+   "form": "letter",
+   "text": "Dear Father,\n\nWe have lived in this hole for so long that it has got a landlord. The Tyrolean collects one cigarette each week, and for that he keeps the chimney clear.\n\nThere is a picture of the Emperor, slightly mouldy, and beside it a picture of the \"U Beránka\" beer garden out of a calendar. In the evenings they are both looked at, but not for the same length of time.\n\nI know which stone is dripping, and I know when. It drips on the Ruthenian. He refuses to change places. He says that he would miss it.\n\nVáclav",
+   "review": "unreviewed",
+   "sources": [
+    "Long-held positions of the Austro-Hungarian army"
+   ]
+  },
+  {
+   "id": "vaclav_beran_dug2",
+   "person": "vaclav_beran",
+   "earliest": "1916-08",
+   "latest": "1918-11",
+   "when": [
+    "quiet",
+    "entrenched_long"
+   ],
+   "form": "diary",
+   "text": "How long now? The stake by the entrance has struck root. It is a willow, we put it in as a dead stick, and in the spring it had leaves.\n\nI used to know the names of everyone here. I now say \"you\" and \"you there\". It saves trouble later on.\n\nFather wrote to me about a customer who counts out her coins on the counter with her glove on. I have read it so often that I know her. I know how she closes her purse. I should like to carry her basket to the tram for her. That is as far as my wishes go.",
+   "review": "unreviewed",
+   "sources": [
+    "Exhaustion in static warfare, Austro-Hungarian accounts"
+   ]
+  },
+  {
+   "id": "vaclav_beran_winter1",
+   "person": "vaclav_beran",
+   "earliest": "1914-11",
+   "latest": "1915-02",
+   "when": [
+    "winter"
+   ],
+   "form": "letter",
+   "text": "Dear Father,\n\nThe boots have got cardboard soles. I found out when we came through the first stream. Somebody has made a good profit there, and I hope that he has cold feet in his next life.\n\nIt is snowing sideways. On Christmas Eve we had carp, that is to say a sardine, one for every three men. We threw a slipper to see who would be married. We had no slipper, so we threw a boot, and it hit the sergeant. He is married already.\n\nI sang \"Narodil se Kristus Pán\". The Hungarian did not know it. He took off his cap, though.\n\nVáclav",
+   "review": "unreviewed",
+   "sources": [
+    "Winter war of 1914-15 in the Austro-Hungarian army: cardboard soles, frostbite"
+   ]
+  },
+  {
+   "id": "vaclav_beran_winter2",
+   "person": "vaclav_beran",
+   "earliest": "1915-12",
+   "latest": "1916-02",
+   "when": [
+    "winter"
+   ],
+   "form": "letter",
+   "text": "Dear Father,\n\nIt is so cold that the oil in the rifles goes stiff, on both sides, I hope.\n\nWe dig a path each morning, and each night it fills up, and in this way we are all kept from thinking. Yesterday the snow had a crust, and there was a hare on it, sitting up. Forty hungry men and a hare. Nobody fired. It was so clean. Then the cook came out and fired, and missed, and we were all of us glad and furious.\n\nPut on the grey waistcoat, and do not tell me that you are not cold in the shop.\n\nVáclav",
+   "review": "unreviewed",
+   "sources": [
+    "Second winter, mountain and plain, Austro-Hungarian accounts"
+   ]
+  },
+  {
+   "id": "vaclav_beran_winter3",
+   "person": "vaclav_beran",
+   "earliest": "1916-12",
+   "latest": "1918-02",
+   "when": [
+    "winter"
+   ],
+   "form": "diary",
+   "text": "Frost. The coats are made of nettles, or so I was told. One can see the moon through them.\n\nWe have cut up the bunks from the lower row and burnt them, and now we sleep two by two in the upper one. The Ruthenian prays in his sleep, and he kicks at the \"Amen\".\n\nI found that I had been looking at my hand for some time, wondering whose it was. It was blue. I hit it on the wall until it hurt. When it hurt I was so glad that I laughed. They thought that I had had a letter.",
+   "review": "unreviewed",
+   "sources": [
+    "Winters of 1916-18; the old Emperor Franz Joseph died in November 1916"
+   ]
+  },
+  {
+   "id": "vaclav_beran_hungry1",
+   "person": "vaclav_beran",
+   "earliest": "1914-09",
+   "latest": "1916-12",
+   "when": [
+    "hungry"
+   ],
+   "form": "letter",
+   "text": "Dear Father,\n\nThe field kitchen has gone over to the enemy, or it has got lost, in any case it is not here. So we are living on what is called the iron ration, and it is well named.\n\nThe Hungarian boils grass with paprika. He has a small bag of paprika that he wears on his chest next to his medal of the Virgin. He puts one pinch into anything. We have had boiled belt with paprika.\n\nI walked through your shop last night, in my mind, shelf by shelf, left to right. I stopped at the lentils.\n\nVáclav",
+   "review": "unreviewed",
+   "sources": [
+    "Supply difficulties of the Austro-Hungarian army"
+   ]
+  },
+  {
+   "id": "vaclav_beran_hungry2",
+   "person": "vaclav_beran",
+   "earliest": "1917-01",
+   "latest": "1918-11",
+   "when": [
+    "hungry"
+   ],
+   "form": "diary",
+   "text": "Black coffee, without coffee. Bread, one eighth of a loaf, made with maize, it runs away through your fingers like sand. Dried cabbage. On Sunday there was an eyelid of meat.\n\nThey weighed us. I am fifty-three kilos in my boots. I used to lift a full hectolitre on to the cart on my own, and Mr Hrubý would come out to watch.\n\nThere were three apples left on a tree in front of the wire. We drew lots as to who might go for them. He did not come back, and the apples are still there.",
+   "review": "unreviewed",
+   "sources": [
+    "Hunger in the Austro-Hungarian army 1917-18; soldiers on the Italian front weighing 50 kg are often cited, to be checked"
+   ]
+  },
+  {
+   "id": "vaclav_beran_mutiny",
+   "person": "vaclav_beran",
+   "earliest": "1915-10",
+   "latest": "1918-11",
+   "when": [
+    "mutiny"
+   ],
+   "form": "diary",
+   "text": "The order was in German, and all at once no one could speak German. It was read out in Czech, and we had grown hard of hearing. In Hungarian, and the same thing.\n\nWe sat there with the rifles between our knees. No one had thought it out. I believe that each one was waiting for his neighbour to stand up, and we have been neighbours for a long time.\n\nThey may shoot every tenth man for this. I counted along the row out of habit, as I count barrels. I am a seven. The Ruthenian is a nine. He moved up closer.",
+   "review": "unreviewed",
+   "sources": [
+    "Mutinies in the Austro-Hungarian army in 1918"
+   ]
+  },
+  {
+   "id": "vaclav_beran_moved",
+   "person": "vaclav_beran",
+   "earliest": "1914-08",
+   "latest": "1918-11",
+   "when": [
+    "transferred"
+   ],
+   "form": "letter",
+   "text": "Dear Father,\n\nWe are off on our travels at the Emperor's expense. The wagon has been \"disinfected\", and we are now all sneezing in ten languages.\n\nI may not tell you where to. But I can say that the plum trees are different, and so are the hats, and that the flies are the same.\n\nWe went slowly past a place where children were running alongside and calling for bread. We were calling for bread too. We looked at each other for a while in astonishment, and then the train went on.\n\nVáclav",
+   "review": "unreviewed",
+   "sources": [
+    "Rail transport of Austro-Hungarian units between fronts"
+   ]
+  },
+  {
+   "id": "vaclav_beran_any1",
+   "person": "vaclav_beran",
+   "earliest": "1914-09",
+   "latest": "1915-06",
+   "when": [],
+   "form": "letter",
+   "text": "Dear Father,\n\nI got the parcel. The jar had broken, so I now have socks in plum jam. I ate the one and wore the other, and I shall not say in what order.\n\nYou are not to carry the sacks yourself. Get Lojza in from next door and pay him in sugar lumps. I know that you will not do it, but I want to have written it.\n\nIt is being said that we shall be home by the time that the new beer is ready. They did not say which beer.\n\nRemember me to Mother when you go out to Olšany.\n\nVáclav",
+   "review": "unreviewed",
+   "sources": [
+    "Letters between Prague and the front, 1914-15"
+   ]
+  },
+  {
+   "id": "vaclav_beran_any2",
+   "person": "vaclav_beran",
+   "earliest": "1915-05",
+   "latest": "1916-01",
+   "when": [],
+   "form": "letter",
+   "text": "Dear Father,\n\nI should introduce you. The Ruthenian is called Ivan. He has got a wooden flute and a goat at home that is called after the Archduchess, which nobody in the office is allowed to know. The Hungarian is István. We found out only last week that it is the same as Štěpán.\n\nWe three have one razor, one blanket too few and one mirror. In the morning each of us holds it for the next man.\n\nAt home I should have walked past both of them on the street. That is a thing which I should like to talk over with you some time.\n\nVáclav",
+   "review": "unreviewed",
+   "sources": [
+    "Friendship across languages in Austro-Hungarian units"
+   ]
+  },
+  {
+   "id": "vaclav_beran_any3",
+   "person": "vaclav_beran",
+   "earliest": "1916-01",
+   "latest": "1916-12",
+   "when": [],
+   "form": "letter",
+   "text": "Dear Father,\n\nI may be getting fourteen days. \"May\" is the most used word in the army.\n\nIf I come, then I should like to stand in the shop. Only stand there, behind the counter, in an apron. A lady comes in, the bell goes, she wants ten decagrams of something. I weigh it out. She says that it is dear, I say it is the times. She goes, and the bell goes.\n\nYou always used to complain that I would not take over the shop. I would not have believed it either.\n\nVáclav",
+   "review": "unreviewed",
+   "sources": [
+    "Home leave of Austro-Hungarian soldiers"
+   ]
+  },
+  {
+   "id": "vaclav_beran_any4",
+   "person": "vaclav_beran",
+   "earliest": "1916-11",
+   "latest": "1917-04",
+   "when": [],
+   "form": "diary",
+   "text": "The old Emperor is dead. When the news came they made us stand in a square and swear to the new one, each in his own language, all at the same time, and it made a sound like a mill.\n\nI was sorry. It surprised me. He was hanging in the school, in the tavern and in the police station, always with the same whiskers. I have never known a world where he was not on the wall.\n\nIvan crossed himself, and asked, \"And who is going to stop it now?\" As if the old man had been about to.",
+   "review": "unreviewed",
+   "sources": [
+    "Death of Emperor Franz Joseph, 21 November 1916, and changing loyalties; general knowledge"
+   ]
+  },
+  {
+   "id": "vaclav_beran_any5",
+   "person": "vaclav_beran",
+   "earliest": "1917-06",
+   "latest": "1918-07",
+   "when": [],
+   "form": "letter",
+   "text": "Dear Father,\n\nYou ask whether I am still the same. I have thought about it.\n\nI still take my coffee with nothing in it. I still cannot whistle. I can sleep anywhere. I can tell by the sound where it will come down. I no longer say \"tomorrow\". When someone laughs behind me, I turn round. I once hit a man on account of an onion, and afterwards I gave him the onion.\n\nI think that Mother would know me. I should like you to look at me closely when I come, and not say anything for the first few days.\n\nVáclav",
+   "review": "unreviewed",
+   "sources": [
+    "Late-war letters; fear of what has changed at home"
+   ]
+  },
+  {
+   "id": "vaclav_beran_any6",
+   "person": "vaclav_beran",
+   "earliest": "1918-02",
+   "latest": "1918-11",
+   "when": [],
+   "form": "diary",
+   "text": "They all talk now of what will come after. Ivan is going to be a Ukrainian, he says. The Tyrolean is to remain a Tyrolean. I am to be something new, it has not been printed yet.\n\nI asked if we would then have to have passports to visit each other. They laughed, and then they did not laugh.\n\nWe cut the blanket up into three, for foot-cloths. It was thin anyway. I noticed only afterwards that we had all taken care to cut it into exactly equal pieces.",
+   "review": "unreviewed",
+   "sources": [
+    "National committees and expectations in 1918 among Czech soldiers"
+   ]
+  },
+  {
+   "id": "vaclav_beran_neutral1",
+   "person": "vaclav_beran",
+   "earliest": "1914-08",
+   "latest": "1916-06",
+   "when": [
+    "neutral"
+   ],
+   "form": "letter",
+   "text": "Dear Father,\n\nI am sitting near {near} and defending the monarchy from boredom. There is no war for us. There is a great deal of saluting.\n\nThey needed a cooper, and I said that I was one. Since then I have been making pickled cabbage tubs for an entire army corps. I have never had so much work in peace time.\n\nAn officer asked me if I was a loyal Czech. I said that I was a cooper. He considered whether that was impudent. I was considering it as well.\n\nKeep my apron on the hook.\n\nVáclav",
+   "review": "unreviewed",
+   "sources": [
+    "Composite for a game in which Austria-Hungary is not at war"
+   ]
+  },
+  {
+   "id": "vaclav_beran_neutral2",
+   "person": "vaclav_beran",
+   "earliest": "1915-01",
+   "latest": "1918-11",
+   "when": [
+    "neutral"
+   ],
+   "form": "letter",
+   "text": "Dear Father,\n\nThe others are still at each other's throats, and here we are peeling potatoes. I have never before peeled a potato with so much gratitude.\n\nWe had a fellow through here from the other side of the frontier, with one sleeve pinned up. He was selling pencils. The whole room bought pencils. I have six of them. He sharpened them for us as well, holding the pencil between his teeth.\n\nSo I am writing you a long letter, so as to use them up.\n\nVáclav",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "vaclav_beran_peace1",
+   "person": "vaclav_beran",
+   "earliest": "1914-10",
+   "latest": "1918-11",
+   "when": [
+    "peace"
+   ],
+   "form": "letter",
+   "text": "Dear Father,\n\nIt is over. The bugler blew something that nobody recognised, and the sergeant had to look it up in the book. It was \"Cease fire\". He had never had to play it before.\n\nIvan played his flute. The Tyrolean put his rifle down in the grass, stepped back a pace from it and looked at it, as one looks at a dog that has bitten.\n\nI have four fingers' breadth of beard and no left boot that is not also somebody else's. I am coming home the way that I left, Father, more or less. Put me out an apron.\n\nVáclav",
+   "review": "unreviewed",
+   "sources": [
+    "Austro-Hungarian soldiers when the fighting stops; no particular armistice is meant"
+   ]
+  },
+  {
+   "id": "vaclav_beran_peace2",
+   "person": "vaclav_beran",
+   "earliest": "1914-12",
+   "latest": "1918-11",
+   "when": [
+    "peace"
+   ],
+   "form": "diary",
+   "text": "We said goodbye at the junction. There were four platforms, and we needed all four.\n\nIvan gave me the flute, and I gave him the small barrel. We had two words for it, \"good\" and \"home\", and we used up both of them. Then the trains stood there side by side for another hour and did not leave, and we leaned out of our windows and could not think of anything more.\n\nWhen mine moved off, he held up his third of the blanket. I still had mine on my feet.",
+   "review": "unreviewed",
+   "sources": [
+    "Dispersal of a multinational army at the end of the war"
+   ]
+  },
+  {
+   "id": "antonin_beran_first",
+   "person": "antonin_beran",
+   "earliest": "1914-08",
+   "latest": "1918-11",
+   "when": [
+    "first_month"
+   ],
+   "form": "diary",
+   "while_alive": true,
+   "text": "Shop book. Sold today: forty kilos of flour, all the salt, all the candles, twenty tins of sardines to one lady. On credit: too much.\n\nVáclav went at noon. The band played, and it was a hot day, and they had put flowers in the rifles. He turned round at the corner by the chemist's. I had my hand up already, so that it would not look as if I had put it up only then.\n\nI have closed early. For the first time since Božena's funeral. I sat down on the sugar sack and listened to the clock.",
+   "review": "unreviewed",
+   "sources": [
+    "Prague at mobilisation; small shopkeepers, credit and hoarding"
+   ]
+  },
+  {
+   "id": "antonin_beran_any1",
+   "person": "antonin_beran",
+   "earliest": "1914-09",
+   "latest": "1915-05",
+   "when": [],
+   "form": "letter",
+   "while_alive": true,
+   "text": "Dear Václav,\n\nAll goes well in the shop. A gentleman came in to ask why I had not put up a picture of the Emperor in the window. I told him that there was one, behind the soap, and I moved the soap.\n\nLojza helps me with the sacks. He asks to be paid in advance, since he is seventeen, and says that one never knows.\n\nI have put your bicycle in the cellar, and your good shoes on the shoe-trees. I went to see Mother. The chestnut has shed all its leaves on her, and I left them there, they looked warm.\n\nFather",
+   "review": "unreviewed",
+   "sources": [
+    "Prague shops and customers in the first war winter"
+   ]
+  },
+  {
+   "id": "antonin_beran_any2",
+   "person": "antonin_beran",
+   "earliest": "1915-04",
+   "latest": "1915-12",
+   "when": [],
+   "form": "diary",
+   "text": "Shop book. They have collected the weights. The brass ones, my father's, from the one kilo down to the five grams. I have been given iron ones, and a receipt.\n\nI have weighed with those for thirty-four years. I knew them in the dark. The two hundred gram one had a dent in it from the year when Václav dropped it down the cellar stairs.\n\nAn official tested the new ones, and all is in order. A kilo is a kilo. But when I lift it, my hand says each time: no.",
+   "review": "unreviewed",
+   "sources": [
+    "Metal collections in Prague, 1915 (Museum of Prague, \"The Great War in the Life of Prague Citizens\")"
+   ]
+  },
+  {
+   "id": "antonin_beran_any3",
+   "person": "antonin_beran",
+   "earliest": "1915-11",
+   "latest": "1916-08",
+   "when": [],
+   "form": "diary",
+   "text": "Shop book. A new customer. He takes a long time to choose and buys one box of matches. He asked me in passing what I thought of the state of affairs. I said that matches had gone up.\n\nHe comes every other day now. He must have an entire cupboard full of matches.\n\nThe professor from the second floor has been taken away for a poem. It was not even a new poem. His wife came in and asked for a bit of string, and I gave her the ball. She stood there holding it, and it rolled away across the floor.",
+   "review": "unreviewed",
+   "sources": [
+    "Czech-German tension, police informers and trials in wartime Prague; general knowledge, to be checked"
+   ]
+  },
+  {
+   "id": "antonin_beran_any4",
+   "person": "antonin_beran",
+   "earliest": "1916-07",
+   "latest": "1917-03",
+   "when": [],
+   "form": "letter",
+   "while_alive": true,
+   "text": "Dear Václav,\n\nWe are heating one room, and the room is the kitchen. The whole house comes to sit in it of an evening, and each of them brings one piece of coal along, as if it were a cake.\n\nMrs Novotná knits, the tram driver sleeps, and Lojza explains the war to us with walnuts. Yesterday he lost the war, because somebody had eaten a fortress.\n\nYou will laugh. I am never alone now. When they have gone I tell your mother all about it.\n\nFather",
+   "review": "unreviewed",
+   "sources": [
+    "Coal shortage in Prague already felt in the last months of 1916 (Prague historian quoted in search results), soap shortage"
+   ]
+  },
+  {
+   "id": "antonin_beran_any5",
+   "person": "antonin_beran",
+   "earliest": "1917-02",
+   "latest": "1917-10",
+   "when": [],
+   "form": "diary",
+   "text": "Shop book. They have brought down the bells of St Procopius. They had been ringing them for an hour beforehand, by way of farewell, and all the shops shut. The people stood there as if it were for a person.\n\nThe sexton had a piece of chalk, and he let the children write on the big one. One wrote, \"Come back\". Another wrote, \"Do not hurt anybody\".\n\nIt is very strange now at six o'clock. I keep on looking at my watch and thinking that it has stopped.",
+   "review": "unreviewed",
+   "sources": [
+    "Church bells taken in Bohemia during the war, 1916-17; general knowledge, to be checked"
+   ]
+  },
+  {
+   "id": "antonin_beran_any6",
+   "person": "antonin_beran",
+   "earliest": "1917-09",
+   "latest": "1918-04",
+   "when": [],
+   "form": "diary",
+   "text": "Shop book. For sale: vinegar, shoe polish, a substitute for the substitute coffee, mousetraps. I have dusted the shelves. When there is nothing on them one sees how well they were made.\n\nA man in a fur collar offered me a wagon of flour through the back door, at five times the price. He was very polite. I said no. I went to bed, and did not sleep, and thought of the children in the house, and was not sure any longer whether I had been honest or only proud.\n\nHe sold it round the corner. By ten o'clock.",
+   "review": "unreviewed",
+   "sources": [
+    "Empty shops and the black market in Prague, 1917-18"
+   ]
+  },
+  {
+   "id": "antonin_beran_any7",
+   "person": "antonin_beran",
+   "earliest": "1918-03",
+   "latest": "1918-11",
+   "when": [],
+   "form": "diary",
+   "text": "Shop book. Lojza has gone now, he was eighteen on Monday. He asked for his wages up to and including Monday.\n\nThere is an illness about, one begins to cough at noon, and by the evening the priest is on the stairs. I have hung up a cloth soaked in vinegar, I have vinegar enough.\n\nPeople have begun to sing in the street, in the evening, in small groups, and when the policeman comes round they go on singing, and he looks into my window. He is a Czech from Kolín. I believe that I saw him moving his lips.",
+   "review": "unreviewed",
+   "sources": [
+    "Prague in 1918: influenza and political hopes"
+   ]
+  },
+  {
+   "id": "antonin_beran_casualty1",
+   "person": "antonin_beran",
+   "earliest": "1914-08",
+   "latest": "1915-12",
+   "when": [
+    "casualty_lists_long"
+   ],
+   "form": "letter",
+   "while_alive": true,
+   "text": "Dear Václav,\n\nThey have the lists out in little booklets, by letter and by regiment. I sell them. Think of it. I had to order more. People buy a booklet and open it right here at the counter, with their gloves still on.\n\nI am the one who sees it. I have learned to put out the chair beforehand.\n\nB comes near the front. I look at it at six in the morning, when the bundle comes, before I cut the string for the others. I have cut it nine times so far.\n\nWrite to me that you are well. In whatever language.\n\nFather",
+   "review": "unreviewed",
+   "sources": [
+    "Austro-Hungarian casualty lists, 1914-15"
+   ]
+  },
+  {
+   "id": "antonin_beran_casualty2",
+   "person": "antonin_beran",
+   "earliest": "1915-10",
+   "latest": "1917-03",
+   "when": [
+    "casualty_lists_long"
+   ],
+   "form": "diary",
+   "text": "Shop book. Black ribbon: sold out. Black buttons: sold out. I have ordered candles, and they sent me word that the wax is needed.\n\nI have known these people since they were buying sherbet for a kreuzer. I know which of them cannot have the lilac soap, because he used to like it. No one ever tells one this about keeping a shop.\n\nMrs Novotná still buys tobacco for Jarda, on Saturdays. I wrap it up for her. I put it on the slate. I shall never add up that slate.",
+   "review": "unreviewed",
+   "sources": [
+    "Losses and mourning in Prague, mid-war"
+   ]
+  },
+  {
+   "id": "antonin_beran_casualty3",
+   "person": "antonin_beran",
+   "earliest": "1917-01",
+   "latest": "1918-11",
+   "when": [
+    "casualty_lists_long"
+   ],
+   "form": "diary",
+   "text": "Shop book. Another long list. The booklets are printed on paper so thin that you can read both sides at the same time, and so the dead lie on top of one another.\n\nA lady in the shop said loudly, \"And for whom?\" That is all. Two years ago everybody would have looked at the floor. Today everybody looked at her, and one man took off his hat.\n\nThe gentleman with the matches was there. He put his box back on the shelf and went out. He forgot to ask for his change.",
+   "review": "unreviewed",
+   "sources": [
+    "Czech opinion and the losses, 1917-18"
+   ]
+  },
+  {
+   "id": "antonin_beran_mild1",
+   "person": "antonin_beran",
+   "earliest": "1914-10",
+   "latest": "1915-12",
+   "when": [
+    "hunger_mild"
+   ],
+   "form": "diary",
+   "text": "Shop book. Flour: arrived at seven, gone by twenty past seven. I had two hundred people and sixty bags. I have known all of them for years, and I had to say to every third one, \"That is the last.\"\n\nThey were not angry with me at first. By nine o'clock they were. Someone called me a hoarder. I took her by the arm and led her through to the storeroom, and then to the cellar, and then up to my own kitchen, and opened every cupboard.\n\nShe cried. She is a decent woman. Then she wanted to leave me an egg.",
+   "review": "unreviewed",
+   "sources": [
+    "Queues and small protests over flour and bread in Prague, 1915 (C. Morelon, Cambridge University Press book on Prague in the war)"
+   ]
+  },
+  {
+   "id": "antonin_beran_mild2",
+   "person": "antonin_beran",
+   "earliest": "1915-12",
+   "latest": "1917-02",
+   "when": [
+    "hunger_mild"
+   ],
+   "form": "diary",
+   "text": "Shop book. I am now selling things of which I do not know what they are. It says \"Food\" on the packet. The colour is grey. The traveller told me with his hand on his heart that it contained chestnuts.\n\nMrs Kratochvílová asked me whether one had to boil it or paint the wall with it. I said that I should try both.\n\nI once knew every farmer whose butter I sold. I knew the cow. I am ashamed, and so I take the thing over the counter very quickly, as if there was nothing in my hand.",
+   "review": "unreviewed",
+   "sources": [
+    "Substitute foods in Austria, 1916"
+   ]
+  },
+  {
+   "id": "antonin_beran_mild3",
+   "person": "antonin_beran",
+   "earliest": "1917-01",
+   "latest": "1918-11",
+   "when": [
+    "hunger_mild"
+   ],
+   "form": "diary",
+   "text": "Shop book. The bread falls apart when you cut it, so I sell it by the spoon. An old gentleman brings along his own spoon, it has his initials on it.\n\nOn Sundays the trains are full of people with rucksacks. They take out linen, watches, a violin, and they come back with potatoes, if the gendarmes at the station have not taken them. The peasants now have pianos in the barn.\n\nI am a grocer, and I have been out there myself, with Božena's fur. I did not haggle. I could not look at him.",
+   "review": "unreviewed",
+   "sources": [
+    "Bread ration in Prague reduced to half a loaf per person per week in June 1918; trips to the country for food"
+   ]
+  },
+  {
+   "id": "antonin_beran_severe1",
+   "person": "antonin_beran",
+   "earliest": "1914-11",
+   "latest": "1917-01",
+   "when": [
+    "hunger_severe"
+   ],
+   "form": "diary",
+   "text": "Shop book. Nothing to enter.\n\nI open at eight all the same. They come in, and stand there for a while, and look at the shelves. I believe that it does them good to be in a place where there used to be something. One little girl asked if she might smell the drawer in which the cinnamon was. I pulled it out for her. She had both hands on the edge.\n\nThey carried old Mr Hrubý down today. He used to weigh a hundred and ten kilos. Two boys did it, without having to put him down.",
+   "review": "unreviewed",
+   "sources": [
+    "Composite for a game in which hunger in Prague becomes severe early"
+   ]
+  },
+  {
+   "id": "antonin_beran_severe2",
+   "person": "antonin_beran",
+   "earliest": "1916-11",
+   "latest": "1918-11",
+   "when": [
+    "hunger_severe"
+   ],
+   "form": "diary",
+   "text": "Shop book. I saw a schoolboy on our stairs licking the wallpaper, where the paste is. He did not run away. He was quite calm about it, and told me which corner was the best.\n\nThe doctor has forbidden me to climb up on the ladder. I have forbidden it to myself, for there is nothing at the top.\n\nThey found the widow from the attic after four days. She had set the table for herself, with a cloth and a napkin, and there was a prayer book on the plate.\n\nI write it down because it ought to be on somebody's account.",
+   "review": "unreviewed",
+   "sources": [
+    "Hunger in Prague, 1917-18: soup kitchens, weakness, tuberculosis"
+   ]
+  },
+  {
+   "id": "antonin_beran_strikes",
+   "person": "antonin_beran",
+   "earliest": "1915-06",
+   "latest": "1918-11",
+   "when": [
+    "strikes"
+   ],
+   "form": "diary",
+   "text": "Shop book. Closed. They are all out, the engine works at Smíchov and the trams, and the women from the uniform factory with a loaf of bread on a pole, with crape on it.\n\nI put up the shutter, and then I stood in front of it and did not know what to do with my hands. A man called out, \"Come along, Mr Beran!\" I am sixty years old, or near enough. I am a tradesman. I have never in my life walked behind anything but a coffin or a procession.\n\nI walked as far as the bridge. My hat was knocked off, and a girl handed it back to me and said, \"Citizen.\"",
+   "review": "unreviewed",
+   "sources": [
+    "Strikes over food in Prague, 1917-18, and January 1918 across Austria-Hungary"
+   ]
+  },
+  {
+   "id": "antonin_beran_threat",
+   "person": "antonin_beran",
+   "earliest": "1914-08",
+   "latest": "1918-11",
+   "when": [
+    "city_threatened"
+   ],
+   "form": "diary",
+   "text": "Shop book. One can hear it now when the shop is empty. The jars are ringing very faintly on the shelf, one against the other. I have put felt between them.\n\nPeople come in to buy something for the journey, and then they do not travel. A colonel's wife had the whole of her silver in a pram. \"And the child?\" I asked. \"On my mother's arm,\" she said.\n\nIn the cellar I have set up three benches, water, and a lamp, for the house. Everyone has been to look at it, one by one. Nobody has said what it is for.",
+   "review": "unreviewed",
+   "sources": [
+    "Composite; the fighting never came near Prague in the real war"
+   ]
+  },
+  {
+   "id": "antonin_beran_strict",
+   "person": "antonin_beran",
+   "earliest": "1915-04",
+   "latest": "1918-11",
+   "when": [
+    "rationing_strict"
+   ],
+   "form": "diary",
+   "text": "Shop book. It is now all coupons. In the evening I sit and stick them on to sheets, a hundred to each, flour with flour and fat with fat. If one is missing then I am a criminal. I use more paste than they get flour.\n\nBut I will say this, it has done away with the bowing and scraping. The privy councillor's cook holds out the same little square of paper as the washerwoman does. I cut them both off with the same scissors.\n\nMy father's shop, and I have become a kind of tram conductor.",
+   "review": "unreviewed",
+   "sources": [
+    "Bread tickets in Bohemia from April 1915, distributed in Prague by \"bread commissions\" based in schools (Cambridge University Press, wartime Prague)"
+   ]
+  },
+  {
+   "id": "antonin_beran_revolution",
+   "person": "antonin_beran",
+   "earliest": "1914-10",
+   "latest": "1918-11",
+   "when": [
+    "revolution",
+    "peace"
+   ],
+   "form": "diary",
+   "text": "Shop book. The eagles are coming down. They are doing it with ladders and hammers, off the post office, the tobacconist's, the station. The river is full of them, I am told, and of the double heads.\n\nI had a small one, in enamel, \"Purveyor by Appointment\". I had to pay for that in my time. I unscrewed it myself, before they came, with my own screwdriver, and I put the screws in a bag.\n\nThey say that the war is over for us. They were embracing on the square. A gentleman gave me a kiss. It was the one with the matches.",
+   "review": "unreviewed",
+   "sources": [
+    "Fall of the old order in Prague: imperial eagles taken down from offices and shops; written to fit any date"
+   ]
+  },
+  {
+   "id": "antonin_beran_peace1",
+   "person": "antonin_beran",
+   "earliest": "1914-10",
+   "latest": "1918-11",
+   "when": [
+    "peace"
+   ],
+   "form": "letter",
+   "while_alive": true,
+   "text": "Dear Václav,\n\nThey were shouting it from the trams. I went on serving, for there was a lady in the shop, and I gave her sugar in place of salt. She did not notice either. We both of us stood there with our mouths open.\n\nMrs Novotná came down in the evening, sat in your chair, and said, \"Now yours will be coming.\" She said it kindly. I did not know where to look.\n\nI have your apron ironed. It is hanging on the hook. The bell has been oiled as well, but not so much that I would not hear it.\n\nFather",
+   "review": "unreviewed",
+   "sources": [
+    "End of fighting in Prague; no particular armistice is meant"
+   ]
+  },
+  {
+   "id": "antonin_beran_peace2",
+   "person": "antonin_beran",
+   "earliest": "1914-11",
+   "latest": "1918-11",
+   "when": [
+    "peace"
+   ],
+   "form": "diary",
+   "text": "Shop book. Peace. Stock: as before.\n\nThey come back in all sorts of coats. They stand in the shop and turn round if the bell goes. I give each of them a cigar, from the old box, I had put it away for something. Most of them put it in their pocket and say \"later\".\n\nOne asked if I had work. I showed him the shelves. He laughed for the first time, I think, in a good while, and then he took a cloth and dusted them for me, all of them, right up to the top.",
+   "review": "unreviewed",
+   "sources": [
+    "Shortage and new money after the war in Prague"
+   ]
+  },
+  {
+   "id": "antonin_beran_neutral1",
+   "person": "antonin_beran",
+   "earliest": "1914-08",
+   "latest": "1916-06",
+   "when": [
+    "neutral"
+   ],
+   "form": "letter",
+   "while_alive": true,
+   "text": "Dear Václav,\n\nThere is peace, more or less, and people are paying off their credit. I had to go and look for the page.\n\nIn the tavern they are winning everybody else's war for them. The tram driver would have gone round by the left. I told him that he had been going round to the right for twenty years, on rails.\n\nI am sleeping well. I still go out to the stairs when I hear the postman, though I know that it will only be you, writing about cabbage tubs.\n\nPut on something warm.\n\nFather",
+   "review": "unreviewed",
+   "sources": [
+    "Composite for a game in which Austria-Hungary is not at war"
+   ]
+  },
+  {
+   "id": "antonin_beran_neutral2",
+   "person": "antonin_beran",
+   "earliest": "1915-01",
+   "latest": "1918-11",
+   "when": [
+    "neutral"
+   ],
+   "form": "diary",
+   "text": "Shop book. Trade is good. I write that down with a bad conscience.\n\nCoffee is hard to get, for the ships are not sailing, and there are strange cigarettes about, and strange children. A family from across the border is living in the back building. The man used to have a shop himself. He came in and looked round, and then he said, \"You ought to put the vinegar lower down. For when the panes go.\"\n\nI thanked him. In the evening I moved the vinegar down. One does feel foolish.",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "antonin_beran_mourn1",
+   "person": "antonin_beran",
+   "earliest": "1914-09",
+   "latest": "1918-11",
+   "when": [
+    "bereaved",
+    "newly_bereaved"
+   ],
+   "form": "diary",
+   "text": "Shop book. Monday.\n\nIt came with the invoices. I had the knife in my hand to open the letters with. I read it at the counter, in German, and then once more, in case I had not understood a word of it. I had understood it all.\n\nThere was somebody in the shop. I weighed out ten decagrams of something for her. She said, \"But Mr Beran, you are giving me far too much.\" I had gone on pouring.\n\nI hung up the sign, \"Back shortly\". It is still hanging there. I do not know how one takes it down.",
+   "review": "unreviewed",
+   "sources": [
+    "Notification of families in Prague; composite"
+   ]
+  },
+  {
+   "id": "antonin_beran_mourn2",
+   "person": "antonin_beran",
+   "earliest": "1914-12",
+   "latest": "1916-12",
+   "when": [
+    "bereaved"
+   ],
+   "form": "diary",
+   "text": "Shop book. Mrs Novotná came down and did not say anything. She put her sleeves up and served for the whole of the day, she, who cannot tell barley from millet. In the evening she counted the till, and it was eight crowns over. I believe that people had not taken their change.\n\nShe wanted tobacco, for Jarda, as on every Saturday. I wrapped it up for her.\n\nThen she said, \"And what did Václav smoke?\" I told her. She said, \"Wrap that up as well.\" So now we have a slate each.",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "antonin_beran_mourn3",
+   "person": "antonin_beran",
+   "earliest": "1916-06",
+   "latest": "1917-12",
+   "when": [
+    "bereaved"
+   ],
+   "form": "diary",
+   "text": "Shop book. I was out at Olšany, to tell Božena. I had put it off. I had been telling her about the coal, about Lojza and about the price of things, and she must have noticed, for she always did notice.\n\nI told her. It rained a little. I had brought the comb with me that he left on the washstand, I do not know what for.\n\nThere is a space beside her. It was meant for me. I went to the office and asked if one could have a name put on a stone without there being anybody under it. The clerk said that he had a form for that, by now.",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "antonin_beran_mourn4",
+   "person": "antonin_beran",
+   "earliest": "1917-08",
+   "latest": "1918-11",
+   "when": [
+    "bereaved"
+   ],
+   "form": "diary",
+   "text": "Shop book. A soldier was here. He could hardly speak any Czech. He pointed to himself, \"Ivan\", and then to the counter, and to the shelves, from left to right, one after the other, and he nodded at each of them as if he had known it. At the lentils he stopped.\n\nHe put down a barrel in front of me, as big as a thumb, with proper hoops on it. I turned it round. It is his work. He never could leave a gap.\n\nI gave him the grey waistcoat. We drank vinegar and water, and he said, \"Good. Home.\"",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "antonin_beran_mourn5",
+   "person": "antonin_beran",
+   "earliest": "1914-10",
+   "latest": "1918-11",
+   "when": [
+    "bereaved",
+    "peace"
+   ],
+   "form": "diary",
+   "text": "Shop book. It is over. They have all got flags, I did not know that there was so much cloth left in Prague.\n\nThey called up to me to come down. I did go down. One must not spoil it for the young ones. They had put their arms round one another, and I was in the middle of it, and they were singing, and I sang as well. I have a good bass.\n\nAt six I opened the shop again. I thought, if one of them comes home tonight and wants something, then there ought to be a light on.",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "vaclav_beran_b1",
+   "person": "vaclav_beran",
+   "earliest": "1914-10",
+   "latest": "1915-06",
+   "when": [],
+   "form": "letter",
+   "peacetime": true,
+   "text": "Dear Father,\n\nI have been to Mass, in Latin, thank God, for it is the one language here in which everybody is equally at a loss. The chaplain preached first in German, then in Hungarian, and for the rest of us he made the sign of the cross very slowly.\n\nA Bosnian has shown me how to make coffee properly. One must not stir it, and must not talk. We manage the first of these.\n\nHave you had the stovepipe seen to? I ask because I know the answer.\n\nVáclav",
+   "review": "unreviewed",
+   "sources": [
+    "Everyday army life in a multilingual army"
+   ]
+  },
+  {
+   "id": "vaclav_beran_b2",
+   "person": "vaclav_beran",
+   "earliest": "1915-03",
+   "latest": "1915-12",
+   "when": [],
+   "form": "diary",
+   "peacetime": true,
+   "text": "Pay day. Out of mine I have bought a second-hand mouth organ, from a Slovene, who needed the money for a letter to his bride, that is to say for the man who writes them.\n\nI can play the first half of \"Andulko šafářova\". The Ruthenian dances to it, and when the half is over he remains standing there with one leg in the air, reproachfully.\n\nI shall have to learn the rest of it on his account. He has got a bad knee.",
+   "review": "unreviewed",
+   "sources": [
+    "As above; diary"
+   ]
+  },
+  {
+   "id": "vaclav_beran_b3",
+   "person": "vaclav_beran",
+   "earliest": "1915-07",
+   "latest": "1916-04",
+   "when": [],
+   "form": "letter",
+   "peacetime": true,
+   "text": "Dear Father,\n\nA photographer was here. We were put in front of a painted sheet, with a balustrade and a lake, and everyone held on to the same good belt, one after another. So if the picture reaches you, then the belt is not mine, and nor is the lake.\n\nI tried to look as I do when I am weighing myself up in your shop mirror. It came out as if I had toothache.\n\nPut it behind the till. You need not show it to everybody. You may show it to Lada.\n\nVáclav",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "vaclav_beran_b4",
+   "person": "vaclav_beran",
+   "earliest": "1916-02",
+   "latest": "1916-11",
+   "when": [],
+   "form": "letter",
+   "peacetime": true,
+   "text": "Dear Father,\n\nSomeone here has a chess set made of bread. You can only play with it in dry weather. The black pieces are dyed with coffee grounds, and the knights were gnawed by a mouse, so that they now look like chickens.\n\nI play against a professor from Cracow, a corporal, who thinks for so long that in between I can go on watch and come back.\n\nHe has said to me, \"You play like a man who wants to go home.\" I asked how one could see that. \"You always castle at once.\"\n\nVáclav",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "vaclav_beran_b5",
+   "person": "vaclav_beran",
+   "earliest": "1916-10",
+   "latest": "1917-08",
+   "when": [],
+   "form": "letter",
+   "peacetime": true,
+   "text": "Dear Father,\n\nI was detailed to help a farmer, for two days, with his plum brandy. His still leaked. I knelt in front of it with my ear on the copper, and I could hear it hissing, and I was as happy as a child.\n\nHe speaks a language that I had never come across. But when I had stopped the leak, he beat me on the back, and he said a word, and I would bet that it means \"cooper\".\n\nI have brought back a bottle. It lasted for seven minutes.\n\nVáclav",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "vaclav_beran_b6",
+   "person": "vaclav_beran",
+   "earliest": "1917-03",
+   "latest": "1918-03",
+   "when": [],
+   "form": "diary",
+   "text": "A man called out \"Václav!\" across the square, and I turned round, and he did not mean me. He meant a boy of eighteen or so, with ears. I looked at him, and he at me. \"I'm Václav as well,\" I said. He saluted.\n\nI wanted to tell him something. As the older one, so to speak. I went through all that I have learned in these years, and there was nothing among it that I could give to him.\n\nI gave him my mouth organ. I only know the half of it in any case.",
+   "review": "unreviewed",
+   "sources": [
+    "As above, 1917"
+   ]
+  },
+  {
+   "id": "vaclav_beran_b7",
+   "person": "vaclav_beran",
+   "earliest": "1917-12",
+   "latest": "1918-11",
+   "when": [],
+   "form": "letter",
+   "peacetime": true,
+   "text": "Dear Father,\n\nI have your letter with the drawing of how the shop is arranged now. I see that you have moved the vinegar. You have not moved the vinegar in thirty-four years. Is everything all right?\n\nHere we have moved as well, from one side of a barn over to the other. There is more of a draught, but the view is better, one can see a pear tree and part of a cow.\n\nTell me truthfully about the vinegar.\n\nVáclav",
+   "review": "unreviewed",
+   "sources": [
+    "As above, 1918"
+   ]
+  },
+  {
+   "id": "vaclav_beran_b8",
+   "person": "vaclav_beran",
+   "earliest": "1918-04",
+   "latest": "1918-11",
+   "when": [],
+   "form": "diary",
+   "peacetime": true,
+   "text": "I sat for an hour with my back to a warm wall. I did not think about anything. When I noticed that I was not thinking of anything it was over.\n\nThere were bees. A bucket stood there, a decent one, oak, with three hoops, and it had dried out and the staves had come apart, so that one could see daylight through it. One must keep them wet. They only hold if they are in use.\n\nI filled it. It ran out on all sides. I filled it again. By the evening it was holding.",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "antonin_beran_c1",
+   "person": "antonin_beran",
+   "earliest": "1914-09",
+   "latest": "1915-05",
+   "when": [],
+   "form": "diary",
+   "peacetime": true,
+   "text": "Shop book. The price of matches has gone up, and I have therefore had a conversation of ten minutes with every customer about matches.\n\nThe tram driver wanted to know why I still do my sums with a pencil behind my ear, when it is always the other ear that I look behind. I told him that it was so as to have some exercise.\n\nRain. Sold: three umbrellas that have been hanging there since the Jubilee. One came back. It was full of moths.",
+   "review": "unreviewed",
+   "sources": [
+    "A small Prague shop, 1914-15"
+   ]
+  },
+  {
+   "id": "antonin_beran_c2",
+   "person": "antonin_beran",
+   "earliest": "1915-01",
+   "latest": "1915-09",
+   "when": [],
+   "form": "diary",
+   "peacetime": true,
+   "text": "Shop book. A boy came in with a coin and wanted \"something for it\". I asked what sort of a thing. He said that he did not know, he had never had one before.\n\nWe went through the whole shop. He turned down the liquorice, a cork, and a ball of blue string. In the end he took a paper bag, an empty one, because it had a ship printed on it.\n\nI gave him change. He was already at the door when he came back and asked if I would keep the bag for him until Sunday.",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "antonin_beran_c3",
+   "person": "antonin_beran",
+   "earliest": "1915-06",
+   "latest": "1916-02",
+   "when": [],
+   "form": "diary",
+   "peacetime": true,
+   "text": "Shop book. Mrs Kratochvílová has been buying the same thing on the same day at the same hour for nineteen years. Today she came on a Wednesday. The entire shop fell silent.\n\nShe said that she had wished to know what it was like on a Wednesday. She stood there and had a look round. \"Not very different,\" she said, and she went home without buying anything.\n\nShe was here again on Thursday, at ten. I had it all ready for her. We did not mention it.",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "antonin_beran_c4",
+   "person": "antonin_beran",
+   "earliest": "1915-12",
+   "latest": "1916-08",
+   "when": [],
+   "form": "diary",
+   "text": "Shop book. The cat has had to be put on the inventory, because of an official, who counts everything. \"Purpose?\" he asked. I said, \"Mice.\" \"Value?\" I said that would depend on whom you asked, me or the mice.\n\nHe did not laugh, but he stroked her. He had a wedding ring and a darn on his elbow in the wrong colour wool, so that somebody did it who cannot see well, or he did it himself.\n\nI put a piece of string in with his matches. One always needs string.",
+   "review": "unreviewed",
+   "sources": [
+    "Daylight saving time was introduced in Austria-Hungary and Germany in spring 1916; general knowledge"
+   ]
+  },
+  {
+   "id": "antonin_beran_c5",
+   "person": "antonin_beran",
+   "earliest": "1916-04",
+   "latest": "1917-01",
+   "when": [],
+   "form": "diary",
+   "peacetime": true,
+   "text": "Shop book. A young lady is lodging with the Novotnýs who gives piano lessons on a table. The piano has been sold. She has drawn the keys on it with chalk, and the children play on that, and she says, \"F sharp!\" and really does hear it.\n\nI went up to complain about the stamping of feet and I stayed for the whole of the lesson.\n\nIt was a sonatina, she told me. I said that I had thought the slow part especially fine. She went quite pink.",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "antonin_beran_c6",
+   "person": "antonin_beran",
+   "earliest": "1916-09",
+   "latest": "1917-06",
+   "when": [],
+   "form": "diary",
+   "peacetime": true,
+   "text": "Shop book. Fog, so thick that people come in only in order to ask where they are. I tell them, \"At Beran's.\" It seems to be enough for them.\n\nA gentleman stayed for an hour. He had been on his way to somewhere, and could not remember where, and then he sat on the chair and told me about the canary birds which he used to breed. He had had one that could do the first bar of the anthem.\n\n\"And the second?\" I asked. \"That he always refused,\" he said.",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "antonin_beran_c7",
+   "person": "antonin_beran",
+   "earliest": "1917-03",
+   "latest": "1917-12",
+   "when": [],
+   "form": "diary",
+   "peacetime": true,
+   "text": "Shop book. I have found the first page of this trade, my father's hand, 1859: \"Opened the shop. Sold: one candle.\" He told me that he had stood at the window with my mother the entire day, and when somebody finally came they had both run to the counter and knocked their heads together.\n\nI looked up, and there was my own window, and the bell, and me.\n\nI have put a candle on the counter tonight and sold it to myself. One has to keep up the turnover.",
+   "review": "unreviewed",
+   "sources": [
+    "As above, 1917"
+   ]
+  },
+  {
+   "id": "antonin_beran_c8",
+   "person": "antonin_beran",
+   "earliest": "1917-08",
+   "latest": "1918-05",
+   "when": [],
+   "form": "diary",
+   "peacetime": true,
+   "text": "Shop book. A lady wished to pay me with a hat, and a schoolmaster with an hour of French. I took the hour.\n\nHe explained the verbs to me. \"I had, I have, I shall have.\" I said that for a grocer this was all that one needed. He is a thin man with very large cuffs, and he became quite lively. He stayed for two hours, and he accepted a glass of water.\n\n\"J'aurai,\" I say, when I go down to the cellar, \"I shall have.\" It has a good echo down there.",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "antonin_beran_c9",
+   "person": "antonin_beran",
+   "earliest": "1918-01",
+   "latest": "1918-09",
+   "when": [],
+   "form": "diary",
+   "peacetime": true,
+   "text": "Shop book. The stone step at the front has been worn so hollow that the rain stands in it, and the sparrows come there to bathe. I had always meant to have it turned over. Then it would be good for another sixty years.\n\nI asked the stonemason. He has no one to lift it, and so many other stones to do. He showed me his yard. I said that my step could wait.\n\nI counted the sparrows. There were seven, and one that was only looking on.",
+   "review": "unreviewed",
+   "sources": [
+    "As above, 1918"
+   ]
+  },
+  {
+   "id": "antonin_beran_c10",
+   "person": "antonin_beran",
+   "earliest": "1918-05",
+   "latest": "1918-11",
+   "when": [],
+   "form": "diary",
+   "text": "Shop book. A child asked me what was in the big jar with nothing in it. I said, \"Air from the year 1913.\" I had only meant it as a joke.\n\nShe wanted to smell it. So I took off the lid and she put her whole face in, and she stayed there for some time, and then she came up again and nodded slowly.\n\n\"Oranges,\" she said. She is five years old. She cannot possibly know what an orange is. I smelled it, and it was true.",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "vaclav_beran_spare",
+   "person": "vaclav_beran",
+   "earliest": "1914-12",
+   "latest": "1918-11",
+   "when": [],
+   "form": "letter",
+   "peacetime": true,
+   "text": "Dear Father,\n\nI am writing on my knee, on someone else's back, who is writing on his, so that there are three of us sitting in a row, like rowers. If the letters wobble then the front man has made a joke.\n\nI am in good health. I have a tooth less, but it was one of the far ones that no customer would see.\n\nSomeone here maintains that there are no good pickled gherkins outside Znaim. I defended yours. It nearly came to blows.\n\nVáclav",
+   "review": "unreviewed",
+   "sources": [
+    "Everyday letter, not tied to a date"
+   ]
+  },
+  {
+   "id": "antonin_beran_spare",
+   "person": "antonin_beran",
+   "earliest": "1914-12",
+   "latest": "1918-11",
+   "when": [],
+   "form": "diary",
+   "peacetime": true,
+   "text": "Shop book. Stocktaking. I have found: one key that fits nothing, a letter to my wife from the year 1887, unopened, it had slipped down behind the drawers, and fourteen left-over buttons.\n\nThe letter was from the wholesaler. He regretted that the raisins would be late.\n\nI sat there with it for some time. I had scolded her on account of those raisins, and she had said that no one had written to us about them, and I had not believed her. I shall tell her on Sunday.",
+   "review": "unreviewed",
+   "sources": [
+    "Everyday entry, not tied to a date"
+   ]
+  }
+ ]
+}

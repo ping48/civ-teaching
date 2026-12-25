@@ -1,0 +1,1309 @@
+{
+ "notice": {
+  "text": "INFANTRY RECORD OFFICE\nTo: Miss N. Kearney\n\nName: {name}\nNext of kin: Sister\n\nIt has been reported to this Office that the soldier named above was killed in action near {near}.\n\nAny articles of private property left by him will be forwarded in due course. Enquiries should quote the number at the head of this form.\n\nOfficer in charge of Records",
+  "review": "unreviewed",
+  "sources": [
+   "Written for this game after the purpose, not the wording, of Army Form B.104-82, by which record offices told the families of soldiers of a death (Ian Hadden's Family History; QARANC)"
+  ]
+ },
+ "letters": [
+  {
+   "id": "tom_kearney_first",
+   "person": "tom_kearney",
+   "earliest": "1914-08",
+   "latest": "1918-11",
+   "when": [
+    "first_month"
+   ],
+   "form": "letter",
+   "text": "Dear Nora,\n\nWell, I am in it now. We are near {near} and I am grand, so you may stop biting your nails.\n\nYou were right that I only took the King's shilling because no one on the quays would take me back after the Lockout. I said it would be three meals and dry boots. I have had the meals.\n\nHalf of our hut is Dublin and half is from everywhere. There is a lad called Pike from Leeds who has never seen a mountain or eaten an oyster, and he thinks I am a foreigner.\n\nWill you write to Mam that I am eating?\n\nTom",
+   "review": "unreviewed",
+   "sources": [
+    "Regular soldiers of the British Army in 1914; the Dublin Lockout of 1913-14 as a reason for enlisting; History Ireland"
+   ]
+  },
+  {
+   "id": "tom_kearney_heavy1",
+   "person": "tom_kearney",
+   "earliest": "1914-08",
+   "latest": "1915-08",
+   "when": [
+    "unit_attacked_heavy_loss",
+    "unit_attacked"
+   ],
+   "form": "letter",
+   "text": "Dear Nora,\n\nI am all right. Tell Mam first and read the rest after.\n\nWe went at them near {near} and it went badly. You know our street. Take every door from the corner to the pump and that is about who is gone. I keep hearing a fellow's cough and looking round to see him.\n\nThey read out the roll after, and the sergeant would say a name, wait, and say it again softer, like you would to wake a child.\n\nI have Byrne's mouth organ. I cannot play it. I am minding it.\n\nTom",
+   "review": "unreviewed",
+   "sources": [
+    "Destruction of regular British battalions in 1914-15; Irish regiments"
+   ]
+  },
+  {
+   "id": "tom_kearney_heavy2",
+   "person": "tom_kearney",
+   "earliest": "1915-02",
+   "latest": "1916-11",
+   "when": [
+    "unit_attacked_heavy_loss",
+    "unit_attacked"
+   ],
+   "form": "diary",
+   "text": "They said there would be nobody left alive over there after the guns. We were to walk.\n\nI walked. There was a bird singing. I saw the new men in front go down in a row, quite neat, and for a second I thought that they had been told to lie down.\n\nI got into a hole with a boy from Cork. We were eight hours in it. He wanted to know if he would be let off confession this week, considering. I told him that I would square it.\n\nRoll call: they stopped reading when no one had answered for nine names running.",
+   "review": "unreviewed",
+   "sources": [
+    "British diaries of the big attacks of 1915-16; volunteers of the new battalions"
+   ]
+  },
+  {
+   "id": "tom_kearney_heavy3",
+   "person": "tom_kearney",
+   "earliest": "1916-07",
+   "latest": "1917-11",
+   "when": [
+    "unit_attacked_heavy_loss",
+    "unit_attacked"
+   ],
+   "form": "letter",
+   "text": "Dear Nora,\n\nYou will have had the field postcard, with everything crossed out but \"I am quite well\". It is a great invention. They ought to have one for after a day like that, but I do not know what you would print on it.\n\nYou see the lads who come in on your trains, so I will not pretend to you. You know what it is from the other end. We send them down to you and we do not hear any more. Did you ever have a Dempsey, red hair, left arm? I would like to know.\n\nI am not hurt.\n\nTom",
+   "review": "unreviewed",
+   "sources": [
+    "British letters after major offensives, 1916-17; field service postcard with printed sentences"
+   ]
+  },
+  {
+   "id": "tom_kearney_heavy4",
+   "person": "tom_kearney",
+   "earliest": "1917-06",
+   "latest": "1918-11",
+   "when": [
+    "unit_attacked_heavy_loss",
+    "unit_attacked"
+   ],
+   "form": "diary",
+   "text": "We took it. A bit of a wood with no trees in it. The general came by after and said that it was a fine show. He had very clean gloves.\n\nHobbs is dead. He had been with us the longest, and I had stopped thinking that he could be. He had half a letter to his girl in his pay-book. The officer said, finish it for him. I have finished ships' manifests and betting slips and never the like of that.\n\nI put, \"He talked about you all the time.\" It was true. It would drive you mad.",
+   "review": "unreviewed",
+   "sources": [
+    "British infantry in the last two years of war"
+   ]
+  },
+  {
+   "id": "tom_kearney_attack1",
+   "person": "tom_kearney",
+   "earliest": "1914-08",
+   "latest": "1915-10",
+   "when": [
+    "unit_attacked"
+   ],
+   "form": "letter",
+   "text": "Dear Nora,\n\nWe had a go at them this week and I have come out of it with a scratch and a wet backside.\n\nThe queer thing is how ordinary the others are about it. Pike ate an apple beforehand, a whole apple with the core. I tried to say a Hail Mary and all that came to me was the list of the ships on the North Wall. So I said that.\n\nI do not think that I hit anybody. I am telling you and nobody else.\n\nThe socks are the right size. The left one has a personality.\n\nTom",
+   "review": "unreviewed",
+   "sources": [
+    "Early British attacks; letters of regular soldiers"
+   ]
+  },
+  {
+   "id": "tom_kearney_attack2",
+   "person": "tom_kearney",
+   "earliest": "1915-09",
+   "latest": "1917-05",
+   "when": [
+    "unit_attacked"
+   ],
+   "form": "letter",
+   "text": "Dear Nora,\n\nI am sitting on a real chair, in a real yard, with my boots off, which will tell you that it is over and that I am still attached to my feet.\n\nThey gave us the rum before we went. It tastes like varnish and it is gone out of you in ten yards. After that you are on your own with it.\n\nA fellow from the other side and myself came round the same corner. We both of us stopped. Then we both went back round our corners. I think about him a good deal. I hope he does not get into trouble for it.\n\nTom",
+   "review": "unreviewed",
+   "sources": [
+    "Rum ration, trench raids and set-piece attacks, 1915-17"
+   ]
+  },
+  {
+   "id": "tom_kearney_attack3",
+   "person": "tom_kearney",
+   "earliest": "1917-02",
+   "latest": "1918-11",
+   "when": [
+    "unit_attacked"
+   ],
+   "form": "diary",
+   "text": "Went over at first light behind the shells. You walk close up to them, like walking behind a water cart. It worked, for once, and not so many hurt.\n\nThe officer made a fuss of me after, for being the one who was there. I said so to him and he laughed, and then he stopped laughing.\n\nI used to be the fellow who would not take orders. Larkin's man, up on a cart in the Lockout, shouting about bosses. Now I have my stripes, and I say, \"Get a move on,\" and they do. I must be careful of that.",
+   "review": "unreviewed",
+   "sources": [
+    "Late-war British attacks behind a moving barrage"
+   ]
+  },
+  {
+   "id": "tom_kearney_defended1",
+   "person": "tom_kearney",
+   "earliest": "1914-09",
+   "latest": "1916-02",
+   "when": [
+    "unit_defended"
+   ],
+   "form": "letter",
+   "text": "Dear Nora,\n\nThey tried to shift us and we would not be shifted. All in one piece here.\n\nYou fire until the wood of the rifle smokes. The sergeant walked up and down behind us saying, \"Steady, take your time,\" like a man teaching us to paint a door. I did not feel anything at all until it stopped, and then my teeth started.\n\nAt night we could hear them out there calling for somebody. It is the same word in every language, more or less. They wanted their mothers.\n\nDo not tell Mam that part.\n\nTom",
+   "review": "unreviewed",
+   "sources": [
+    "British defence, 1914-15: rapid rifle fire by trained regulars"
+   ]
+  },
+  {
+   "id": "tom_kearney_defended2",
+   "person": "tom_kearney",
+   "earliest": "1916-01",
+   "latest": "1917-09",
+   "when": [
+    "unit_defended"
+   ],
+   "form": "diary",
+   "text": "Shelled from breakfast to dark. You could not hear yourself pray. Then they came over, and we stopped them, and then we sat down in what was left of the trench. It was more a sort of dent.\n\nPike makes tea whatever happens. There was a shell hole where the stove had been. He looked at it, very put out, and went and made it somewhere else. I have seen men get medals for less.\n\nI had mine with earth in it, and it was the best cup that I have ever had in my life. I was crying the whole time and never noticed.",
+   "review": "unreviewed",
+   "sources": [
+    "Bombardment and counter-attack, British accounts"
+   ]
+  },
+  {
+   "id": "tom_kearney_defended3",
+   "person": "tom_kearney",
+   "earliest": "1917-08",
+   "latest": "1918-11",
+   "when": [
+    "unit_defended"
+   ],
+   "form": "letter",
+   "text": "Dear Nora,\n\nYou will have seen in the papers that they came at us. I am all right, I have a cut over the eye that will make me look interesting.\n\nThere was fog, and then there were just people in it. We were none of us where we ought to be. I gave orders to some Scotsmen and to a cook. The cook was the best of the lot.\n\nI slept fourteen hours after. They tell me that I was giving out the names of quays in my sleep, and that somebody answered \"Aye aye\".\n\nWrite soon.\n\nTom",
+   "review": "unreviewed",
+   "sources": [
+    "British troops under heavy attack in 1918"
+   ]
+  },
+  {
+   "id": "tom_kearney_advance1",
+   "person": "tom_kearney",
+   "earliest": "1914-08",
+   "latest": "1915-12",
+   "when": [
+    "advancing"
+   ],
+   "form": "letter",
+   "text": "Dear Nora,\n\nWe are going forward, and the people in the towns come out to look at us. An old one put a pear in my hand near {near} and held on to the hand. She said a whole speech. I said, \"Thank you, Ma'am,\" and she cried, so I must have said the right thing or the wrong one.\n\nI have been on more roads this month than in the whole of my life till now. All I ever saw of the world before was the other end of a crate.\n\nI kept a leaf of a tree I do not know. It is in with this.\n\nTom",
+   "review": "unreviewed",
+   "sources": [
+    "British troops moving forward through towns in the first years"
+   ]
+  },
+  {
+   "id": "tom_kearney_advance2",
+   "person": "tom_kearney",
+   "earliest": "1916-01",
+   "latest": "1918-11",
+   "when": [
+    "advancing"
+   ],
+   "form": "diary",
+   "text": "Moving at last, miles of it, and no trench to climb into at night. We do not know how to live above ground. Last evening the lads found a grand dry barn, and by midnight every man of them had gone out and dug himself a hole.\n\nWe passed a churchyard that had been shelled. The dead had got up, so to speak. Nobody made a joke, and we joke about everything.\n\nThey were cheering us in the last village. I wanted to tell them to go indoors.",
+   "review": "unreviewed",
+   "sources": [
+    "Advances over devastated ground, 1917-18"
+   ]
+  },
+  {
+   "id": "tom_kearney_retreat1",
+   "person": "tom_kearney",
+   "earliest": "1914-08",
+   "latest": "1916-10",
+   "when": [
+    "retreating"
+   ],
+   "form": "letter",
+   "text": "Dear Nora,\n\nI have walked so far backwards that I ought to be home by now. We are told that it is all part of a plan. The plan has terrible feet.\n\nLads were asleep on their legs. We tied ourselves to each other with rifle slings so that no one would wander off. I remember a woman at a gate with a bucket of water and one cup, and she must have stood there for hours, dipping it and handing it, and never a word.\n\nI am sound, only for the heels. Keep the fire in.\n\nTom",
+   "review": "unreviewed",
+   "sources": [
+    "The British retreat of late summer 1914 and similar withdrawals"
+   ]
+  },
+  {
+   "id": "tom_kearney_retreat2",
+   "person": "tom_kearney",
+   "earliest": "1916-10",
+   "latest": "1918-11",
+   "when": [
+    "retreating"
+   ],
+   "form": "diary",
+   "text": "Going back. Everything we took in a year they have had off us again in days. I passed the hole that Byrne is buried in, or near it, and I took my cap off, walking.\n\nThere was a canteen that had to be burnt, and they told us to help ourselves first. So you had a whole army going down the road, beaten, with its arms full of tinned peaches and cigars. I had a cheese.\n\nI carried it for seven miles. I do not even like cheese.",
+   "review": "unreviewed",
+   "sources": [
+    "British retreat in spring 1918 and similar withdrawals"
+   ]
+  },
+  {
+   "id": "tom_kearney_quiet1",
+   "person": "tom_kearney",
+   "earliest": "1914-09",
+   "latest": "1915-11",
+   "when": [
+    "quiet"
+   ],
+   "form": "letter",
+   "text": "Dear Nora,\n\nYou ask what a trench is like. Think of the drain that they dug up outside our house, and then live in it, and have the Corporation come round twice a day to see that you have shaved.\n\nIt is quiet. A fellow over there shouts \"Good morning, Tommy,\" and Pike shouts back that his name is Albert. They have been having words about football.\n\nI could do with a candle, a bit of soda cake, and a book that has no war in it, or love either, for it gets the lads going.\n\nTom",
+   "review": "unreviewed",
+   "sources": [
+    "Mud, breastworks and humour in British trenches in the first winter and spring"
+   ]
+  },
+  {
+   "id": "tom_kearney_quiet2",
+   "person": "tom_kearney",
+   "earliest": "1915-08",
+   "latest": "1917-01",
+   "when": [
+    "quiet"
+   ],
+   "form": "letter",
+   "text": "Dear Nora,\n\nNot a thing doing here near {near}. We carry things. You would think that a docker would be let off, but no. They found out what I was, and now I am the authority on how you lift a box. I have a whole platoon bending at the knees.\n\nThe rats are as big as Mrs Doyle's terrier and better fed. One took the bread out of my pack while I was wearing it.\n\nThey have pushed us a fair bit about the letters, so I will say only that I am well and that the weather is wet, which is no secret from anybody.\n\nTom",
+   "review": "unreviewed",
+   "sources": [
+    "Rotation, fatigues and rats on the British front"
+   ]
+  },
+  {
+   "id": "tom_kearney_quiet3",
+   "person": "tom_kearney",
+   "earliest": "1916-10",
+   "latest": "1918-01",
+   "when": [
+    "quiet"
+   ],
+   "form": "diary",
+   "text": "A quiet week. There was a debate in the dugout as to what we are here for. Pike said Belgium. Someone said, for a shilling a day. The lad from Cork said, for the small nations, and then he looked at me and neither of us said anything further.\n\nI took this coat to eat. Then I kept it on for the others who were wearing it. That is as much as I can make out.\n\nIf I walked down our street in it, I do not know now who would shake my hand. I would like somebody to tell me.",
+   "review": "unreviewed",
+   "sources": [
+    "Irish soldiers in the British Army and divided feelings; Terence Denman and others, general knowledge"
+   ]
+  },
+  {
+   "id": "tom_kearney_quiet4",
+   "person": "tom_kearney",
+   "earliest": "1917-10",
+   "latest": "1918-11",
+   "when": [
+    "quiet"
+   ],
+   "form": "letter",
+   "text": "Dear Nora,\n\nIt is very quiet. The young lads complain that it is dull and I tell them to go on complaining.\n\nI have been trying to think what I will do, after. There are two of us talking about a cart. We would buy a horse out of the army, there will be plenty going cheap, and carry for hire. \"Kearney and Pike\", he says, and I say that it sounds like a disease of cattle.\n\nI had never thought further than Saturday before in my life. It is either a good sign or a bad one.\n\nTom",
+   "review": "unreviewed",
+   "sources": [
+    "British soldiers late in the war; letters about home and after"
+   ]
+  },
+  {
+   "id": "tom_kearney_dug1",
+   "person": "tom_kearney",
+   "earliest": "1915-01",
+   "latest": "1916-11",
+   "when": [
+    "quiet",
+    "entrenched_long"
+   ],
+   "form": "letter",
+   "text": "Dear Nora,\n\nWe have been here so long that we have streets. I live at the corner of Sackville Street and Piccadilly, and that is a thing you will not manage at home. There is a sign up in the latrine that says \"Mind the step\", and there is no step.\n\nI have built a shelf and a sort of a bed out of wire. When you turn over, the whole street turns over.\n\nThe parapet on the left leans in a bit, and I give it a push with my shoulder every time that I pass. I dare say I will be doing it to walls for the rest of my life.\n\nTom",
+   "review": "unreviewed",
+   "sources": [
+    "Trenches named after streets, British sector"
+   ]
+  },
+  {
+   "id": "tom_kearney_dug2",
+   "person": "tom_kearney",
+   "earliest": "1916-08",
+   "latest": "1918-11",
+   "when": [
+    "quiet",
+    "entrenched_long"
+   ],
+   "form": "diary",
+   "text": "The same place. The same three sandbags to look at. One has a stain on it like a map of Ireland, with the north bit missing where it was hit.\n\nThey fire at us at eight and at four. We fire at them at nine and at five. Nobody has it written down. If a shell comes at ten, we are all offended.\n\nI caught myself today thinking of this ditch as home. \"I will be home in ten minutes,\" I said to Pike. I sat down for a while after I had said it.",
+   "review": "unreviewed",
+   "sources": [
+    "Long trench service and \"live and let live\", British accounts"
+   ]
+  },
+  {
+   "id": "tom_kearney_winter1",
+   "person": "tom_kearney",
+   "earliest": "1914-11",
+   "latest": "1915-02",
+   "when": [
+    "winter"
+   ],
+   "form": "letter",
+   "text": "Dear Nora,\n\nThey gave us each a brass tin for Christmas from the Princess, with tobacco in it. I am sending mine to Mam to put her buttons in, so that she can say at Mass she has something from the Palace.\n\nThe cold would skin you. We have been given coats made of goat, with the hair on the outside, and in the rain they smell as if the goat had come back for them.\n\nI heard your voice as clear as day last night, telling me to come in and shut the door.\n\nTom",
+   "review": "unreviewed",
+   "sources": [
+    "First winter of the war: frostbite, goatskin coats, Princess Mary's gift tins at Christmas 1914"
+   ]
+  },
+  {
+   "id": "tom_kearney_winter2",
+   "person": "tom_kearney",
+   "earliest": "1915-12",
+   "latest": "1916-02",
+   "when": [
+    "winter"
+   ],
+   "form": "letter",
+   "text": "Dear Nora,\n\nYou would be proud of me, I wash my feet every single night and rub whale oil into them, by order. They have an officer to look at them. Nobody ever took such an interest in my feet before.\n\nIt rains, then it freezes, then it rains on top of that. Duckboards go down in the mud and you put new ones on top. There must be a whole pavement of them going down to Australia.\n\nYour mittens are on me now. A fellow offered me ten cigarettes for one of them. Only the one. I did not ask.\n\nTom",
+   "review": "unreviewed",
+   "sources": [
+    "Winter routine, trench foot prevention and rum in the British Army"
+   ]
+  },
+  {
+   "id": "tom_kearney_winter3",
+   "person": "tom_kearney",
+   "earliest": "1916-12",
+   "latest": "1918-02",
+   "when": [
+    "winter"
+   ],
+   "form": "diary",
+   "text": "A cold like nothing I have known. The tea has ice on it before it has gone down the length of the trench. A man's moustache snapped. I would not believe it, only I saw it.\n\nWe were let have a fire in a bucket for one hour. Seven of us round it with our hands out, not talking, like the old fellows on the quay round the watchman's brazier. I could smell tar. I swear I could smell the river.\n\nThen the hour was up and the corporal had to kick it over. The corporal is me.",
+   "review": "unreviewed",
+   "sources": [
+    "The severe winter of 1916-17 and the next, British diaries"
+   ]
+  },
+  {
+   "id": "tom_kearney_hungry1",
+   "person": "tom_kearney",
+   "earliest": "1914-08",
+   "latest": "1916-12",
+   "when": [
+    "hungry"
+   ],
+   "form": "letter",
+   "text": "Dear Nora,\n\nIf there is a cake going, now would be the time for it. The rations have not found us this good while. I believe they have been delivered to some other war.\n\nWe boiled a turnip that a horse had looked at. Biscuit you may have heard of. Pike wrote his address on one, stuck a stamp to it and posted it home to Leeds, and I would lay money that it gets there.\n\nI do not mind it so much. I have been hungry before, in the Lockout, and with less company.\n\nTom",
+   "review": "unreviewed",
+   "sources": [
+    "Rations failing to reach forward troops, British accounts"
+   ]
+  },
+  {
+   "id": "tom_kearney_hungry2",
+   "person": "tom_kearney",
+   "earliest": "1917-01",
+   "latest": "1918-11",
+   "when": [
+    "hungry"
+   ],
+   "form": "diary",
+   "text": "Bread between five, now it is between eight. I cut it, because they trust me, and the one who cuts has the last pick. That is a rule older than the army. We had it at home.\n\nI remember the soup kitchen in Liberty Hall and the women with their sleeves rolled up, and how nobody looked at anybody. You eat with your eyes down.\n\nOne of the young ones said that he was not hungry and gave his to a sick fellow. He is a dreadful liar. I gave him some of mine and lied as well.",
+   "review": "unreviewed",
+   "sources": [
+    "Shortened rations late in the war"
+   ]
+  },
+  {
+   "id": "tom_kearney_mutiny",
+   "person": "tom_kearney",
+   "earliest": "1916-01",
+   "latest": "1918-11",
+   "when": [
+    "mutiny"
+   ],
+   "form": "diary",
+   "text": "We were told to fall in for the line this morning, and the lads stayed where they were. Sat on their packs. It was the quietest strike that I was ever at.\n\nI know strikes. I know the smell of the thing, and how everyone waits to see who will move first. The colonel spoke to us about shame. A big Lancashire man said, very polite, that we would hold the line, sir, but that we would not go over again.\n\nI am a corporal. I could be shot for sitting down. I sat down.",
+   "review": "unreviewed",
+   "sources": [
+    "Isolated refusals and disturbances in the British Army, 1917-19; on a larger scale here than in the real war"
+   ]
+  },
+  {
+   "id": "tom_kearney_moved",
+   "person": "tom_kearney",
+   "earliest": "1914-08",
+   "latest": "1918-11",
+   "when": [
+    "transferred"
+   ],
+   "form": "letter",
+   "text": "Dear Nora,\n\nWe have been shifted, and it was a long way, and I may not say how. I will say that I showed a deck full of soldiers how one ties a proper knot, and that Pike was sick into his own cap.\n\nIt is a different sort of place here altogether. The dust is another colour. I keep looking at how the crates are stacked, and it would make you weep.\n\nThey told us that it would be a rest. They always do say that, so I expect that it is printed on the orders.\n\nYour letters will follow. They always find me, I do not know how.\n\nTom",
+   "review": "unreviewed",
+   "sources": [
+    "British troop transports by sea and rail"
+   ]
+  },
+  {
+   "id": "tom_kearney_any1",
+   "person": "tom_kearney",
+   "earliest": "1914-09",
+   "latest": "1915-05",
+   "when": [],
+   "form": "letter",
+   "text": "Dear Nora,\n\nIs Mam getting the money? It ought to come on a Monday. She is to spend it on coal and not on candles for me. One candle, if she must.\n\nI had her letter, she got Father Dunne to write it, so it was full of holy thoughts and I could hear her behind him, trying to get a word in about the rent.\n\nI am in the best of health. They have me peeling potatoes, and I do it so badly that I will soon be let off.\n\nIs it true that you are allowed to shout at officers?\n\nTom",
+   "review": "unreviewed",
+   "sources": [
+    "Soldiers' pay allotted to mothers; Irish families' allowances; History Ireland"
+   ]
+  },
+  {
+   "id": "tom_kearney_any2",
+   "person": "tom_kearney",
+   "earliest": "1915-05",
+   "latest": "1916-01",
+   "when": [],
+   "form": "letter",
+   "text": "Dear Nora,\n\nPike has asked to be remembered to you. He has never met you, but he has read your letters, for we pass them all round, so you may put in more about the matron.\n\nHe is a good skin. He worked in a mill from the time he was twelve, half days, and he can lip-read, for the noise. He tells us what the officers are saying across a field. It is mostly about lunch.\n\nHe was amazed to hear that you are a nurse and I am your brother. He said, \"What went wrong?\"\n\nTom",
+   "review": "unreviewed",
+   "sources": [
+    "Friendships between Irish and English soldiers; letters"
+   ]
+  },
+  {
+   "id": "tom_kearney_any3",
+   "person": "tom_kearney",
+   "earliest": "1915-12",
+   "latest": "1916-09",
+   "when": [],
+   "form": "letter",
+   "text": "Dear Nora,\n\nIf I get leave, it will be five days, and I will come through Manchester whatever the pass says, even if I only see you on the platform for ten minutes with a bun.\n\nI had better warn you that I jump. A door bangs and I am under the table. Do not make anything of it. Pike's mother cried when he did it, and he had to comfort her from under there.\n\nI would like to sit in a tram and be annoyed by somebody's umbrella.\n\nTom",
+   "review": "unreviewed",
+   "sources": [
+    "Short leaves of British soldiers; a visit to a city at home"
+   ]
+  },
+  {
+   "id": "tom_kearney_any4",
+   "person": "tom_kearney",
+   "earliest": "1916-08",
+   "latest": "1917-06",
+   "when": [],
+   "form": "diary",
+   "text": "They had a church parade. The English padre is a decent man, and he said that God was with us. I suppose that there is another one across the way in the same sort of a collar telling them that.\n\nI went to our own fellow after, Father Mulcahy. I told him I could not feel anything any more when I prayed. He said, \"Neither can I, this good while. Say them anyway, Tom, and we will see which of us gets it back first.\"\n\nIt was the first thing that anyone in a collar ever said to me that was of any use.",
+   "review": "unreviewed",
+   "sources": [
+    "Doubts and faith in British soldiers' diaries, mid-war"
+   ]
+  },
+  {
+   "id": "tom_kearney_any5",
+   "person": "tom_kearney",
+   "earliest": "1917-05",
+   "latest": "1918-06",
+   "when": [],
+   "form": "letter",
+   "text": "Dear Nora,\n\nYou say that my letters are getting short. I have looked into it, and you are right. I sit down to write and I think, no, not that, and not that either, and then I am down at the bottom and I put my name.\n\nSo I will tell you something. There is a mule here who will only walk if you go in front and take no notice of him. If you look round he stops. It has taken half the army to find that out.\n\nThere. That is half a page.\n\nTom",
+   "review": "unreviewed",
+   "sources": [
+    "Long service and changing tone of British soldiers' letters"
+   ]
+  },
+  {
+   "id": "tom_kearney_any6",
+   "person": "tom_kearney",
+   "earliest": "1918-01",
+   "latest": "1918-11",
+   "when": [],
+   "form": "diary",
+   "text": "Birthday. I am older than the officer, the sergeant and the priest. The new lads call me \"Dad\" behind my back. I found one of them trying out how I walk.\n\nThey ask me what it was like at the start, as you would ask an old one about the Famine. I tell them about the goatskin coats, they like that one.\n\nI looked in a piece of mirror. I have Da's face on me. He was fifty when he had that face.",
+   "review": "unreviewed",
+   "sources": [
+    "Weariness and age in long-serving soldiers, 1918"
+   ]
+  },
+  {
+   "id": "tom_kearney_neutral1",
+   "person": "tom_kearney",
+   "earliest": "1914-08",
+   "latest": "1915-12",
+   "when": [
+    "neutral"
+   ],
+   "form": "letter",
+   "text": "Dear Nora,\n\nNo war for us as yet, by the look of it. I am marching up and down near {near} for a shilling a day. Some of the lads are sick with disappointment. I told them that they may be disappointed on my behalf as well, I have not the energy.\n\nThey have us practising how to dig. I showed the officer that if you let the fellow with the shovel take off his coat it goes twice as quick. He wrote it down.\n\nThere is a lot of talk. I have seen a lot of talk. I was in the Lockout.\n\nTom",
+   "review": "unreviewed",
+   "sources": [
+    "Composite for a game in which Britain stays out of the war for a time"
+   ]
+  },
+  {
+   "id": "tom_kearney_neutral2",
+   "person": "tom_kearney",
+   "earliest": "1915-01",
+   "latest": "1918-11",
+   "when": [
+    "neutral"
+   ],
+   "form": "letter",
+   "text": "Dear Nora,\n\nThey are still at it over there and we are still polishing. I have the shiniest boots in Christendom, and they have never been anywhere.\n\nSome of the men who came over from the fighting are put up in the next town. One of them watched us drilling, all in a line, with the band going. He was a youngish man on two sticks. He did not say anything, he only shook his head slowly, the way you would at children on a wall.\n\nI thought about that all through dinner.\n\nTom",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "tom_kearney_neutral3",
+   "person": "tom_kearney",
+   "earliest": "1915-10",
+   "latest": "1918-11",
+   "when": [
+    "neutral"
+   ],
+   "form": "diary",
+   "text": "Another birthday in barracks. I have learned to cook for ninety and to sleep standing, and I still have all my fingers.\n\nI am not proud of being glad. There was a list of ships in the paper that were sunk, and I knew two of them, I had loaded them. I know what they carried and how it was stowed. I thought of all that good stacking lying on the bottom.\n\nThey ask us every so often would we be ready. We say \"Yes, sir\". What else is there on the card?",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "tom_kearney_peace1",
+   "person": "tom_kearney",
+   "earliest": "1914-10",
+   "latest": "1918-11",
+   "when": [
+    "peace"
+   ],
+   "form": "letter",
+   "text": "Dear Nora,\n\nIt is over. I am alive. I will write that again because I like the look of it. I am alive.\n\nThere was no cheering to speak of. The guns went on banging right up to the minute and then someone turned them off, and a fellow near me said, \"What do we do now, then?\" and not one of us could tell him.\n\nI lit a match, in the open, at night, and held it up until it burned my fingers. Nobody shot at it.\n\nTell Mam to buy the candles now. The whole box.\n\nTom",
+   "review": "unreviewed",
+   "sources": [
+    "British soldiers when the firing stops; no particular armistice is meant"
+   ]
+  },
+  {
+   "id": "tom_kearney_peace2",
+   "person": "tom_kearney",
+   "earliest": "1914-12",
+   "latest": "1918-11",
+   "when": [
+    "peace"
+   ],
+   "form": "diary",
+   "text": "Waiting on a ship. They have a card for each man with his trade on it, and the clerk asked me mine, and I said \"docker\" and he looked at my stripes and said, \"Is that all?\"\n\nIt is enough. I know how to put a heavy thing down so that it does not break.\n\nI do not know what I am going home to. They might not like the coat. I will take it off on the boat, I think, and fold it over my arm, and see who says hello to me.",
+   "review": "unreviewed",
+   "sources": [
+    "Return of Irish soldiers to Dublin; demobilisation"
+   ]
+  },
+  {
+   "id": "nora_kearney_first",
+   "person": "nora_kearney",
+   "earliest": "1914-08",
+   "latest": "1918-11",
+   "when": [
+    "first_month"
+   ],
+   "form": "letter",
+   "while_alive": true,
+   "text": "Dear Tom,\n\nI read about it over a patient's shoulder and nearly put the thermometer in his ear. Are you gone already? You might have written.\n\nThey have turned a boys' school here into a hospital. We carried the desks out and the beds in. There is still a sum on the board in my ward, half of it rubbed out, and we have five hundred clean beds and nobody in them, and Sister walks up and down between them as if she were waiting for a bus.\n\nI do not like how clean they are.\n\nYour loving Nora",
+   "review": "unreviewed",
+   "sources": [
+    "Second Western General Hospital, Manchester, opened in 1914 in a boys' high school in Whitworth Street with 520 beds (Rusholme and Victoria Park Archive); probationer nurses"
+   ]
+  },
+  {
+   "id": "nora_kearney_any1",
+   "person": "nora_kearney",
+   "earliest": "1914-09",
+   "latest": "1915-05",
+   "when": [],
+   "form": "letter",
+   "while_alive": true,
+   "text": "Dear Tom,\n\nOur beds are full. The trains come in at night, and half the town turns out to carry, clerks and shopkeepers, holding the stretchers as if they were full to the brim. The men say \"Sorry\" to us. They say sorry for the mud.\n\nI am only a probationer, so I scrub. I have scrubbed things I could not name to you. I look at each one of them as he comes in, in case.\n\nA boy from Wicklow heard my voice and turned his face to the wall and wept, and then he asked for an egg.\n\nYour loving Nora",
+   "review": "unreviewed",
+   "sources": [
+    "Ambulance trains and local volunteers meeting them in Manchester and Salford"
+   ]
+  },
+  {
+   "id": "nora_kearney_any2",
+   "person": "nora_kearney",
+   "earliest": "1915-03",
+   "latest": "1915-11",
+   "when": [],
+   "form": "diary",
+   "text": "Diary. Too tired to pray, so I write.\n\nThere are women conducting the trams now, in long blue skirts. My landlady says that it is not decent. She said that about me too when I took up nursing.\n\nThey have opened another school for us and then another. Soon there will not be a child in Manchester who can do long division, but we will have beds.\n\nLearned today how to change a dressing while talking about something else. It is a thing you do with your voice. You tell him about your brother and the goose, and by the end of it, it is done.",
+   "review": "unreviewed",
+   "sources": [
+    "Women taking over men's jobs in Manchester; hospital extensions in schools"
+   ]
+  },
+  {
+   "id": "nora_kearney_any3",
+   "person": "nora_kearney",
+   "earliest": "1915-10",
+   "latest": "1916-07",
+   "when": [],
+   "form": "letter",
+   "while_alive": true,
+   "text": "Dear Tom,\n\nI passed my first examination! I can now be blamed for things by name.\n\nThe men who can walk go about the town in a sort of blue pyjama suit with a red tie, and people stand them drinks, which is forbidden, and they come back to us singing. Sister has the hearing of a bat. I met three of them on the stairs carrying a fourth, and I told them that I had seen nothing, and then I showed them which step creaks.\n\nIf you ever come in here, you are to come on your own feet.\n\nYour loving Nora",
+   "review": "unreviewed",
+   "sources": [
+    "Nursing training on the wards; soldiers in \"hospital blues\""
+   ]
+  },
+  {
+   "id": "nora_kearney_any4",
+   "person": "nora_kearney",
+   "earliest": "1916-06",
+   "latest": "1917-03",
+   "when": [],
+   "form": "diary",
+   "text": "We have a new ward where there is nothing to bandage. They have no wounds. One cannot stop shaking his head, no, no, no, all day long. One has not spoken since he came to us, and he folds paper into boats.\n\nA visitor, a lady with a basket, asked me in front of him if it was real.\n\nI am a well brought up girl. I asked her if she would care to help me with the bedpans. It was that or hit her with one.\n\nHe left a paper boat on my tray afterwards. It is on the window sill now.",
+   "review": "unreviewed",
+   "sources": [
+    "Shell shock patients in British hospitals, 1916-17"
+   ]
+  },
+  {
+   "id": "nora_kearney_any5",
+   "person": "nora_kearney",
+   "earliest": "1917-02",
+   "latest": "1917-11",
+   "when": [],
+   "form": "diary",
+   "text": "I wrote three letters tonight to three mothers. It is supposed to be Sister's job, but she says that I do it better, and I wish I did not.\n\nI put that he was peaceful. If he was not, then I put that he spoke of home. If he did not do that either I put that he was not alone. I have made it my business that this one should always be true. I have sat there till five in the morning with my shoes off, so as not to have told a lie.\n\nMy own hands have got old. I noticed it in church.",
+   "review": "unreviewed",
+   "sources": [
+    "Long war for nurses: exhaustion, death on the ward, letters to families"
+   ]
+  },
+  {
+   "id": "nora_kearney_any6",
+   "person": "nora_kearney",
+   "earliest": "1917-10",
+   "latest": "1918-06",
+   "when": [],
+   "form": "letter",
+   "while_alive": true,
+   "text": "Dear Tom,\n\nMam wants to know when I am to be married, and I told her that I am married to eighty men, and that they all snore.\n\nEveryone here is tired. You see it in how they cross the road. The lamps are painted over against the airships and last week I walked into a horse. I said \"Excuse me.\"\n\nA patient said to me, \"You're Irish, whose side are you on?\" I said that I was on the side of whoever was in the bed. He thought it over and asked for more pillow.\n\nYour loving Nora",
+   "review": "unreviewed",
+   "sources": [
+    "Irish nurses in English hospitals; air raids and blackout in northern England"
+   ]
+  },
+  {
+   "id": "nora_kearney_any7",
+   "person": "nora_kearney",
+   "earliest": "1918-05",
+   "latest": "1918-11",
+   "when": [],
+   "form": "diary",
+   "text": "It is the influenza now, and it goes for the strong ones. They come through all that, over there, and then they turn blue here in a clean bed in Whitworth Street, in two days. We do not have the nurses. Two of ours are lying in the ward themselves.\n\nWe wear gauze over our faces, and the men say they can only tell us by our shoes.\n\nI have not been frightened since the first year. I was frightened today. I washed my hands until they bled, and then went back in.",
+   "review": "unreviewed",
+   "sources": [
+    "Influenza in Manchester in 1918"
+   ]
+  },
+  {
+   "id": "nora_kearney_casualty1",
+   "person": "nora_kearney",
+   "earliest": "1914-08",
+   "latest": "1915-12",
+   "when": [
+    "casualty_lists_long"
+   ],
+   "form": "letter",
+   "while_alive": true,
+   "text": "Dear Tom,\n\nThree trains in a night, and it was in the paper this morning in columns, the whole of the page and over on to the next. The porter pins it up. The other girls look for their own names and then they look for each other's, it is a sort of a rule that we have made.\n\nK is about half way down. I have got it so that I can see from the door if there is a Kearney.\n\nThey are putting the beds closer together. I can hardly get between them with a tray. Write to me, you brat.\n\nYour loving Nora",
+   "review": "unreviewed",
+   "sources": [
+    "Casualty lists in British newspapers; convoys after heavy fighting"
+   ]
+  },
+  {
+   "id": "nora_kearney_casualty2",
+   "person": "nora_kearney",
+   "earliest": "1915-11",
+   "latest": "1917-02",
+   "when": [
+    "casualty_lists_long"
+   ],
+   "form": "diary",
+   "text": "There is one street near my lodging where the blinds are down in every second house. They all joined up together, one Saturday, for a lark. The telegraph boy will not cycle down it any longer. He gets off at the corner and walks, and he has taken off his bell.\n\nOn the ward the men sleep with the light on. We are short of everything. I tore up a tablecloth.\n\nI heard Sister in the linen room. She was counting sheets, aloud, over and over again, and she never got beyond twelve.",
+   "review": "unreviewed",
+   "sources": [
+    "Local battalions and streets struck at once; Manchester and Salford, 1916; no battle is named"
+   ]
+  },
+  {
+   "id": "nora_kearney_casualty3",
+   "person": "nora_kearney",
+   "earliest": "1917-01",
+   "latest": "1918-11",
+   "when": [
+    "casualty_lists_long"
+   ],
+   "form": "diary",
+   "text": "The convoys do not stop. I used to know every name. Now I say \"Number fourteen\", and I hate myself, and I do it.\n\nA boy came in tonight with a label tied to his button, like a parcel. I read out what it said and he asked, \"Is that bad, Nurse?\" I said that I had seen worse. That is what we all say. It is always true, that is what is so awful about it.\n\nThey had us kneel and pray for victory. I prayed that the train might be late, so that I could sleep.",
+   "review": "unreviewed",
+   "sources": [
+    "Heavy convoys to British hospitals in 1917-18"
+   ]
+  },
+  {
+   "id": "nora_kearney_mild1",
+   "person": "nora_kearney",
+   "earliest": "1914-10",
+   "latest": "1916-12",
+   "when": [
+    "hunger_mild"
+   ],
+   "form": "diary",
+   "text": "My landlady has taken to weighing the butter in front of us, on the letter scales, so that there will be no talk. Eggs are a wicked price. She has put up the rent by a shilling on account of the submarines.\n\nOn the ward the men still have their meat, thank God, and some of them hide half of it in a handkerchief for the wife and children who come on Sunday. We are supposed to report it.\n\nI have not seen one single handkerchief. I am getting very short-sighted.",
+   "review": "unreviewed",
+   "sources": [
+    "Rising food prices in Britain, 1915-16"
+   ]
+  },
+  {
+   "id": "nora_kearney_mild2",
+   "person": "nora_kearney",
+   "earliest": "1916-11",
+   "latest": "1917-12",
+   "when": [
+    "hunger_mild"
+   ],
+   "form": "diary",
+   "text": "There were three hundred outside the Maypole for margarine at seven this morning, with babies, in the wet. I came by from night duty. A woman offered me her place because of the uniform, and I was so tired that I nearly took it.\n\nThey say eat less bread. There is a poster of a slice of bread that speaks to you. \"I am the bit that you left over,\" it says, or some such thing. I never left over a bit of bread in my life. I was the youngest but one of seven.",
+   "review": "unreviewed",
+   "sources": [
+    "Food queues in British cities, winter 1917; margarine and potato shortages"
+   ]
+  },
+  {
+   "id": "nora_kearney_mild3",
+   "person": "nora_kearney",
+   "earliest": "1917-11",
+   "latest": "1918-11",
+   "when": [
+    "hunger_mild"
+   ],
+   "form": "diary",
+   "text": "They have dug up the bowling green in the park and there are cabbages on it. The old gentlemen stand round and look at them with their hats off.\n\nI am always a little bit hungry. It is no more than when we were small. But then I have a bowl of soup at two in the morning, and the women who come in to scrub do not, and I see them looking at the men's trays.\n\nI left the end of a loaf on the sluice table on purpose. It was gone. The next night somebody had left me a boiled sweet there.",
+   "review": "unreviewed",
+   "sources": [
+    "British shortages in 1918; allotments in parks"
+   ]
+  },
+  {
+   "id": "nora_kearney_severe1",
+   "person": "nora_kearney",
+   "earliest": "1915-02",
+   "latest": "1918-11",
+   "when": [
+    "hunger_severe"
+   ],
+   "form": "diary",
+   "text": "We had them brought in from the street today, and not from any train. An old couple, and a mother with a child in a shawl. Sister said that we are a military hospital. Then she had a look at the child and told me to find a bed.\n\nThere is nothing wrong with them that a dinner would not cure. The doctor wrote \"debility\". It is a fine word.\n\nI remember what the Dublin tenements were like in a bad winter. I never thought that I would see it here. The bakers have boards up. People stand and look at the boards.",
+   "review": "unreviewed",
+   "sources": [
+    "Composite for a game in which Britain goes seriously hungry, as was feared in 1917 but did not happen"
+   ]
+  },
+  {
+   "id": "nora_kearney_severe2",
+   "person": "nora_kearney",
+   "earliest": "1916-10",
+   "latest": "1918-11",
+   "when": [
+    "hunger_severe"
+   ],
+   "form": "diary",
+   "text": "The wounds do not close as they ought to. The surgeon says that you cannot knit a sock without wool. He has given his own ration to the ward and he thinks that we do not know.\n\nMam writes that they are managing, so they are not managing. I sent her my sugar, and it came back to me. She had sent it on, with a bit of her own added to it.\n\nA policeman stood by the bread van this morning with his stick out. He had to lean against the wheel. He was as weak as the rest of us.",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "nora_kearney_strikes",
+   "person": "nora_kearney",
+   "earliest": "1915-06",
+   "latest": "1918-11",
+   "when": [
+    "strikes"
+   ],
+   "form": "diary",
+   "text": "Half of Manchester is out. The mills, the engine shops, the girls from the shell factory with their yellow faces, marching past our windows and singing. The men on the ward got themselves up on their elbows to see.\n\nI thought that there would be a riot in here. Some of them were raging. \"And us out there for a shilling a day!\" But a sergeant with no legs said, \"Good luck to them, I would be out there myself, if I'd anything to walk on.\"\n\nI was in Dublin for the Lockout. I know what it costs. I waved, behind the curtain.",
+   "review": "unreviewed",
+   "sources": [
+    "Strikes in British engineering and among women workers during the war"
+   ]
+  },
+  {
+   "id": "nora_kearney_threat",
+   "person": "nora_kearney",
+   "earliest": "1914-08",
+   "latest": "1918-11",
+   "when": [
+    "city_threatened"
+   ],
+   "form": "diary",
+   "text": "They have told us to have every man who can be moved ready to be moved. Where to, they do not say. I have pinned a label on each of them. The ones who have been out there have gone very quiet, and they are listening, with their heads on one side.\n\nOne of them said, \"That's a field gun, Nurse, that isn't thunder,\" and he said it kindly.\n\nThere are people on the road with prams. No one is singing.\n\nI am staying with the ones who cannot be moved. It was not brave of me. Nobody else had put up their hand, and it was getting embarrassing.",
+   "review": "unreviewed",
+   "sources": [
+    "Composite: an enemy landing in Britain was feared but never came; Zeppelin raids on northern England"
+   ]
+  },
+  {
+   "id": "nora_kearney_strict",
+   "person": "nora_kearney",
+   "earliest": "1916-01",
+   "latest": "1918-11",
+   "when": [
+    "rationing_strict"
+   ],
+   "form": "diary",
+   "text": "We have ration books now, with the coupons for meat, for butter and for sugar. My landlady has us all lined up on a Monday to hand over our coupons, like prisoners giving in their belts.\n\nI must say it is better. The queues are half as long. The lady in the big house gets the same bit of bacon that I do, and I would give up mine to see her face.\n\nA patient asked the doctor for another month in bed. \"I'm registered with your butcher, sir,\" he said, \"and he's better than ours.\"",
+   "review": "unreviewed",
+   "sources": [
+    "Ration books in Britain, 1918: meat, butter, sugar"
+   ]
+  },
+  {
+   "id": "nora_kearney_revolution",
+   "person": "nora_kearney",
+   "earliest": "1914-10",
+   "latest": "1918-11",
+   "when": [
+    "revolution",
+    "peace"
+   ],
+   "form": "diary",
+   "text": "The Government has gone and there is something new, a council, with a man on it who drove a tram. They say that the King is in the country. There were red flags on the Town Hall. One of them had been a nurse's cape, I know our lining when I see it.\n\nThey have called off the war. The men on the ward were very silent. One of them asked, \"Did we lose, then?\" and nobody could say.\n\nI went round with the cocoa. It was the same cocoa. I was glad to have something in my hands.",
+   "review": "unreviewed",
+   "sources": [
+    "Composite for a game in which the British government falls; it did not in the real war"
+   ]
+  },
+  {
+   "id": "nora_kearney_peace1",
+   "person": "nora_kearney",
+   "earliest": "1914-10",
+   "latest": "1918-11",
+   "when": [
+    "peace"
+   ],
+   "form": "letter",
+   "while_alive": true,
+   "text": "Dear Tom,\n\nThe hooters went, all of them together, and I thought it was a raid. Then somebody ran down the ward shouting, and the men beat on the bed rails with their spoons.\n\nI had a boy by the hand who was not going to see the evening. He asked what the noise was. I told him. He said, \"That's nice,\" and he was very polite about it.\n\nI want you to come here straight off the boat. I want to count your arms and legs. I will not believe it from a postcard.\n\nYour loving Nora",
+   "review": "unreviewed",
+   "sources": [
+    "End of fighting as seen from a British hospital; no particular armistice is meant"
+   ]
+  },
+  {
+   "id": "nora_kearney_peace2",
+   "person": "nora_kearney",
+   "earliest": "1914-11",
+   "latest": "1918-11",
+   "when": [
+    "peace"
+   ],
+   "form": "diary",
+   "text": "It is peace, and we still have four hundred beds full. People have stopped bringing flowers. I suppose they think that it is over.\n\nThe man who makes paper boats spoke yesterday. He said, \"Window.\" So I opened the window. We both of us stood there as if it had been the Sermon on the Mount.\n\nThey are asking the nurses what we will do now. I do not know how one goes back to being a person who goes to bed at night. The school wants its desks back.",
+   "review": "unreviewed",
+   "sources": [
+    "Military hospitals after the fighting ended; long recoveries"
+   ]
+  },
+  {
+   "id": "nora_kearney_neutral1",
+   "person": "nora_kearney",
+   "earliest": "1914-08",
+   "latest": "1915-12",
+   "when": [
+    "neutral"
+   ],
+   "form": "letter",
+   "while_alive": true,
+   "text": "Dear Tom,\n\nSo we are not in it, and I got a Mass said, and I do not care who knows it.\n\nThey had drawn up a grand plan here to turn a school into a hospital, and now it is a school again, and the children are disgusted. I am back on the women's ward with the varicose veins.\n\nThe doctors talk of nothing else. There is one who wants to go over and help, and one who says that it is none of our affair, and they do not speak to each other, except about bowels.\n\nKeep your head down, even so.\n\nYour loving Nora",
+   "review": "unreviewed",
+   "sources": [
+    "Composite for a game in which Britain stays out of the war for a time"
+   ]
+  },
+  {
+   "id": "nora_kearney_neutral2",
+   "person": "nora_kearney",
+   "earliest": "1915-01",
+   "latest": "1918-11",
+   "when": [
+    "neutral"
+   ],
+   "form": "diary",
+   "text": "We took in some of the refugees at the convent. I helped with the washing of the children. One little girl would not let go of a door key. She had it in the bath with her. There is no door any more, the nun told me afterwards, nor any house.\n\nThe rest of us go on as before. I bought a hat.\n\nI put it on at the glass and thought of that key, and I felt as if I had pushed in front of somebody in a queue.",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "nora_kearney_neutral3",
+   "person": "nora_kearney",
+   "earliest": "1915-10",
+   "latest": "1918-11",
+   "when": [
+    "neutral"
+   ],
+   "form": "letter",
+   "while_alive": true,
+   "text": "Dear Tom,\n\nAnother year and you are still guarding that gate. I hope that they have told the gate how lucky it is.\n\nA lady in the tram told the whole car that we ought to be in it, for our honour. She asked had I no brothers. I told her that I had one, and that he was in the army already, standing about, and that I prayed every night that he would go on standing about until he took root.\n\nShe said that I had no feeling for honour. I said no, I was a nurse.\n\nMam has your photograph beside the Sacred Heart. You have the better frame.\n\nYour loving Nora",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "nora_kearney_mourn1",
+   "person": "nora_kearney",
+   "earliest": "1914-09",
+   "latest": "1918-11",
+   "when": [
+    "bereaved",
+    "newly_bereaved"
+   ],
+   "form": "diary",
+   "text": "It was sent on to me here. The porter had it in his hand and he said, \"It's only a form, Nurse,\" trying to be kind. It is only a form. They have a printed one. They fill in the name.\n\nI put it in my apron and I did the round. I had sixteen dressings. I told number six about my brother and the goose, because I had begun it yesterday and he wanted to know the end.\n\nNow I have to write to Mam. I have done it for all those others. I know just how it goes.",
+   "review": "unreviewed",
+   "sources": [
+    "Delivery of official notices to next of kin in Britain; nurses who lost brothers"
+   ]
+  },
+  {
+   "id": "nora_kearney_mourn2",
+   "person": "nora_kearney",
+   "earliest": "1914-12",
+   "latest": "1916-12",
+   "when": [
+    "bereaved"
+   ],
+   "form": "diary",
+   "text": "Sister offered me leave and I said no. She looked at me and then she gave me the worst ward. She was quite right.\n\nI listen for his voice. There is a man here from the Coombe who says \"grand\" in the very same way, and I go past his bed more than I should.\n\nI looked for him all this time among the ones that came in. Every stretcher, I looked at the hair first. I still do it. My eyes do it by themselves, and then I have to tell them.",
+   "review": "unreviewed",
+   "sources": [
+    "Grief and work among nurses in Britain"
+   ]
+  },
+  {
+   "id": "nora_kearney_mourn3",
+   "person": "nora_kearney",
+   "earliest": "1916-06",
+   "latest": "1917-12",
+   "when": [
+    "bereaved"
+   ],
+   "form": "diary",
+   "text": "Home for four days. Mam has the tin of buttons on her knee and she runs them through her fingers like beads. She has a pension now, five shillings, and she will not spend it. It is in a jug.\n\nNobody on the street knows what to say about him. One neighbour crossed over to me and one crossed away. A lad that he grew up with said, \"He was wearing the wrong coat, Nora.\" Then he said, \"He was the best of us,\" and he could not go on.\n\nBoth were in the one breath. I have been thinking about it since.",
+   "review": "unreviewed",
+   "sources": [
+    "Irish families of soldiers in the British Army; mothers' pensions"
+   ]
+  },
+  {
+   "id": "nora_kearney_mourn4",
+   "person": "nora_kearney",
+   "earliest": "1917-08",
+   "latest": "1918-11",
+   "when": [
+    "bereaved"
+   ],
+   "form": "diary",
+   "text": "A soldier came to the lodge and asked for me. He stood there turning his cap. He had been with Tom's lot at one time. He gave me a mouth organ. He said that Tom had been minding it for somebody and that then he himself had been minding it for Tom, and he was off again on Friday and would I take it.\n\nI gave him tea. He ate four slices of bread and butter and did not look up once.\n\nI cannot play it either. I have it in the drawer. I am minding it.",
+   "review": "unreviewed",
+   "sources": [
+    "Comrades visiting the bereaved, Britain"
+   ]
+  },
+  {
+   "id": "nora_kearney_mourn5",
+   "person": "nora_kearney",
+   "earliest": "1914-10",
+   "latest": "1918-11",
+   "when": [
+    "bereaved",
+    "peace"
+   ],
+   "form": "diary",
+   "text": "They are dancing in Albert Square and I could hear it from the ward. Somebody has tied a ribbon on the skeleton in the lecture room.\n\nI got off at eight, and I walked down as far as the edge of the crowd. A sailor asked me to dance, and I did. I danced with him, and I put my face in his collar and bawled, and he went on dancing as if that was how it was always done.\n\nI think he had somebody too. We never said. He walked me to my door and shook my hand.",
+   "review": "unreviewed",
+   "sources": [
+    "Peace for the bereaved in Britain; no particular armistice is meant"
+   ]
+  },
+  {
+   "id": "tom_kearney_b1",
+   "person": "tom_kearney",
+   "earliest": "1914-10",
+   "latest": "1915-05",
+   "when": [],
+   "form": "letter",
+   "peacetime": true,
+   "text": "Dear Nora,\n\nThey have found out that I can box, and I wish that I had kept it to myself. I have been put up against a blacksmith from Glasgow with arms on him like a crane. I lasted three rounds. He helped me up after and asked was I all right, and he has carried my pack for two days, out of remorse.\n\nIt is a grand system. I may box him again when I am tired.\n\nI have a black eye, so do not believe any photograph.\n\nTom",
+   "review": "unreviewed",
+   "sources": [
+    "Everyday army life, British regulars"
+   ]
+  },
+  {
+   "id": "tom_kearney_b2",
+   "person": "tom_kearney",
+   "earliest": "1915-03",
+   "latest": "1915-11",
+   "when": [],
+   "form": "diary",
+   "peacetime": true,
+   "text": "Pike has never learned to swim, and there is a canal here. I had him in it, on the end of a rope, like a sack of flour. He went down with his eyes open and came up with them open, and said, \"What do they do it for?\"\n\nBy the evening he had done four strokes. He told everyone. He has it written on the inside of his cap, the date and \"4\".\n\nI was happy today. I put it down here in case I am asked for evidence.",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "tom_kearney_b3",
+   "person": "tom_kearney",
+   "earliest": "1915-07",
+   "latest": "1916-03",
+   "when": [],
+   "form": "letter",
+   "peacetime": true,
+   "text": "Dear Nora,\n\nI had a letter from our Joey, he is walking out with a girl from Ringsend and he wants my good boots for it. The cheek of him. Tell him that they are under Mam's bed, and that the left one lets in water, so he is to walk on the dry side of her.\n\nIt is a queer thing to think of my boots going to a dance without me.\n\nI am well. I am fed. The weather would be bad if there was a better one to compare it with.\n\nTom",
+   "review": "unreviewed",
+   "sources": [
+    "Letters between Ireland and soldiers abroad"
+   ]
+  },
+  {
+   "id": "tom_kearney_b4",
+   "person": "tom_kearney",
+   "earliest": "1916-02",
+   "latest": "1916-11",
+   "when": [],
+   "form": "letter",
+   "peacetime": true,
+   "text": "Dear Nora,\n\nThere was a concert party. A sergeant with a moustache came on in a frock and sang some class of a love song, and the whole barn of us sat there like children at the crib. He had a lovely voice. You forgot the moustache.\n\nWhen he was done he took off the wig and he was as bald as an egg, and we all roared. But for the length of the song he was somebody's girl.\n\nI have been humming it since. Pike has threatened me.\n\nTom",
+   "review": "unreviewed",
+   "sources": [
+    "Chaplains, concert parties and canteens behind British lines"
+   ]
+  },
+  {
+   "id": "tom_kearney_b5",
+   "person": "tom_kearney",
+   "earliest": "1916-10",
+   "latest": "1917-06",
+   "when": [],
+   "form": "letter",
+   "peacetime": true,
+   "text": "Dear Nora,\n\nThey had me loading horses. They hate it, they plant their feet, and there was an officer there shouting at them in Latin for all the good that it did. I put my coat over the first one's head and talked to him about the price of coal. Up he went like a lamb, and the rest came after him.\n\nYou will be glad to hear that I have found my gift in life.\n\nI got the scapular you sent. It is round my neck along with the other three.\n\nTom",
+   "review": "unreviewed",
+   "sources": [
+    "Horses and mules in the British Army; dock work"
+   ]
+  },
+  {
+   "id": "tom_kearney_b6",
+   "person": "tom_kearney",
+   "earliest": "1917-03",
+   "latest": "1917-12",
+   "when": [],
+   "form": "diary",
+   "peacetime": true,
+   "text": "One of the new ones asked me to teach him to tie a bowline. The rabbit comes up out of the hole, he goes round the tree and back down the hole. Da showed me that when I was five, on the North Wall, with a bit of tarred string.\n\nThis lad did it over and over with his tongue out. He could not get it. Then he had it, and his whole face opened.\n\nI had to walk off. I do not know what is the matter with me. A bit of string.",
+   "review": "unreviewed",
+   "sources": [
+    "As above, 1917"
+   ]
+  },
+  {
+   "id": "tom_kearney_b7",
+   "person": "tom_kearney",
+   "earliest": "1917-12",
+   "latest": "1918-08",
+   "when": [],
+   "form": "letter",
+   "text": "Dear Nora,\n\nYou asked what I would like for my birthday and I have been turning it over. I would like an hour with nothing in it. I would like Mam giving out to me for something that I did do. I would like to be late.\n\nFailing those, bootlaces.\n\nPike has taken up the mouth organ. He has the one tune, and it is not all there. I have not told him that I am getting fond of it, for he would only stop.\n\nTom",
+   "review": "unreviewed",
+   "sources": [
+    "As above, 1918"
+   ]
+  },
+  {
+   "id": "tom_kearney_b8",
+   "person": "tom_kearney",
+   "earliest": "1918-04",
+   "latest": "1918-11",
+   "when": [],
+   "form": "diary",
+   "text": "We had a hot bath, in vats, in a brewery. Forty men in a vat, all steam and elbows, and for ten minutes nobody had any rank, for you could not tell who was who.\n\nA big quiet lad beside me said, \"I'd clean forgot I'd got knees.\"\n\nThey gave us clean shirts. Mine had another man's name inked in the collar, with a line put through it, and under that another one, with a line through it as well. I did not add mine.",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "nora_kearney_c1",
+   "person": "nora_kearney",
+   "earliest": "1914-09",
+   "latest": "1915-05",
+   "when": [],
+   "form": "diary",
+   "peacetime": true,
+   "text": "Diary. I am in trouble for laughing. We are not to laugh, or run, or sit upon a bed, or call a patient by his Christian name. One may run in case of fire or haemorrhage.\n\nI have chilblains, two pairs of black stockings and a room with a girl from Bolton who prays for the conversion of the Irish, out loud, in my hearing, and then lends me her hot water bottle.\n\nI scrubbed forty-four bed legs today. I counted by fours, it is quicker.",
+   "review": "unreviewed",
+   "sources": [
+    "Probationers' lives in British hospitals: rules, long hours"
+   ]
+  },
+  {
+   "id": "nora_kearney_c2",
+   "person": "nora_kearney",
+   "earliest": "1915-01",
+   "latest": "1915-09",
+   "when": [],
+   "form": "diary",
+   "text": "Diary. Sister has given the walking patients embroidery to do. You never saw anything like it. Big rough fellows, a coal miner, a bargee, with their tongues out over a daisy.\n\nThe miner has done a cushion cover with \"Mother\" on it. He ran out of room, so it says \"Moth\" and then \"er\" underneath.\n\nHe asked me did I think that she would mind. I said that I would give a great deal to be the woman who got that cushion. It was no more than the truth.",
+   "review": "unreviewed",
+   "sources": [
+    "As above; games and handicrafts in military hospitals"
+   ]
+  },
+  {
+   "id": "nora_kearney_c3",
+   "person": "nora_kearney",
+   "earliest": "1915-06",
+   "latest": "1916-02",
+   "when": [],
+   "form": "diary",
+   "peacetime": true,
+   "text": "Diary. My half day. I went to the late Mass at St Augustine's and heard about four counties of Ireland coughing. Then I had tea and a bun, by myself, at a table with a cloth on it, and I read the menu all through like a novel.\n\nA child at the next table stared at my cape. \"Are you a witch?\" I said that I was a nurse. She said, \"Can you do both?\"\n\nI walked back the long way. The canal was purple and green from the dye works. It was very nearly beautiful.",
+   "review": "unreviewed",
+   "sources": [
+    "Irish migrants in Manchester"
+   ]
+  },
+  {
+   "id": "nora_kearney_c4",
+   "person": "nora_kearney",
+   "earliest": "1915-12",
+   "latest": "1916-08",
+   "when": [],
+   "form": "diary",
+   "text": "Diary. Nights. You get to know a building at night. The pipes knock at two. The clock on the stairs loses a minute between three and four, I have checked it against my watch, as though it too found that hour hard to get through.\n\nThe men talk then. In the day they are all jokes. At four in the morning they ask you if you think that a dog would remember a person.\n\nI said of course he would. I have never owned a dog. I would swear to it in court.",
+   "review": "unreviewed",
+   "sources": [
+    "Nursing routine, night duty"
+   ]
+  },
+  {
+   "id": "nora_kearney_c5",
+   "person": "nora_kearney",
+   "earliest": "1916-04",
+   "latest": "1917-01",
+   "when": [],
+   "form": "diary",
+   "text": "Diary. A schoolmaster on the ward is teaching number nine to write with his left hand. They have borrowed a slate from the cellar, it was here before we were. All afternoon I hear it, squeak, squeak, and \"Good, now a row of d's.\"\n\nNumber nine was a clerk. He had the best hand in the office, he told me, they used to give him the invitations.\n\nHe wrote my name for me today. It went downhill, and the N was back to front. I have it in my missal.",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "nora_kearney_c6",
+   "person": "nora_kearney",
+   "earliest": "1916-09",
+   "latest": "1917-06",
+   "when": [],
+   "form": "diary",
+   "peacetime": true,
+   "text": "Diary. Sunday, visiting. They sit there with their hats on and neither of them can think of a thing to say. She tells him about the cat. He tells her about the dinner. Then the bell goes and all of a sudden they both begin to talk at once.\n\nI am supposed to ring it on the hour. Today it had been mislaid. We hunted high and low for it. It was a good twenty minutes before anyone thought to look in the pocket of my apron.",
+   "review": "unreviewed",
+   "sources": [
+    "As above; patients' visitors"
+   ]
+  },
+  {
+   "id": "nora_kearney_c7",
+   "person": "nora_kearney",
+   "earliest": "1917-03",
+   "latest": "1917-11",
+   "when": [],
+   "form": "diary",
+   "peacetime": true,
+   "text": "Diary. I am a staff nurse, they have given me a belt with a buckle. The new probationers stand up when I come in. I looked round behind me to see who it was for.\n\nOne of them dropped a whole tray of instruments, and went the colour of the wall. I remembered Sister and what she had said to me when I did that. She had said, \"Well, now we know what it sounds like. Pick them up.\"\n\nSo I said that. I never thought that I would get to use it.",
+   "review": "unreviewed",
+   "sources": [
+    "As above; qualified nurses in 1917"
+   ]
+  },
+  {
+   "id": "nora_kearney_c8",
+   "person": "nora_kearney",
+   "earliest": "1917-08",
+   "latest": "1918-04",
+   "when": [],
+   "form": "diary",
+   "text": "Diary. I went to have my shoes mended, and the cobbler is a woman now, the widow of the last one. She had one look at the heels. \"You're a nurse, or else you're a waitress,\" she said. \"You go down on the outside. It's from hurrying round corners.\"\n\nShe would not take the money for it. I said that I must insist. So she took it, and then she put it in a box marked \"Blind Soldiers\", in front of me, and we both had to laugh.",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "nora_kearney_c9",
+   "person": "nora_kearney",
+   "earliest": "1918-02",
+   "latest": "1918-08",
+   "when": [],
+   "form": "diary",
+   "text": "Diary. There is a blackbird that has set up house in the drainpipe outside the linen room. The whole ward knows about her. Number twelve, who cannot turn his head, has it reported to him by the others every hour, like the racing.\n\n\"She's off.\" \"She's back.\" \"She's brought a worm.\"\n\nThe gutter wants clearing, and the man came to do it with his rods. I do not know who told him what, but there were seven men in blue pyjamas standing in a row in front of that window, and he went away.",
+   "review": "unreviewed",
+   "sources": [
+    "As above, 1918"
+   ]
+  },
+  {
+   "id": "nora_kearney_c10",
+   "person": "nora_kearney",
+   "earliest": "1918-05",
+   "latest": "1918-11",
+   "when": [],
+   "form": "diary",
+   "text": "Diary. I was asked by a young doctor what I would do when I was finished with all this. He meant it nicely. I could not think of a thing. I said, \"Sleep.\" He said, \"And after?\" and I said, \"Then get up, I suppose, and see who wanted something.\"\n\nHe laughed, but it was not a joke. I lay awake over it.\n\nI would like a window with a tree in it. I would like to grow something slow. I shall write that down and look at it again in a year.",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "tom_kearney_spare",
+   "person": "tom_kearney",
+   "earliest": "1914-12",
+   "latest": "1918-11",
+   "when": [],
+   "form": "letter",
+   "peacetime": true,
+   "text": "Dear Nora,\n\nThis is a bit of a letter to keep the place for a better one.\n\nI have no news, and I am told that it is the best kind. I got a parcel meant for some other Kearney, a Protestant by the look of it, and we ate his cake and I wrote to thank his aunt. She has written back. She wants to know am I warm enough. So now I have an aunt in Lisburn.\n\nIt is a strange war for making relations.\n\nTom",
+   "review": "unreviewed",
+   "sources": [
+    "Everyday letter, not tied to a date"
+   ]
+  },
+  {
+   "id": "nora_kearney_spare",
+   "person": "nora_kearney",
+   "earliest": "1914-12",
+   "latest": "1918-11",
+   "when": [],
+   "form": "diary",
+   "peacetime": true,
+   "text": "Diary. I was sent to the stores for safety pins and got shut in there. It was a quarter of an hour before anyone missed me. I sat on a box of lint in the dark and I did not shout.\n\nIt smelled of starch and carbolic. There was no one in there who wanted anything. I counted my breaths, like you do for a patient, sixteen to the minute, very satisfactory.\n\nWhen Sister opened the door I said that I had only just called. She looked at the box, there was a dent in it. She said, \"Next time take a cushion.\"",
+   "review": "unreviewed",
+   "sources": [
+    "Everyday entry, not tied to a date"
+   ]
+  }
+ ]
+}

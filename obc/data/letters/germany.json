@@ -1,0 +1,1289 @@
+{
+ "notice": {
+  "text": "TO FRAU MARTHA HENTSCHEL, {home}\n\nThe regiment has the sad duty to inform you that your son, Reservist {name}, was killed in action near {near}.\n\nHe was buried by his company. His pay-book, one watch and nine letters will be sent to you.\n\nFor the regiment,\nthe officer in charge of records",
+  "review": "unreviewed",
+  "sources": [
+   "Written for this game. German families heard from the company commander or a comrade, from their own letters sent back, or from the printed casualty lists; German field post collections of the DHM, Berlin (dhm.de/lemo), to be checked"
+  ]
+ },
+ "letters": [
+  {
+   "id": "paul_hentschel_first",
+   "person": "paul_hentschel",
+   "earliest": "1914-08",
+   "latest": "1918-11",
+   "when": [
+    "first_month"
+   ],
+   "form": "letter",
+   "text": "Dear Mother,\n\nI am well and we are near {near}. The boots have rubbed one heel raw but the rest of me is fine. We march, we wait, we march again. My tram feet are good for something after all.\n\nI keep reaching for my ticket punch. Yesterday I nearly told a sergeant to move down inside the car.\n\nPeople say it will be short. I hope they know. Please pay the baker what I owe him, it is one mark forty, and tell Fritz he may use my bicycle but must oil it.\n\nYour Paul",
+   "review": "unreviewed",
+   "sources": [
+    "German field post of the first weeks of a war: reassurance, march routine, the free field postcard"
+   ]
+  },
+  {
+   "id": "paul_hentschel_heavy1",
+   "person": "paul_hentschel",
+   "earliest": "1914-08",
+   "latest": "1915-07",
+   "when": [
+    "unit_attacked_heavy_loss",
+    "unit_attacked"
+   ],
+   "form": "letter",
+   "text": "Dear Mother,\n\nYou will have read that there was fighting near {near}. I was in it and I am not hurt. I want you to have that before anything else.\n\nWe went forward across open ground in the morning. In the evening the company was called by name and there were long stops between the answers. Schubert from the depot did not answer. You met his wife at the summer fair.\n\nI do not know what to write about it. I have washed, I have eaten, I have slept. Please go and see Frau Schubert, but let her hear it from the army first.\n\nYour Paul",
+   "review": "unreviewed",
+   "sources": [
+    "Losses of German reservist infantry in open attacks, 1914-15; self-censorship in early field post"
+   ]
+  },
+  {
+   "id": "paul_hentschel_heavy2",
+   "person": "paul_hentschel",
+   "earliest": "1914-10",
+   "latest": "1916-09",
+   "when": [
+    "unit_attacked_heavy_loss",
+    "unit_attacked"
+   ],
+   "form": "diary",
+   "text": "We attacked again. They told us the guns had broken the wire. In front of us the guns had not broken the wire.\n\nI lay in a hole from morning until dark with a man from Pirna whose name I never asked. He talked about his rabbits. After noon he stopped talking.\n\nOf the ten of us who shared a stove last week, four are here tonight. The cook had made soup for the whole company and did not know what to do with it, so we were told to eat as much as we liked. I ate three bowls. I am writing that down because I am ashamed of it.",
+   "review": "unreviewed",
+   "sources": [
+    "German diaries of the middle years: roll calls after attacks, replacement drafts"
+   ]
+  },
+  {
+   "id": "paul_hentschel_heavy3",
+   "person": "paul_hentschel",
+   "earliest": "1916-06",
+   "latest": "1917-11",
+   "when": [
+    "unit_attacked_heavy_loss",
+    "unit_attacked"
+   ],
+   "form": "letter",
+   "text": "Dear Mother,\n\nI am alive. We have been in an attack and I came out of it with a cut hand, nothing more.\n\nI will not tell you the rest. You asked me last time to write more openly, and I tried, and I tore it up. Four of us are left from the men who came out with me. The new ones are boys. One asked me whether you get used to it. I told him yes, because he was shaking.\n\nIf the pastor reads out that we are all in good spirits, you can think your own thoughts.\n\nYour Paul",
+   "review": "unreviewed",
+   "sources": [
+    "Later German field post: shorter, less said, impatience with patriotic language at home"
+   ]
+  },
+  {
+   "id": "paul_hentschel_heavy4",
+   "person": "paul_hentschel",
+   "earliest": "1917-06",
+   "latest": "1918-11",
+   "when": [
+    "unit_attacked_heavy_loss",
+    "unit_attacked"
+   ],
+   "form": "diary",
+   "text": "Another attack. Before it an officer read us a sheet about how this one would settle the matter. Nobody looked at anybody.\n\nNow it is over and nothing is settled. The company would fit in one tram, with seats left. I used to know what a full car felt like, sixty people, wet coats, someone always arguing. I have been counting them in and out in my head all night, the ones who are gone, stop by stop. I could not make the numbers come right.\n\nI have written Mother that I am well.",
+   "review": "unreviewed",
+   "sources": [
+    "War-weariness in German units of the last two years; letters and diaries, general knowledge, to be checked"
+   ]
+  },
+  {
+   "id": "paul_hentschel_attack1",
+   "person": "paul_hentschel",
+   "earliest": "1914-08",
+   "latest": "1915-10",
+   "when": [
+    "unit_attacked"
+   ],
+   "form": "letter",
+   "text": "Dear Mother,\n\nWe had our turn at attacking this week and it is over and I am all right. I would rather you heard it from me than from the newspaper.\n\nIt is much louder than anybody tells you. Afterwards my ears rang so badly that I thought there was a bell somewhere in {near} and kept asking who was ringing it. The others found this very funny.\n\nI carried a boy from Meissen back to the doctor. He is younger than he told the army. He will keep the leg, they think.\n\nThank you for the socks.\n\nYour Paul",
+   "review": "unreviewed",
+   "sources": [
+    "Early German field post after a first attack"
+   ]
+  },
+  {
+   "id": "paul_hentschel_attack2",
+   "person": "paul_hentschel",
+   "earliest": "1915-09",
+   "latest": "1917-04",
+   "when": [
+    "unit_attacked"
+   ],
+   "form": "letter",
+   "text": "Dear Mother,\n\nWe have been sent forward again and we are back again. I am in one piece.\n\nBefore we go, everyone has something he does. Richter turns his ring round three times. The corporal polishes his spoon. I say the stops of the line, from the depot to the terminus. If I get to the end without a mistake I feel calmer. This time I forgot one, and it bothered me the whole day.\n\nDo not send money. There is nothing here to buy. Send me a letter with nothing important in it.\n\nYour Paul",
+   "review": "unreviewed",
+   "sources": [
+    "German soldiers' letters of the trench years: superstition, comradeship, reticence"
+   ]
+  },
+  {
+   "id": "paul_hentschel_attack3",
+   "person": "paul_hentschel",
+   "earliest": "1917-02",
+   "latest": "1918-11",
+   "when": [
+    "unit_attacked"
+   ],
+   "form": "diary",
+   "text": "Over the top once more, and back. Few hurt this time. We say \"few\" now for numbers that would have made us weep in the beginning.\n\nI looked at my hands afterwards. They were perfectly steady. I would have liked it better if they had shaken.\n\nA prisoner we took gave me half a bar of chocolate without being asked. He had a tram ticket in his pocket, from his own town, punched. I turned it over and over. A round hole. Ours are square.",
+   "review": "unreviewed",
+   "sources": [
+    "German infantry in the last two years, exhaustion and thinning companies"
+   ]
+  },
+  {
+   "id": "paul_hentschel_defended1",
+   "person": "paul_hentschel",
+   "earliest": "1914-09",
+   "latest": "1916-03",
+   "when": [
+    "unit_defended"
+   ],
+   "form": "letter",
+   "text": "Dear Mother,\n\nThis time it was the other side that came to us. We were told on the evening before that something was going on over there, and in the morning it began.\n\nI will only say that I had thought being attacked would be easier than attacking, since one can stay where one is. It is not easier. One has more time.\n\nIt is quiet again now, and they have let both sides fetch their wounded. I did not hate anybody. I had expected to.\n\nTell Fritz the bicycle needs a new chain before winter.\n\nYour Paul",
+   "review": "unreviewed",
+   "sources": [
+    "Defence against infantry attack; early field post"
+   ]
+  },
+  {
+   "id": "paul_hentschel_defended2",
+   "person": "paul_hentschel",
+   "earliest": "1916-01",
+   "latest": "1917-08",
+   "when": [
+    "unit_defended"
+   ],
+   "form": "diary",
+   "text": "They shelled us and then they came. The shelling was the worse of the two.\n\nYou sit in the dugout with your back against the boards and there is nothing whatever to do. Somebody dealt cards. We held them and nobody played. The candle went out each time one landed close, and each time Richter lit it again. I think he used two boxes of matches. It gave us something to watch.\n\nWhen the shouting began outside I was almost glad to go up. That is the thing I would never tell Mother.",
+   "review": "unreviewed",
+   "sources": [
+    "Experience of prolonged bombardment, German accounts of 1916-17"
+   ]
+  },
+  {
+   "id": "paul_hentschel_defended3",
+   "person": "paul_hentschel",
+   "earliest": "1917-06",
+   "latest": "1918-11",
+   "when": [
+    "unit_defended"
+   ],
+   "form": "letter",
+   "text": "Dear Mother,\n\nThey have attacked us and we are still where we were. I am not wounded, only tired in a way that sleep does not mend.\n\nThere are fewer of us in the trench than there used to be, so each man has more of it to look after. They have more of everything over there. You can hear it.\n\nI got your letter of the 3rd in the middle of it all, brought up with the bread. It was about the neighbour's cat. I read it four times. Please write about the cat again.\n\nYour Paul",
+   "review": "unreviewed",
+   "sources": [
+    "German infantry on the defensive, 1917-18"
+   ]
+  },
+  {
+   "id": "paul_hentschel_advance1",
+   "person": "paul_hentschel",
+   "earliest": "1914-08",
+   "latest": "1915-12",
+   "when": [
+    "advancing"
+   ],
+   "form": "letter",
+   "text": "Dear Mother,\n\nWe are moving forward every day and I have walked through more towns than I ever expected to see. Now we are near {near}.\n\nIt is strange to go into other people's houses. In one the table was still laid. There was a child's copybook with a sum half done, and I wanted very much to finish it, but I left it. We slept on the floor because the beds seemed too private.\n\nThe officers are pleased with us. My heel has healed.\n\nYour Paul",
+   "review": "unreviewed",
+   "sources": [
+    "German advance through foreign towns, 1914-15; soldiers' surprise at empty houses"
+   ]
+  },
+  {
+   "id": "paul_hentschel_advance2",
+   "person": "paul_hentschel",
+   "earliest": "1916-01",
+   "latest": "1918-11",
+   "when": [
+    "advancing"
+   ],
+   "form": "diary",
+   "text": "We have gone forward, over ground that was fought for before. You can tell the old trenches by the weeds, which grow thicker there.\n\nIn their dugouts we found white bread, tins of meat, real soap. The young ones ate until they were ill. I took the soap for Mother. I sat in a stranger's bunk with a stranger's pictures pinned over my head, a woman and two small girls squinting at the sun, and I ate his jam.\n\nEveryone says it goes well. We have come so far now that I wonder who will bring the bread up.",
+   "review": "unreviewed",
+   "sources": [
+    "Crossing old battlefields during an advance, 1916-18"
+   ]
+  },
+  {
+   "id": "paul_hentschel_retreat1",
+   "person": "paul_hentschel",
+   "earliest": "1914-09",
+   "latest": "1916-10",
+   "when": [
+    "retreating"
+   ],
+   "form": "letter",
+   "text": "Dear Mother,\n\nI must be careful what I write. We are no longer where we were when I wrote last. We have gone back some way, and we walked mostly at night.\n\nI had left my good shirt drying on a fence, so someone over there has a present from you. I am sorry about it.\n\nIt is odd how much longer a road is in this direction. Nobody sang. But we are dug in now, I have a dry place to sleep, and I am unhurt, and that is all that need concern you.\n\nYour Paul",
+   "review": "unreviewed",
+   "sources": [
+    "German withdrawals, 1914-16, as described in cautious field post"
+   ]
+  },
+  {
+   "id": "paul_hentschel_retreat2",
+   "person": "paul_hentschel",
+   "earliest": "1916-08",
+   "latest": "1918-11",
+   "when": [
+    "retreating"
+   ],
+   "form": "diary",
+   "text": "Back again, fourteen kilometres in one night. Men fell asleep walking and woke when they bumped into the man in front.\n\nWe passed our own cemetery. Someone had made proper wooden crosses there, with the names burned in, and planted a hedge. Now it will be on their side. Richter stopped at one and straightened it, and then ran to catch up with us.\n\nAn officer on a horse called out that this was only to shorten the line. Nobody answered him.",
+   "review": "unreviewed",
+   "sources": [
+    "German retreats of the later war; abandoned stores, stragglers"
+   ]
+  },
+  {
+   "id": "paul_hentschel_quiet1",
+   "person": "paul_hentschel",
+   "earliest": "1914-09",
+   "latest": "1915-11",
+   "when": [
+    "quiet"
+   ],
+   "form": "letter",
+   "text": "Dear Mother,\n\nNothing has happened, and it has been happening for two weeks. We dig. I have dug more earth than a grave-digger, and most of it falls in again when it rains.\n\nOn still evenings we can hear them talking on the other side, and somebody over there plays a mouth organ quite badly. When he goes wrong in the same place, our whole trench groans. Last night he got it right and we clapped.\n\nI could use lice powder and a candle or two.\n\nYour Paul",
+   "review": "unreviewed",
+   "sources": [
+    "Digging in, winter and spring 1914-15; German trench newspapers and field post"
+   ]
+  },
+  {
+   "id": "paul_hentschel_quiet2",
+   "person": "paul_hentschel",
+   "earliest": "1915-06",
+   "latest": "1916-12",
+   "when": [
+    "quiet"
+   ],
+   "form": "letter",
+   "text": "Dear Mother,\n\nA quiet time near {near}. We stand watch, we mend what the rain has knocked down, we hunt lice by candlelight. Richter has a system. He says you must do the seams first.\n\nI am teaching two farm boys to play skat, and they already cheat.\n\nYou ask what I think about all day. Honestly, about food, and then sleep, and then whether the number 11 still squeaks on the bend. I would give a month's pay to hear that squeak.\n\nYour Paul",
+   "review": "unreviewed",
+   "sources": [
+    "Daily routine in quiet sectors, German accounts"
+   ]
+  },
+  {
+   "id": "paul_hentschel_quiet3",
+   "person": "paul_hentschel",
+   "earliest": "1916-09",
+   "latest": "1917-12",
+   "when": [
+    "quiet"
+   ],
+   "form": "diary",
+   "text": "No attack, no order, no post. Rats. We have stopped chasing them.\n\nThe new lieutenant is twenty and has a book of poems in his coat. He asked me what I did before. I said I sold tickets. He asked if I would go back to it. I found I could not picture it, the bell, the ladies with parcels, making change. I told him yes, of course.\n\nI tried afterwards to say the stops of my line in order. I had to begin again twice.",
+   "review": "unreviewed",
+   "sources": [
+    "Quiet sectors in the middle of the war; boredom and private doubt"
+   ]
+  },
+  {
+   "id": "paul_hentschel_quiet4",
+   "person": "paul_hentschel",
+   "earliest": "1917-09",
+   "latest": "1918-11",
+   "when": [
+    "quiet"
+   ],
+   "form": "letter",
+   "text": "Dear Mother,\n\nWe are holding a piece of line where both sides seem to have agreed to leave each other alone. I do not ask who agreed it.\n\nPlease do not send me any more parcels. The men who come back from leave tell us how things are, whatever you all write. If you send bread I will only post it back to you, and it will be a stone by then.\n\nEat it yourself. Give Fritz the crust, he is growing.\n\nYour Paul",
+   "review": "unreviewed",
+   "sources": [
+    "Late-war field post: thin soup, few parcels, news of shortages from home"
+   ]
+  },
+  {
+   "id": "paul_hentschel_dug1",
+   "person": "paul_hentschel",
+   "earliest": "1915-01",
+   "latest": "1916-10",
+   "when": [
+    "quiet",
+    "entrenched_long"
+   ],
+   "form": "letter",
+   "text": "Dear Mother,\n\nWe have been in the same trench so long that it has street names. I live in the Prager Strasse, second hole on the left. Somebody has put up a tram stop sign for me. It says \"Request stop only\".\n\nI have shelves now, made from an ammunition box, and your photograph stands on one of them. When it rains, water comes down the steps and we bail with cooking pots, then cook in them.\n\nI know every stone here. I do not much like any of them.\n\nYour Paul",
+   "review": "unreviewed",
+   "sources": [
+    "Long-held German trenches: numbered dugouts, gardens, home-made signs"
+   ]
+  },
+  {
+   "id": "paul_hentschel_dug2",
+   "person": "paul_hentschel",
+   "earliest": "1916-08",
+   "latest": "1918-11",
+   "when": [
+    "quiet",
+    "entrenched_long"
+   ],
+   "form": "diary",
+   "text": "Still the same trench. I came here with twenty-six teeth and have twenty-three.\n\nThere is a tree out in front that has been hit so often it is only a post now. In spring it put out one twig with leaves. Both sides must be able to see it. Nobody has shot at it, and nobody has said anything about it either.\n\nI tried to work out how many days I have been standing in this ditch. Then I wished I had not.",
+   "review": "unreviewed",
+   "sources": [
+    "Exhaustion of long trench service, German diaries 1916-18"
+   ]
+  },
+  {
+   "id": "paul_hentschel_winter1",
+   "person": "paul_hentschel",
+   "earliest": "1914-11",
+   "latest": "1915-02",
+   "when": [
+    "winter"
+   ],
+   "form": "letter",
+   "text": "Dear Mother,\n\nYour parcel came, and in one piece, except the gingerbread, which came in about two hundred. We ate it with spoons.\n\nIt is bitterly cold. The water in my bottle freezes while I carry it. We sleep in a heap like puppies, and the man on the outside changes every hour. Someone has a small tree with four candles and we sang, and then nobody spoke for quite a while.\n\nI had thought I would be home for this. Next year, then.\n\nYour Paul",
+   "review": "unreviewed",
+   "sources": [
+    "Christmas parcels and frost, German field post of the first war winter"
+   ]
+  },
+  {
+   "id": "paul_hentschel_winter2",
+   "person": "paul_hentschel",
+   "earliest": "1915-12",
+   "latest": "1916-02",
+   "when": [
+    "winter"
+   ],
+   "form": "letter",
+   "text": "Dear Mother,\n\nAnother winter in the field. I have on both shirts, both pairs of socks and the scarf, and I look like a badly packed parcel myself.\n\nWe got two days' rest in a barn with a stove. All sixty of us washed in one tub, by turns, and I was number forty-one. You of all people can imagine the water.\n\nI thought of your hands in this cold, Mother, with all that washing. Get Fritz to carry the coal up. Tell him it is an order.\n\nYour Paul",
+   "review": "unreviewed",
+   "sources": [
+    "Second war winter, German field post"
+   ]
+  },
+  {
+   "id": "paul_hentschel_winter3",
+   "person": "paul_hentschel",
+   "earliest": "1916-12",
+   "latest": "1918-02",
+   "when": [
+    "winter"
+   ],
+   "form": "diary",
+   "text": "So cold that the bread has to be cut with a saw. A saw, for bread. We put the slices inside our shirts to thaw them and they taste of us.\n\nThe sentry before me was found sitting down. They rubbed him with snow and he came round, crying like a child because it hurt.\n\nMother writes that she is quite warm enough and has plenty. She has never been able to lie. She makes the letters too neat when she does it.",
+   "review": "unreviewed",
+   "sources": [
+    "Winters of 1916-17 and 1917-18, very cold and short of food; German accounts"
+   ]
+  },
+  {
+   "id": "paul_hentschel_hungry1",
+   "person": "paul_hentschel",
+   "earliest": "1914-09",
+   "latest": "1916-12",
+   "when": [
+    "hungry"
+   ],
+   "form": "letter",
+   "text": "Dear Mother,\n\nThe field kitchen has not found us for some days, so forgive a short letter. We are living on biscuit and on what is in our heads.\n\nIn the evenings we cook out loud. Each man describes one dish from beginning to end and nobody is allowed to interrupt. I gave them your sour roast with dumplings and did it properly, with the three days in vinegar. When I finished, a man asked me to say the part about the gravy again.\n\nDo not worry. The wagons will come.\n\nYour Paul",
+   "review": "unreviewed",
+   "sources": [
+    "Interrupted supply in the field, German accounts"
+   ]
+  },
+  {
+   "id": "paul_hentschel_hungry2",
+   "person": "paul_hentschel",
+   "earliest": "1917-01",
+   "latest": "1918-11",
+   "when": [
+    "hungry"
+   ],
+   "form": "letter",
+   "text": "Dear Mother,\n\nYou will laugh, but we also have turnips. Turnip soup, and turnip in the bread, and something we smoke that I believe is turnip leaf. The men call the dried vegetables \"barbed wire\".\n\nI have grown thin and my belt has two new holes, made with my old ticket punch. A friend here had one too, would you believe it, from the Leipzig trams.\n\nI dreamed about butter. Nothing happened in the dream. It was simply there, on a plate.\n\nYour Paul",
+   "review": "unreviewed",
+   "sources": [
+    "German army rations of 1917-18: turnip, dried vegetables, bread substitutes"
+   ]
+  },
+  {
+   "id": "paul_hentschel_mutiny",
+   "person": "paul_hentschel",
+   "earliest": "1916-01",
+   "latest": "1918-11",
+   "when": [
+    "mutiny"
+   ],
+   "form": "diary",
+   "text": "Today the company was ordered forward and did not go. There was no shouting. We just stayed sitting. The lieutenant read the order again, more slowly, as if we had not understood the words.\n\nThen he sat down too, and after a while he asked if anyone had tobacco.\n\nI do not know what they will do to us. I was brought up to stand up when I am spoken to. I kept looking at my feet and waiting for them to stand, and they did not.",
+   "review": "unreviewed",
+   "sources": [
+    "Refusals and \"shirking\" in the German army late in the war; Wilhelm Deist's term \"covert military strike\", to be checked"
+   ]
+  },
+  {
+   "id": "paul_hentschel_moved",
+   "person": "paul_hentschel",
+   "earliest": "1914-08",
+   "latest": "1918-11",
+   "when": [
+    "transferred"
+   ],
+   "form": "letter",
+   "text": "Dear Mother,\n\nWe have been moved a long way, and they gave us a train for it. I may not say from where to where. Forty men to a wagon, with straw, and the door open a hand's width so that we could see the world go by.\n\nA conductor came along the platform at one stop, a real one, with a punch. I told him we were colleagues. He saluted me, an old man with a white beard, and I had to look away.\n\nWrite to the same number. It will find me.\n\nYour Paul",
+   "review": "unreviewed",
+   "sources": [
+    "Transport of German divisions between fronts by rail"
+   ]
+  },
+  {
+   "id": "paul_hentschel_any1",
+   "person": "paul_hentschel",
+   "earliest": "1914-09",
+   "latest": "1915-05",
+   "when": [],
+   "form": "letter",
+   "text": "Dear Mother,\n\nThe post has caught up with us and I had five letters at once. I put them in order by date and allowed myself one an hour, like medicine.\n\nSo Fritz wants to be a flyer. Tell him flyers need arithmetic. Tell him also that his brother has seen one come down, and it was not a thing to wish for.\n\nI am in good health. I could use thread, a pencil that is not indelible, and the liver sausage from Kunze, if he still has it.\n\nYour Paul",
+   "review": "unreviewed",
+   "sources": [
+    "German field post: volume of parcels and requests, 1914-15"
+   ]
+  },
+  {
+   "id": "paul_hentschel_any2",
+   "person": "paul_hentschel",
+   "earliest": "1915-04",
+   "latest": "1915-12",
+   "when": [],
+   "form": "letter",
+   "text": "Dear Mother,\n\nI want to tell you about Richter, since you ask who my friends are. He is a baker from Zwickau. He wakes at three every morning, war or no war, and lies there annoyed. He cannot stand the army bread and holds it up like a doctor with a bad tooth.\n\nHe has a little girl who was born after he left. He has a picture, and he shows it to everybody, even the captain.\n\nWe look out for each other. So you need not only pray for me.\n\nYour Paul",
+   "review": "unreviewed",
+   "sources": [
+    "Friendships and trades among German conscripts"
+   ]
+  },
+  {
+   "id": "paul_hentschel_any3",
+   "person": "paul_hentschel",
+   "earliest": "1915-10",
+   "latest": "1916-08",
+   "when": [],
+   "form": "letter",
+   "text": "Dear Mother,\n\nThey say that there may be leave, and then they say that there may not. I have stopped listening, but I have also mended my collar, just in case.\n\nI will tell you what I want. I want to sleep in the kitchen, on the bench, and hear you moving the pots. I do not want visitors. I do not want Uncle Emil to ask me how it is out there.\n\nIf it does not come, then I have at least had the thinking about it, and that was free.\n\nYour Paul",
+   "review": "unreviewed",
+   "sources": [
+    "Home leave for German soldiers and the strangeness of return; general knowledge"
+   ]
+  },
+  {
+   "id": "paul_hentschel_any4",
+   "person": "paul_hentschel",
+   "earliest": "1916-07",
+   "latest": "1917-05",
+   "when": [],
+   "form": "diary",
+   "text": "They have read us the rule again about letters. No places, no numbers, no complaints. The company officer has to read them all and he looks tired of our families.\n\nSo I write Mother that I am well and the weather is changeable. It is a kind of code by now. She writes that she is well and they manage. We have been lying to each other so politely for so long that I think we both know everything.\n\nBoots resoled today. Good job, done by a man who used to make ladies' slippers.",
+   "review": "unreviewed",
+   "sources": [
+    "German diaries, censorship and what soldiers left out of letters"
+   ]
+  },
+  {
+   "id": "paul_hentschel_any5",
+   "person": "paul_hentschel",
+   "earliest": "1917-04",
+   "latest": "1918-01",
+   "when": [],
+   "form": "letter",
+   "text": "Dear Mother,\n\nSo there is a young lady on my tram, in my cap. Is she quick with the change? Tell her that the third step is slippery in the wet and that the old gentleman at the market stop always says he has a season ticket and never has.\n\nI am not angry. I was at first, for one evening. Then I thought that somebody should be on that tram.\n\nFritz must stay at school as long as they let him. Please, Mother. As long as they let him.\n\nYour Paul",
+   "review": "unreviewed",
+   "sources": [
+    "Women tram conductors in German cities during the war; wartime correspondence between brothers and mothers"
+   ]
+  },
+  {
+   "id": "paul_hentschel_any6",
+   "person": "paul_hentschel",
+   "earliest": "1917-11",
+   "latest": "1918-11",
+   "when": [],
+   "form": "diary",
+   "text": "Richter says that when it stops he will sleep for a week and then bake white rolls and give them away on the street until the flour runs out. We have heard it so often that we join in.\n\nHe asked what I would do. I said, ride to the terminus and back, as a passenger, by the window.\n\nThere was some quarrelling today over nothing, a blanket. Everybody is so tired. I think if someone called out from the other side that we could all go home, both trenches would be empty before he had finished the sentence.",
+   "review": "unreviewed",
+   "sources": [
+    "War-weariness among German soldiers, 1918"
+   ]
+  },
+  {
+   "id": "paul_hentschel_neutral1",
+   "person": "paul_hentschel",
+   "earliest": "1914-08",
+   "latest": "1916-06",
+   "when": [
+    "neutral"
+   ],
+   "form": "letter",
+   "text": "Dear Mother,\n\nHere I sit near {near} with a rifle and nothing to do with it. They called us up, they counted us, they inspected our buttons, and now we play cards and wait for the great men to finish their conversation.\n\nSome of the others are disappointed. I am not. Being bored suits me very well.\n\nI have asked when we may go home and the sergeant said, \"When you are told.\" So keep my place warm at the depot and do not let them give my line to Lehmann.\n\nYour Paul",
+   "review": "unreviewed",
+   "sources": [
+    "Peacetime barracks routine for recalled reservists; composite for a game in which Germany stays out"
+   ]
+  },
+  {
+   "id": "paul_hentschel_neutral2",
+   "person": "paul_hentschel",
+   "earliest": "1915-01",
+   "latest": "1918-11",
+   "when": [
+    "neutral"
+   ],
+   "form": "letter",
+   "text": "Dear Mother,\n\nStill nothing for us but guard duty. We read about the fighting between the others in the newspaper, three days old, with butter stains on it.\n\nA man in our room has a cousin in one of the armies. He does not joke about it any more, so we have stopped as well.\n\nI walk up and down in front of a shed and I think: somewhere there is a tram conductor walking up and down in front of another shed, and people are shooting at him. I have no complaints, Mother.\n\nYour Paul",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "paul_hentschel_peace1",
+   "person": "paul_hentschel",
+   "earliest": "1914-10",
+   "latest": "1918-11",
+   "when": [
+    "peace"
+   ],
+   "form": "letter",
+   "text": "Dear Mother,\n\nIt has stopped. They told us in the morning and we did not believe it, and then it was so quiet that I could hear my watch.\n\nNobody cheered much. One man walked out into the open, just a few steps, and stood there with his hands in his pockets, and nothing happened to him. Then we all did it.\n\nI do not know yet when they will let us go. But I am alive, Mother, I will be coming up the stairs one day, and you may put the water on for the biggest wash of your life.\n\nYour Paul",
+   "review": "unreviewed",
+   "sources": [
+    "Reactions of soldiers to a ceasefire, letters of November 1918; no particular armistice is meant"
+   ]
+  },
+  {
+   "id": "paul_hentschel_peace2",
+   "person": "paul_hentschel",
+   "earliest": "1914-12",
+   "latest": "1918-11",
+   "when": [
+    "peace"
+   ],
+   "form": "diary",
+   "text": "No fighting now, only waiting for papers and trains. I had thought I would be happy from morning till night. I am, for minutes at a time.\n\nAt night I still wake when it is quiet. A cart went by today with a loose board and four of us were on the ground before we knew it. We got up and brushed our knees and nobody laughed.\n\nI practised the stops again. I have them all now, all the way to the end.",
+   "review": "unreviewed",
+   "sources": [
+    "Demobilised soldiers' difficulty in settling, German accounts of 1918-19"
+   ]
+  },
+  {
+   "id": "martha_hentschel_first",
+   "person": "martha_hentschel",
+   "earliest": "1914-08",
+   "latest": "1918-11",
+   "when": [
+    "first_month"
+   ],
+   "form": "diary",
+   "while_alive": true,
+   "text": "Household book.\n\nPaul left this morning from the Neustadt station. I had made him sandwiches and he had to eat them at once because there was no room in the pack. People threw flowers. One hit me in the face.\n\nFlour has gone up already and there is not a pound of salt to be had, everybody is buying as if for a siege.\n\nFritz marched up and down the court all afternoon with a broomstick. I took the broomstick away. I needed it, but that was not the reason.",
+   "review": "unreviewed",
+   "sources": [
+    "Household books kept by working-class women; prices at the outbreak of war"
+   ]
+  },
+  {
+   "id": "martha_hentschel_any1",
+   "person": "martha_hentschel",
+   "earliest": "1914-09",
+   "latest": "1915-04",
+   "when": [],
+   "form": "letter",
+   "while_alive": true,
+   "text": "My dear Paul,\n\nYour card came. It says you are well and nothing else, but it is your writing, so I have put it behind the clock.\n\nI have less washing than I had. The fine families are doing without starched collars, it seems, for the Fatherland. The army allowance does not go far.\n\nI have knitted you a belly-warmer. Do not make a face. Frau Lehmann says they are what saved her brother in the winter manoeuvres. Fritz has oiled the bicycle and also the floor.\n\nYour Mother",
+   "review": "unreviewed",
+   "sources": [
+    "Early war households: field parcels, comforts for the troops"
+   ]
+  },
+  {
+   "id": "martha_hentschel_any2",
+   "person": "martha_hentschel",
+   "earliest": "1915-02",
+   "latest": "1915-09",
+   "when": [],
+   "form": "diary",
+   "text": "Household book.\n\nThey came round the houses for copper and brass today. I gave the preserving pan and the old mortar, and the young man wrote me a receipt with a stamp on it. Three pounds two hundred, it says, for my mother's pan.\n\nI kept back the big kettle. I said that I had none, and it was behind me under a sheet the whole time. A washerwoman without a kettle! That is the first time I have ever lied to an official.\n\nFritz had seen everything. He said nothing until the man was down the stairs, and then he bowed to me.",
+   "review": "unreviewed",
+   "sources": [
+    "Collections of copper and brass from German households from 1915; general knowledge, to be checked"
+   ]
+  },
+  {
+   "id": "martha_hentschel_any3",
+   "person": "martha_hentschel",
+   "earliest": "1915-08",
+   "latest": "1916-05",
+   "when": [],
+   "form": "letter",
+   "while_alive": true,
+   "text": "My dear Paul,\n\nYou ask for news without anything important in it. Here it is. The neighbour's cat has had five kittens in my linen basket, on top of Doctor Arnold's shirts, and I have had to boil them again. The shirts.\n\nI stood for coal on Tuesday, two hours, and pulled it home on Fritz's old sledge, without snow. One gets to know people in a queue. I know more about the lady in front of me than about my own sister.\n\nFritz has grown out of your boots.\n\nYour Mother",
+   "review": "unreviewed",
+   "sources": [
+    "Queues for fuel and household goods in German cities, 1915-16"
+   ]
+  },
+  {
+   "id": "martha_hentschel_any4",
+   "person": "martha_hentschel",
+   "earliest": "1916-04",
+   "latest": "1917-01",
+   "when": [],
+   "form": "diary",
+   "text": "Household book.\n\nThe soap they sell now is mostly clay. You can rub until your arms drop off and the grey only moves about. I tell the customers that it is not my doing. A washerwoman without soap, it is like a joke.\n\nThe coffee is roasted barley, some say acorn. Starch there is none, so the gentlemen's collars hang down like tired ears, and the gentlemen complain to me about it.\n\nDoctor Arnold said, \"What have you done to my shirts, Frau Hentschel?\" I said, \"That was the war, Herr Doktor.\" It is the only answer I gave all week and I gave it a dozen times.",
+   "review": "unreviewed",
+   "sources": [
+    "Soap, starch and coffee substitutes in Germany, 1916; loss of overseas fats and imports"
+   ]
+  },
+  {
+   "id": "martha_hentschel_any5",
+   "person": "martha_hentschel",
+   "earliest": "1916-11",
+   "latest": "1917-09",
+   "when": [],
+   "form": "diary",
+   "text": "Household book.\n\nThere is no living in washing any more. I have gone into the factory out along the river, filling fuses. Twelve hours, and every other week at night. The pay is better than I have ever had and there is nothing to buy with it.\n\nWe are all women in the room and one old foreman who calls us \"ladies\". My hands smell of metal even after I scrub them.\n\nI put a small brass cap on each one, and turn it, and try to think only about the turning.",
+   "review": "unreviewed",
+   "sources": [
+    "Women in German war industry from 1916; long shifts; Hindenburg Programme"
+   ]
+  },
+  {
+   "id": "martha_hentschel_any6",
+   "person": "martha_hentschel",
+   "earliest": "1917-07",
+   "latest": "1918-03",
+   "when": [],
+   "form": "diary",
+   "text": "Household book.\n\nThey took the bells from the church today. The men broke the big one in the tower and threw it down in pieces. Half the street stood there. An old man took his hat off as if it were a funeral.\n\nFritz's new shirt is made of paper. It is quite a decent shirt so long as he does not get wet. His shoes have wooden soles and the whole school sounds like a stable.\n\nHe is sixteen now. I have started counting in months.",
+   "review": "unreviewed",
+   "sources": [
+    "Church bells taken for metal in Germany, 1917 (order of 1917); clothing made of paper yarn, wooden soles"
+   ]
+  },
+  {
+   "id": "martha_hentschel_any7",
+   "person": "martha_hentschel",
+   "earliest": "1918-02",
+   "latest": "1918-11",
+   "when": [],
+   "form": "diary",
+   "text": "Household book.\n\nFritz had his medical. He came home and said that he was fit, and I said how nice, and went into the wash-house and stood there.\n\nThere is a fever going through the street. Two in the front building, and the caretaker's girl. The doctor comes when he can, and he looks worse than they do.\n\nI no longer write down prices. There did not seem much sense in it. I write down who is ill and who is better, and what there was to eat.",
+   "review": "unreviewed",
+   "sources": [
+    "Germany in 1918: call-up of younger classes, influenza in summer and autumn, exhaustion"
+   ]
+  },
+  {
+   "id": "martha_hentschel_casualty1",
+   "person": "martha_hentschel",
+   "earliest": "1914-08",
+   "latest": "1915-12",
+   "when": [
+    "casualty_lists_long"
+   ],
+   "form": "letter",
+   "while_alive": true,
+   "text": "My dear Paul,\n\nThey put the lists up at the newspaper office, and people stand there in the street and read with one finger. It is in very small print. I go down after work. I go straight to H and then I can breathe, and then I am ashamed and I read the others.\n\nThe Bergers in the front building had their letter on Thursday. She has kept the shop open. She serves, she gives change, she says good day.\n\nSend a card. It need not say anything. Just send it.\n\nYour Mother",
+   "review": "unreviewed",
+   "sources": [
+    "Prussian/Saxon casualty lists (Verlustlisten) printed and posted in public, 1914-16"
+   ]
+  },
+  {
+   "id": "martha_hentschel_casualty2",
+   "person": "martha_hentschel",
+   "earliest": "1915-10",
+   "latest": "1917-03",
+   "when": [
+    "casualty_lists_long"
+   ],
+   "form": "diary",
+   "text": "Household book.\n\nI have a new kind of work. People bring me dresses to be dyed. Always the same colour. I have a tub that I use for nothing else now.\n\nThis week fourteen dresses, and one was for a girl of six. Her aunt brought it, pale blue, with a pocket in front. In the pocket there was a chestnut.\n\nI took it out and dried it and put it back afterwards. I thought she would look for it.",
+   "review": "unreviewed",
+   "sources": [
+    "Mourning in German cities, mid-war; black dye and mourning clothes as laundry and dyeing work"
+   ]
+  },
+  {
+   "id": "martha_hentschel_casualty3",
+   "person": "martha_hentschel",
+   "earliest": "1917-01",
+   "latest": "1918-11",
+   "when": [
+    "casualty_lists_long"
+   ],
+   "form": "diary",
+   "text": "Household book.\n\nSo many this month. The lists are longer than the newspaper that used to print them, and one has to go and ask.\n\nThe pastor spoke of sacrifice. I have heard that sermon so often I could give it. The woman beside me, who has lost two, got up in the middle, quite quietly, did up her coat and walked out. Her wooden shoes made such a noise on the stone.\n\nNobody turned round to look at her. We all looked straight ahead. But everybody was thinking it.",
+   "review": "unreviewed",
+   "sources": [
+    "Weariness with official language of sacrifice, Germany 1917-18"
+   ]
+  },
+  {
+   "id": "martha_hentschel_mild1",
+   "person": "martha_hentschel",
+   "earliest": "1914-10",
+   "latest": "1915-12",
+   "when": [
+    "hunger_mild"
+   ],
+   "form": "diary",
+   "text": "Household book.\n\nThere were no potatoes at the market. Then a wagon came and there were potatoes for the first forty people, and there were two hundred of us. A policeman told us to be reasonable. A big woman with a basket asked him whether his wife was being reasonable, and what she was being reasonable with.\n\nI got none. I cooked barley. Fritz ate it and asked what else there was, and then he saw my face and said that he was full.",
+   "review": "unreviewed",
+   "sources": [
+    "Food protests and potato shortages, German cities 1915"
+   ]
+  },
+  {
+   "id": "martha_hentschel_mild2",
+   "person": "martha_hentschel",
+   "earliest": "1915-12",
+   "latest": "1917-01",
+   "when": [
+    "hunger_mild"
+   ],
+   "form": "diary",
+   "text": "Household book.\n\nThe war bread is damp and falls to pieces, there is potato in it and I think something else. I toast it to make it behave.\n\nNow they have opened a public kitchen in the school. You bring your own pot and a card. I did not want to go. I have never in my life eaten anything that I did not cook. But the coal costs more than the soup, so I went, with a cloth over the pot so that the neighbours should not see. On the stairs I met three neighbours with cloths over their pots.",
+   "review": "unreviewed",
+   "sources": [
+    "\"Kriegsbrot\" stretched with potato, public kitchens; Dresden had an early system of public feeding (1914-1918-online, \"Public Kitchens (Germany)\")"
+   ]
+  },
+  {
+   "id": "martha_hentschel_mild3",
+   "person": "martha_hentschel",
+   "earliest": "1917-02",
+   "latest": "1918-11",
+   "when": [
+    "hunger_mild"
+   ],
+   "form": "diary",
+   "text": "Household book.\n\nWent out to the villages on Sunday with the rucksack, like half the town. I took the good tablecloth, my mother's. The farmer's wife held it up to the light and found the darn. I got eight pounds of potatoes and a piece of bacon as long as my hand.\n\nAt the station the police were looking in people's bags. A girl had eggs in her blouse. She walked past them so stiffly that we all held our breath.\n\nI got mine through. It was a very good tablecloth.",
+   "review": "unreviewed",
+   "sources": [
+    "\"Hamstering\": trips to the country to barter for food, Germany 1916-18"
+   ]
+  },
+  {
+   "id": "martha_hentschel_severe1",
+   "person": "martha_hentschel",
+   "earliest": "1914-11",
+   "latest": "1916-10",
+   "when": [
+    "hunger_severe"
+   ],
+   "form": "diary",
+   "text": "Household book.\n\nThere is not enough. I have always been able to make something out of nothing, I was proud of it, and now I have come to the end of it.\n\nI weigh the bread on the letter scales so that it is fair. Then I cut some off mine and put it on Fritz's, and he puts it back, and we both get angry.\n\nThe little one from the third floor sat down on the stairs today, half way, and said she was only having a rest. She is seven years old.",
+   "review": "unreviewed",
+   "sources": [
+    "Severe shortage in German cities; school doctors' reports of weight loss, to be checked"
+   ]
+  },
+  {
+   "id": "martha_hentschel_turnip",
+   "person": "martha_hentschel",
+   "earliest": "1916-11",
+   "latest": "1917-04",
+   "when": [
+    "hunger_mild"
+   ],
+   "form": "diary",
+   "text": "Household book.\n\nTurnips. Turnips boiled, turnips fried without fat, turnip soup, and turnip \"cutlets\" from the recipe in the newspaper. Fritz says that when the war is over he will take a turnip out into the yard and shoot it.\n\nIt is so cold that the pipe has burst and there is ice down the stairs. The schools have closed because there is no coal. We go to bed at six, in our coats, to save the light.\n\nOld Herr Lehmann died on Tuesday. The doctor wrote \"heart\". He weighed nothing at all.",
+   "review": "unreviewed",
+   "sources": [
+    "The \"turnip winter\" of 1916-17: failed potato harvest, turnips as the substitute, coal shortage; DHM/LeMO \"Kohlrübenwinter\""
+   ]
+  },
+  {
+   "id": "martha_hentschel_severe3",
+   "person": "martha_hentschel",
+   "earliest": "1917-04",
+   "latest": "1918-11",
+   "when": [
+    "hunger_severe"
+   ],
+   "form": "diary",
+   "text": "Household book.\n\nMy wedding ring falls off, so I wear it on a string.\n\nEveryone on the street has the same face now, grey, with the eyes too big. I saw a stranger in the baker's window and it was me. People have started to steal from the allotments at night, and they are people I know, who used to nod to me in church.\n\nThe girl from the third floor is in the hospital with her lungs. I took her the last of the sugar in a twist of paper. I hope that she got it.",
+   "review": "unreviewed",
+   "sources": [
+    "Hunger in Germany in 1917-18; tuberculosis and deaths among the old and young"
+   ]
+  },
+  {
+   "id": "martha_hentschel_strikes",
+   "person": "martha_hentschel",
+   "earliest": "1916-11",
+   "latest": "1918-11",
+   "when": [
+    "strikes"
+   ],
+   "form": "diary",
+   "text": "Household book.\n\nThey have stopped work, and so have I. At nine o'clock somebody switched off the belt. You do not know how loud a thing has been until it stops.\n\nWe walked into the town in our aprons. I have never walked in the middle of the road before. We called for bread, mostly, and some called for other things. The police stood there and looked at us, and some of them looked very hungry too.\n\nI do not know if it was right. I have a son to think of. I was thinking of him.",
+   "review": "unreviewed",
+   "sources": [
+    "Strikes of munition workers in German cities, 1917 and January 1918; reductions of the bread ration as a trigger"
+   ]
+  },
+  {
+   "id": "martha_hentschel_threat",
+   "person": "martha_hentschel",
+   "earliest": "1914-08",
+   "latest": "1918-11",
+   "when": [
+    "city_threatened"
+   ],
+   "form": "diary",
+   "text": "Household book.\n\nYou can hear it from the kitchen when the wind is right, a sort of bumping, like someone moving furniture upstairs.\n\nCarts have been coming through since yesterday from the villages, with beds on them and grandmothers on top of the beds. A woman asked me for water for her cow. In our court!\n\nI have packed the bag. Papers, bread, the photograph, Fritz's warm things. Then I unpacked it, because where would we go? Then I packed it again.",
+   "review": "unreviewed",
+   "sources": [
+    "Civilians in a German city near the fighting, modelled on East Prussian refugees of 1914; no such threat reached Dresden in the real war"
+   ]
+  },
+  {
+   "id": "martha_hentschel_strict",
+   "person": "martha_hentschel",
+   "earliest": "1915-06",
+   "latest": "1918-11",
+   "when": [
+    "rationing_strict"
+   ],
+   "form": "diary",
+   "text": "Household book.\n\nCards for bread, cards for fat, for meat, for potatoes, for soap, and one for sewing thread. I keep them in the tin that used to have biscuits in it. If the house burned I would save the tin first.\n\nThey say that this way it is fair, and I believe it is fairer than before. But Doctor Arnold's cook does not stand in any queue, and there is a smell on those stairs on Sundays that I could tell you about.",
+   "review": "unreviewed",
+   "sources": [
+    "Strict rationing with cards for nearly all goods, Germany 1916 onwards"
+   ]
+  },
+  {
+   "id": "martha_hentschel_revolution",
+   "person": "martha_hentschel",
+   "earliest": "1914-10",
+   "latest": "1918-11",
+   "when": [
+    "revolution",
+    "peace"
+   ],
+   "form": "diary",
+   "text": "Household book.\n\nThe government is gone. I went out for bread and when I came back we had a different one. Lorries came past full of soldiers and sailors with red ribbons, and one of them had put a ribbon on a horse.\n\nThey have taken the crown down from over the post office. It left a clean patch on the wall.\n\nFrau Lehmann cried for the king. I waited to see whether I would too. I found that I only wanted to know if the bread would still be there tomorrow. And if they are sending the boys home.",
+   "review": "unreviewed",
+   "sources": [
+    "German revolution of November 1918 as seen in the streets: red flags, soldiers' and workers' councils; written to fit any date"
+   ]
+  },
+  {
+   "id": "martha_hentschel_peace1",
+   "person": "martha_hentschel",
+   "earliest": "1914-10",
+   "latest": "1918-11",
+   "when": [
+    "peace"
+   ],
+   "form": "letter",
+   "while_alive": true,
+   "text": "My dear Paul,\n\nThe bells were ringing and I ran down with my hands wet, and everybody was in the court, and nobody knew what to do. Frau Berger from the shop went back in and shut the door. I went after her and we sat for a while.\n\nI have aired your bed. I have done it four times. Fritz has been told to move his things and has moved them a hand's breadth.\n\nDo not write to me about medals. Write to me which train.\n\nYour Mother",
+   "review": "unreviewed",
+   "sources": [
+    "Return of soldiers to German cities; no particular armistice is meant"
+   ]
+  },
+  {
+   "id": "martha_hentschel_peace2",
+   "person": "martha_hentschel",
+   "earliest": "1914-11",
+   "latest": "1918-11",
+   "when": [
+    "peace"
+   ],
+   "form": "diary",
+   "text": "Household book.\n\nThere is peace, and the queue is as long as before. I had somehow thought that they would both stop on the same day.\n\nMen are coming back, a few more each week. You can tell them on the street because they walk close to the walls. One stood outside our house for a good while with his bundle, looking up. I asked him who he wanted. He said that he used to live here, and that he was just making sure.",
+   "review": "unreviewed",
+   "sources": [
+    "Continuing shortages after the end of fighting, Germany; the blockade continued into 1919"
+   ]
+  },
+  {
+   "id": "martha_hentschel_neutral1",
+   "person": "martha_hentschel",
+   "earliest": "1914-08",
+   "latest": "1916-06",
+   "when": [
+    "neutral"
+   ],
+   "form": "letter",
+   "while_alive": true,
+   "text": "My dear Paul,\n\nSo you are guarding a shed. I hope that it is an important shed.\n\nHere one hears a great deal of talk. The men at the corner have the whole of Europe laid out on the beer table with matches. I said to them that my son is one of those matches, and they were quiet for nearly a minute.\n\nI would sooner have you bored than brave. You may tell your sergeant that from me. Fritz has ridden your bicycle into the canal. It is being dried.\n\nYour Mother",
+   "review": "unreviewed",
+   "sources": [
+    "Composite for a game in which Germany stays out of the war"
+   ]
+  },
+  {
+   "id": "martha_hentschel_neutral2",
+   "person": "martha_hentschel",
+   "earliest": "1915-01",
+   "latest": "1918-11",
+   "when": [
+    "neutral"
+   ],
+   "form": "diary",
+   "text": "Household book.\n\nStill no war for us. I am superstitious about writing it down.\n\nI did the washing for a family who have come here from abroad, from where the fighting is. Good linen, all of it scorched along the folds. The lady asked whether I could get the smell out, and I said that I could, and I could not. She paid me the full price anyway.\n\nBread is up two pfennigs. I looked at the price and thought, that is all, only two pfennigs, and I was glad to pay it.",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "martha_hentschel_mourn1",
+   "person": "martha_hentschel",
+   "earliest": "1914-09",
+   "latest": "1918-11",
+   "when": [
+    "bereaved",
+    "newly_bereaved"
+   ],
+   "form": "diary",
+   "text": "Household book.\n\nThey have sent back my last three letters to Paul. They have not been opened. Somebody wrote one word across them in blue pencil. He had a nice clear hand, whoever he was.\n\nI had told him in one of them about a coat I had seen, second-hand, and asked for his measurements.\n\nI have done the washing for Arnolds and for the pharmacy. I hung it up straight. I do not know how it got there, I only saw afterwards that it was hanging.",
+   "review": "unreviewed",
+   "sources": [
+    "Grief in German working-class families; letters returned to sender marked \"fallen\""
+   ]
+  },
+  {
+   "id": "martha_hentschel_mourn2",
+   "person": "martha_hentschel",
+   "earliest": "1914-12",
+   "latest": "1916-12",
+   "when": [
+    "bereaved"
+   ],
+   "form": "diary",
+   "text": "Household book.\n\nA man called Richter has written to me, a baker. He says that he was with Paul. He says that it was quick. Everyone gets told that it was quick, Frau Berger showed me hers and it is the same sentence.\n\nBut then he wrote that Paul used to say the names of the tram stops before they went forward, and that now the others do it, men who have never been to Dresden.\n\nThat I believe. Nobody could make that up.",
+   "review": "unreviewed",
+   "sources": [
+    "Mourning practices and comrades' letters, Germany"
+   ]
+  },
+  {
+   "id": "martha_hentschel_mourn3",
+   "person": "martha_hentschel",
+   "earliest": "1916-06",
+   "latest": "1917-12",
+   "when": [
+    "bereaved"
+   ],
+   "form": "diary",
+   "text": "Household book.\n\nI rode the number 11 today, all the way out and all the way back. I had no errand. The young lady conductor asked where to, and I said to the end, and she punched my ticket.\n\nShe is quick with the change. She warned an old woman about the third step.\n\nI thought that I might be able to feel something there that I do not feel at the cemetery, because of course he is not in the cemetery. I looked out of the window. It was a perfectly ordinary journey.",
+   "review": "unreviewed",
+   "sources": [
+    "Bereaved mothers in Germany, 1916-17"
+   ]
+  },
+  {
+   "id": "martha_hentschel_mourn4",
+   "person": "martha_hentschel",
+   "earliest": "1917-08",
+   "latest": "1918-11",
+   "when": [
+    "bereaved"
+   ],
+   "form": "diary",
+   "text": "Household book.\n\nFritz wears Paul's jacket now. I altered it myself. He came round the corner of the court with the sun behind him and I dropped a whole basket.\n\nHe said, \"It's only me.\" He is a good boy, he says it now whenever he comes in. \"It's only me, Mother.\"\n\nThey will want him too, if it goes on. I went to the office and told the man there that I had already given one. He was kind about it. He said that they all say that, and that it was true each time.",
+   "review": "unreviewed",
+   "sources": [
+    "Bereaved families and younger sons called up, Germany 1918"
+   ]
+  },
+  {
+   "id": "martha_hentschel_mourn5",
+   "person": "martha_hentschel",
+   "earliest": "1914-10",
+   "latest": "1918-11",
+   "when": [
+    "bereaved",
+    "peace"
+   ],
+   "form": "diary",
+   "text": "Household book.\n\nIt is over, and the whole house was on the stairs, laughing. I said how good, how good, and I meant it. Fritz will not have to go. I held on to that and I held on to the banister.\n\nThis evening I took Paul's cap down from the hook, the one with the badge of the tramways. It is company property. I ought to have handed it in long ago. I brushed it and hung it up again.\n\nIf they want it they can come and ask me.",
+   "review": "unreviewed",
+   "sources": [
+    "Peace for the bereaved; Germany 1918, no particular armistice is meant"
+   ]
+  },
+  {
+   "id": "paul_hentschel_b1",
+   "person": "paul_hentschel",
+   "earliest": "1914-10",
+   "latest": "1915-05",
+   "when": [],
+   "form": "letter",
+   "peacetime": true,
+   "text": "Dear Mother,\n\nI have done my own washing for the first time in my life, and I take back everything that I ever said about it being easy. I used cold water and a brush meant for horses. The shirt has come out smaller, and it is now grey on both sides.\n\nThe others looked on and gave advice. I told them who my mother is and that they should show some respect.\n\nHow do you get the collars flat?\n\nYour Paul",
+   "review": "unreviewed",
+   "sources": [
+    "German soldiers' everyday life: washing, mending, comrades"
+   ]
+  },
+  {
+   "id": "paul_hentschel_b2",
+   "person": "paul_hentschel",
+   "earliest": "1915-03",
+   "latest": "1915-11",
+   "when": [],
+   "form": "diary",
+   "peacetime": true,
+   "text": "A Bavarian has joined us, and for the first two days we believed that he was a foreigner. He asked for something and we passed him the salt, the lamp and a spade, one after the other. He had wanted a match.\n\nHe carves saints. He carved one for the kitchen, with a ladle, and nobody can tell him which saint it is.\n\nI have begun to read whatever is lying about. Today it was the instructions for a pump. I read them right to the end.",
+   "review": "unreviewed",
+   "sources": [
+    "German conscripts from different regions; diary"
+   ]
+  },
+  {
+   "id": "paul_hentschel_b3",
+   "person": "paul_hentschel",
+   "earliest": "1915-07",
+   "latest": "1916-03",
+   "when": [],
+   "form": "letter",
+   "text": "Dear Fritz,\n\nThis one is for you and not for Mother, though I know that she will read it. You wrote that you want to know how it really is.\n\nIt is mostly waiting. You remember when we waited for the doctor, that time when Father was ill, and you counted the tiles? It is like that, and then for an hour it is not like that at all, and then you count the tiles again.\n\nDo your arithmetic. Be good to her.\n\nPaul",
+   "review": "unreviewed",
+   "sources": [
+    "Letters between brothers in wartime Germany"
+   ]
+  },
+  {
+   "id": "paul_hentschel_b4",
+   "person": "paul_hentschel",
+   "earliest": "1916-02",
+   "latest": "1916-11",
+   "when": [],
+   "form": "letter",
+   "peacetime": true,
+   "text": "Dear Mother,\n\nWe were taken to a concert, in a barn. A real violinist, from the Dresden opera he said, and he wore his uniform and very dirty boots. He played something slow. I have no idea what it was.\n\nI thought about the back court at home, on a Saturday, with all the windows open and somebody practising scales.\n\nAfterwards nobody clapped for a moment. Then we clapped far too loudly. The man next to me had something in his eye, and so had I.\n\nYour Paul",
+   "review": "unreviewed",
+   "sources": [
+    "Entertainment behind the lines: soldiers' theatre and bands"
+   ]
+  },
+  {
+   "id": "paul_hentschel_b5",
+   "person": "paul_hentschel",
+   "earliest": "1916-10",
+   "latest": "1917-06",
+   "when": [],
+   "form": "letter",
+   "peacetime": true,
+   "text": "Dear Mother,\n\nI have become a barber. It came about because I had scissors. The first one looked like a badly plucked hen, but the lieutenant has now asked for me as well, and I believe I am getting the feel of it.\n\nOne learns a great deal about people from the backs of their heads. Some of them pull in their necks as soon as you touch them. With those I go slowly, and I tell them something about trams.\n\nKeep well. Keep your feet dry.\n\nYour Paul",
+   "review": "unreviewed",
+   "sources": [
+    "Trades and barter among German soldiers"
+   ]
+  },
+  {
+   "id": "paul_hentschel_b6",
+   "person": "paul_hentschel",
+   "earliest": "1917-03",
+   "latest": "1917-12",
+   "when": [],
+   "form": "diary",
+   "text": "Found my conductor's licence in the lining of my wallet. There is a photograph on it. I showed it to the new ones and asked who they thought that was. \"Your little brother?\" one said.\n\nIt says that the holder is courteous, sober and able to lift twenty kilos. I read this over several times. I am still able to lift twenty kilos.\n\nI put it back in the lining. I would not like to have to explain to the company why I lost it.",
+   "review": "unreviewed",
+   "sources": [
+    "Fading civilian memory in soldiers' diaries, 1917"
+   ]
+  },
+  {
+   "id": "paul_hentschel_b7",
+   "person": "paul_hentschel",
+   "earliest": "1917-12",
+   "latest": "1918-08",
+   "when": [],
+   "form": "letter",
+   "text": "Dear Mother,\n\nThere is not much to tell, and so I will tell you what I can see. A road. A line of poplars, two of them missing. A man asleep in a wheelbarrow. A dog that belongs to nobody has put his chin on the man's boot.\n\nIt is evening, and somebody is frying onions, and for as long as the smell lasts nobody talks.\n\nThat is all. I wanted you to have one thing from here that was all right.\n\nYour Paul",
+   "review": "unreviewed",
+   "sources": [
+    "Letters of 1918: tiredness, plain statements"
+   ]
+  },
+  {
+   "id": "paul_hentschel_b8",
+   "person": "paul_hentschel",
+   "earliest": "1918-04",
+   "latest": "1918-11",
+   "when": [],
+   "form": "letter",
+   "text": "Dear Mother,\n\nI got your letter with the pressed clover in it. It has three leaves only, but you had drawn on the fourth in ink. I laughed out loud. People turned round, for one does not hear that very often now.\n\nI carry it in my pay-book, at the page where they enter the boots.\n\nYou ask what I should like best. I should like to be asked for the right change by somebody in a hurry. I should like to say, \"Next stop, please.\"\n\nYour Paul",
+   "review": "unreviewed",
+   "sources": [
+    "German field post in the last months of the war, 1918; no event is meant"
+   ]
+  },
+  {
+   "id": "martha_hentschel_c1",
+   "person": "martha_hentschel",
+   "earliest": "1914-09",
+   "latest": "1915-05",
+   "when": [],
+   "form": "diary",
+   "peacetime": true,
+   "text": "Household book.\n\nFrau Berger's canary has died, and she has buried it in a cigar box under the lilac, with the children singing. Fritz played the trumpet through his fist. It was very solemn.\n\nI did the vicar's surplices and the butcher's aprons in the same week, and I had to boil the one before the other, and not the other way round.\n\nEighty-four pieces. My back tells me when it is going to rain, better than the barometer at the pharmacy does.",
+   "review": "unreviewed",
+   "sources": [
+    "Household life in a Dresden back court; composite"
+   ]
+  },
+  {
+   "id": "martha_hentschel_c2",
+   "person": "martha_hentschel",
+   "earliest": "1915-01",
+   "latest": "1915-09",
+   "when": [],
+   "form": "diary",
+   "text": "Household book.\n\nThe school has sent the children out collecting. This week it is cherry stones, for the oil, they say, and old rubber and nettles. Fritz brought home a hot water bottle that he had begged from the major's widow, and he had promised her that it would sink a ship.\n\nHe has a list on the wall with ticks on it. He is the third best in the class.\n\nI found one of my own good spoons in his bag. We had a talk about that.",
+   "review": "unreviewed",
+   "sources": [
+    "School collections by children in Germany: metal, cherry stones, nettles"
+   ]
+  },
+  {
+   "id": "martha_hentschel_c3",
+   "person": "martha_hentschel",
+   "earliest": "1915-06",
+   "latest": "1916-02",
+   "when": [],
+   "form": "diary",
+   "peacetime": true,
+   "text": "Household book.\n\nI turned the collar on every shirt in the house, and then I turned them back, and now there is no third side. The bed sheet has become two pillow cases, and the pillow cases have become handkerchiefs.\n\nMy mother used to say that a good piece of linen dies seven times. I always thought it was only one of her sayings. I am now at five.\n\nI sat by the window with it until the light had gone. It is quite restful, mending.",
+   "review": "unreviewed",
+   "sources": [
+    "Wartime household improvisation in Germany"
+   ]
+  },
+  {
+   "id": "martha_hentschel_c4",
+   "person": "martha_hentschel",
+   "earliest": "1916-04",
+   "latest": "1917-01",
+   "when": [],
+   "form": "diary",
+   "text": "Household book.\n\nThey want the clocks put forward by an hour, to save on lamps. Half of the house has done it and the other half has not. On the stairs one now has to ask, \"Yours or the Kaiser's?\"\n\nThe schoolmaster came about Fritz. He is clever, he says, but he looks out of the window. I said that I had never had the time to find out if I was clever or not, and that I should be glad if somebody would let him look out of the window a little longer.",
+   "review": "unreviewed",
+   "sources": [
+    "Daily life of working-class women in Germany, 1916"
+   ]
+  },
+  {
+   "id": "martha_hentschel_c5",
+   "person": "martha_hentschel",
+   "earliest": "1915-12",
+   "latest": "1916-08",
+   "when": [],
+   "form": "diary",
+   "text": "Household book.\n\nWe have a postwoman. She has the heavy bag on a strap, and she whistles on the stairs, so that people should know that it is only an ordinary letter. If it is one of the others she does not whistle.\n\nShe told me that this was not in the regulations. She had thought it out by herself in the second week.\n\nI have started to listen out for it. The whole house has. You can hear the kettles being put down when she begins.",
+   "review": "unreviewed",
+   "sources": [
+    "Women as postal workers and in other public jobs in German cities"
+   ]
+  },
+  {
+   "id": "martha_hentschel_c6",
+   "person": "martha_hentschel",
+   "earliest": "1916-09",
+   "latest": "1917-06",
+   "when": [],
+   "form": "diary",
+   "peacetime": true,
+   "text": "Household book.\n\nFritz has got two rabbits, in the wash-house, and has given them names, though I warned him about it. They are called Hindenburg and Frau Müller. Hindenburg has had six young ones.\n\nThe customers complain that there are hairs on the towels. I tell them that it is the new kind of soap.\n\nHe sits with them in the evening and does his Latin aloud. I listen from the stairs. I do not understand a word, and it is the best hour in the day.",
+   "review": "unreviewed",
+   "sources": [
+    "Allotments and rabbits in German cities"
+   ]
+  },
+  {
+   "id": "martha_hentschel_c7",
+   "person": "martha_hentschel",
+   "earliest": "1917-03",
+   "latest": "1917-11",
+   "when": [],
+   "form": "diary",
+   "text": "Household book.\n\nThe trams only run until eight now, so one walks home. I came over the bridge in the dark with some other women from the shift, arm in arm, for the lamps are out, and one of them began to sing, a silly song about a miller.\n\nWe were six, and between us I suppose that we were three hundred years old. A policeman held up his lantern, looked at us, and put it down again.\n\nMy feet hurt so much that I laughed.",
+   "review": "unreviewed",
+   "sources": [
+    "Working women in German cities, 1917; loss of trams, lighting and services"
+   ]
+  },
+  {
+   "id": "martha_hentschel_c8",
+   "person": "martha_hentschel",
+   "earliest": "1917-08",
+   "latest": "1918-04",
+   "when": [],
+   "form": "diary",
+   "text": "Household book.\n\nThey have now come for the door handles. They are brass. A man went through the house with a screwdriver and a sack, and we have got iron ones instead, that are cold and catch at your sleeve.\n\nI had polished ours every Saturday for twenty-two years. I asked him if I might give it one more rub. He waited. He held the sack open for me, quite patiently, and then he said, \"My mother did just the same thing.\"",
+   "review": "unreviewed",
+   "sources": [
+    "Loss of household possessions in wartime Germany"
+   ]
+  },
+  {
+   "id": "martha_hentschel_c9",
+   "person": "martha_hentschel",
+   "earliest": "1918-01",
+   "latest": "1918-08",
+   "when": [],
+   "form": "diary",
+   "text": "Household book.\n\nThe lilac by the wall is alive after all, I scratched it with my nail and it was green. Somebody has dug up the lawn in front of the Zwinger, and there is something green coming up there, in rows, in front of all the stone angels.\n\nI took ten minutes on a bench. I have not done that since I do not know when. A lady sat down beside me, in a very good hat, and took off her shoes, and we both of us looked at our feet and said nothing. It was very pleasant.",
+   "review": "unreviewed",
+   "sources": [
+    "As above, 1918"
+   ]
+  },
+  {
+   "id": "martha_hentschel_c10",
+   "person": "martha_hentschel",
+   "earliest": "1918-05",
+   "latest": "1918-11",
+   "when": [],
+   "form": "diary",
+   "text": "Household book.\n\nI have come to the last page but four in this book. I bought it in the spring of 1914, and on the first page it says, \"New brush, 60 pf. Lemons.\" Lemons!\n\nI read some of it aloud to Fritz. He could not remember half of it. He asked, \"Were you always so angry?\" I said that it did not say that anywhere. He said, \"No, but one can see it from how hard you press.\"\n\nI shall cut the paper smaller and sew in some more.",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "paul_hentschel_spare",
+   "person": "paul_hentschel",
+   "earliest": "1914-12",
+   "latest": "1918-11",
+   "when": [],
+   "form": "letter",
+   "peacetime": true,
+   "text": "Dear Mother,\n\nOnly a short one today. I have a stub of pencil, half a card and ten minutes.\n\nI have eaten, I have shaved, and I have mended the strap. Somebody has just asked me the time, and when I told him he said, \"Thank you, conductor,\" for word has got about. So now I call out the hours to the whole company, and they pull an imaginary cord.\n\nIt costs nothing, and it makes them grin. I am thinking of you.\n\nYour Paul",
+   "review": "unreviewed",
+   "sources": [
+    "Everyday field post, not tied to a date"
+   ]
+  },
+  {
+   "id": "martha_hentschel_spare",
+   "person": "martha_hentschel",
+   "earliest": "1914-12",
+   "latest": "1918-11",
+   "when": [],
+   "form": "diary",
+   "peacetime": true,
+   "text": "Household book.\n\nThe stove smoked. I took the pipe apart and in the bend I found a mouse's nest, made out of one of my own dusters. All that work, and so neatly done. I put it down behind the shed.\n\nAfter that it drew as it should. I washed the floor, and then sat with my feet on the fender for a quarter of an hour, and looked at the clean floor.\n\nThere are days on which nothing at all happens. I have begun to put those down as well.",
+   "review": "unreviewed",
+   "sources": [
+    "Everyday entry, not tied to a date"
+   ]
+  }
+ ]
+}

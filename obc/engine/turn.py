@@ -7,8 +7,8 @@ in rules.json -> turn.
 
 from collections.abc import Callable
 
-from obc.engine import (crisis, diplomacy, economy, homefront, minors, movement, naval,
-                        news, research)
+from obc.engine import (crisis, diplomacy, economy, homefront, letters, minors, movement,
+                        naval, news, research)
 from obc.engine.actions import Entrench, IllegalAction, apply_action
 from obc.engine.content import build_start_state, load_rules
 from obc.engine.state import Event, GameState
@@ -29,6 +29,7 @@ def continue_crisis(state: GameState,
     state.events_at_end_turn = len(state.events)
     events = crisis.advance_crisis(state, bot_choice)
     if state.phase == "war":
+        letters.assign_people(state)
         events += _open_month(state)
     return events
 
@@ -84,6 +85,7 @@ def _close_month(state: GameState) -> None:
                       minors.month_end_minors):
         state.events.extend(month_end(state))
     state.events.extend(news.month_end_news(state))
+    state.events.extend(letters.month_end_people(state))
     recovery = load_rules()["turn"]["readiness_recovery"]
     for nation in state.countries.values():
         if nation.belligerent:

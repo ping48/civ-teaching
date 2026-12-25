@@ -1,0 +1,1273 @@
+{
+ "notice": {
+  "text": "THE TOWN HALL, {home}\nOffice for soldiers' families\n\nMadame Vidal,\n\nThe Mayor has received from the regimental depot the news that Sergeant {name} died on the field of honour near {near}.\n\nThe Mayor asks you to call at the town hall, with your family record book, so that the death can be entered.\n\nHe offers you the sympathy of the town.",
+  "review": "unreviewed",
+  "sources": [
+   "Written for this game. French families were usually told by the mayor, who was informed by the regiment's depot; general knowledge, to be checked"
+  ]
+ },
+ "letters": [
+  {
+   "id": "emile_vidal_first",
+   "person": "emile_vidal",
+   "earliest": "1914-08",
+   "latest": "1918-11",
+   "when": [
+    "first_month"
+   ],
+   "form": "letter",
+   "text": "My dear Louise,\n\nWe are near {near} and I am well. I have a pack of thirty kilos, a pair of trousers you can see from the next village, and eleven of my old pupils' fathers in the same company. They stand up straight when I speak. It is embarrassing for all of us.\n\nI left the register in the classroom cupboard, second shelf. Whoever takes the class must know that little Peyre cannot see the blackboard and is too proud to say so.\n\nKiss Lucie. Tell her that Papa is counting the days, and that she may count them with me on the abacus.\n\nÉmile",
+   "review": "unreviewed",
+   "sources": [
+    "French reservists' letters of the first weeks; uniform and march"
+   ]
+  },
+  {
+   "id": "emile_vidal_heavy1",
+   "person": "emile_vidal",
+   "earliest": "1914-08",
+   "latest": "1915-06",
+   "when": [
+    "unit_attacked_heavy_loss",
+    "unit_attacked"
+   ],
+   "form": "letter",
+   "text": "My dear Louise,\n\nI am unhurt. Read that twice, then read the rest.\n\nWe crossed a field of beets near {near}. I had always told the children that a field was a hectare or two, and that this was easy to picture. It is not easy to picture. I will never set that sum again.\n\nEleven fathers of my old pupils came out with this company, and I can find six. I have begun a letter to each of the five houses. I am a teacher, I know how to begin a letter. I have been sitting here for an hour with \"Madame\".\n\nÉmile",
+   "review": "unreviewed",
+   "sources": [
+    "French infantry losses in open attacks, 1914 to spring 1915"
+   ]
+  },
+  {
+   "id": "emile_vidal_heavy2",
+   "person": "emile_vidal",
+   "earliest": "1914-10",
+   "latest": "1916-08",
+   "when": [
+    "unit_attacked_heavy_loss",
+    "unit_attacked"
+   ],
+   "form": "diary",
+   "text": "Two hundred metres. That is what it was for. I paced it out in my mind, it is from the school gate to the fountain.\n\nThey blew the whistle and we climbed out and the machine guns began, evenly, like someone running a stick along railings. Bousquet was beside me and then he was not. I lay behind a dead mule until dusk and conjugated Latin verbs. I do not know why. It kept my head down.\n\nAt roll call the captain read the names, and when there was silence he made a small mark. He used up his pencil.",
+   "review": "unreviewed",
+   "sources": [
+    "French diaries of the trench offensives of 1915-16"
+   ]
+  },
+  {
+   "id": "emile_vidal_heavy3",
+   "person": "emile_vidal",
+   "earliest": "1916-04",
+   "latest": "1917-08",
+   "when": [
+    "unit_attacked_heavy_loss",
+    "unit_attacked"
+   ],
+   "form": "letter",
+   "text": "My dear Louise,\n\nI am alive and whole. I say it first, as always.\n\nWe were sent forward again. I had twenty-eight men in my section, and I had learned all of their names in one evening, it is a teacher's trick. Now I know nineteen names that nobody needs.\n\nI am not going to tell you that it was useful. I would tell you if I thought so. The general has sent us his congratulations, and it was read out in the rain.\n\nKeep Lucie's drawings for me. Send me the one with the blue cow.\n\nÉmile",
+   "review": "unreviewed",
+   "sources": [
+    "French letters of 1916-17: anger at repeated attacks"
+   ]
+  },
+  {
+   "id": "emile_vidal_heavy4",
+   "person": "emile_vidal",
+   "earliest": "1917-05",
+   "latest": "1918-11",
+   "when": [
+    "unit_attacked_heavy_loss",
+    "unit_attacked"
+   ],
+   "form": "diary",
+   "text": "We attacked at dawn. By noon it was done and I was sitting on a box, and somebody had put a cup in my hand.\n\nThe replacements were from the class of 1918. They were in school when this began. One of them told me that he had learned his grammar from the same book I used to teach from, and we recited a rule together, the one about the past participle. That was last evening.\n\nI closed his eyes. I wrote his mother's address on my sleeve because I had no paper.",
+   "review": "unreviewed",
+   "sources": [
+    "French infantry in the last offensives, 1917-18"
+   ]
+  },
+  {
+   "id": "emile_vidal_attack1",
+   "person": "emile_vidal",
+   "earliest": "1914-08",
+   "latest": "1915-09",
+   "when": [
+    "unit_attacked"
+   ],
+   "form": "letter",
+   "text": "My dear Louise,\n\nI have been in an attack and am out of it again. I am not hurt. I lost my cap, my spoon and my voice.\n\nOne is not brave, I can tell you now. One looks to the left and to the right and sees that the others are getting up, and one would be ashamed to stay. It is just like the children at the swimming place.\n\nMy section has made me carry the wine ration, because they say that a schoolmaster measures fairly.\n\nTell Lucie I saw a hedgehog.\n\nÉmile",
+   "review": "unreviewed",
+   "sources": [
+    "First attacks as described in French soldiers' letters"
+   ]
+  },
+  {
+   "id": "emile_vidal_attack2",
+   "person": "emile_vidal",
+   "earliest": "1915-08",
+   "latest": "1917-03",
+   "when": [
+    "unit_attacked"
+   ],
+   "form": "letter",
+   "text": "My dear Louise,\n\nAnother attack, and I am back in the hole that I started from, or its twin brother. My helmet has a dent as big as an egg. I keep putting my thumb in it.\n\nI should like to tell you what goes through my head in such moments, something noble. This time it was whether I had ever paid the man for the coal.\n\nDid I? Please look in the blue folder. It has become important to me that somebody should be able to say: he paid for his coal.\n\nÉmile",
+   "review": "unreviewed",
+   "sources": [
+    "French trench warfare, 1915-16; steel helmets issued from autumn 1915"
+   ]
+  },
+  {
+   "id": "emile_vidal_attack3",
+   "person": "emile_vidal",
+   "earliest": "1917-01",
+   "latest": "1918-11",
+   "when": [
+    "unit_attacked"
+   ],
+   "form": "diary",
+   "text": "Forward and back, and this time most of us came back. I counted them in through the gap in the wire as I used to count the class in from the yard. It is the same feeling in the stomach when the number is one short.\n\nIt was one short. Then he came, limping and swearing, he had stopped to look for his pipe. I shouted at him until my voice cracked. Then I went round the corner and was sick.\n\nHe has found the pipe.",
+   "review": "unreviewed",
+   "sources": [
+    "French sergeants and small-unit tactics in the later war; fatigue"
+   ]
+  },
+  {
+   "id": "emile_vidal_defended1",
+   "person": "emile_vidal",
+   "earliest": "1914-09",
+   "latest": "1916-02",
+   "when": [
+    "unit_defended"
+   ],
+   "form": "letter",
+   "text": "My dear Louise,\n\nThey came at us early, in fog, and we held. I am whole. You may have read about it, if so please believe about half.\n\nWhat I remember is that the birds had begun just before. They sang right through it. I do not think they noticed.\n\nAfterwards I found that I had been holding a piece of chalk in my left hand the whole time. It was from my coat, from school. I had squeezed it to powder. My palm is still white. I have not washed it.\n\nÉmile",
+   "review": "unreviewed",
+   "sources": [
+    "French defence in the first years of the war"
+   ]
+  },
+  {
+   "id": "emile_vidal_defended2",
+   "person": "emile_vidal",
+   "earliest": "1916-01",
+   "latest": "1917-07",
+   "when": [
+    "unit_defended"
+   ],
+   "form": "diary",
+   "text": "We were shelled for a day and a night. I have tried to describe it, as an exercise, and crossed everything out. It is like being shaken in a box by an idiot.\n\nWe drank from a puddle. Then they came, and we drove them off, and then came the shells again.\n\nWhen the relief arrived, they asked us what it was like. We were grey all over, hair, lips, everything. Not one of us could think of anything to say. They looked at us and stopped asking.",
+   "review": "unreviewed",
+   "sources": [
+    "French accounts of holding a line under shellfire, 1916; relief of units in rotation"
+   ]
+  },
+  {
+   "id": "emile_vidal_defended3",
+   "person": "emile_vidal",
+   "earliest": "1917-05",
+   "latest": "1918-11",
+   "when": [
+    "unit_defended"
+   ],
+   "form": "letter",
+   "text": "My dear Louise,\n\nThey tried to come through and they did not come through here. I am well, apart from my ears.\n\nI was afraid the whole time. I tell you that because you are the only one I can tell. The young ones look at me to see if they ought to be afraid, and I put on my inspector's-visit face, you know it, and I say, \"Good, now everyone check his water bottle.\"\n\nIt works on them. It worked on the class too. Nobody ever told me what to do for the man who is making the face.\n\nÉmile",
+   "review": "unreviewed",
+   "sources": [
+    "French defence in 1917-18"
+   ]
+  },
+  {
+   "id": "emile_vidal_advance1",
+   "person": "emile_vidal",
+   "earliest": "1914-08",
+   "latest": "1915-12",
+   "when": [
+    "advancing"
+   ],
+   "form": "letter",
+   "text": "My dear Louise,\n\nWe are going forward, and I have new blisters to prove it. We are near {near}, on ground that was not ours last week.\n\nThere is a village here with a school. I went in. The map on the wall had other colours than mine, and on the blackboard was a date and the start of a dictation, in a very fine hand. My colleague had got as far as the second comma.\n\nI cleaned my boots before I went in. I do not know who I thought would mind.\n\nÉmile",
+   "review": "unreviewed",
+   "sources": [
+    "French advances of the early war; villages changing hands"
+   ]
+  },
+  {
+   "id": "emile_vidal_advance2",
+   "person": "emile_vidal",
+   "earliest": "1916-01",
+   "latest": "1918-11",
+   "when": [
+    "advancing"
+   ],
+   "form": "diary",
+   "text": "We go forward through a place that is on my map as a village. There is a signboard to say so. Otherwise there is brick dust and one iron bedstead.\n\nAn old couple had come back already, God knows how they got through. They were standing on what must have been their kitchen. He was drawing in the dust with his stick, here the stove, here the window, and she was correcting him.\n\nI should be glad that we are advancing. I am. I only want to get past this place before dark.",
+   "review": "unreviewed",
+   "sources": [
+    "French troops crossing devastated ground, 1917-18"
+   ]
+  },
+  {
+   "id": "emile_vidal_retreat1",
+   "person": "emile_vidal",
+   "earliest": "1914-08",
+   "latest": "1916-06",
+   "when": [
+    "retreating"
+   ],
+   "form": "letter",
+   "text": "My dear Louise,\n\nWe have been going the wrong way. We march by night, thirty kilometres and more, and in the ditch there are the people from the villages with their mattresses and their birdcages. They look at us as we go by. They say nothing, and that is worse than if they shouted.\n\nI have taught the campaigns of a hundred years, arrows on a map. I never told the children that an arrow pointing backwards has old women in it.\n\nMy feet are bleeding but I am unwounded. We shall stop somewhere.\n\nÉmile",
+   "review": "unreviewed",
+   "sources": [
+    "French retreat of August-September 1914 and similar withdrawals"
+   ]
+  },
+  {
+   "id": "emile_vidal_retreat2",
+   "person": "emile_vidal",
+   "earliest": "1916-06",
+   "latest": "1918-11",
+   "when": [
+    "retreating"
+   ],
+   "form": "diary",
+   "text": "We have lost the hill, the wood and the road behind the wood. We dig, we are told to leave it, we dig again.\n\nAn artilleryman was leading a blind horse, talking to it the whole way about the kerbs and the holes. \"Mind, there's a step.\" He never raised his voice, with everything that was coming down.\n\nI thought that if I ever have a class again, I will tell them about him, and leave out the name of the general.",
+   "review": "unreviewed",
+   "sources": [
+    "French withdrawals of the later war"
+   ]
+  },
+  {
+   "id": "emile_vidal_quiet1",
+   "person": "emile_vidal",
+   "earliest": "1914-09",
+   "latest": "1915-10",
+   "when": [
+    "quiet"
+   ],
+   "form": "letter",
+   "text": "My dear Louise,\n\nThings are quiet near {near}. I live in a hole, and I have been elected its housekeeper. We have a door, taken from a barn, so that one can knock.\n\nThe wine arrives in a bucket, and I do the sharing out. The mud here is a very adhesive type, you could stick posters with it.\n\nIn the evening I read aloud. We have half of \"The Three Musketeers\". The other half was used for lighting the stove before I came, so we make up the ending, a different one each night.\n\nÉmile",
+   "review": "unreviewed",
+   "sources": [
+    "French trench life in the first year: mud, wine ration, improvised shelters"
+   ]
+  },
+  {
+   "id": "emile_vidal_quiet2",
+   "person": "emile_vidal",
+   "earliest": "1915-06",
+   "latest": "1916-12",
+   "when": [
+    "quiet"
+   ],
+   "form": "letter",
+   "text": "My dear Louise,\n\nI have become a public letter writer. Mazières cannot spell and Roques cannot start, so they come to me in the evening, one after the other. I ask, \"What do you want to say to her?\" and they go red and say, \"Well, you know.\"\n\nI do know. So I write it. There must be a dozen women between Albi and the sea who have had a tender letter from your husband. I thought that you should hear of it from me.\n\nYours is the one that I find hard.\n\nÉmile",
+   "review": "unreviewed",
+   "sources": [
+    "Literate French soldiers writing letters for comrades; trench newspapers"
+   ]
+  },
+  {
+   "id": "emile_vidal_quiet3",
+   "person": "emile_vidal",
+   "earliest": "1916-09",
+   "latest": "1917-12",
+   "when": [
+    "quiet"
+   ],
+   "form": "diary",
+   "text": "Quiet. I corrected the captain's report for him. He had written \"slight losses\" and had misspelled \"slight\".\n\nI sat in the sun with my back to the earth wall and thought of the lesson that I used to give on the first Monday, about duty. I knew it by heart and the children knew when to look solemn. Four boys from the oldest class are out here now. I taught them that lesson.\n\nI should like to have it back. I should like at least to be able to cross something out.",
+   "review": "unreviewed",
+   "sources": [
+    "Doubts of French soldiers, 1916-17"
+   ]
+  },
+  {
+   "id": "emile_vidal_quiet4",
+   "person": "emile_vidal",
+   "earliest": "1917-09",
+   "latest": "1918-11",
+   "when": [
+    "quiet"
+   ],
+   "form": "letter",
+   "text": "My dear Louise,\n\nQuiet here. I have had the photograph for a week and I still cannot get used to it. Who is this tall person with a satchel? I left behind a round thing that fell over when it ran.\n\nShe has my mother's chin. Does she still suck the end of her plait when she thinks? Do not stop her.\n\nShe writes \"Dear Papa, I hope you are well, I am well,\" like all of them. It is a perfect sentence. I looked for the little girl in it with a magnifying glass.\n\nÉmile",
+   "review": "unreviewed",
+   "sources": [
+    "Late-war French letters: children growing up in their fathers' absence"
+   ]
+  },
+  {
+   "id": "emile_vidal_dug1",
+   "person": "emile_vidal",
+   "earliest": "1915-01",
+   "latest": "1916-09",
+   "when": [
+    "quiet",
+    "entrenched_long"
+   ],
+   "form": "letter",
+   "text": "My dear Louise,\n\nWe have now been in the same place so long that I could teach its geography. To the north, wire. To the south, the kitchen, reachable by a sea of mud. Population: ninety men, about nine thousand rats. Industry: rings.\n\nYes, rings. The men make them from the aluminium of shell fuses. I have made one for you. It is crooked, and there is a small bubble in it, but I filed it for six evenings, and nobody was hurt by that particular fuse.\n\nI will bring it myself.\n\nÉmile",
+   "review": "unreviewed",
+   "sources": [
+    "Long-held French trenches; carved shell cases and other trench crafts"
+   ]
+  },
+  {
+   "id": "emile_vidal_dug2",
+   "person": "emile_vidal",
+   "earliest": "1916-08",
+   "latest": "1918-11",
+   "when": [
+    "quiet",
+    "entrenched_long"
+   ],
+   "form": "diary",
+   "text": "The same bend in the same trench. I know which board will give under my foot. I step over it without waking up.\n\nRoques has a calendar, he crosses the days off before breakfast, in case he does not get to the evening. I told him that it was bad arithmetic. He told me it was the only kind he could afford.\n\nA partridge lives out in front of the wire. All the men know where. When the new lieutenant wanted to try out the machine gun, a dozen of them found something wrong with it.",
+   "review": "unreviewed",
+   "sources": [
+    "Fatigue of long trench service in the French army"
+   ]
+  },
+  {
+   "id": "emile_vidal_winter1",
+   "person": "emile_vidal",
+   "earliest": "1914-11",
+   "latest": "1915-02",
+   "when": [
+    "winter"
+   ],
+   "form": "letter",
+   "text": "My dear Louise,\n\nThe scarf has come. It is two metres forty, I measured it, and the whole squad has been inside it. God bless your terrible knitting.\n\nWe are frozen. The wine froze in the canteens and we broke it up with a bayonet and sucked it like sweets. I thought of Lucie and the icicles on the school pump.\n\nAt midnight on Christmas Eve somebody a long way down the line sang \"Minuit, chrétiens\", a real voice, a tenor. Nobody made a sound until he had finished. Then we went on being cold.\n\nÉmile",
+   "review": "unreviewed",
+   "sources": [
+    "French soldiers' first war winter; knitted comforts sent from home"
+   ]
+  },
+  {
+   "id": "emile_vidal_winter2",
+   "person": "emile_vidal",
+   "earliest": "1915-12",
+   "latest": "1916-02",
+   "when": [
+    "winter"
+   ],
+   "form": "letter",
+   "text": "My dear Louise,\n\nI have been promoted. I am now responsible for thirty pairs of feet. Every evening I have them all take their boots off, and I inspect, with a candle, and rub in the grease. I who used to look at fingernails!\n\nIf one leaves the wet boots on, the feet go black. So I am a tyrant about it. They call me \"Mother Superior\".\n\nIt is snowing on {near}, large quiet flakes. For an hour or so everything looked clean, and then they rang the gong for the soup.\n\nÉmile",
+   "review": "unreviewed",
+   "sources": [
+    "Second winter, trench foot, French accounts"
+   ]
+  },
+  {
+   "id": "emile_vidal_winter3",
+   "person": "emile_vidal",
+   "earliest": "1916-12",
+   "latest": "1918-02",
+   "when": [
+    "winter"
+   ],
+   "form": "diary",
+   "text": "Minus fifteen. The ink froze and burst its bottle, so I write in pencil. The bread comes up on a sledge and has to be chopped with an axe.\n\nOne of the men had the idea of putting his hands in the horse's mouth to warm them. The horse allowed it. They stood there together for a long time with their eyes closed.\n\nI have stopped promising Louise a date. The first winter I wrote \"at Easter\", then \"for the grape harvest\". Now I write \"when I come home\", and leave the verb to do the work.",
+   "review": "unreviewed",
+   "sources": [
+    "The very cold winter of 1916-17 and the following one, French accounts"
+   ]
+  },
+  {
+   "id": "emile_vidal_hungry1",
+   "person": "emile_vidal",
+   "earliest": "1914-08",
+   "latest": "1916-12",
+   "when": [
+    "hungry"
+   ],
+   "form": "letter",
+   "text": "My dear Louise,\n\nThe soup has lost its way again, it is the third day. The men who carry it have to come across a stretch where one is not welcome in daylight.\n\nWe have eaten the emergency biscuits, which require a hammer. Mazières found a turnip in a field and cut it into nine slices with the care of a jeweller. It was the best thing that I have eaten since August.\n\nI dictated your cassoulet to the squad, from memory, an hour of it. Two of them took notes.\n\nÉmile",
+   "review": "unreviewed",
+   "sources": [
+    "Ration parties failing to arrive, French accounts"
+   ]
+  },
+  {
+   "id": "emile_vidal_hungry2",
+   "person": "emile_vidal",
+   "earliest": "1917-01",
+   "latest": "1918-11",
+   "when": [
+    "hungry"
+   ],
+   "form": "diary",
+   "text": "Little to eat, and what there is comes cold. We no longer grumble about it, and that worries me. A class that stops grumbling is a class that is ill.\n\nA small boy from a farm came along the trench road with a basket, selling eggs, at a price that made us laugh. Roques paid for one with a gold button. He carried it about with him for half a day, he could not decide how he wanted it.\n\nIn the end he dropped it. None of us said a word. We looked the other way so that he could cry.",
+   "review": "unreviewed",
+   "sources": [
+    "Shortages among troops late in the war"
+   ]
+  },
+  {
+   "id": "emile_vidal_mutiny",
+   "person": "emile_vidal",
+   "earliest": "1915-06",
+   "latest": "1918-11",
+   "when": [
+    "mutiny"
+   ],
+   "form": "diary",
+   "text": "The men will not go up to attack. They say so politely. They will hold the trench, they will let nobody through, but they will not go over again for two hundred metres of mud.\n\nThey came to me because I can write, and asked me to put it on paper: leave, better food, no more useless attacks. I corrected their spelling. My hand was shaking.\n\nI am a sergeant. I am supposed to order them. I looked at the paper and I could not find anything in it that was untrue.",
+   "review": "unreviewed",
+   "sources": [
+    "French army refusals of 1917: units that would hold the trenches but not attack; Leonard V. Smith, Between Mutiny and Obedience, to be checked"
+   ]
+  },
+  {
+   "id": "emile_vidal_moved",
+   "person": "emile_vidal",
+   "earliest": "1914-08",
+   "latest": "1918-11",
+   "when": [
+    "transferred"
+   ],
+   "form": "letter",
+   "text": "My dear Louise,\n\nThey have put us on a train, and a long one. The wagon says \"Men 40, Horses 8\", and we had a debate about whether two horses would be better company than ten of us.\n\nI cannot tell you where we are now. The letters are read, and I should have to mark myself down for it.\n\nWe passed a level crossing with a school standing behind the barrier, in rows, waving. I saw the teacher counting them. She did it with her lips, just as I do. I waved to her and not to the children.\n\nÉmile",
+   "review": "unreviewed",
+   "sources": [
+    "French troop trains, \"Hommes 40, chevaux 8\""
+   ]
+  },
+  {
+   "id": "emile_vidal_any1",
+   "person": "emile_vidal",
+   "earliest": "1914-09",
+   "latest": "1915-05",
+   "when": [],
+   "form": "letter",
+   "text": "My dear Louise,\n\nThree letters at once, and the sausage, which has arrived in good health. I shared it, in very thin slices, and I described the pig.\n\nI am glad that the allowance has come through. Do not be proud about it. You are not taking charity, they have simply rented your husband.\n\nYou say that you find it hard to sleep in the big bed. I should be glad to change with you. I have on one side of me Castan, who snores, and on the other the wall, which drips.\n\nÉmile",
+   "review": "unreviewed",
+   "sources": [
+    "French soldiers' wives and the state allowance; correspondence of 1914-15"
+   ]
+  },
+  {
+   "id": "emile_vidal_any2",
+   "person": "emile_vidal",
+   "earliest": "1915-04",
+   "latest": "1915-12",
+   "when": [],
+   "form": "letter",
+   "text": "My dear Louise,\n\nThey have taken away my red trousers and dressed me in blue. \"Horizon blue\", if you please. After a day of rain I am earth brown to the waist, horizon to the collar, and beard above that. You would walk past me on the street.\n\nThe beard has grey in it. I am thirty-one! Roques says that it gives me authority. I had authority before, I had a ruler.\n\nHas Lucie learned her sevens? Sing them to her. It is the only way with the sevens.\n\nÉmile",
+   "review": "unreviewed",
+   "sources": [
+    "\"Horizon blue\" uniforms replaced red trousers in 1915; French soldiers' humour"
+   ]
+  },
+  {
+   "id": "emile_vidal_any3",
+   "person": "emile_vidal",
+   "earliest": "1915-10",
+   "latest": "1916-08",
+   "when": [],
+   "form": "letter",
+   "text": "My dear Louise,\n\nThere is a list for leave. I am on it, somewhere below a man whose wife has had twins, and that seems just.\n\nI want to warn you. Those who come back say that it is strange. One sits at the table and one's own fork feels too light. People ask questions and then answer them themselves.\n\nIf I am silent, do not think that I am unhappy. Put me in the garden with Lucie and give me something to mend. I will come back to you from the hands upwards.\n\nÉmile",
+   "review": "unreviewed",
+   "sources": [
+    "French home leave (permission), introduced in 1915: six or seven days, difficulty of talking about the front; general knowledge"
+   ]
+  },
+  {
+   "id": "emile_vidal_any4",
+   "person": "emile_vidal",
+   "earliest": "1916-07",
+   "latest": "1917-05",
+   "when": [],
+   "form": "diary",
+   "text": "Newspaper from the capital, only two days old. It says that our morale is superb and that we go up to the line singing. Mazières read it out to us with gestures. When he got to \"singing\" somebody threw a boot.\n\nI kept one page, for afterwards, for the history lesson. I shall hand it out and say: children, here is a printed text. Find the mistakes.\n\nLetter from Louise. She writes that all is well at the works. She has pressed so hard with her pen that it has gone through the paper.",
+   "review": "unreviewed",
+   "sources": [
+    "French soldiers' resentment of the newspapers (\"bourrage de crâne\")"
+   ]
+  },
+  {
+   "id": "emile_vidal_any5",
+   "person": "emile_vidal",
+   "earliest": "1917-04",
+   "latest": "1918-01",
+   "when": [],
+   "form": "letter",
+   "text": "My dear Louise,\n\nSo you are a head of team. Twenty women! I had to read it to Roques twice, because I was proud, and then I walked about a little, because I was something else as well.\n\nYou earn more than I ever did. You mend the lock yourself and you argue with the landlord. And I sit in a ditch and get my soup brought to me. When I come home you will have to show me where I go.\n\nI am not joking altogether. Keep a drawer for me.\n\nÉmile",
+   "review": "unreviewed",
+   "sources": [
+    "Wives in war work; changing marriages, French letters of 1917"
+   ]
+  },
+  {
+   "id": "emile_vidal_any6",
+   "person": "emile_vidal",
+   "earliest": "1917-11",
+   "latest": "1918-11",
+   "when": [],
+   "form": "diary",
+   "text": "Mazières has asked me to teach him to spell. Now, after all this time. He says that he wants to write to his wife himself when it is over, so that she does not go on thinking he was the one who wrote all those things.\n\nWe do ten words each evening. Today: \"return\", \"vineyard\", \"tomorrow\". He writes with his tongue between his teeth, like the little ones.\n\nIt is the only thing that I have done this month that I should like Lucie to know about.",
+   "review": "unreviewed",
+   "sources": [
+    "Exhaustion and thoughts of afterwards, French soldiers in 1918"
+   ]
+  },
+  {
+   "id": "emile_vidal_neutral1",
+   "person": "emile_vidal",
+   "earliest": "1914-08",
+   "latest": "1916-06",
+   "when": [
+    "neutral"
+   ],
+   "form": "letter",
+   "text": "My dear Louise,\n\nI am camping near {near} with several thousand others, at the expense of the state. There is no war for us. There is only a great deal of soup and a great deal of sergeant.\n\nThey have given me the task of teaching the recruits to read a map. It is my old trade, only the pupils are larger and shave.\n\nEvery evening there is a rumour, and every morning it is withdrawn. Go on with the garden as if I were coming home. I intend to.\n\nÉmile",
+   "review": "unreviewed",
+   "sources": [
+    "Composite for a game in which France is not at war"
+   ]
+  },
+  {
+   "id": "emile_vidal_neutral2",
+   "person": "emile_vidal",
+   "earliest": "1915-01",
+   "latest": "1918-11",
+   "when": [
+    "neutral"
+   ],
+   "form": "letter",
+   "text": "My dear Louise,\n\nStill under arms and still at peace, a condition for which there ought to be a special verb form.\n\nWe hear about the others in the newspapers. Yesterday there was a map, with the losses printed underneath, and my recruits asked me how one should picture such a figure. I said: take our town, every house, every window. They were quiet, and then one asked if that was with the suburbs or without.\n\nI have asked again for my discharge. The class needs me more than this fence does.\n\nÉmile",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "emile_vidal_peace1",
+   "person": "emile_vidal",
+   "earliest": "1914-10",
+   "latest": "1918-11",
+   "when": [
+    "peace"
+   ],
+   "form": "letter",
+   "text": "My dear Louise,\n\nIt is finished. A runner came along the trench, very red in the face, and he had been told to announce it properly, but he only managed to say, \"Well, that's it.\"\n\nNobody said anything clever. Roques sat down. I took out my watch and wound it. The quiet hurts one's ears.\n\nI am going to see her lose her milk teeth, or are they all gone already? I am going to stand in my own kitchen and be in the way.\n\nDo not come to the station. Yes, do come.\n\nÉmile",
+   "review": "unreviewed",
+   "sources": [
+    "French soldiers' reactions when the fighting ends; no particular armistice is meant"
+   ]
+  },
+  {
+   "id": "emile_vidal_peace2",
+   "person": "emile_vidal",
+   "earliest": "1914-12",
+   "latest": "1918-11",
+   "when": [
+    "peace"
+   ],
+   "form": "diary",
+   "text": "Waiting to be let go. It goes by age and by class, and there is a table for it with footnotes.\n\nI have been preparing my first lesson. I have written it five times. In the first version I explained everything. In the second I explained less. Now it consists of opening the windows, reading out the register, and waiting a moment after certain names, because the brothers and sisters will be sitting there.\n\nThen dictation. We shall have to do something ordinary, or none of us will get through the morning.",
+   "review": "unreviewed",
+   "sources": [
+    "Demobilisation and the return of teacher-soldiers, France"
+   ]
+  },
+  {
+   "id": "louise_vidal_first",
+   "person": "louise_vidal",
+   "earliest": "1914-08",
+   "latest": "1918-11",
+   "when": [
+    "first_month"
+   ],
+   "form": "diary",
+   "while_alive": true,
+   "text": "Émile went this morning. I am writing this in his marking book because it was lying there.\n\nThe platform was so full that I could not get my arm up to wave. Lucie was on my shoulders and she says that he saw us. I shall believe her.\n\nHe has left me instructions about everything, the coal, the gas, the pupil who cannot see the board. He was going down the stairs and still giving me instructions. I was angry with him about it. Then the door closed, and I went after him to ask about the coal again.",
+   "review": "unreviewed",
+   "sources": [
+    "French mobilisation as seen from a southern city; village and town schools"
+   ]
+  },
+  {
+   "id": "louise_vidal_any1",
+   "person": "louise_vidal",
+   "earliest": "1914-09",
+   "latest": "1915-04",
+   "when": [],
+   "form": "letter",
+   "while_alive": true,
+   "text": "My dear Émile,\n\nI am sewing shirts for the army, sixty centimes apiece, at the kitchen table, until my eyes cross. If yours has one sleeve longer than the other then it may well be one of mine.\n\nA lady has taken over your class. She has a very quiet voice, and they are so astonished by it that they behave.\n\nLucie has put your slippers by the stove \"so that they will be warm\". I did not move them. I walk round them.\n\nYour Louise",
+   "review": "unreviewed",
+   "sources": [
+    "French working-class wives in 1914-15: allowance, sewing piecework for the army"
+   ]
+  },
+  {
+   "id": "louise_vidal_any2",
+   "person": "louise_vidal",
+   "earliest": "1915-02",
+   "latest": "1915-10",
+   "when": [],
+   "form": "diary",
+   "text": "I have been taken on at the powder works. They took down my name, looked at my hands and gave me a number. That was all.\n\nOne goes in through a gate and has to turn out one's pockets: no matches, no hairpins, nothing made of iron. We wear overalls and wooden shoes. The air is sweet, it gets into your head, and by evening I laugh at everything and then I have a headache until morning.\n\nThere were six hundred new women at the gate this week. The tram smells of us. People move along to make room, and not from politeness.",
+   "review": "unreviewed",
+   "sources": [
+    "Women taken on at the state powder works of Toulouse, which grew to some 20,000 employees by 1918 (Société chimique de France); conditions from general accounts of munitions work, to be checked"
+   ]
+  },
+  {
+   "id": "louise_vidal_any3",
+   "person": "louise_vidal",
+   "earliest": "1915-09",
+   "latest": "1916-06",
+   "when": [],
+   "form": "letter",
+   "while_alive": true,
+   "text": "My dear Émile,\n\nI am on nights this month. I come in when Lucie gets up. We have breakfast together, and for one of us it is supper. The widow Fabre downstairs has her while I sleep.\n\nYou ask if it is dangerous. The street is dangerous, one could be run over by the milk cart. We are very careful there and the foreman is an old hen.\n\nI have bought her shoes with my own wages. I took them out of the box three times to look at them.\n\nYour Louise",
+   "review": "unreviewed",
+   "sources": [
+    "Munitions work by night, childcare by neighbours; French letters"
+   ]
+  },
+  {
+   "id": "louise_vidal_any4",
+   "person": "louise_vidal",
+   "earliest": "1916-05",
+   "latest": "1917-01",
+   "when": [],
+   "form": "diary",
+   "text": "At the works the cotton comes in white and goes out as something that must not be dropped. That is all that I understand of it, and I have done it for months.\n\nMy hair at the front has gone the colour of a fox. The girls say that it suits me. The baker's wife gave me my change by laying it on the counter, so as not to touch my hand.\n\nI do the sum sometimes, though I ought not to. So many kilos in a shift, so many shells. And each of them goes somewhere, and somebody is standing there. Then I go and check Lucie's homework.",
+   "review": "unreviewed",
+   "sources": [
+    "Effects of nitro compounds and ether on French powder workers; general accounts of munitions work, to be checked"
+   ]
+  },
+  {
+   "id": "louise_vidal_any5",
+   "person": "louise_vidal",
+   "earliest": "1916-12",
+   "latest": "1917-09",
+   "when": [],
+   "form": "letter",
+   "while_alive": true,
+   "text": "My dear Émile,\n\nThey have made me head of a team. The inspector asked whether I could write a report, and I told him that my husband was a teacher, and he said that it was me he was asking.\n\nSo I wrote him one. There was one spelling mistake in it. I found it at three in the morning, in bed, and sat up.\n\nI have twenty women, and one of them is older than my mother and calls me \"Boss\". When you come home I shall have to be careful how I speak to you.\n\nYour Louise",
+   "review": "unreviewed",
+   "sources": [
+    "Women's authority at work and changed households in wartime France"
+   ]
+  },
+  {
+   "id": "louise_vidal_any6",
+   "person": "louise_vidal",
+   "earliest": "1917-07",
+   "latest": "1918-03",
+   "when": [],
+   "form": "diary",
+   "text": "Lucie came home and said that they play \"town hall\" in the yard. One is the mayor. He walks along very slowly, and the others are the houses, and nobody knows at which house he is going to stop.\n\nI asked her who had thought of that. She said that they have always played it.\n\nI went and spoke to the teacher. She knew about it. She said that she had tried to forbid it and that they had only gone on playing it more quietly, and with more rules.",
+   "review": "unreviewed",
+   "sources": [
+    "War orphans and children's games in French schools during the war"
+   ]
+  },
+  {
+   "id": "louise_vidal_any7",
+   "person": "louise_vidal",
+   "earliest": "1918-02",
+   "latest": "1918-11",
+   "when": [],
+   "form": "diary",
+   "text": "Half my team is out with the influenza. We hang a sheet between the machines and wash everything in something that makes your eyes run. Old Marcelle, who used to call me \"Boss\", was at work on Monday, and we buried her on Friday.\n\nLucie has a camphor bag round her neck and has been forbidden to kiss anyone.\n\nI keep going. It has become a sort of habit. I sometimes think that if somebody were to tell me \"You can stop now\", I would have to ask him how.",
+   "review": "unreviewed",
+   "sources": [
+    "Influenza of 1918 in France; war weariness at the works"
+   ]
+  },
+  {
+   "id": "louise_vidal_casualty1",
+   "person": "louise_vidal",
+   "earliest": "1914-08",
+   "latest": "1915-12",
+   "when": [
+    "casualty_lists_long"
+   ],
+   "form": "letter",
+   "while_alive": true,
+   "text": "My dear Émile,\n\nThey do not print any lists here. The newspaper writes only that our losses have been \"appreciable\". So one goes by other signs. One looks to see whose shutters stay closed.\n\nThe mayor's deputy used to be a cheerful man who came for a glass of wine. When he comes into the street now everybody stops what they are doing. On Monday he went to the Delmas house. I was standing at the window with a plate in my hand, and I was glad, Émile. God forgive me, I was glad which door it was.\n\nWrite.\n\nYour Louise",
+   "review": "unreviewed",
+   "sources": [
+    "No casualty lists were published in France; news came through the town hall, letters and rumour; Universalis, \"Grande Guerre et société\""
+   ]
+  },
+  {
+   "id": "louise_vidal_casualty2",
+   "person": "louise_vidal",
+   "earliest": "1915-10",
+   "latest": "1917-03",
+   "when": [
+    "casualty_lists_long"
+   ],
+   "form": "diary",
+   "text": "There are so many of us in black at the works that the foreman has asked for the veils to be left in the cloakroom, because of the machines.\n\nThey hang there in a row on the hooks. At the end of the shift each one takes hers down, and they are all alike, and yet nobody has ever taken the wrong one.\n\nA new girl started this week and hung up a yellow straw hat among them. She went scarlet. Then somebody said, \"Leave it, leave it there. It does one good to see it.\"",
+   "review": "unreviewed",
+   "sources": [
+    "Widows in black in French towns, mid-war"
+   ]
+  },
+  {
+   "id": "louise_vidal_casualty3",
+   "person": "louise_vidal",
+   "earliest": "1917-01",
+   "latest": "1918-11",
+   "when": [
+    "casualty_lists_long"
+   ],
+   "form": "diary",
+   "text": "It has been a bad month again, one hears it in the stairwells.\n\nThe curate says that we should offer it up. The deputy says that we should hold on. Madame Peyre said nothing. They had brought her the medal, in a little box, and she asked the gentleman if he had children, and he said yes, two, and she put the box back in his hand and closed his fingers over it.\n\nHe stood on the landing for a good while. We heard him. He did not know where to put it.",
+   "review": "unreviewed",
+   "sources": [
+    "Grief and anger in France, 1917-18"
+   ]
+  },
+  {
+   "id": "louise_vidal_mild1",
+   "person": "louise_vidal",
+   "earliest": "1914-10",
+   "latest": "1916-06",
+   "when": [
+    "hunger_mild"
+   ],
+   "form": "diary",
+   "text": "Bread is dear, sugar is dear, and an egg is an event. I went to three markets and came home with four potatoes and an argument.\n\nThe woman on the stall told me that it was the war. I told her that my potatoes had been grown in Blagnac and that I had not noticed any fighting there. The people in the queue liked that. The price stayed the same.\n\nLucie asked why the milk was blue. I said it was the fashion, like Papa's coat.",
+   "review": "unreviewed",
+   "sources": [
+    "Rising prices of basic foods in French cities, 1915-16"
+   ]
+  },
+  {
+   "id": "louise_vidal_mild2",
+   "person": "louise_vidal",
+   "earliest": "1916-07",
+   "latest": "1917-10",
+   "when": [
+    "hunger_mild"
+   ],
+   "form": "diary",
+   "text": "No sugar this month, and the bread is grey and has bits in it. It sits in one like a stone. The newspaper calls it \"national\".\n\nI have dug up Émile's flower bed and planted beans. He had put in dahlias there, every one with its name on a small stick. I kept the sticks. The beans are now called \"Souvenir de Lyon\" and \"Madame Lemoine\".\n\nAt night one hears people at the coal yard fence. The watchman coughs loudly before he goes round, so that they have time.",
+   "review": "unreviewed",
+   "sources": [
+    "Shortage of coal, sugar and white bread in France, winter 1916-17 and 1917"
+   ]
+  },
+  {
+   "id": "louise_vidal_mild3",
+   "person": "louise_vidal",
+   "earliest": "1917-08",
+   "latest": "1918-11",
+   "when": [
+    "hunger_mild"
+   ],
+   "form": "diary",
+   "text": "I get up at four to stand for bread and then go on shift. Those with a grandmother are lucky, a grandmother can stand. The widow Fabre stands for three families, and we pay her with coal dust, which she makes into bricks with a jam jar.\n\nThey have shut the cake shops, it was in the newspaper. Lucie asked what a cake shop was for, if one could not eat cake.\n\nI tried to tell her about the éclairs at Regnier's. I got as far as the cream, and then we both had to stop.",
+   "review": "unreviewed",
+   "sources": [
+    "Bread cards in French cities in 1918; queues before work"
+   ]
+  },
+  {
+   "id": "louise_vidal_severe1",
+   "person": "louise_vidal",
+   "earliest": "1914-11",
+   "latest": "1916-12",
+   "when": [
+    "hunger_severe"
+   ],
+   "form": "diary",
+   "text": "There is no bread, and I have written that down so as to believe it. There was none on Thursday, and none today. The shutter was down at the baker's, and somebody had thrown a stone through it, and there was nothing behind.\n\nAt the works two girls fell over on the shift. They gave them soup in the office. The next day it was five.\n\nI tell Lucie that we are playing at being bears, who sleep the winter through and need nothing. She is a clever child. She plays along for my sake.",
+   "review": "unreviewed",
+   "sources": [
+    "Hunger in a wartime French city; composite for a game in which it becomes severe, which it did not in the real France"
+   ]
+  },
+  {
+   "id": "louise_vidal_severe2",
+   "person": "louise_vidal",
+   "earliest": "1916-12",
+   "latest": "1918-11",
+   "when": [
+    "hunger_severe"
+   ],
+   "form": "diary",
+   "text": "Lucie's knees are wider than her legs. I see it when I wash her and I go on washing.\n\nI have sold the clock, the good sheets and Émile's encyclopaedia, all but the volume with the coloured flags, which she wanted to keep. For the encyclopaedia I got a sack of chestnuts. The man weighed it, volume by volume, as if it had been scrap iron.\n\nThe old people are dying in the winter coats that they no longer take off. One does not hear about it. One notices that a chimney does not smoke.",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "louise_vidal_strikes",
+   "person": "louise_vidal",
+   "earliest": "1915-06",
+   "latest": "1918-11",
+   "when": [
+    "strikes"
+   ],
+   "form": "diary",
+   "text": "We have stopped work. It began with the sewing girls in the town, they came by the gate singing, arm in arm, with a petticoat on a pole for a flag. And we put down our things and went out to them.\n\nTwelve-hour shifts, and everything dearer by the week! I am a head of team. I should have held mine back. I took off my armband and walked in the front row.\n\nA gentleman shouted that we were stabbing our husbands in the back. Madame Peyre, in her veil, went up to him and asked him to say it again.",
+   "review": "unreviewed",
+   "sources": [
+    "French strikes of May-June 1917: seamstresses, then munitionnettes; three quarters of strikers in munitions plants were women (Nathan teaching sheet on the strikes of 1917)"
+   ]
+  },
+  {
+   "id": "louise_vidal_threat",
+   "person": "louise_vidal",
+   "earliest": "1914-08",
+   "latest": "1918-11",
+   "when": [
+    "city_threatened"
+   ],
+   "form": "diary",
+   "text": "At night the sky is red at the edge, where there is no sunset. Lucie counts between the flash and the bang, as her father taught her to do for thunder. Yesterday it was twenty. Tonight it was fourteen.\n\nThe road is full. I gave water to a family who had a goat with them and a grandfather clock. They had left the table and the beds. \"But the clock is going,\" said the man, as if it explained everything.\n\nAt the works they have wet blankets on the powder, and say nothing. We work faster. I know what happens if one shell falls there.",
+   "review": "unreviewed",
+   "sources": [
+    "Refugees and civilians near the front in France, modelled on the north and east; no fighting came near Toulouse in the real war"
+   ]
+  },
+  {
+   "id": "louise_vidal_strict",
+   "person": "louise_vidal",
+   "earliest": "1916-01",
+   "latest": "1918-11",
+   "when": [
+    "rationing_strict"
+   ],
+   "form": "diary",
+   "text": "We are all letters now. Lucie is a J, I am a T, for those who do heavy work, and the widow Fabre is a V, for the old. On the cards it says how many grams a letter may eat.\n\nLucie was offended that J gets less than T. I told her that it goes by work. \"I work,\" she said, and showed me her copybook. I had no answer to that and gave her my crust.\n\nIt is at least the same for everybody, or so the poster says. The poster is printed on very good paper.",
+   "review": "unreviewed",
+   "sources": [
+    "Ration cards in France, 1917-18: sugar, then bread, by category of person; to be checked"
+   ]
+  },
+  {
+   "id": "louise_vidal_revolution",
+   "person": "louise_vidal",
+   "earliest": "1914-10",
+   "latest": "1918-11",
+   "when": [
+    "revolution",
+    "peace"
+   ],
+   "form": "diary",
+   "text": "The government has fallen. They sang in front of the Capitole until three in the morning, the old songs, those about the tyrants. Somebody had climbed up and hung a red cloth on the balcony, and it was a tablecloth, one could see the wine stains.\n\nThey say that the new ones have stopped the war. Just like that, with a piece of paper. One could have done that?\n\nI stood there with Lucie asleep on my shoulder. People were kissing one another. I thought: if it was so easy, then what was it all for? Then she woke up and wanted to go home.",
+   "review": "unreviewed",
+   "sources": [
+    "Composite for a game in which the French government falls; it did not in the real war"
+   ]
+  },
+  {
+   "id": "louise_vidal_peace1",
+   "person": "louise_vidal",
+   "earliest": "1914-10",
+   "latest": "1918-11",
+   "when": [
+    "peace"
+   ],
+   "form": "letter",
+   "while_alive": true,
+   "text": "My dear Émile,\n\nAll the bells, and the sirens at the works, and I was up to my elbows in it, and somebody switched off the machines. You should have heard that silence. Then twenty women all began to cry at the same time, and one began to laugh.\n\nI ran home through the streets with my cap still on. People embraced me, yellow hair and all.\n\nLucie asked, \"Will he know me?\" I said of course. Then I went into the kitchen and looked in the mirror, and asked myself the same question.\n\nYour Louise",
+   "review": "unreviewed",
+   "sources": [
+    "End of fighting in a French city; no particular armistice is meant"
+   ]
+  },
+  {
+   "id": "louise_vidal_peace2",
+   "person": "louise_vidal",
+   "earliest": "1914-11",
+   "latest": "1918-11",
+   "when": [
+    "peace"
+   ],
+   "form": "diary",
+   "text": "They have thanked us. There was a speech, and a month's wages, and a sheet of paper to say that the country will never forget. Then they collected the overalls and counted them.\n\nI was head of a team. Now I am \"Madame\" again and may go back to my stove. The girls stood outside the gate and nobody wanted to be the first to leave.\n\nI am glad that no more of it will be made. I want to have that written here. I am glad, and I should also have liked to keep my wages.",
+   "review": "unreviewed",
+   "sources": [
+    "Dismissal of women war workers after the end of fighting, France 1918-19"
+   ]
+  },
+  {
+   "id": "louise_vidal_neutral1",
+   "person": "louise_vidal",
+   "earliest": "1914-08",
+   "latest": "1916-06",
+   "when": [
+    "neutral"
+   ],
+   "form": "letter",
+   "while_alive": true,
+   "text": "My dear Émile,\n\nYour class has asked me when you will be back from \"not being at war\". I had no answer, I am passing the question on.\n\nLucie has set up a frontier in the kitchen, with a chair across the door. One has to show her a button before one may go through to the stove. I asked her what happens if somebody has no button. She thought about it and said that then she would lend him one.\n\nSomebody ought to send that child to a ministry.\n\nYour Louise",
+   "review": "unreviewed",
+   "sources": [
+    "Composite for a game in which France is not at war"
+   ]
+  },
+  {
+   "id": "louise_vidal_neutral2",
+   "person": "louise_vidal",
+   "earliest": "1915-01",
+   "latest": "1918-11",
+   "when": [
+    "neutral"
+   ],
+   "form": "diary",
+   "text": "Everything here is as it always was, and I catch myself listening for something.\n\nA family from up north, from over the frontier, has moved in under the roof. The boy does not talk. He sits on the stairs with Lucie, and she talks for both of them. Today he put a chestnut in her lap, and she came flying in to me as if it had been a diamond.\n\nI put a second pot on. One does not ask such people what they have seen. One asks them if they take salt.",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "louise_vidal_mourn1",
+   "person": "louise_vidal",
+   "earliest": "1914-09",
+   "latest": "1918-11",
+   "when": [
+    "bereaved",
+    "newly_bereaved"
+   ],
+   "form": "diary",
+   "text": "He came up our stairs, the deputy. I counted the steps with him. I knew at the second landing, and I went on drying the same glass.\n\nHe had his hat in his hand. He said my name and then all of it, very correctly.\n\nI have told Lucie. She went and fetched the slippers from beside the stove, and stood there with them, and asked me where they should go now. I said, \"Leave them, my treasure. Leave them just there.\"\n\nThen I went back to my work. What else should I have done? My hands knew how it went. They did not ask me anything.",
+   "review": "unreviewed",
+   "sources": [
+    "Announcement of deaths by the mayor's office; French widows, general knowledge"
+   ]
+  },
+  {
+   "id": "louise_vidal_mourn2",
+   "person": "louise_vidal",
+   "earliest": "1914-12",
+   "latest": "1916-12",
+   "when": [
+    "bereaved"
+   ],
+   "form": "diary",
+   "text": "They have sent me his things. It was a parcel like the ones that I used to send him, the same size, and for a moment my heart jumped, like an idiot.\n\nA pipe, which was not his. His marking pencil, the red one. My letters, tied up with a bootlace, and Lucie's blue cow, folded in four.\n\nAnd a ring, made out of some grey metal, crooked, with a small bubble in it. It is too big for me. I have wound thread round the inside.",
+   "review": "unreviewed",
+   "sources": [
+    "Return of a dead soldier's effects to the family, France"
+   ]
+  },
+  {
+   "id": "louise_vidal_mourn3",
+   "person": "louise_vidal",
+   "earliest": "1916-06",
+   "latest": "1917-12",
+   "when": [
+    "bereaved"
+   ],
+   "form": "diary",
+   "text": "One of his pupils stopped me in the street, a great lad with a moustache coming. He took off his cap. He said, \"The master told me I had a good head, Madame.\" That was all he wanted to say. He is leaving next week.\n\nI would have liked to lock him up in our cellar.\n\nThey have put a board up in the school with the teachers' names in gold. I took Lucie to see it. She read it out aloud, as he had taught her, stopping at the commas.",
+   "review": "unreviewed",
+   "sources": [
+    "Pupils and widows of French teachers killed in the war"
+   ]
+  },
+  {
+   "id": "louise_vidal_mourn4",
+   "person": "louise_vidal",
+   "earliest": "1917-08",
+   "latest": "1918-11",
+   "when": [
+    "bereaved"
+   ],
+   "form": "diary",
+   "text": "I could not remember his voice today. I stood quite still in the middle of the yard at the works and tried, and I had the words but the voice was gone.\n\nAt home I took out the marking book and read the comments that he used to write. \"Good, but do not hurry.\" \"What is this word?\" \"You can do better, and you know it.\" And there he was, in the kitchen, clear as anything.\n\nLucie does her sevens now without singing. I told her that she might sing them for me, just once.",
+   "review": "unreviewed",
+   "sources": [
+    "Long mourning, France 1917-18"
+   ]
+  },
+  {
+   "id": "louise_vidal_mourn5",
+   "person": "louise_vidal",
+   "earliest": "1914-10",
+   "latest": "1918-11",
+   "when": [
+    "bereaved",
+    "peace"
+   ],
+   "form": "diary",
+   "text": "They danced in our street. Someone had brought an accordion out. The widows stood in the doorways, each in her own, and we looked across at one another, and Madame Peyre nodded to me and I nodded back.\n\nLucie wanted to dance, and I said go, go on. I held her cardigan. She dances like him, badly, and with a very serious face.\n\nSo now they will all come home, those who are coming. I shall have to learn to hear men's boots on the stairs and stay in my chair.",
+   "review": "unreviewed",
+   "sources": [
+    "Peace for the bereaved in France; no particular armistice is meant"
+   ]
+  },
+  {
+   "id": "emile_vidal_b1",
+   "person": "emile_vidal",
+   "earliest": "1914-10",
+   "latest": "1915-05",
+   "when": [],
+   "form": "letter",
+   "peacetime": true,
+   "text": "My dear Louise,\n\nI have set up a school. It meets behind the kitchen cart, from five until the light goes, and there are four pupils, of whom one is a grandfather. We do reading. For a primer we have the label from a tin of sardines.\n\nYou would not believe how much there is on a sardine tin. We have done the plural, the south coast and the history of Portugal.\n\nI had thought that I should miss the chalk. It is the noise at break time that I miss.\n\nÉmile",
+   "review": "unreviewed",
+   "sources": [
+    "French soldiers' everyday life; literate reservist"
+   ]
+  },
+  {
+   "id": "emile_vidal_b2",
+   "person": "emile_vidal",
+   "earliest": "1915-03",
+   "latest": "1915-11",
+   "when": [],
+   "form": "diary",
+   "text": "There is a Breton in the squad who speaks no French to speak of, and prays a great deal. He thinks that I am a priest, because of the spectacles. I have tried to explain to him that I am more or less the opposite.\n\nToday he brought me his knife and wished me to bless it. I thought of my colleagues at the teachers' college. Then I thought of him. I said a line of Virgil over it, with some feeling.\n\nHe was very content. I hope that both sides will forgive me.",
+   "review": "unreviewed",
+   "sources": [
+    "French regional variety in the ranks"
+   ]
+  },
+  {
+   "id": "emile_vidal_b3",
+   "person": "emile_vidal",
+   "earliest": "1915-07",
+   "latest": "1916-03",
+   "when": [],
+   "form": "letter",
+   "peacetime": true,
+   "text": "My dear Lucie,\n\nMama says that you can now read by yourself, so this letter is for you, and she must ask you if she wants to know what is in it.\n\nHere there is a cat with one ear. He belongs to all of us. He sleeps in the captain's hat, and the captain walks about without it and says nothing, because he is a polite man.\n\nHow many ears have four such cats? Send me the answer.\n\nI kiss you on the left cheek. The right one is for next time.\n\nPapa",
+   "review": "unreviewed",
+   "sources": [
+    "Letters from French fathers to their children"
+   ]
+  },
+  {
+   "id": "emile_vidal_b4",
+   "person": "emile_vidal",
+   "earliest": "1916-02",
+   "latest": "1916-11",
+   "when": [],
+   "form": "letter",
+   "peacetime": true,
+   "text": "My dear Louise,\n\nRoques has got hold of an accordion with three dead keys. He plays round them, as one steps over a puddle, and by now we all sing the songs with the holes in them. I am afraid that I shall never be able to hear them properly again.\n\nI washed in a stream, down to the waist. The water was so cold that I recited the departments.\n\nTell me about the garden. Tell me what you did about the slugs. I want to hear a long story in which the slugs are the worst thing.\n\nÉmile",
+   "review": "unreviewed",
+   "sources": [
+    "Songs, wine and comradeship in French units"
+   ]
+  },
+  {
+   "id": "emile_vidal_b5",
+   "person": "emile_vidal",
+   "earliest": "1916-10",
+   "latest": "1917-06",
+   "when": [],
+   "form": "letter",
+   "text": "My dear Louise,\n\nI have been sent a book by the League of Education, \"The Soldier's Recreations\". It suggests charades. I read out the rules in an even voice and Mazières had to go outside.\n\nBut we did then play. The baker from Agen acted a word without speaking, quite small gestures, a hand on a door, a coat, two arms going round something. We all guessed it at the same moment and nobody said it aloud.\n\nWe did not play on after that. It was \"home\", if you are wondering.\n\nÉmile",
+   "review": "unreviewed",
+   "sources": [
+    "French soldiers' reading and letters"
+   ]
+  },
+  {
+   "id": "emile_vidal_b6",
+   "person": "emile_vidal",
+   "earliest": "1917-03",
+   "latest": "1917-12",
+   "when": [],
+   "form": "diary",
+   "text": "Thirty-three today. Roques gave me an egg cup, although there are no eggs, and Mazières a poem of four lines with six mistakes in it. I did not correct it.\n\nI looked through my wallet and I found a list from the last week of July 1914. \"Order ink. Speak to Peyre's mother about the spectacles. Roof!\" I never did get to the roof.\n\nIt has been raining in there on the third bench by the window for all these years. I ought to have moved that bench.",
+   "review": "unreviewed",
+   "sources": [
+    "Fatigue and irony among French soldiers in 1917"
+   ]
+  },
+  {
+   "id": "emile_vidal_b7",
+   "person": "emile_vidal",
+   "earliest": "1917-12",
+   "latest": "1918-08",
+   "when": [],
+   "form": "letter",
+   "text": "My dear Louise,\n\nI saw a class of children today, on a road, with a nun, and I stopped to let them pass. They looked at us as one looks at bullocks. We must have a smell. One of them held his nose, and the nun slapped his hand away and went red.\n\nHe was quite right. I should have done it too.\n\nI thought about it afterwards. I shall need a bath before I need anything else. Please do not let Lucie see me until I have had it.\n\nÉmile",
+   "review": "unreviewed",
+   "sources": [
+    "French soldiers' letters of 1918"
+   ]
+  },
+  {
+   "id": "emile_vidal_b8",
+   "person": "emile_vidal",
+   "earliest": "1918-04",
+   "latest": "1918-11",
+   "when": [],
+   "form": "diary",
+   "text": "Letter from the school inspectorate. It has been following me about since January. They wish to know if I \"intend to resume my post\", and if so, I am to return the form by the 15th.\n\nI filled it in on my knee. Intend: yes. In the box for remarks I wrote that the roof leaks over the third bench.\n\nThe runner laughed when he took it. He said that it was the most hopeful piece of paper that he had carried all year.",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "louise_vidal_c1",
+   "person": "louise_vidal",
+   "earliest": "1914-09",
+   "latest": "1915-05",
+   "when": [],
+   "form": "diary",
+   "text": "I have moved the bed across to the other wall. Lucie and I pushed it together, and behind it we found a marble, a hairpin and seven sous, which we have put aside for \"afterwards\".\n\nShe asks what \"afterwards\" is. I say, it is a kind of cupboard.\n\nThe baker has gone and his wife does the baking now. The loaves were like stones in the first week, and nobody said a word. In the third week they were better than his. Nobody has said a word about that either.",
+   "review": "unreviewed",
+   "sources": [
+    "Toulouse working-class life, 1914-15"
+   ]
+  },
+  {
+   "id": "louise_vidal_c2",
+   "person": "louise_vidal",
+   "earliest": "1915-01",
+   "latest": "1915-09",
+   "when": [],
+   "form": "diary",
+   "peacetime": true,
+   "text": "Washday. The whole street is down at the river, on their knees, and one hears everything. Who has written, who has not. Who is getting fat, and on what.\n\nAn old woman from the end house, who never speaks, said all of a sudden, \"In 1870 I was nineteen.\" Then she went on beating her sheet. We waited for more of it. She wrung it out, folded it and put it in her basket.\n\n\"And now I am old,\" she said. That was the entire story, and I have been thinking of it all evening.",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "louise_vidal_c3",
+   "person": "louise_vidal",
+   "earliest": "1915-06",
+   "latest": "1916-02",
+   "when": [],
+   "form": "diary",
+   "text": "The gutter came down in the storm. I waited two days for somebody to see to it, and then I noticed that I was the somebody.\n\nI borrowed the long ladder from the chimney sweep's wife, who does the chimneys now. She held it at the bottom and explained. I had nails in my mouth, like a real one. The street stood there and watched, and when I came down the old men took their pipes out of their mouths.\n\nIt leaks still, but on the neighbour's side.",
+   "review": "unreviewed",
+   "sources": [
+    "Women taking on men's tasks in wartime France"
+   ]
+  },
+  {
+   "id": "louise_vidal_c4",
+   "person": "louise_vidal",
+   "earliest": "1915-12",
+   "latest": "1916-08",
+   "when": [],
+   "form": "diary",
+   "text": "Lucie has begun at the big school. She had her satchel on from six in the morning. At the gate she took her hand out of mine, without looking at me, just as one takes off a glove.\n\nI went straight on to the shift and I was all thumbs.\n\nIn the evening she told me that they had learned the letter \"i\", which is a little soldier with his hat in the air. I asked if there was nothing else that it could be. She thought about it. \"A candle,\" she said.",
+   "review": "unreviewed",
+   "sources": [
+    "Wartime schooling in France"
+   ]
+  },
+  {
+   "id": "louise_vidal_c5",
+   "person": "louise_vidal",
+   "earliest": "1916-04",
+   "latest": "1917-01",
+   "when": [],
+   "form": "diary",
+   "text": "There are men at the works now from Indochina, in padded jackets, and from Algeria too. They live in huts behind the fence. At the noon break they sit on one side of the yard and we sit on the other.\n\nOne of them had a little cage made of straw, with a cricket in it. I pointed to it, and held up my fingers to show how old mine is. He held up two, and then he held his hand at the height of my knee.\n\nTomorrow I shall bring him a leaf for it.",
+   "review": "unreviewed",
+   "sources": [
+    "Foreign and colonial workers in the munitions works of southern France, incl. Toulouse; general knowledge, to be checked"
+   ]
+  },
+  {
+   "id": "louise_vidal_c6",
+   "person": "louise_vidal",
+   "earliest": "1916-09",
+   "latest": "1917-06",
+   "when": [],
+   "form": "diary",
+   "text": "One of my girls is expecting a child, and there is no man to go with it, or not one that she will name. She laces herself in so that the inspector should not notice.\n\nHe did notice. He looked at her, he looked at me, and I looked at him as I had seen my husband look at an inspector once. He wrote, \"All in order.\"\n\nWe have knitted a jacket in the breaks. Twenty women, one jacket. One can tell exactly where each of us took over.",
+   "review": "unreviewed",
+   "sources": [
+    "As above; dangerous work, women's solidarity"
+   ]
+  },
+  {
+   "id": "louise_vidal_c7",
+   "person": "louise_vidal",
+   "earliest": "1917-03",
+   "latest": "1917-11",
+   "when": [],
+   "form": "diary",
+   "text": "I took Lucie to the cinema. First there was the war, that is to say a general who was pinning something on people, very fast. Then there was a fat man who fell into a fountain.\n\nI had forgotten how it feels when a whole room is laughing. It begins in the stomach. I laughed until I was crying, and Lucie took my hand and asked me quite sternly if I was all right.\n\nWe walked home by the canal. She fell into nine fountains on the way.",
+   "review": "unreviewed",
+   "sources": [
+    "Household and leisure in wartime Toulouse; cinemas in French cities"
+   ]
+  },
+  {
+   "id": "louise_vidal_c8",
+   "person": "louise_vidal",
+   "earliest": "1917-08",
+   "latest": "1918-04",
+   "when": [],
+   "form": "diary",
+   "text": "I have had my hair cut off. It is on account of the machines, and it was yellow in any case. The girls did it in the cloakroom with the big shears, one after the other, and we swept it up into one heap, brown, black and yellow.\n\nThe curate said that it was written that a woman's hair is her glory. Madame Peyre said, \"Then I have put my glory in the dustbin, Father, and I am late for my shift.\"\n\nMy neck is cold. I feel as though I had put down a parcel.",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "louise_vidal_c9",
+   "person": "louise_vidal",
+   "earliest": "1918-01",
+   "latest": "1918-08",
+   "when": [],
+   "form": "diary",
+   "peacetime": true,
+   "text": "I dreamed that I was late, and I ran, and I did not know what for. In the dream it was summer, and I had the straw hat on, and there was a table in a garden with a white cloth on it, and everybody was sitting there already and had begun.\n\nWhen I woke up it was ten to four and time to get up. I sat there for a minute and tried to see who had been at the table.\n\nIt is the cloth that I remember best. There was not a single stain on it.",
+   "review": "unreviewed",
+   "sources": [
+    "As above, 1918"
+   ]
+  },
+  {
+   "id": "louise_vidal_c10",
+   "person": "louise_vidal",
+   "earliest": "1918-05",
+   "latest": "1918-11",
+   "when": [],
+   "form": "diary",
+   "text": "Lucie has lost a tooth. She put it under her pillow, and I had been on nights and forgot about it. In the morning she stood in front of me with the tooth in her hand and said, \"It is not serious. The mouse will have been called up.\"\n\nI went out and I exchanged my gloves for a little tin box with a swan on it.\n\nShe has put the tooth inside, and says that she is going to keep all of them, \"so that you will know, later, where I was at the time\".",
+   "review": "unreviewed",
+   "sources": [
+    "As above"
+   ]
+  },
+  {
+   "id": "emile_vidal_spare",
+   "person": "emile_vidal",
+   "earliest": "1914-12",
+   "latest": "1918-11",
+   "when": [],
+   "form": "letter",
+   "peacetime": true,
+   "text": "My dear Louise,\n\nA few lines on the back of a requisition form, since it was good paper and nobody was using that side.\n\nI have been asked to settle a dispute as to whether a tomato is a fruit. Feelings ran high. I gave my verdict and lost two friends.\n\nI am well. I say it so often that it must have lost its shine, so I shall add a detail: I slept, I have dry feet, and I can hear someone laughing. That makes three things.\n\nÉmile",
+   "review": "unreviewed",
+   "sources": [
+    "Everyday field post, not tied to a date"
+   ]
+  },
+  {
+   "id": "louise_vidal_spare",
+   "person": "louise_vidal",
+   "earliest": "1914-12",
+   "latest": "1918-11",
+   "when": [],
+   "form": "diary",
+   "peacetime": true,
+   "text": "Lucie has asked me for the longest word that there is. I did not know. I looked it up in the back of the marking book, where there is a list, and we said it together on the way home, one syllable for every step.\n\nIt does not mean anything that one could use. She said that it did not matter, she only wanted to have it.\n\nShe says it now when she is cross. The widow Fabre believes that it is a swear word, and I have not put her right.",
+   "review": "unreviewed",
+   "sources": [
+    "Everyday entry, not tied to a date"
+   ]
+  }
+ ]
+}
