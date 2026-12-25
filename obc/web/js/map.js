@@ -6,26 +6,34 @@
 
 import { hexToPixel, pixelToHex } from "./hex.js";
 
-// Chosen to stay apart in lightness as well as hue, for colour-blind players.
+// Chosen, as they look on the map, to stay apart from each other, from the sea and from
+// neutral land for people with each kind of colour blindness. Counters carry the
+// country's letters as well.
 export const COUNTRY_COLOURS = {
-  germany: "#52637a",
-  austria: "#dfc862",
-  ottoman: "#63332f",
-  france: "#4c6fc0",
-  britain: "#a04a2c",
-  russia: "#8ab381",
-  italy: "#2c7350",
-  serbia: "#522768",
+  germany: "#2f5454",
+  austria: "#e4d275",
+  ottoman: "#451818",
+  france: "#5566c4",
+  britain: "#785418",
+  russia: "#91cd8c",
+  italy: "#388959",
+  serbia: "#402b5f",
   belgium: "#d9843f",
-  bulgaria: "#cc6c98",
-  romania: "#4eafb8",
-  greece: "#a0c9ec",
-  usa: "#1f2872",
+  bulgaria: "#b45f8f",
+  romania: "#5cb1cb",
+  greece: "#8690e8",
+  usa: "#181878",
+};
+
+const COUNTRY_CODES = {
+  germany: "GE", austria: "AH", ottoman: "OT", france: "FR", britain: "GB", russia: "RU",
+  italy: "IT", serbia: "SE", belgium: "BE", bulgaria: "BU", romania: "RO", greece: "GR", usa: "US",
 };
 
 const INK = "#2f2a22";
 const PAPER = "#f3ecdc";
-const SEA_COLOUR = "#cdd6d4";
+const COAST = "#24414f";
+const SEA_COLOUR = "#e3ecef"; // paler than any land
 const NEUTRAL_COLOUR = "#cbc7bd";
 const SELECTED_COLOUR = "#fff6c8";
 const TARGET_COLOUR = "#b3261e";
@@ -33,14 +41,16 @@ const LAND_COLOURS = {
   p: "#ece4d2", f: "#ccd0b0", h: "#dccfae", m: "#bdb09a", s: "#c6d0c4", d: "#f0dfae",
 };
 const FOG_COLOUR = "#5c5a54";
-const COUNTRY_TINT = 0.6; // how much of the country's colour covers the land's
-const FOG_VEIL = 0.24; // how much of the fog's colour covers what is out of sight
+const COUNTRY_TINT = 0.72; // how much of the country's colour covers the land's
+const FOG_VEIL = 0.2; // how much of the fog's colour covers what is out of sight
 
 const MIN_SIZE = 10;
 const MAX_SIZE = 64;
 const DEFAULT_SIZE = 25;
-const ALL_LABELS_SIZE = 32; // from this hex size on, every city has its name
+const SOME_LABELS_SIZE = 20; // from this hex size on, cities are named where there is room
+const ALL_LABELS_SIZE = 32; // and from this one on, every city is
 const TERRAIN_MARKS_SIZE = 18;
+const COUNTER_ROWS_SIZE = 17; // from here on a counter has room for two rows
 const DRAG_THRESHOLD = 5; // pixels the pointer may slip in a click
 
 const FONT = "system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif";
@@ -80,6 +90,7 @@ export function createMap(canvas, { onSelectUnit, onHexClick, onHover = () => {}
   let tiles = []; // what drawing needs of each hex, worked out once per view
   let bounds = null;
   let unitsByHex = new Map();
+  let names = {}; // the last answer of citiesToName
   let highlights = [];
   let targets = [];
   let selected = null;
@@ -131,8 +142,8 @@ export function createMap(canvas, { onSelectUnit, onHexClick, onHover = () => {}
     const shown = tiles.filter((tile) => isOnScreen(tile.x, tile.y));
     drawTiles(shown, size);
     if (size >= TERRAIN_MARKS_SIZE) drawTerrainMarks(shown, size);
-    drawEdges(shown, "coast", INK, 0.8);
-    drawEdges(shown, "border", INK, Math.max(1.5, size / 11));
+    drawEdges(shown, "coast", COAST, Math.max(1.6, size / 12));
+    drawEdges(shown, "border", INK, Math.max(1.8, size / 9));
     drawHighlights(size);
     const cities = Object.values(view.cities).filter((city) => isHexOnScreen(city.hex));
     cities.forEach((city) => drawCity(city, size));
@@ -140,8 +151,8 @@ export function createMap(canvas, { onSelectUnit, onHexClick, onHover = () => {}
       if (isHexOnScreen(unit.hex)) drawUnit(unit, size);
     }
     // Labels last, so that no counter hides a name.
-    cities.filter((city) => city.capital || size >= ALL_LABELS_SIZE)
-      .forEach((city) => drawCityName(city, size));
+    const named = citiesToName(size);
+    cities.filter((city) => named.has(city.id)).forEach((city) => drawCityName(city, size));
   }
 
   function drawTiles(shown, size) {
@@ -225,13 +236,49 @@ export function createMap(canvas, { onSelectUnit, onHexClick, onHover = () => {}
     context.stroke();
   }
 
-  function drawCityName(city, size) {
-    const [x, y] = hexOnScreen(city.hex);
+  /** The ids of the cities whose names are shown at this zoom: all of them close by, the
+   *  capitals always, and in between those whose names cover no counter and no other
+   *  name, the player's own first. Worked out anew only when the zoom or the view changes,
+   *  for the whole map, so that names do not come and go as it is moved. */
+  function citiesToName(size) {
+    if (names.view === view && names.size === size) return names.ids;
+    const taken = Object.values(view.units).map(({ hex: [q, r] }) => {
+      const { x, y } = hexToPixel(q, r, size);
+      return { left: x - size * 0.75, right: x + size * 0.75, top: y - size * 0.5,
+        bottom: y + size * 0.5 };
+    });
+    const ids = new Set();
+    const rank = (city) => (city.capital ? 1000 : city.industry ?? 0);
+    for (const city of Object.values(view.cities).sort((a, b) => rank(b) - rank(a))) {
+      const { points, below } = setNameFont(city, size);
+      const { x, y } = hexToPixel(...city.hex, size);
+      const half = context.measureText(city.name).width / 2 + 3;
+      const box = { left: x - half, right: x + half, top: y + below, bottom: y + below + points };
+      const free = size >= SOME_LABELS_SIZE && taken.every((other) => box.right < other.left
+        || other.right < box.left || box.bottom < other.top || other.bottom < box.top);
+      if (city.capital || size >= ALL_LABELS_SIZE || free) {
+        ids.add(city.id);
+        taken.push(box);
+      }
+    }
+    names = { view, size, ids };
+    return ids;
+  }
+
+  /** Set the font for a city's name, and say how tall it is and how far below the city
+   *  it goes. */
+  function setNameFont(city, size) {
     const points = city.capital ? clamp(size * 0.5, 12, 17) : clamp(size * 0.36, 11, 15);
     context.font = `${city.capital ? 700 : 500} ${points}px ${FONT}`;
+    const below = Math.max(5, size * (unitsByHex.has(city.hex.join(",")) ? 0.56 : 0.26));
+    return { points, below };
+  }
+
+  function drawCityName(city, size) {
+    const [x, y] = hexOnScreen(city.hex);
+    const { below } = setNameFont(city, size);
     context.textAlign = "center";
     context.textBaseline = "top";
-    const below = Math.max(5, size * (unitsByHex.has(city.hex.join(",")) ? 0.5 : 0.26));
     context.strokeStyle = "rgba(243, 236, 220, 0.9)";
     context.lineWidth = 3.5;
     context.strokeText(city.name, x, y + below);
@@ -239,12 +286,13 @@ export function createMap(canvas, { onSelectUnit, onHexClick, onHover = () => {}
     context.fillText(city.name, x, y + below);
   }
 
-  /** A counter: the country's colour, the strength, a pip for each level of digging
-   *  in, a letter for guns and tanks, and a flag on one's own that can still act. */
+  /** A counter: the country's colour and letters, a pip for each level of digging in,
+   *  the strength, a letter for guns and tanks, and a dot on one's own that can still
+   *  act. Far out there is room for the country's letters only. */
   function drawUnit(unit, size) {
     const [x, y] = hexOnScreen(unit.hex);
-    const w = size * 1.2;
-    const h = size * 0.84;
+    const w = size * 1.45;
+    const h = size * 0.98;
     const left = x - w / 2;
     const top = y - h / 2;
     const colour = COUNTRY_COLOURS[unit.owner];
@@ -257,18 +305,25 @@ export function createMap(canvas, { onSelectUnit, onHexClick, onHover = () => {}
     context.lineWidth = Math.max(1, size / 22);
     context.strokeRect(left, top, w, h);
 
-    const pip = size * 0.15;
     context.fillStyle = isDark(colour) ? PAPER : INK;
-    for (let i = 0; i < unit.entrench; i++) {
-      context.fillRect(x + (i - (unit.entrench - 1) / 2) * pip * 1.7 - pip / 2,
-        top + h - pip * 1.45, pip, pip);
-    }
-    if (size >= 14) {
-      const letter = { heavy_artillery: "G ", tank_corps: "T " }[unit.kind] ?? "";
-      context.font = `700 ${size * (letter ? 0.42 : 0.52)}px ${FONT}`;
+    context.textAlign = "left";
+    context.textBaseline = "middle";
+    const code = COUNTRY_CODES[unit.owner];
+    if (size < COUNTER_ROWS_SIZE) {
       context.textAlign = "center";
-      context.textBaseline = "middle";
-      context.fillText(letter + unit.strength, x, unit.entrench ? y - size * 0.1 : y + size * 0.03);
+      context.font = `700 ${size * 0.8}px ${FONT}`;
+      context.fillText(code, x, y + size * 0.05);
+    } else {
+      context.font = `700 ${size * 0.38}px ${FONT}`;
+      context.fillText(code, left + size * 0.13, top + size * 0.25);
+      const pip = size * 0.16;
+      for (let i = 0; i < unit.entrench; i++) {
+        context.fillRect(left + size * 0.7 + i * pip * 1.4, top + size * 0.16, pip, pip);
+      }
+      const letter = { heavy_artillery: "G ", tank_corps: "T " }[unit.kind] ?? "";
+      context.font = `700 ${size * 0.5}px ${FONT}`;
+      context.textAlign = "center";
+      context.fillText(letter + unit.strength, x, top + size * 0.69);
     }
     if (canAct(unit, view)) {
       context.beginPath();
@@ -392,7 +447,7 @@ export function createMap(canvas, { onSelectUnit, onHexClick, onHover = () => {}
     moveCamera(camera.x + x - newX, camera.y + y - newY);
   }, { passive: false });
 
-  new ResizeObserver(() => {
+  function fitCanvas() {
     width = canvas.clientWidth;
     height = canvas.clientHeight;
     const ratio = window.devicePixelRatio || 1;
@@ -400,7 +455,20 @@ export function createMap(canvas, { onSelectUnit, onHexClick, onHover = () => {}
     canvas.height = Math.round(height * ratio);
     // Resizing wipes the canvas, so draw now and not a frame later.
     if (view && width && height) draw();
-  }).observe(canvas);
+  }
+
+  new ResizeObserver(fitCanvas).observe(canvas);
+  watchPixelRatio();
+
+  /** Fit the canvas again when the window moves to a screen with other pixels, or the
+   *  page is zoomed. The query matches one ratio, so each change needs a new one. */
+  function watchPixelRatio() {
+    window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`)
+      .addEventListener("change", () => {
+        fitCanvas();
+        watchPixelRatio();
+      }, { once: true });
+  }
 
   return { render, setHighlights, centreOn };
 }
@@ -422,8 +490,8 @@ function prepareTiles(view) {
       prepared.fill = mix(LAND_COLOURS[tile.terrain], COUNTRY_COLOURS[tile.controller],
         COUNTRY_TINT);
     }
+    if (tile.terrain === ".") return prepared; // never veiled, so as to look like no land
     if (!visible.has(key)) prepared.fill = mix(prepared.fill, FOG_COLOUR, FOG_VEIL);
-    if (tile.terrain === ".") return prepared;
     prepared.marks = neutral ? null : TERRAIN_MARKS[tile.terrain];
     EDGE_NEIGHBOURS.forEach(([dq, dr], edge) => {
       const other = view.tiles[`${q + dq},${r + dr}`];

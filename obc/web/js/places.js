@@ -3,6 +3,9 @@
 export const TERRAINS = { ".": "Sea", p: "Plain", f: "Forest", h: "Hills", m: "Mountains",
   s: "Marsh", d: "Desert" };
 
+export const UNIT_KINDS = { army: "Army", heavy_artillery: "Heavy artillery",
+  tank_corps: "Tank corps" };
+
 export function tileAt(view, hex) {
   return view.tiles[hex.join(",")];
 }
@@ -26,4 +29,22 @@ export function holderOf(view, hex) {
   if (owner === "neutral") return "Neutral country, closed to all armies";
   const name = view.countries[owner].name;
   return controller === owner ? name : `${name}, held by ${view.countries[controller].name}`;
+}
+
+/** An army as anyone who sees it knows it. */
+export function describeArmy(view, { kind, owner, strength, entrench }) {
+  const dugIn = entrench ? `dug in to level ${entrench}` : "not dug in";
+  return `${UNIT_KINDS[kind]} of ${view.countries[owner].name}, strength ${strength}, ${dugIn}`;
+}
+
+/** The hex [q, r] to open the map at: the player's capital, or if that has been given
+ *  up a city or an army that is left, or else the middle of the map. */
+export function homeOf({ country, cities, units, tiles }) {
+  const all = Object.values(cities);
+  const home = all.find((city) => city.capital && city.owner === country)
+    ?? all.find((city) => city.controller === country)
+    ?? Object.values(units).find((unit) => unit.owner === country);
+  if (home) return home.hex;
+  const hexes = Object.keys(tiles).map((key) => key.split(",").map(Number));
+  return [0, 1].map((axis) => hexes.reduce((sum, hex) => sum + hex[axis], 0) / hexes.length);
 }

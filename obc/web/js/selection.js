@@ -3,17 +3,11 @@
 
 import { button, element, facts } from "./dom.js";
 import { canAct } from "./map.js";
-import { TERRAINS, holderOf, placeName, tileAt, unitAt } from "./places.js";
+import { TERRAINS, UNIT_KINDS, holderOf, placeName, tileAt, unitAt } from "./places.js";
 
 const HARD_GROUND = "fhms"; // the ground that shelters a defender
-const UNIT_KINDS = { army: "Army", heavy_artillery: "Heavy artillery", tank_corps: "Tank corps" };
-const COMMITMENTS = [
-  ["probe", "Probe", "A small attack to test their line. It costs the fewest men and shells, "
-    + "and seldom takes any ground."],
-  ["assault", "Assault", "A full attack. Expect thousands of dead and wounded, even if it works."],
-  ["all_out", "All-out attack", "Everything you have, and by far the most men and shells lost. "
-    + "Against a dug-in enemy it will usually cost many times what it gains."],
-];
+const MUCH_WEAKER = 0.5; // the enemy's strength as a share of one's own
+const STRONGER = 1.25;
 
 /**
  * picked: {unit, target, lookedAt, busy, enemies}: the selected army, the hex it may
@@ -62,32 +56,82 @@ function place(view, hex) {
   ];
 }
 
-/** How hard to attack, with an honest word on the cost. The server makes no
- *  forecast, so there are no figures but those of the enemy that can be seen. */
+/** How hard to attack, with an honest word on the cost. */
 function commitmentChooser(view, { unit, target, busy }, { attack, cancelAttack }) {
   const enemy = unitAt(view, target);
-  const tile = tileAt(view, target);
-  const warnings = [enemy.entrench
-    ? "This enemy is dug in. Men attacking trenches are cut down in the open: expect to lose "
-      + "many more men than you kill, and probably to gain no ground."
-    : "This enemy is not dug in, but attacking is still costly: expect to lose about as many men "
-      + "as you kill, or more."];
-  if (HARD_GROUND.includes(tile.terrain)) {
-    warnings.push(`The ground (${TERRAINS[tile.terrain].toLowerCase()}) shelters the defender.`);
-  }
-  if (tile.city) {
-    warnings.push(`If ${view.cities[tile.city].name} has a fortress, its walls protect the `
-      + "defender too.");
-  }
+  const { terrain, city } = tileAt(view, target);
+  const { munitions } = view.you;
+  const warning = attackWarning(
+    { unit, enemy, terrain, cityName: city && view.cities[city].name, munitions });
   return [
     element("h2", {}, `Attack the army of ${view.countries[enemy.owner].name}?`),
     facts([["Enemy strength", enemy.strength], ["Dug in", digging(enemy)],
-      ["Your strength", unit.strength], ["Your munitions", view.you.munitions]]),
-    element("p", { className: "warning" }, warnings.join(" ")),
-    element("ul", { className: "commitments" }, ...COMMITMENTS.map(([id, name, meaning]) =>
-      element("li", {}, button([element("strong", {}, name), element("span", {}, meaning)],
+      ["Your strength", unit.strength], ["Your munitions", munitions]]),
+    element("p", { className: "warning" }, warning),
+    element("ul", { className: "commitments" }, ...commitmentsAgainst(unit, enemy).map(
+      ({ id, name, meaning }) => element("li", {}, button([element("strong", {}, name), element("span", {}, meaning)],
         () => attack(id), { disabled: busy })))),
     button("Do not attack (Esc)", cancelAttack),
+  ];
+}
+
+/** What attacking this enemy is likely to be like, from what can be seen of it. The
+ *  server makes no forecast, so this gives no figures, and it hedges: research, morale
+ *  and guns, which count too, change with the years. */
+export function attackWarning({ unit, enemy, terrain, cityName, munitions }) {
+  const parts = [bargain(unit, enemy)];
+  if (HARD_GROUND.includes(terrain)) {
+    parts.push(`The ground (${TERRAINS[terrain].toLowerCase()}) shelters the defender.`);
+  }
+  if (cityName) parts.push(`If ${cityName} has a fortress, its walls protect the defender too.`);
+  if (!unit.supplied) parts.push("Your army is cut off from supply and will fight far worse.");
+  if (!munitions) {
+    parts.push("You have no shells left, so the attack will be weaker and cost you more men.");
+  }
+  return parts.join(" ");
+}
+
+function bargain(unit, enemy) {
+  const share = enemy.strength / unit.strength;
+  const weak = share <= MUCH_WEAKER;
+  const strong = share >= STRONGER;
+  if (enemy.entrench >= 2) {
+    return weak
+      ? "This enemy is much weaker than your army, but well dug in. Its trenches make up for much "
+        + "of that: attackers often lose more men than they kill."
+      : `This enemy is ${strong ? "stronger than your army and " : ""}well dug in. Men attacking `
+        + "trenches usually lose many more men than they kill, often for no ground at all. New "
+        + "weapons and methods can change that, but seldom make it cheap.";
+  }
+  if (enemy.entrench) {
+    return weak
+      ? "This enemy is much weaker than your army, but has begun to dig in. You can often drive "
+        + "such an enemy back, though it may cost you as many men as it costs them."
+      : `This enemy is ${strong ? "stronger than your army and " : ""}beginning to dig in. Even `
+        + "shallow trenches help: attackers often lose clearly more men than they kill.";
+  }
+  if (weak) {
+    return "This enemy is much weaker than your army and not dug in. A full attack can often drive "
+      + "it back and hurt it more than you, but it will still cost lives.";
+  }
+  return strong
+    ? "This enemy is not dug in, but it is stronger than your army. You will often lose more men "
+      + "than you kill."
+    : "This enemy is about as strong as your army and not dug in. Losses on both sides are often "
+      + "similar, and seldom small.";
+}
+
+/** The ways to attack, and what each means against this enemy: [{id, name, meaning}]. */
+export function commitmentsAgainst(unit, enemy) {
+  const costly = enemy.entrench >= 2 && enemy.strength > unit.strength * MUCH_WEAKER;
+  return [
+    { id: "probe", name: "Probe", meaning: "A small attack to test their line. It costs the "
+      + "fewest men and shells, and seldom takes any ground." },
+    { id: "assault", name: "Assault", meaning: "A full attack. Expect thousands of dead and "
+      + "wounded, even if it works." },
+    { id: "all_out", name: "All-out attack", meaning: "Everything you have. It hits hardest, and "
+      + "costs the most men and shells."
+      + (costly ? " Against trenches like these it often costs many times what it gains." : "") },
   ];
 }
 

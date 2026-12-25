@@ -6,7 +6,7 @@ import * as api from "./api.js";
 import { byId, button, element, monthName } from "./dom.js";
 import { distance } from "./hex.js";
 import { COUNTRY_COLOURS, canAct, createMap } from "./map.js";
-import { holderOf, placeName, sameHex } from "./places.js";
+import { describeArmy, holderOf, homeOf, placeName, sameHex, unitAt } from "./places.js";
 import { describeSelection } from "./selection.js";
 import { openStart } from "./start.js";
 
@@ -19,9 +19,10 @@ const FIGURES = [
   ["will", "Will at home", "How willing the people at home are to go on"],
   ["stability", "Government stability", "How firmly the government holds on to power"],
 ];
+
 let gameId = null; // null on the start screen
 let view = null;
-let busy = false; // an order is with the server
+let underWay = null; // the order that is with the server: a token of its own, or null
 let unitId = null; // the player's army that is selected
 let target = null; // the hex of the enemy army it may attack, while the player decides how
 let lookedAt = null; // the hex shown in the drawer when no army is selected
@@ -42,6 +43,7 @@ async function openFromAddress() {
   const id = location.hash.slice(1);
   gameId = id || null;
   view = null;
+  underWay = null; // an order for a game that was left is no longer waited for
   clearNotice();
   showTooltip(null);
   byId("game").hidden = true;
@@ -64,36 +66,33 @@ async function openFromAddress() {
   }
 }
 
-function homeOf({ country, cities }) {
-  const all = Object.values(cities);
-  return all.find((city) => city.capital && city.owner === country).hex;
-}
-
 // ---- Orders
 
 /** Send an order, and show what came of it. */
 async function order(send) {
-  if (busy || !view) return;
+  if (underWay || !view) return;
   const id = gameId;
-  busy = true;
+  const mine = {};
+  underWay = mine;
   target = null;
   clearNotice();
   showEndTurn();
+  showSelection();
   try {
     const { events, view: changed } = await send(id);
-    if (gameId !== id) return;
+    if (underWay !== mine) return;
     const sameMonth = view.phase === "war" && changed.turn === view.turn;
     show(changed, events.length);
     // After an order in the field, the report belongs next to the map.
     if (sameMonth && events.length) notify(events.map((event) => event.text).join(" "));
   } catch (error) {
-    if (gameId !== id) return;
+    if (underWay !== mine) return;
     notify(error.message, true);
     // 409: this page is behind the game, which was played on somewhere else.
     if (error.status === 409) await catchUp(id);
   } finally {
-    busy = false;
-    if (gameId === id && view) {
+    if (underWay === mine) {
+      underWay = null;
       showEndTurn();
       showSelection();
     }
@@ -130,7 +129,7 @@ function attack(commitment) {
 // ---- What the player has picked on the map
 
 function clickHex({ q, r }) {
-  if (busy) return;
+  if (underWay) return;
   const hex = [q, r];
   if (destinations.has(hex.join(","))) {
     giveOrder({ type: "move", unit_id: unitId, to: hex });
@@ -143,7 +142,7 @@ function clickHex({ q, r }) {
 }
 
 function selectUnit(id) {
-  if (!busy) pick({ unit: id });
+  if (!underWay) pick({ unit: id });
 }
 
 /** Select an army, or look at a hex, or neither. */
@@ -220,8 +219,8 @@ function showEvents(newEvents) {
 function showEndTurn() {
   const endButton = byId("end-turn");
   endButton.hidden = view.phase !== "war";
-  endButton.disabled = busy;
-  endButton.textContent = busy ? "Please wait" : `End ${monthName(view.date)} (Enter)`;
+  endButton.disabled = Boolean(underWay);
+  endButton.textContent = underWay ? "Please wait" : `End ${monthName(view.date)} (Enter)`;
 }
 
 /** The crisis or the ending, plainly for now: Task 21 gives them screens of their own. */
@@ -259,7 +258,8 @@ function ending({ summary, measures }) {
 
 /** Describe in the drawer what is picked. */
 function showSelection() {
-  const picked = { unit: view.units[unitId], target, lookedAt, busy, enemies: attackable().length };
+  const picked = { unit: view.units[unitId], target, lookedAt, busy: Boolean(underWay),
+    enemies: attackable().length };
   byId("selection").replaceChildren(...describeSelection(view, picked,
     { attack, cancelAttack, entrench, deselect: () => pick({}) }));
   byId("feed").hidden = Boolean(target); // so that all three commitments fit on a small screen
@@ -270,14 +270,18 @@ function cancelAttack() {
   showSelection();
 }
 
-// ---- The name of the place under the pointer
+// ---- What is under the pointer
 
 function showTooltip(hex, at) {
   const tooltip = byId("tooltip");
   tooltip.hidden = !hex || !view;
   if (tooltip.hidden) return;
   const spot = [hex.q, hex.r];
-  tooltip.textContent = [holderOf(view, spot), placeName(view, spot)].filter(Boolean).join(" \u2013 ");
+  const unit = unitAt(view, spot);
+  tooltip.replaceChildren(
+    element("div", {},
+      [holderOf(view, spot), placeName(view, spot)].filter(Boolean).join(" \u2013 ")),
+    unit ? element("strong", {}, describeArmy(view, unit)) : "");
   // Keep it clear of the pointer and inside the window.
   const { width, height } = tooltip.getBoundingClientRect();
   tooltip.style.left = `${Math.min(at.x + 16, innerWidth - width - 4)}px`;
