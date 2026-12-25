@@ -72,7 +72,7 @@ CRISIS_DAY = re.compile(r"1914-0[78]-[0-3]\d")
 # rule's checks must hold. A list is always a list of countries.
 MINOR_CHECKS = {
     "date_at_least": {"date": str},          # the month has come
-    "at_peace": {},                          # the minor is at war with no one
+    "at_peace": {},                          # neither at war nor in a ceasefire
     "invaded": {},                           # at war; for countries that never start one
     "at_war_with": {"country": str},
     "anyone_at_war": {"countries": list},
@@ -148,7 +148,8 @@ def build_start_state(player: str, seed: int) -> GameState:
         countries=countries,
         us_entry=start["us_entry"],
         crisis={"step": 0, "choices": {}, "tension": load_rules()["crisis"]["starting_tension"],
-                "mobilized": [], "backing": [], "declared": [], "readiness": {}},
+                "mobilized": [], "backing": [], "declared": [], "readiness": {},
+                "british_pressure": 0},
         proposals=[],
         pending_decisions=[],
         people={},
@@ -390,6 +391,7 @@ def _check_decisions(countries: dict[str, Country], cities: dict[str, City]) -> 
         _require(all(MONTH.fullmatch(entry[key]) for key in ("from", "until"))
                  and entry["from"] <= entry["until"],
                  f"{where}: from and until must be months in order")
+        _check_reviewed(where, entry)
         _check_condition(where, entry, countries, cities)
         for option in entry["options"]:
             _require(isinstance(option, dict) and isinstance(option.get("id"), str)

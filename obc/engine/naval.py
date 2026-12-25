@@ -4,12 +4,12 @@ answer to them. There are no ships on the map, only policies.
 Every number is in rules.json -> naval.
 """
 
-from obc.engine import economy
+from obc.engine import diplomacy, economy
 from obc.engine.content import load_rules
 from obc.engine.hexgrid import axial_to_offset, neighbors
 from obc.engine.movement import sea_around
 from obc.engine.research import effect_total, technologies
-from obc.engine.state import City, Country, Event, GameState
+from obc.engine.state import City, Country, Event, GameState, in_range
 
 
 def food_modifier(state: GameState, country: str) -> int:
@@ -97,7 +97,7 @@ def _count_submarine_month(state: GameState, events: list[Event]) -> None:
             "unrestricted_submarines", state.turn, ["*"],
             "Germany is sinking ships around Britain without warning, "
             "and anger is growing in the United States.", {}))
-    state.us_entry = min(state.us_entry + anger, 100)
+    state.us_entry = in_range(state.us_entry + anger)
 
 
 def _count_blockade_month(state: GameState, events: list[Event]) -> None:
@@ -118,16 +118,18 @@ def _count_blockade_month(state: GameState, events: list[Event]) -> None:
 
 
 def _bring_in_america(state: GameState, events: list[Event]) -> None:
-    usa, germany = state.countries["usa"], state.countries["germany"]
-    if state.us_entry < 100 or state.us_war_since is not None or not germany.at_war_with:
+    """War over the submarines, or note that the two have come to war another way."""
+    germany = state.countries["germany"]
+    if state.us_war_since is not None:
         return
+    if "usa" not in germany.at_war_with:
+        if state.us_entry < 100 or not germany.at_war_with:
+            return
+        diplomacy.start_war(state, "usa", "germany")
+        events.append(Event("us_joined", state.turn, ["*"],
+                            "The United States has declared war on Germany.",
+                            {"country": "usa", "target": "germany"}))
     state.us_war_since = state.turn
-    for one, other in ((usa, germany), (germany, usa)):
-        one.at_war_with.add(other.id)
-        one.belligerent = one.has_fought = True
-    events.append(Event("us_joined", state.turn, ["*"],
-                        "The United States has declared war on Germany.",
-                        {"country": usa.id, "target": germany.id}))
 
 
 def _land_american_army(state: GameState, events: list[Event]) -> None:
@@ -151,12 +153,12 @@ def _land_american_army(state: GameState, events: list[Event]) -> None:
 def _landing_ports(state: GameState) -> list[City]:
     """Where American armies can land: French-held ports on the sea around London,
     then foreign ports there that Britain holds. The most westerly come first, as
-    the nearest to America."""
+    the nearest to America. Neither country counts once it has left the war."""
     london = next((c for c in state.cities.values() if c.owner == "britain" and c.capital), None)
     if london is None:
         return []
-    ocean = sea_around(state, london.hex)
+    ocean, friends = sea_around(state, london.hex), state.side("usa")
     ports = [c for c in state.cities.values()
-             if c.port and not ocean.isdisjoint(neighbors(c.hex))
+             if c.port and c.controller in friends and not ocean.isdisjoint(neighbors(c.hex))
              and (c.controller == "france" or c.controller == "britain" != c.owner)]
     return sorted(ports, key=lambda c: (c.controller != "france", axial_to_offset(c.hex)[0], c.id))

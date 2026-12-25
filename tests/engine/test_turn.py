@@ -239,9 +239,7 @@ def test_general_peace_ends_the_game_early():
     state = small_war()
     end_turn(state, idle)
     assert state.phase == "war"
-    for a, b in (("germany", "russia"), ("russia", "germany")):
-        state.countries[a].at_war_with.discard(b)
-        state.countries[a].belligerent = False
+    state.stop_fighting("germany", "russia")
     events = end_turn(state, idle)
     assert (state.phase, state.ending, state.date) == ("ended", "general_peace", "1914-09")
     assert events[-1].kind == "general_peace"
@@ -251,11 +249,7 @@ def test_gutted_player_nation_runs_to_the_end_without_error():
     state = historical_war("germany")
     germany = state.countries["germany"]
     for enemy in sorted(germany.at_war_with):  # as a revolution leaves it
-        state.countries[enemy].at_war_with.discard("germany")
-        state.countries[enemy].ceasefires.add("germany")
-        germany.ceasefires.add(enemy)
-    germany.at_war_with.clear()
-    germany.belligerent = False
+        state.stop_fighting("germany", enemy)
     germany.government = "successor"
     germany.manpower = 0
     berlin = state.cities["berlin"]

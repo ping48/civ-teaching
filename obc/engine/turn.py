@@ -85,7 +85,7 @@ def _close_month(state: GameState) -> None:
     recovery = load_rules()["turn"]["readiness_recovery"]
     for nation in state.countries.values():
         if nation.belligerent:
-            nation.readiness = min(nation.readiness + recovery, 100)
+            nation.change("readiness", recovery)
 
 
 def _open_month(state: GameState) -> None:

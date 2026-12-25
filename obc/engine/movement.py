@@ -8,7 +8,7 @@ from heapq import heappop, heappush
 
 from obc.engine.content import NEUTRAL, SEA, load_json, load_rules
 from obc.engine.hexgrid import Hex, neighbors
-from obc.engine.state import GameState, Tile, Unit
+from obc.engine.state import City, GameState, Tile, Unit
 
 
 def full_moves(unit: Unit) -> int:
@@ -174,10 +174,15 @@ def _take_control(state: GameState, country: str, place: Hex) -> None:
     tile.controller = _controller_after_entry(state, country, tile.owner, tile.controller)
     if tile.city is not None:
         city = state.cities[tile.city]
-        controller = _controller_after_entry(state, country, city.owner, city.controller)
-        if controller != city.controller:
-            city.controller = controller
-            city.progress = 0
+        hand_over(city, _controller_after_entry(state, country, city.owner, city.controller))
+
+
+def hand_over(city: City, controller: str) -> None:
+    """A city that changes hands loses its orders and its work in progress."""
+    if controller != city.controller:
+        city.controller = controller
+        city.queue = []
+        city.progress = 0
 
 
 def _controller_after_entry(state: GameState, country: str, owner: str, controller: str) -> str:

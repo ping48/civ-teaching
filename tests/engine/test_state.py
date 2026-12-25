@@ -1,7 +1,8 @@
 import json
+from dataclasses import MISSING, fields
 
 from obc.engine.content import build_start_state
-from obc.engine.state import Event, GameState
+from obc.engine.state import Country, Event, GameState
 
 
 def test_round_trip_is_exact():
@@ -28,3 +29,24 @@ def test_rng_continues_after_reload():
     second = b.rng().random()
     assert second != first
     assert second == a.rng().random()
+
+
+def test_every_field_that_starts_empty_survives_saving():
+    s = build_start_state("france", 1)
+    s.unrestricted_since, s.us_war_since, s.proposals_made = 30, 32, 4
+    s.ceasefire_notices = {"austria|italy": 3}
+    s.agreed_ceasefires = ["austria|italy"]
+    s.deserted_months = {"italy|austria|germany": 1}
+    s.minor_rules_fired = ["belgium_resists"]
+    france = s.countries["france"]
+    france.ceasefires, france.cities_lost, france.cities_taken = {"italy"}, {"lille"}, {"metz"}
+    france.decisions, france.policies_changed = {"france_joffre": "petain"}, {"rationing": 5}
+    france.will_fraction, france.stability_fraction = -0.35, 0.25
+    france.dead_military_at_month_start, france.blockaded_months = 1000, 7
+    france.has_fought = True
+    for kind, filled in ((GameState, s), (Country, france)):
+        for f in fields(kind):  # a field added later has to be filled above
+            default = f.default if f.default_factory is MISSING else f.default_factory()
+            assert getattr(filled, f.name) != default, f.name
+
+    assert GameState.from_dict(json.loads(json.dumps(s.to_dict()))) == s

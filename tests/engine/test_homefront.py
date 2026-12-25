@@ -4,6 +4,7 @@ from obc.engine import economy, homefront
 from obc.engine.actions import (AnswerDecision, Attack, IllegalAction, SetPolicy, apply_action,
                                 parse_action)
 from obc.engine.content import load_json, load_rules, policies_of
+from obc.engine.diplomacy import start_war
 from obc.engine.hexgrid import offset_to_axial as at
 from obc.engine.homefront import cost_of_peace, month_end_homefront, offer_decisions
 from obc.engine.state import GameState
@@ -18,9 +19,7 @@ FRAGILE = ["russia", "austria", "ottoman"]
 
 def at_war(state, *pairs):
     for a, b in pairs:
-        for one, other in ((a, b), (b, a)):
-            state.countries[one].at_war_with.add(other)
-            state.countries[one].belligerent = True
+        start_war(state, a, b)
     return state
 
 
@@ -240,9 +239,7 @@ def test_no_attack_across_a_ceasefire():
 def test_a_common_enemy_does_not_make_friends_of_countries_in_a_ceasefire():
     state = quiet_state()
     at_war(state, ("germany", "russia"), ("france", "russia"))
-    for one, other in (("germany", "france"), ("france", "germany")):
-        state.countries[one].at_war_with.remove(other)
-        state.countries[one].ceasefires.add(other)
+    state.stop_fighting("germany", "france")
     assert state.side("germany") == {"germany"}
 
 
@@ -500,6 +497,30 @@ def test_unanswered_decision_takes_default_at_month_end():
     assert [e.kind for e in events] == ["decision"]
 
 
+@pytest.mark.parametrize("changed_by_hand", [True, False])
+def test_a_default_does_not_undo_a_policy_set_since_the_decision_came_up(changed_by_hand):
+    state, entry = decision_state("germany_bread_cards")
+    germany = state.countries["germany"]
+    state.turn = 6
+    germany.policies_changed["rationing"] = 6 if changed_by_hand else 5
+    germany.policies["rationing"] = "moderate"
+    state.pending_decisions = [{"id": entry["id"], "country": "germany"}]
+    stability = germany.stability
+    month_end(state)
+    assert germany.policies["rationing"] == ("moderate" if changed_by_hand else "none")
+    assert germany.decisions == {entry["id"]: entry["default"]}
+    default = next(o for o in entry["options"] if o["id"] == entry["default"])
+    assert germany.stability == stability + default["effects"]["stability"]  # this still counts
+
+
+def test_an_answer_given_by_hand_always_sets_its_policy():
+    state, entry = decision_state("germany_bread_cards")
+    offer_decisions(state, "germany")
+    apply_action(state, "germany", SetPolicy("rationing", "moderate"))
+    apply_action(state, "germany", AnswerDecision(entry["id"], "price_limits"))
+    assert state.countries["germany"].policies["rationing"] == "none"
+
+
 def test_decision_effects_stay_in_range_and_reach_beyond_the_country():
     state, _ = decision_state("germany_voting_reform")
     state.countries["germany"].will = 99
@@ -554,7 +575,7 @@ def test_unrestricted_submarine_warfare_is_never_rewarded_at_home():
         if "unrestricted" not in choices:
             continue
         seen += 1
-        for rating in ("will", "stability"):
+        for rating in ("will", "stability", "army_morale", "food", "munitions", "manpower"):
             harsh = choices["unrestricted"].get(rating, 0)
             assert harsh <= 0 and harsh <= choices["restricted"].get(rating, 0)
     assert seen == 2
@@ -568,17 +589,12 @@ def test_the_land_question_waits_for_a_new_government():
 
 
 def test_decisions_content_valid():
-    assert len({d["id"] for d in DECISIONS}) == len(DECISIONS)
+    war_start("germany", 1)  # the loader checks the form, conditions and effects
     for cid in PLAYABLE:
         assert 6 <= sum(d["country"] == cid for d in DECISIONS) <= 10
     for entry in DECISIONS:
-        options = [o["id"] for o in entry["options"]]
-        assert 2 <= len(options) == len(set(options))
-        assert entry["default"] in options
-        assert sum(o.get("historical", False) for o in entry["options"]) == 1
+        assert len(entry["options"]) >= 2
         assert "1914-08" <= entry["from"] <= entry["until"] <= "1918-11"
         assert 2 <= sum(entry["text"].count(mark) for mark in ".?!") <= 4
-        assert entry["review"] == "unreviewed" and entry["sources"]
         assert all(any(year in s for year in ("1914", "1915", "1916", "1917", "1918"))
                    for s in entry["sources"])
-    war_start("germany", 1)  # the loader checks conditions and effects

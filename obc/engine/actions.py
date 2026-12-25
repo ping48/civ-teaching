@@ -145,7 +145,8 @@ def apply_action(state: GameState, country: str, action: Action) -> list[Event]:
         case SetQueue():
             _set_queue(state, country, action)
         case SetResearch():
-            _set_research(state, country, action)
+            _check(research.why_not_research(state, country, action.tech_id))
+            research.set_research(state, country, action.tech_id)
         case SetPolicy():
             _check(homefront.why_not_set_policy(state, country, action.name, action.value))
             homefront.set_policy(state, country, action.name, action.value)
@@ -258,17 +259,8 @@ def _set_queue(state: GameState, country: str, action: SetQueue) -> None:
     city = state.cities.get(action.city_id)
     if city is None or city.controller != country:
         raise IllegalAction("You have no such city.")
-    reason = economy.why_not_queue(state, city, action.items)
-    if reason:
-        raise IllegalAction(reason)
+    _check(economy.why_not_queue(state, city, action.items))
     economy.set_queue(city, action.items)
-
-
-def _set_research(state: GameState, country: str, action: SetResearch) -> None:
-    reason = research.why_not_research(state, country, action.tech_id)
-    if reason:
-        raise IllegalAction(reason)
-    research.set_research(state, country, action.tech_id)
 
 
 def _answer_decision(state: GameState, country: str, action: AnswerDecision) -> Event:

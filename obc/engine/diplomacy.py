@@ -13,8 +13,8 @@ from collections.abc import Callable, Collection
 from obc.engine.content import SEA, load_rules
 from obc.engine.hexgrid import distance
 from obc.engine.homefront import cost_of_peace
-from obc.engine.movement import is_open, unit_at
-from obc.engine.state import City, Event, GameState
+from obc.engine.movement import hand_over, is_open, unit_at
+from obc.engine.state import Event, GameState
 
 # The offers a government may make, with what the terms of each may hold.
 # "alliance_call" is not among them: it arises from a declaration of war.
@@ -114,10 +114,10 @@ def break_alliance(state: GameState, country: str, ally: str) -> list[Event]:
     breaker, left = state.countries[country], state.countries[ally]
     breaker.allies.discard(ally)
     left.allies.discard(country)
-    breaker.stability = max(breaker.stability - rules["betrayal_stability"], 0)
+    breaker.change("stability", -rules["betrayal_stability"])
     for other in state.countries.values():
-        if country in other.trust:
-            other.trust[country] = max(other.trust[country] - rules["betrayal_trust"], 0)
+        if other is not breaker:
+            other.change_trust(country, -rules["betrayal_trust"])
     return [_public(state, "alliance_broken",
                     f"{breaker.name} has broken its alliance with {left.name}.",
                     country=country, ally=ally)]
@@ -132,20 +132,15 @@ def _join(state: GameState, ally: str, attacker: str, target: str) -> Event:
 
 
 def start_war(state: GameState, a: str, b: str) -> None:
-    """Put the two at war, and nothing more: no calls to arms and no events."""
+    """Put the two at war, and nothing more: no calls to arms and no events. An
+    alliance or a ceasefire between them is over."""
     for one, other in ((a, b), (b, a)):
         nation = state.countries[one]
         nation.at_war_with.add(other)
         nation.ceasefires.discard(other)
+        nation.allies.discard(other)
         nation.belligerent = nation.has_fought = True
     _forget_ceasefire(state, a, b)
-
-
-def _stop_war(state: GameState, a: str, b: str) -> None:
-    for one, other in ((a, b), (b, a)):
-        nation = state.countries[one]
-        nation.at_war_with.discard(other)
-        nation.belligerent = bool(nation.at_war_with)
 
 
 # Offers and answers
@@ -241,7 +236,7 @@ def _still_stands(state: GameState, offer: dict) -> bool:
     against = offer["terms"]["against"]
     ally = state.countries[receiver]
     return (sender in ally.allies and against in state.countries[sender].at_war_with
-            and against not in ally.at_war_with | ally.ceasefires)
+            and against not in ally.at_war_with | ally.ceasefires | ally.allies)
 
 
 def _carry_out(state: GameState, offer: dict) -> list[Event]:
@@ -256,9 +251,7 @@ def _carry_out(state: GameState, offer: dict) -> list[Event]:
             return [_public(state, "alliance", f"{first.name} and {second.name} are now allies.",
                             countries=[a, b])]
         case "ceasefire":
-            _stop_war(state, a, b)
-            first.ceasefires.add(b)
-            second.ceasefires.add(a)
+            state.stop_fighting(a, b)
             state.agreed_ceasefires.append(_pair(a, b))
             return [_public(state, "ceasefire",
                             f"{first.name} and {second.name} have agreed a ceasefire.",
@@ -375,7 +368,7 @@ def make_peace(state: GameState, a: str, b: str, terms: dict) -> list[Event]:
     events = [event for side, _, ally in _deserted_allies(state, a, b)
               for event in break_alliance(state, side, ally)]
     first, second = state.countries[a], state.countries[b]
-    _stop_war(state, a, b)
+    state.stop_fighting(a, b)
     first.ceasefires.discard(b)
     second.ceasefires.discard(a)
     _forget_ceasefire(state, a, b)
@@ -387,7 +380,7 @@ def make_peace(state: GameState, a: str, b: str, terms: dict) -> list[Event]:
 
     for nation, seen in ((first, {"cede": cede, "gain": gain}),
                          (second, {"cede": gain, "gain": cede})):
-        nation.stability = max(nation.stability - cost_of_peace(state, nation.id, seen), 0)
+        nation.change("stability", -cost_of_peace(state, nation.id, seen))
     events.append(_public(state, "peace", f"{first.name} and {second.name} have made peace.",
                           countries=[a, b], cede=list(cede), gain=list(gain)))
     return events
@@ -403,7 +396,7 @@ def _return_occupied_land(state: GameState, a: str, b: str) -> set:
             changed.add(place)
     for city in state.cities.values():
         if city.owner in other and city.controller == other[city.owner]:
-            _hand_over(city, city.owner)
+            hand_over(city, city.owner)
     return changed
 
 
@@ -426,15 +419,8 @@ def _cede(state: GameState, giver: str, taker: str, city_ids: list[str]) -> set:
             nation.cities_lost.discard(city.id)
             nation.cities_taken.discard(city.id)
         city.owner = taker
-        _hand_over(city, taker)
+        hand_over(city, taker)
     return changed
-
-
-def _hand_over(city: City, controller: str) -> None:
-    """A city changes hands: its work in progress and its orders are lost."""
-    city.controller = controller
-    city.queue = []
-    city.progress = 0
 
 
 def _withdraw_units(state: GameState, a: str, b: str, changed: set) -> list[Event]:

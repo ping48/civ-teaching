@@ -27,11 +27,9 @@ def joined(state, country):
 
 
 def test_minor_rules_content_valid():
-    build_start_state("germany", 1)
+    build_start_state("germany", 1)  # the loader checks each rule
     rules = load_json("minors.json")["rules"]
     assert {r["country"] for r in rules} == {"belgium", "serbia", "bulgaria", "romania", "greece"}
-    for rule in rules:
-        assert rule["review"] == "unreviewed" and rule["sources"]
 
 
 @pytest.mark.parametrize("change", [
@@ -136,7 +134,7 @@ def test_britain_invading_belgium_loses_american_trust_but_is_not_outraged():
     [event] = month_end_minors(s)
     assert s.countries["usa"].trust["britain"] == (
         standing - load_rules()["diplomacy"]["belgium_usa_standing"])
-    assert "british_pressure" not in s.crisis
+    assert s.crisis["british_pressure"] == 0
     assert event.data["invaders"] == ["britain"]
     assert "Britain" not in event.text and "United States" in event.text
 
@@ -147,3 +145,14 @@ def test_a_joining_minor_does_not_fight_its_own_partners():
     declare_war(s, "germany", "france")
     month_end_minors(s)
     assert s.countries["greece"].at_war_with == {"germany"}
+
+
+def test_a_joining_minor_ends_an_alliance_with_an_enemy_of_its_partners():
+    s = game("1917-06")
+    for one, other in (("greece", "germany"), ("germany", "greece")):
+        s.countries[one].allies.add(other)
+    declare_war(s, "germany", "france")
+    month_end_minors(s)
+    assert "germany" in s.countries["greece"].at_war_with
+    assert "germany" not in s.countries["greece"].allies
+    assert "greece" not in s.countries["germany"].allies

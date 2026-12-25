@@ -107,19 +107,6 @@ def test_captured_city_produces_for_its_controller():
     assert economy.industry_of(state, "france") == 5
 
 
-def test_captured_city_drops_an_item_its_new_holder_cannot_build():
-    state = home()
-    state.countries["germany"].research_done = {"tanks"}
-    state.cities["town"].queue = ["tank_corps", "rail_depot"]
-    state.cities["town"].progress = 7
-    state.cities["town"].controller = "france"
-
-    months(state, "france")
-
-    assert state.cities["town"].queue == ["rail_depot"]
-    assert state.cities["town"].progress == 5  # this month's work, none of the tanks'
-
-
 def test_a_cut_in_industry_never_makes_a_city_produce_less_than_nothing(monkeypatch):
     state = tiny_state(["pppp"], ["GGGG"], [],
                        cities=[("large", 0, 0), ("one", 1, 0), ("two", 2, 0), ("none", 3, 0)])
@@ -137,7 +124,7 @@ def test_a_cut_in_industry_never_makes_a_city_produce_less_than_nothing(monkeypa
     assert economy.industry_of(state, "germany") == 0
 
 
-def test_a_captured_city_starts_its_work_again():
+def test_a_captured_city_loses_its_orders_and_its_work():
     state = tiny_state(["pp"], ["GF"], [("g1", "germany", 0, 0)], cities=[("lille", 1, 0)],
                        war=[("germany", "france")])
     city = state.cities["lille"]
@@ -145,7 +132,7 @@ def test_a_captured_city_starts_its_work_again():
 
     apply_action(state, "germany", Move("g1", city.hex))
 
-    assert (city.controller, city.progress) == ("germany", 0)
+    assert (city.controller, city.queue, city.progress) == ("germany", [], 0)
 
 
 def test_passing_through_a_friends_city_leaves_its_work_alone():
@@ -218,13 +205,11 @@ def test_food_falls_when_armies_outgrow_farms():
     count = farm + 3
     state = tiny_state(["p" * count], ["G" * count],
                        [(f"g{i}", "germany", i, 0) for i in range(count)])
-    state.countries["germany"].food = ECONOMY["food_shortage"] + 1
+    state.countries["germany"].food = 50
 
-    [event] = months(state)
+    months(state)
 
-    assert state.countries["germany"].food == ECONOMY["food_shortage"] + 1 - 3
-    assert event.kind == "food_shortage"
-    assert months(state) == []  # only said once
+    assert state.countries["germany"].food == 50 - 3
 
 
 def test_armies_eat_by_their_strength():
@@ -242,6 +227,8 @@ def test_armies_eat_by_their_strength():
 
     assert eaten([100] * 4) == 4 * ECONOMY["upkeep_food"]
     assert eaten([50] * 4) == eaten([100] * 2) == 2 * ECONOMY["upkeep_food"]
+    assert eaten([50]) == eaten([1]) == 1  # a lone weak army does not live on nothing
+    assert eaten([]) == 0
 
 
 def test_blockade_hook_changes_food_and_food_stays_in_range(monkeypatch):

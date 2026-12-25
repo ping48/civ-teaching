@@ -11,7 +11,7 @@ from obc.engine.content import SEA, load_json, load_rules
 from obc.engine.hexgrid import Hex, neighbors
 from obc.engine.homefront import is_on_strike
 from obc.engine.movement import full_moves
-from obc.engine.state import City, Event, GameState, Unit
+from obc.engine.state import City, Event, GameState, Unit, in_range
 
 STOCKS = ("munitions", "food")  # queue items that are never finished
 
@@ -66,7 +66,7 @@ def month_end_economy(state: GameState, country: str) -> list[Event]:
     _reinforce_and_starve(state, country, events)
     food_made = sum(_produce(state, city, effort, events)
                     for city, effort in _city_efforts(state, country))
-    _feed(state, country, food_made, events)
+    _feed(state, country, food_made)
     _raise_manpower(state, country)
     return events
 
@@ -146,9 +146,6 @@ def _reinforce_and_starve(state: GameState, country: str, events: list[Event]) -
 def _produce(state: GameState, city: City, effort: int, events: list[Event]) -> int:
     """Put the city's month of work into the head of its queue, and return the
     food it made."""
-    # A captured city may hold orders that its new controller cannot carry out.
-    while city.queue and why_not_queue(state, city, city.queue[:1]):
-        set_queue(city, city.queue[1:])
     item = _in_work(city)
     cost = load_rules()["economy"]["costs"][item]
     city.progress += effort
@@ -217,23 +214,21 @@ def raise_unit(state: GameState, country: str, kind: str, place: Hex) -> Unit:
     return unit
 
 
-def _feed(state: GameState, country: str, food_made: int, events: list[Event]) -> None:
+def _feed(state: GameState, country: str, food_made: int) -> None:
     rules = load_rules()["economy"]
     nation = state.countries[country]
     armies = (sum(u.strength for u in state.units.values() if u.owner == country)
               / load_rules()["start"]["unit_strength"])  # in armies of full strength
-    before = nation.food
+    # Whatever is left of a country's armies eats something.
+    eaten = max(round(armies * rules["upkeep_food"]), 1) if armies else 0
     farms = load_json("countries.json")["countries"][country]["farm_base"]
     change = (round(farms * (1 + research.effect_total(nation, "food_efficiency")))
-              - round(armies * rules["upkeep_food"])
+              - eaten
               + food_modifier_hook(state, country)
               + food_made)
     if change < 0:
         change = min(change + rules["rationing_saves"][nation.policies["rationing"]], 0)
-    nation.food = min(max(before + change, 0), 100)
-    if nation.food < rules["food_shortage"] <= before:
-        events.append(_event(state, country, "food_shortage",
-                             f"Food is running short in {nation.name}.", food=nation.food))
+    nation.food = in_range(nation.food + change)
 
 
 def _raise_manpower(state: GameState, country: str) -> None:

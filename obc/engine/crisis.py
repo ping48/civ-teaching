@@ -5,7 +5,8 @@ choices of all of them take effect together. What the options may do is listed
 in content.py. The pressure not to back down is in the rules here:
 
 - a restraint option costs more stability the higher the tension has risen;
-- every neighbour that mobilizes makes it dearer not to mobilize in that step;
+- every neighbour that mobilizes makes it dearer not to mobilize in that step,
+  for a power that had the choice;
 - a promise of support that is not kept costs stability and trust;
 - Britain loses stability by staying out while it is pushed to join.
 
@@ -18,16 +19,16 @@ from collections.abc import Callable
 
 from obc.engine import diplomacy, minors
 from obc.engine.content import load_json, load_rules
-from obc.engine.state import Country, Event, GameState
+from obc.engine.state import Event, GameState, in_range
 
 
 def crisis_view(state: GameState, country: str) -> dict:
     """The current step as the country sees it; only while the crisis lasts.
 
     "stability" and "trust" of an option are what it is sure to change at once;
-    "readiness" is what it adds to the country's readiness if war comes.
-    A country still not mobilized after the step also loses unmobilized_cost
-    stability for each neighbour that mobilizes in it.
+    "readiness" is what it adds to the country's readiness if war comes, and
+    "unmobilized_cost" the stability it also costs for each neighbour that
+    mobilizes in this step.
     """
     step = _step(state)
     return {
@@ -37,7 +38,6 @@ def crisis_view(state: GameState, country: str) -> dict:
         "narrative": step["narrative"],
         "tension": state.crisis["tension"],
         "mobilized": list(state.crisis["mobilized"]),
-        "unmobilized_cost": load_rules()["crisis"]["unmobilized_stability"],
         "chosen": state.crisis["choices"].get(country),
         "options": [{
             "id": option["id"],
@@ -47,6 +47,7 @@ def crisis_view(state: GameState, country: str) -> dict:
             "stability": _stability_change(state, option),
             "trust": dict(option["effects"].get("trust", {})),
             "readiness": option["effects"].get("readiness", 0),
+            "unmobilized_cost": _unmobilized_cost(state, country, option),
         } for option in step["options"][country]],
     }
 
@@ -125,24 +126,24 @@ def _resolve_step(state: GameState, chosen: dict[str, dict]) -> list[Event]:
     for country, option in chosen.items():
         effects = option["effects"]
         nation = state.countries[country]
-        _change_stability(nation, stability[country])
-        _add_aggressor(nation, effects.get("aggressor", 0))
+        nation.change("stability", stability[country])
+        nation.change("aggressor", effects.get("aggressor", 0))
         for other, change in effects.get("trust", {}).items():
-            _change_trust(state.countries[other], country, change)
+            state.countries[other].change_trust(country, change)
         for other in effects.get("back", []):
             if [country, other] not in crisis["backing"]:
                 crisis["backing"].append([country, other])
         for declaration in effects.get("declare", []):
             if "when" not in declaration and [country, declaration["on"]] not in crisis["declared"]:
                 crisis["declared"].append([country, declaration["on"]])
-                _add_aggressor(nation, declaration["aggressor"])
+                nation.change("aggressor", declaration["aggressor"])
         crisis["readiness"][country] = (crisis["readiness"].get(country, 0)
                                         + effects.get("readiness", 0))
         audience = [country, *option["known_to"]] if "known_to" in option else ["*"]
         events.append(Event("crisis_move", state.turn, audience, option["news"],
                             {"country": country, "step": _step(state)["id"],
                              "option": option["id"]}))
-    crisis["tension"] = _in_range(
+    crisis["tension"] = in_range(
         crisis["tension"] + sum(o["effects"].get("tension", 0) for o in chosen.values()))
     _mobilize(state, chosen)
     return events
@@ -155,18 +156,27 @@ def _stability_change(state: GameState, option: dict) -> int:
     return change
 
 
+def _unmobilized_cost(state: GameState, country: str, option: dict) -> int:
+    """The stability lost for each neighbour that mobilizes in this step. Only a
+    power that could mobilize now, and does not, pays it."""
+    could = any("mobilize" in o["effects"] for o in _step(state)["options"][country])
+    if not could or "mobilize" in option["effects"] or country in state.crisis["mobilized"]:
+        return 0
+    return load_rules()["crisis"]["unmobilized_stability"]
+
+
 def _mobilize(state: GameState, chosen: dict[str, dict]) -> None:
     """Note who mobilizes, the earliest first, and charge the neighbours that do not."""
     rules = load_rules()["crisis"]
     mobilized = state.crisis["mobilized"]
+    costs = {country: _unmobilized_cost(state, country, option)
+             for country, option in chosen.items()}
     dates = {country: option["effects"]["mobilize"] for country, option in chosen.items()
              if "mobilize" in option["effects"] and country not in mobilized}
     mobilized += sorted(dates, key=lambda c: (dates[c], rules["order"].index(c)))
-    for country in chosen:
-        if country not in mobilized:
-            alarming = sum(neighbour in dates for neighbour in rules["neighbours"][country])
-            _change_stability(state.countries[country],
-                              -alarming * rules["unmobilized_stability"])
+    for country, cost in costs.items():
+        alarming = sum(neighbour in dates for neighbour in rules["neighbours"][country])
+        state.countries[country].change("stability", -alarming * cost)
 
 
 # The end of the crisis
@@ -195,9 +205,9 @@ def _open_wars(state: GameState, chosen: dict[str, dict]) -> list[Event]:
         targets = [target for attacker, target in crisis["declared"] if attacker == country]
         events += _declare(state, chosen, country, targets)
     if ["germany", "france"] in crisis["declared"]:
-        _push_britain(state, rules["attack_on_france_pressure"])
+        crisis["british_pressure"] += rules["attack_on_france_pressure"]
         if ["britain", "france"] in crisis["backing"]:
-            _push_britain(state, rules["backing_france_pressure"])
+            crisis["british_pressure"] += rules["backing_france_pressure"]
     # Lets Belgium answer an invasion now, so that the outrage weighs on Britain.
     events += minors.month_end_minors(state)
     for country in rules["order"]:
@@ -207,7 +217,7 @@ def _open_wars(state: GameState, chosen: dict[str, dict]) -> list[Event]:
                     and declaration["on"] not in state.countries[country].at_war_with):
                 targets.append(declaration["on"])
                 crisis["declared"].append([country, declaration["on"]])
-                _add_aggressor(state.countries[country], declaration["aggressor"])
+                state.countries[country].change("aggressor", declaration["aggressor"])
         events += _declare(state, chosen, country, targets)
     events += _share_enemies(state)
     _charge_broken_promises(state)
@@ -216,10 +226,6 @@ def _open_wars(state: GameState, chosen: dict[str, dict]) -> list[Event]:
         if "ally" in option["effects"]:
             events.append(_sign_alliance(state, country, option["effects"]["ally"]))
     return events
-
-
-def _push_britain(state: GameState, pressure: int) -> None:
-    state.crisis["british_pressure"] = state.crisis.get("british_pressure", 0) + pressure
 
 
 def _holds(state: GameState, when: dict) -> bool:
@@ -286,17 +292,17 @@ def _charge_broken_promises(state: GameState) -> None:
         broke_alliance = (backed in load_json("countries.json")["countries"][backer]["allies"]
                           and backed not in nation.allies)
         if attackers and not attackers & nation.at_war_with and not broke_alliance:
-            _change_stability(nation, -cost["stability"])
+            nation.change("stability", -cost["stability"])
             for other in state.countries.values():
                 if other is not nation:
-                    _change_trust(other, backer, -cost["trust"])
+                    other.change_trust(backer, -cost["trust"])
 
 
 def _charge_british_neutrality(state: GameState) -> None:
-    if not state.countries["britain"].at_war_with:
-        _change_stability(state.countries["britain"],
-                          -(state.crisis.get("british_pressure", 0)
-                            // load_rules()["crisis"]["pressure_per_stability"]))
+    britain = state.countries["britain"]
+    if not britain.at_war_with:
+        britain.change("stability", -(state.crisis["british_pressure"]
+                                      // load_rules()["crisis"]["pressure_per_stability"]))
 
 
 def _sign_alliance(state: GameState, country: str, partner: str) -> Event:
@@ -320,23 +326,7 @@ def _set_readiness(state: GameState) -> None:
             continue
         late = nation.id not in mobilized
         rank = len(mobilized) if late else mobilized.index(nation.id)
-        nation.readiness = _in_range(
+        nation.readiness = in_range(
             rules["readiness_full"] - rules["readiness_per_rank"] * rank
             - (rules["readiness_unmobilized"] if late else 0)
             + state.crisis["readiness"].get(nation.id, 0))
-
-
-def _in_range(value: int) -> int:
-    return min(max(value, 0), 100)
-
-
-def _change_stability(nation: Country, change: int) -> None:
-    nation.stability = _in_range(nation.stability + change)
-
-
-def _add_aggressor(nation: Country, change: int) -> None:
-    nation.aggressor = _in_range(nation.aggressor + change)
-
-
-def _change_trust(nation: Country, toward: str, change: int) -> None:
-    nation.trust[toward] = _in_range(nation.trust[toward] + change)

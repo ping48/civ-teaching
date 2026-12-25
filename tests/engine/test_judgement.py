@@ -45,16 +45,8 @@ def all_text(verdict):
 
 
 def test_outcomes_content_valid():
-    countries = load_json("countries.json")["countries"]
-    owners = {c["id"]: c["owner"] for c in load_json("cities.json")["cities"]}
-    assert set(OUTCOMES) == {c for c, entry in countries.items() if entry["playable"]}
-    for country, real in OUTCOMES.items():
-        assert real["review"] in ("unreviewed", "checked") and len(real["sources"]) >= 3
-        for key in ("military", "civilian", "hunger"):
-            low, high = real[f"{key}_range"]
-            assert low <= real[f"{key}_dead"] <= high
-        assert all(owners[c] == country for c in real["cities_lost"])
-        assert all(owners[c] != country for c in real["cities_gained"])
+    build_start_state("germany", 1)  # the loader checks countries, ranges and cities
+    assert all(len(real["sources"]) >= 3 for real in OUTCOMES.values())
     assert {c for c, real in OUTCOMES.items() if not real["government_survived"]} == {
         "germany", "austria", "russia", "ottoman"}
 
@@ -179,8 +171,7 @@ def test_ruinous_victory_ranks_below_early_compromise(country):
                                     "player_stopped"])
 def test_verdict_has_no_score_word(country, ending):
     v = judge(ended(country, ending), country)
-    assert "score" not in (v.summary + " ".join(m["sentence"] for m in v.measures)).lower()
-    for word in ("victory", "defeat", "you won", "you lost", "rank", "points"):
+    for word in ("score", "victory", "defeat", "you won", "you lost", "rank", "points"):
         assert word not in all_text(v).lower()
 
 

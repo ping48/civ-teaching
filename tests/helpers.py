@@ -93,6 +93,7 @@ def _country(cid: str) -> Country:
         food=80, army_morale=80, will=80, stability=80,
         policies={name: values[0] for name, values in policies_of(cid).items()}
         | {"conscription": "general"},
-        research_current=None, research_progress=0, research_done=set(), trust={}, dead_military=0,
-        dead_civilian=0, hunger_months=0, government="original", readiness=0, aggressor=0,
+        research_current=None, research_progress=0, research_done=set(),
+        trust={other: 50 for other in COUNTRY_LETTERS.values() if other != cid},
+        dead_military=0, dead_civilian=0, hunger_months=0, government="original", readiness=0, aggressor=0,
     )

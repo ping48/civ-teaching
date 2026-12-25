@@ -5,6 +5,7 @@ import pytest
 
 from obc.engine import economy, movement, naval
 from obc.engine.content import build_start_state, load_rules
+from obc.engine.diplomacy import start_war
 from obc.engine.hexgrid import distance
 from obc.engine.naval import food_modifier, month_end_naval
 from obc.engine.state import GameState
@@ -18,10 +19,7 @@ def war_state(*, blockade="off", submarines="none"):
     state = build_start_state("germany", 1)
     for a in CENTRAL:
         for b in ("britain", "france", "russia"):
-            state.countries[a].at_war_with.add(b)
-            state.countries[b].at_war_with.add(a)
-    for cid in (*CENTRAL, "britain", "france", "russia"):
-        state.countries[cid].belligerent = True
+            start_war(state, a, b)
     state.countries["britain"].policies["blockade"] = blockade
     state.countries["germany"].policies["submarines"] = submarines
     state.turn = 1
@@ -200,12 +198,39 @@ def test_american_armies_need_a_friendly_port_on_the_continent():
 
 def test_america_does_not_rejoin_after_a_ceasefire():
     state = joined_state()
-    usa, germany = state.countries["usa"], state.countries["germany"]
-    for one, other in ((usa, germany), (germany, usa)):
-        one.at_war_with.remove(other.id)
-        one.ceasefires.add(other.id)
+    usa = state.countries["usa"]
+    state.stop_fighting("usa", "germany")
     run(state, 10)
     assert usa.at_war_with == set() and americans(state) == []
+
+
+def test_american_armies_come_too_when_germany_declares_the_war():
+    state = war_state()
+    start_war(state, "germany", "usa")
+    events = run(state, 1 + RULES["us_army_delay"])
+    assert [e.kind for e in events] == ["us_army_landed"]
+    state.us_entry = 100
+    assert "us_joined" not in [e.kind for e in run(state, 1)]  # it is in the war already
+
+
+def test_america_joining_ends_its_alliance_and_ceasefire_with_germany():
+    state = war_state()
+    usa, germany = state.countries["usa"], state.countries["germany"]
+    for one, other in ((usa, germany), (germany, usa)):
+        one.allies.add(other.id)
+        one.ceasefires.add(other.id)
+    state.us_entry = 100
+    run(state, 1)
+    assert usa.at_war_with == {"germany"} and germany.belligerent and usa.has_fought
+    assert not usa.allies | usa.ceasefires and "usa" not in germany.allies | germany.ceasefires
+
+
+def test_no_american_army_lands_in_a_country_that_has_left_the_war():
+    state = joined_state()
+    for enemy in CENTRAL:
+        state.stop_fighting("france", enemy)
+    run(state, 8)
+    assert americans(state) == []
 
 
 def test_the_months_news_is_returned_and_not_logged():

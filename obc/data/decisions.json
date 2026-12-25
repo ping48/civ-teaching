@@ -52,7 +52,7 @@
      "default": "keep_limits",
      "options": [
        {"id": "unrestricted", "label": "Begin unrestricted submarine warfare", "effects": {"set_policy": {"submarines": "unrestricted"}}, "historical": true},
-       {"id": "keep_limits", "label": "Keep the present limits", "effects": {"set_policy": {"submarines": "restricted"}, "army_morale": -2}}],
+       {"id": "keep_limits", "label": "Keep the present limits", "effects": {"set_policy": {"submarines": "restricted"}}}],
      "review": "unreviewed",
      "sources": ["9 January 1917: conference at Pless decides for unrestricted submarine warfare", "1 February 1917: unrestricted submarine warfare begins"]},
     {"id": "germany_voting_reform", "country": "germany", "from": "1917-04", "until": "1917-06",

@@ -6,10 +6,8 @@ are in rules.json -> peace. The decisions are in decisions.json; content.py says
 what their conditions and effects may be.
 """
 
-# The policies are part of this module's interface.
-from obc.engine.content import (DECISION_RATINGS, POLICIES as POLICIES, load_json, load_rules,
-                                policies_of)
-from obc.engine.state import Country, Event, GameState
+from obc.engine.content import DECISION_RATINGS, POLICIES, load_json, load_rules, policies_of
+from obc.engine.state import Country, Event, GameState, in_range
 
 
 def is_on_strike(nation: Country) -> bool:
@@ -42,12 +40,13 @@ def month_end_homefront(state: GameState, country: str) -> list[Event]:
     The events are returned, not added to state.events: the month loop does that.
     """
     nation = state.countries[country]
-    events = [take_decision(state, country, pending["id"], decisions()[pending["id"]]["default"])
+    events = [take_decision(state, country, pending["id"], decisions()[pending["id"]]["default"],
+                            unanswered=True)
               for pending in list(state.pending_decisions) if pending["country"] == country]
     hunger = _go_hungry(state, nation, events)
-    _change(nation, "will", _will_change(state, nation) - hunger)
-    _change(nation, "army_morale", _morale_change(state, nation))
-    _change(nation, "stability", _stability_change(nation))
+    nation.change("will", _will_change(state, nation) - hunger)
+    nation.change("army_morale", _morale_change(state, nation))
+    nation.change("stability", _stability_change(nation))
     has_fallen = nation.stability == 0
     if not nation.at_war_with and not has_fallen:
         _recover(nation)
@@ -90,7 +89,7 @@ def set_policy(state: GameState, country: str, name: str, value: str) -> None:
     steps = POLICIES[name].index(value) - POLICIES[name].index(nation.policies[name])
     price = load_rules()["homefront"]["policy_tightening"].get(name, {})
     for rating, cost in price.items():
-        _change(nation, rating, -cost * max(steps, 0))
+        nation.change(rating, -cost * max(steps, 0))
     _put_in_force(state, nation, name, value)
 
 
@@ -116,14 +115,19 @@ def offer_decisions(state: GameState, country: str) -> None:
             state.pending_decisions.append(pending)
 
 
-def take_decision(state: GameState, country: str, decision_id: str, option_id: str) -> Event:
-    """Carry out one option of a pending decision."""
+def take_decision(state: GameState, country: str, decision_id: str, option_id: str, *,
+                  unanswered: bool = False) -> Event:
+    """Carry out one option of a pending decision. If the government left it
+    unanswered, a policy it has itself set this month stays as it is."""
     nation = state.countries[country]
     entry = decisions()[decision_id]
     option = next(o for o in entry["options"] if o["id"] == option_id)
     state.pending_decisions.remove({"id": decision_id, "country": country})
     nation.decisions[decision_id] = option_id
-    _apply_effects(state, nation, option["effects"])
+    # A decision is pending for one month only, the one in which it was offered.
+    settled = {name for name, turn in nation.policies_changed.items()
+               if unanswered and turn == state.turn}
+    _apply_effects(state, nation, option["effects"], settled)
     return _event(state, country, "decision",
                   f"{nation.name} has decided on \"{entry['title']}\": {option['label']}.",
                   decision=decision_id, option=option_id)
@@ -133,10 +137,6 @@ def _event(state: GameState, country: str, kind: str, text: str, *,
            public: bool = False, **data) -> Event:
     return Event(kind, state.turn, ["*"] if public else [country], text,
                  {"country": country, **data})
-
-
-def _change(nation: Country, rating: str, change: int) -> None:
-    setattr(nation, rating, min(max(getattr(nation, rating) + change, 0), 100))
 
 
 def _whole_points(nation: Country, rating: str, change: float) -> int:
@@ -226,19 +226,14 @@ def _recover(nation: Country) -> None:
     rules = load_rules()["homefront"]
     for rating in ("will", "stability"):
         if getattr(nation, rating) < rules["peace_recovery_cap"]:
-            _change(nation, rating, rules["peace_recovery"])
+            nation.change(rating, rules["peace_recovery"])
 
 
 def _revolution(state: GameState, nation: Country) -> Event:
     """The government falls; the new one stops every war it was in."""
     enemies = sorted(nation.at_war_with)
-    for enemy in (state.countries[e] for e in enemies):
-        enemy.at_war_with.remove(nation.id)
-        enemy.ceasefires.add(nation.id)
-        enemy.belligerent = bool(enemy.at_war_with)
-    nation.ceasefires |= nation.at_war_with
-    nation.at_war_with.clear()
-    nation.belligerent = False
+    for enemy in enemies:
+        state.stop_fighting(nation.id, enemy)
     nation.government = "successor"
     nation.stability = load_rules()["homefront"]["revolution_stability"]
     ending = ", and the new government has stopped fighting" if enemies else ""
@@ -277,18 +272,19 @@ def _holds(state: GameState, nation: Country, condition: dict) -> bool:
     return all(met(key, value) for key, value in condition.items())
 
 
-def _apply_effects(state: GameState, nation: Country, effects: dict) -> None:
+def _apply_effects(state: GameState, nation: Country, effects: dict, settled: set[str]) -> None:
+    """settled: the policies that set_policy must leave alone."""
     for name, value in effects.items():
         if name == "set_policy":
             for policy, setting in value.items():
-                _put_in_force(state, nation, policy, setting)
+                if policy not in settled:
+                    _put_in_force(state, nation, policy, setting)
         elif name == "trust":
             for other, change in value.items():
-                trust = state.countries[other].trust
-                trust[nation.id] = min(max(trust[nation.id] + change, 0), 100)
+                state.countries[other].change_trust(nation.id, change)
         elif name == "us_entry":
-            state.us_entry = min(max(state.us_entry + value, 0), 100)
+            state.us_entry = in_range(state.us_entry + value)
         elif name in DECISION_RATINGS:
-            _change(nation, name, value)
+            nation.change(name, value)
         else:
             setattr(nation, name, max(getattr(nation, name) + value, 0))

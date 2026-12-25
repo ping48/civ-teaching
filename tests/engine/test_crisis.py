@@ -217,12 +217,6 @@ def test_an_attacked_power_still_fights_beside_its_ally():
 
 
 def test_restraint_costs_stability_and_allied_trust():
-    for step in STEPS:
-        for country in POWERS:
-            for option in options_of(step, country):
-                if option.get("restraint"):
-                    assert option["effects"]["stability"] < 0
-                    assert min(option["effects"]["trust"].values()) < 0
     s = build_start_state("germany", 1)
     before = s.countries["germany"].stability
     trust = s.countries["austria"].trust["germany"]
@@ -244,27 +238,48 @@ def test_backing_down_costs_more_when_the_tension_is_higher():
     assert cost(80) - cost(0) == 80 // RULES["tension_per_stability"]
 
 
+def stability_after_mobilization(country, option, neighbour, neighbours_option):
+    s = build_start_state(country, 1)
+    for _ in range(2):
+        play_step(s)
+    shown = next(o for o in crisis_view(s, country)["options"] if o["id"] == option)
+    play_step(s, choosing({("mobilization", country): option,
+                           ("mobilization", neighbour): neighbours_option}))
+    return s.countries[country].stability, shown["unmobilized_cost"]
+
+
 def test_a_neighbours_mobilization_makes_waiting_dearer_in_the_same_step():
-    def germany_after(russia):
-        s = build_start_state("germany", 1)
-        for _ in range(2):
-            play_step(s)
-        play_step(s, choosing({("mobilization", "russia"): russia}))
-        assert "germany" not in s.crisis["mobilized"]
-        return s.countries["germany"].stability
-    assert (germany_after("stay_at_peace_strength") - germany_after("general_mobilization")
-            == RULES["unmobilized_stability"])
+    calm, shown = stability_after_mobilization("russia", "stay_at_peace_strength",
+                                               "austria", "settle")
+    alarmed, _ = stability_after_mobilization("russia", "stay_at_peace_strength",
+                                              "austria", "war_on_serbia")
+    assert calm - alarmed == shown == RULES["unmobilized_stability"]
 
 
-def test_late_mobilizer_has_lower_readiness():
+@pytest.mark.parametrize("country, option", [
+    ("russia", "general_mobilization"),  # it mobilizes
+    ("germany", "prepare_quietly"), ("germany", "ultimatums")])  # no option that mobilizes
+def test_who_mobilizes_or_cannot_does_not_pay_for_a_neighbour(country, option):
+    calm, shown = stability_after_mobilization(country, option, "austria", "settle")
+    alarmed, _ = stability_after_mobilization(country, option, "austria", "war_on_serbia")
+    assert calm == alarmed and shown == 0
+
+
+def test_the_earlier_a_power_mobilizes_the_readier_it_is():
     s = play()
     assert s.crisis["mobilized"] == ["austria", "russia", "germany", "france", "ottoman", "britain"]
     ready = [s.countries[c].readiness for c in s.crisis["mobilized"]]
     assert ready == [100, 90, 80, 70, 60, 50]
     assert s.countries["italy"].readiness < min(ready)
-    late = play(choosing({("mobilization", "germany"): "prepare_quietly"}))
-    assert late.countries["germany"].readiness < s.countries["germany"].readiness
     assert s.countries["serbia"].readiness == s.countries["belgium"].readiness == 100
+
+
+def test_late_mobilizer_has_lower_readiness():
+    early = play(choosing({("mobilization", "france"): "mobilize_first"}))
+    late = play()  # France mobilizes too, but one step later and after Germany
+    assert early.crisis["mobilized"].index("france") < late.crisis["mobilized"].index("france")
+    assert late.countries["france"].readiness < early.countries["france"].readiness
+    assert early.countries["germany"].readiness < late.countries["germany"].readiness
 
 
 # Content, view, saving and the rules on actions
@@ -274,13 +289,9 @@ def test_crisis_content_valid():
     steps = load_json("crisis.json")["steps"]
     assert [step["id"] for step in steps] == STEPS
     for step in steps:
-        assert set(step["options"]) == set(POWERS)
         assert 3 <= step["narrative"].count(". ") + 1 <= 6
         for options in step["options"].values():
-            assert 2 <= len(options) <= 4
-            assert sum(o.get("historical", False) for o in options) == 1
             assert any(o.get("restraint") for o in options)
-            assert all(o["sources"] and o["review"] == "unreviewed" for o in options)
 
 
 def test_view_shows_the_step_and_does_not_give_history_away():

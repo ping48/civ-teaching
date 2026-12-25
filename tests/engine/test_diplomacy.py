@@ -25,12 +25,6 @@ def says(answer):
     diplomacy.set_responder(lambda state, country, proposal: answer)
 
 
-def war(state, a, b):
-    for one, other in ((a, b), (b, a)):
-        state.countries[one].at_war_with.add(other)
-        state.countries[one].belligerent = True
-
-
 def trust_in(state, country):
     return {c.id: c.trust[country] for c in state.countries.values() if c.id != country}
 
@@ -76,6 +70,17 @@ def test_refusing_the_call_costs_stability_and_everyones_trust():
     assert s.countries["france"].stability == stability - RULES["betrayal_stability"]
     assert trust_in(s, "france") == {c: max(t - RULES["betrayal_trust"], 0)
                                      for c, t in trust.items()}
+
+
+def test_a_call_against_a_new_ally_no_longer_stands():
+    s = war_start("france", 1)
+    apply_action(s, "germany", DeclareWar("russia"))
+    says(True)
+    apply_action(s, "france", Propose("germany", "alliance", {}))
+    call = s.proposals[0]["id"]
+    assert "no longer" in refused(s, "france", Respond(call, True))
+    apply_action(s, "france", Respond(call, False))  # an ally of both sides stays out
+    assert s.countries["france"].allies == {"russia", "germany"}
 
 
 def test_a_bot_ally_may_refuse():
@@ -227,8 +232,6 @@ def test_ending_a_ceasefire_takes_a_months_notice():
 def coalition():
     """Germany and Russia, allies, both at war with France."""
     s = front(war=[("germany", "france"), ("russia", "france")], allies=[("germany", "russia")])
-    for nation in s.countries.values():
-        nation.trust = {other: 50 for other in s.countries if other != nation.id}
     says(True)
     return s
 
@@ -267,8 +270,6 @@ def test_no_betrayal_when_the_ally_stops_within_the_grace():
 
 def test_an_ally_going_to_war_after_a_long_ceasefire_gives_time_to_react():
     s = front(allies=[("germany", "russia")])
-    for nation in s.countries.values():
-        nation.trust = {other: 50 for other in s.countries if other != nation.id}
     declare_war(s, "germany", "france")
     says(True)
     apply_action(s, "germany", Propose("france", "ceasefire", {}))
@@ -429,15 +430,3 @@ def test_actions_parse():
     assert parse_action({"type": "end_ceasefire", "target": "france"}) == EndCeasefire("france")
     with pytest.raises(IllegalAction):
         parse_action({"type": "respond", "proposal_id": "p1", "accept": "yes"})
-
-
-def test_state_round_trips_with_diplomacy_in_it():
-    s = war_start("france", 1)
-    declare_war(s, "germany", "russia")
-    s.ceasefire_notices["austria|italy"] = 3
-    s.minor_rules_fired.append("x")
-    s.agreed_ceasefires.append("austria|italy")
-    s.deserted_months["italy|austria|germany"] = 1
-    s.countries["france"].cities_lost.add("lille")
-    copy = type(s).from_dict(s.to_dict())
-    assert copy.to_dict() == s.to_dict()

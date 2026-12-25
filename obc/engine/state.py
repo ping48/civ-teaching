@@ -82,6 +82,13 @@ class Country:
     blockaded_months: int = 0  # without a break
     has_fought: bool = False  # has been belligerent at some time in this game
 
+    def change(self, rating: str, by: int) -> None:
+        """Move one of the ratings that run from 0 to 100."""
+        setattr(self, rating, in_range(getattr(self, rating) + by))
+
+    def change_trust(self, toward: str, by: int) -> None:
+        self.trust[toward] = in_range(self.trust[toward] + by)
+
 
 @dataclass
 class Event:
@@ -109,14 +116,14 @@ class GameState:
     # "step": index in crisis.json; "choices": country -> option id, in this step;
     # "tension": 0..100; "mobilized": countries, the first first; "backing": [who, whom];
     # "declared": [attacker, target]; "readiness": country -> change to its readiness;
-    # "british_pressure": how dear it is for Britain to stay out (0 if absent)
+    # "british_pressure": how dear it is for Britain to stay out
     crisis: dict
     proposals: list[dict]
     pending_decisions: list[dict]  # {"id": of decisions.json, "country": who must answer}
     people: dict[str, dict]
     events: list[Event]
     unrestricted_since: int | None = None  # turn unrestricted submarine warfare first began
-    us_war_since: int | None = None  # turn the United States joined over the submarines
+    us_war_since: int | None = None  # turn the United States and Germany went to war
     proposals_made: int = 0  # numbers the proposals
     ceasefire_notices: dict[str, int] = field(default_factory=dict)  # "a|b" -> turn notice was given
     agreed_ceasefires: list[str] = field(default_factory=list)  # "a|b"; not a revolution's
@@ -139,6 +146,14 @@ class GameState:
                            if other.at_war_with & country.at_war_with}
         return (({country_id} | country.allies | co_belligerents)
                 - country.at_war_with - country.ceasefires)
+
+    def stop_fighting(self, a: str, b: str) -> None:
+        """Turn the war between the two into a ceasefire."""
+        for one, other in ((a, b), (b, a)):
+            country = self.countries[one]
+            country.at_war_with.discard(other)
+            country.ceasefires.add(other)
+            country.belligerent = bool(country.at_war_with)
 
     def to_dict(self) -> dict:
         """A copy made only of JSON types."""
@@ -167,6 +182,10 @@ class GameState:
 
 _COUNTRY_SETS = ("at_war_with", "allies", "research_done", "ceasefires",
                  "cities_lost", "cities_taken")
+
+
+def in_range(value: int) -> int:
+    return min(max(value, 0), 100)
 
 
 def _parse_hex(key: str) -> Hex:
