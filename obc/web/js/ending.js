@@ -54,6 +54,6 @@ function peaceOf1914(view) {
       element("h2", {}, "In the real war"),
       // Why it came is for the real-history texts to say.
       element("p", {}, "It did come, in the first days of August 1914, and it lasted until "
-        + "November 1918. The figures below for the real country cover all of those years.")),
+        + "November 1918. The figures below for the real country cover its whole part in that war.")),
   ];
 }

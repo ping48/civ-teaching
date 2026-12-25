@@ -38,6 +38,7 @@ const SEA_COLOUR = "#e3ecef"; // paler than any land
 const NEUTRAL_COLOUR = "#cbc7bd";
 const SELECTED_COLOUR = "#fff6c8";
 const TARGET_COLOUR = "#b3261e";
+const RAIL_COLOUR = "#0b4a8f";
 const LAND_COLOURS = {
   p: "#ece4d2", f: "#ccd0b0", h: "#dccfae", m: "#bdb09a", s: "#c6d0c4", d: "#f0dfae",
 };
@@ -96,6 +97,7 @@ export function createMap(canvas, { onSelectUnit, onHexClick, onHover = () => {}
   let names = {}; // the last answer of citiesToName
   let highlights = [];
   let targets = [];
+  let stations = [];
   let selected = null;
   let frameWaiting = false;
 
@@ -108,10 +110,11 @@ export function createMap(canvas, { onSelectUnit, onHexClick, onHover = () => {}
     redraw();
   }
 
-  /** Mark the hexes [q, r] the selected army can go to, the armies it can attack,
-   *  and the hex it stands on itself. */
-  function setHighlights(hexes, { attack = [], from = null } = {}) {
+  /** Mark the hexes [q, r] the selected army can go to, the cities it can reach only by
+   *  rail, the armies it can attack, and the hex it stands on itself. */
+  function setHighlights(hexes, { attack = [], rail = [], from = null } = {}) {
     highlights = hexes;
+    stations = rail;
     targets = attack;
     selected = from;
     redraw();
@@ -223,6 +226,8 @@ export function createMap(canvas, { onSelectUnit, onHexClick, onHover = () => {}
     context.lineWidth = 3;
     context.stroke();
 
+    drawStations(size);
+
     if (!selected) return;
     context.beginPath();
     addHexAt(...selected, size * 0.92);
@@ -233,6 +238,32 @@ export function createMap(canvas, { onSelectUnit, onHexClick, onHover = () => {}
     context.stroke();
     context.strokeStyle = SELECTED_COLOUR;
     context.lineWidth = 2.5;
+    context.stroke();
+  }
+
+  /** Cities to be reached by rail: a ring of railway track, where a march has a pale hex. */
+  function drawStations(size) {
+    context.strokeStyle = PAPER;
+    context.lineWidth = Math.max(5, size * 0.26);
+    ringStations(size);
+    context.strokeStyle = RAIL_COLOUR;
+    context.lineWidth = Math.max(4, size * 0.2);
+    context.lineCap = "butt";
+    context.setLineDash([size * 0.08, size * 0.14]); // the sleepers
+    ringStations(size);
+    context.setLineDash([]);
+    context.lineWidth = Math.max(1.5, size * 0.07); // and the rail
+    ringStations(size);
+    context.lineCap = "round";
+  }
+
+  function ringStations(size) {
+    context.beginPath();
+    for (const hex of stations) {
+      const [x, y] = hexOnScreen(hex);
+      context.moveTo(x + size * 0.72, y);
+      context.arc(x, y, size * 0.72, 0, 2 * Math.PI);
+    }
     context.stroke();
   }
 

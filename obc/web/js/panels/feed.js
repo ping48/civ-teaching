@@ -2,7 +2,9 @@
 
 import { element } from "../dom.js";
 
-const BATTLES = new Set(["battle", "city_taken", "move_stopped", "unit_lost",
+// Only offers made to the player are told as such.
+const TO_DECIDE = new Set(["decision_due", "proposal"]);
+const BATTLES = new Set(["battle", "move_stopped", "unit_lost",
   "unit_disbanded", "unit_withdrawn"]);
 // The server tells only the country itself of these.
 const HOME = new Set(["building_built", "unit_built", "research_done", "decision", "hunger",
@@ -12,12 +14,15 @@ const HOME_IF_OURS = new Set(["revolution", "blockade", "crisis_move"]);
 
 /** [{name, events}], without empty groups. A kind that is not known is news from abroad. */
 export function groupEvents(events, country) {
-  const groups = { "Battles and armies": [], "At home": [], Abroad: [] };
-  for (const event of events) {
-    const { kind, data } = event;
-    const isHome = HOME.has(kind) || (HOME_IF_OURS.has(kind) && data.country === country);
-    groups[BATTLES.has(kind) ? "Battles and armies" : isHome ? "At home" : "Abroad"].push(event);
-  }
+  const groups = { "For you to decide": [], "Battles and armies": [], "At home": [], Abroad: [] };
+  const groupOf = ({ kind, data }) => {
+    if (TO_DECIDE.has(kind)) return "For you to decide";
+    const ourCity = kind === "city_taken" && [data.from, data.holder].includes(country);
+    if (BATTLES.has(kind) || ourCity) return "Battles and armies";
+    return HOME.has(kind) || (HOME_IF_OURS.has(kind) && data.country === country) ? "At home"
+      : "Abroad";
+  };
+  for (const event of events) groups[groupOf(event)].push(event);
   return Object.entries(groups).filter(([, own]) => own.length)
     .map(([name, own]) => ({ name, events: own }));
 }

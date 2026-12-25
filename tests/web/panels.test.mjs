@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { losesWork, moveItem, queueNotes, removeItem } from "../../obc/web/js/panels/city.js";
-import { describeProposal, offersTo, standing } from "../../obc/web/js/panels/diplomacy.js";
+import { idleCities, losesWork, moveItem, queueNotes, removeItem } from "../../obc/web/js/panels/city.js";
+import { citiesToPick, describeProposal, offersTo, standing } from "../../obc/web/js/panels/diplomacy.js";
 import { groupEvents } from "../../obc/web/js/panels/feed.js";
 import { sortTechs, techNote } from "../../obc/web/js/panels/research.js";
 import { outstanding } from "../../obc/web/js/panels/strip.js";
@@ -31,7 +31,7 @@ test("each thing left undone is counted, the ones that settle themselves first",
   const view = quiet();
   view.units.idle = { id: "idle", owner: "germany", moves_left: 2 };
   view.units.other = { id: "other", owner: "germany", moves_left: 1 };
-  view.cities.berlin.queue = [];
+  view.cities.berlin.queue = []; // makes munitions, and so is no loose end
   view.research.current = null;
   view.decisions = [{ id: "d" }];
   view.proposals = [{ id: "p1", from: "austria", to: "germany" },
@@ -40,7 +40,6 @@ test("each thing left undone is counted, the ones that settle themselves first",
     ["decisions", "1 decision to take"],
     ["proposals", "1 offer to answer"],
     ["armies", "2 armies are waiting for orders"],
-    ["cities", "1 city has no orders"],
     ["research", "No research chosen"],
   ]);
 });
@@ -70,13 +69,17 @@ const event = (kind, data = {}) => ({ kind, data, text: kind });
 
 test("events are grouped by kind, in the order they came, without empty groups", () => {
   const events = [event("war_declared", { country: "germany" }), event("battle"),
-    event("unit_built", { country: "germany" }), event("move_stopped"),
-    event("city_taken", { country: "france" }), event("brand_new_kind")];
+    event("unit_built", { country: "germany" }), event("move_stopped"), event("proposal"),
+    event("city_taken", { city: "metz", from: "germany", holder: "france" }),
+    event("city_taken", { city: "lodz", from: "russia", holder: "austria" }),
+    event("war_news", { countries: ["austria", "russia"] }), event("decision_due"),
+    event("brand_new_kind")];
   assert.deepEqual(
     groupEvents(events, "germany").map(({ name, events: own }) => [name, own.map((e) => e.kind)]), [
+      ["For you to decide", ["proposal", "decision_due"]],
       ["Battles and armies", ["battle", "move_stopped", "city_taken"]],
       ["At home", ["unit_built"]],
-      ["Abroad", ["war_declared", "brand_new_kind"]],
+      ["Abroad", ["war_declared", "city_taken", "war_news", "brand_new_kind"]],
     ]);
   assert.deepEqual(groupEvents([], "germany"), []);
 });
@@ -127,6 +130,12 @@ test("each item in a queue says when it will be done, or why it will not", () =>
     ["every month, until you change it", "never reached: food goes on without end"]);
 });
 
+test("the cities without orders are the player's own with an empty queue", () => {
+  const cities = { a: { id: "a", controller: "germany", queue: [] },
+    b: { id: "b", controller: "germany", queue: ["food"] }, c: { id: "c", controller: "france" } };
+  assert.deepEqual(idleCities({ country: "germany", cities }).map(({ id }) => id), ["a"]);
+});
+
 // ---- Research
 
 test("the note on a technology says what it waits for", () => {
@@ -135,7 +144,13 @@ test("the note on a technology says what it waits for", () => {
     { id: "x", cost: 20, progress: 0, requires: [], earliest: "1914-08", status: "available", ...tech },
     { current, date: "1915-01", names });
   assert.equal(note({}), "");
+  assert.equal(note({ months: 1 }), "Would be ready in 1 month");
+  assert.equal(note({ months: 4, earliest: "1915-03" }),
+    "Would be ready in 4 months. Not before March 1915");
+  assert.equal(note({ months: 21, earliest: "1916-09", far_off: true }),
+    "Cannot be finished before September 1916");
   assert.equal(note({ earliest: "1916-09" }), "Not before September 1916");
+  assert.equal(note({ progress: 5, months: 3 }, "x"), "5 of 20 done. Ready in 3 months");
   assert.equal(note({ progress: 5 }, "x"), "5 of 20 done");
   assert.equal(note({ progress: 5, earliest: "1916-09" }, "x"),
     "5 of 20 done. Not before September 1916");
@@ -148,10 +163,11 @@ test("the note on a technology says what it waits for", () => {
 
 test("technologies are sorted into what is under way, open, closed and finished", () => {
   const techs = [{ id: "a", status: "done" }, { id: "b", status: "available" },
-    { id: "c", status: "locked" }, { id: "d", status: "available" }];
+    { id: "c", status: "locked" }, { id: "d", status: "available" },
+    { id: "e", status: "available", far_off: true }];
   const groups = sortTechs({ current: "d", techs });
   assert.deepEqual(Object.entries(groups).map(([k, own]) => [k, own.map(({ id }) => id)]),
-    [["current", ["d"]], ["available", ["b"]], ["locked", ["c"]], ["done", ["a"]]]);
+    [["current", ["d"]], ["available", ["b"]], ["farOff", ["e"]], ["locked", ["c"]], ["done", ["a"]]]);
 });
 
 // ---- Diplomacy
@@ -206,4 +222,16 @@ test("the offers on hand fit how the two countries stand", () => {
   assert.deepEqual(offersTo("ceasefire"), ["peace"]);
   assert.deepEqual(offersTo("ally"), ["help_request", "territory_promise"]);
   assert.deepEqual(offersTo("neutral"), ["alliance", "territory_promise"]);
+});
+
+test("only cities that can really change hands are there to pick", () => {
+  const at = (id, owner, controller) => ({ id, name: id, owner, controller });
+  const cities = { metz: at("metz", "germany", "germany"), posen: at("posen", "germany", "france"),
+    kiel: at("kiel", "germany", "russia"), lille: at("lille", "france", "germany"),
+    reims: at("reims", "france", "france"), kiev: at("kiev", "russia", "russia") };
+  const view = { country: "germany", cities };
+  const ids = (kind) => Object.fromEntries(Object.entries(citiesToPick(view, "france", kind))
+    .map(([side, own]) => [side, own.map(({ id }) => id)]));
+  assert.deepEqual(ids("territory_promise"), { cede: ["lille", "metz"], gain: ["posen", "reims"] });
+  assert.deepEqual(ids("peace"), { cede: ["metz", "posen"], gain: ["lille", "reims"] });
 });

@@ -32,6 +32,11 @@ export async function reachable(id, unitId) {
   return request(`${gamePath(id)}/reachable/${encodeURIComponent(unitId)}`);
 }
 
+/** The [q, r] of every city the army could be sent to by rail. */
+export async function railway(id, unitId) {
+  return request(`${gamePath(id)}/rail/${encodeURIComponent(unitId)}`);
+}
+
 /** {events, view} */
 export async function act(id, action) {
   return request(`${gamePath(id)}/actions`, action);

@@ -61,16 +61,41 @@ export function cityPanel(context, ui) {
   return open ? cityOrders(context, ui, open) : cityList(context, ui, own);
 }
 
-function cityList({ refresh }, ui, own) {
+/** The player's cities that have no orders. */
+export function idleCities({ country, cities }) {
+  return Object.values(cities).filter((city) => city.controller === country && !city.queue.length);
+}
+
+/** One order for all the cities that have none. */
+function idleOrder({ view, locked, send }) {
+  const count = idleCities(view).length;
+  if (!count) return "";
+  const choice = element("select", { ariaLabel: "What the cities without orders should make" },
+    ...ENDLESS.map((item) => element("option", { value: item },
+      item[0].toUpperCase() + item.slice(1))));
+  return element("div", { className: "all-idle" },
+    element("p", {}, `${counted(count, "city has", "cities have")} no orders. Have `
+      + `${count === 1 ? "it" : "them all"} make, month after month:`),
+    element("div", { className: "buttons" }, choice, button("Give the order",
+      () => send({ type: "set_idle_cities", item: choice.value }, "cities"),
+      { disabled: locked })));
+}
+
+function cityList(context, ui, own) {
+  const { refresh, messageAt } = context;
   return [
     element("h2", {}, "Cities"),
     element("p", { className: "hint" },
-      "Choose a city to give it orders. A city without orders makes munitions."),
+      "Choose a city to give it orders. A city without orders makes munitions, so you can "
+      + "leave it as it is."),
+    messageAt("cities"),
+    idleOrder(context),
     element("ul", { className: "rows" }, ...own.sort((a, b) => b.effort - a.effort).map((city) =>
       element("li", {}, button([
         element("strong", {}, city.name),
         element("span", {}, city.queue.length
-          ? `${itemName(city, city.queue[0])}: ${queueNotes(city)[0]}` : "No orders"),
+          ? `${itemName(city, city.queue[0])}: ${queueNotes(city)[0]}`
+          : "No orders: makes munitions"),
       ], () => {
         ui.city = city.id;
         refresh("h2");
@@ -78,7 +103,7 @@ function cityList({ refresh }, ui, own) {
   ];
 }
 
-function cityOrders({ locked, send, messageAt, refresh }, ui, city) {
+function cityOrders({ view, locked, send, messageAt, refresh }, ui, city) {
   const setQueue = (items) => send({ type: "set_queue", city_id: city.id, items }, city.id);
   // A button for new orders, that asks first if they throw work away.
   const change = (label, items, properties = {}) => {
@@ -98,7 +123,7 @@ function cityOrders({ locked, send, messageAt, refresh }, ui, city) {
     }, { className: "back" }),
     element("h2", {}, city.name),
     facts([
-      ["Work done in a month", city.effort],
+      ["Done in a month", `${city.effort} ${view.measured_in.work}`],
       ["Buildings", city.buildings.map((item) => itemName(city, item)).join(", ") || "None"],
     ]),
     messageAt(city.id),
@@ -113,7 +138,8 @@ function cityOrders({ locked, send, messageAt, refresh }, ui, city) {
           change("Down", moveItem(queue, i, 1),
             { ariaLabel: `Move ${name} down`, disabled: i === queue.length - 1 }),
           change("Remove", removeItem(queue, i), { ariaLabel: `Remove ${name}` })));
-    })) : element("p", {}, "None. The city makes munitions."),
+    })) : element("p", {}, "None. The city makes munitions every month until you give it something "
+      + "else to do."),
     city.progress > 0 && begun ? element("p", { className: "warning" },
       `${city.progress} of ${begun.cost} of the work on ${inWords(city, queue[0])} is done. `
       + "Putting something else first loses that work.") : "",

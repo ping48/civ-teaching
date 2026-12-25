@@ -9,9 +9,9 @@ const MUCH_WEAKER = 0.5; // the enemy's strength as a share of one's own
 const STRONGER = 1.25;
 
 /**
- * picked: {unit, target, lookedAt, busy, enemies}: the selected army, the hex it may
+ * picked: {unit, target, lookedAt, busy, enemies, stations}: the selected army, the hex it may
  * attack, the hex looked at if no army is selected, whether an order is under way, and
- * how many enemies are in reach.
+ * how many enemies are in reach and how many cities only by rail.
  * orders: {attack(commitment), cancelAttack(), entrench(), deselect(), openCity(id)}.
  */
 export function describeSelection(view, picked, orders) {
@@ -25,23 +25,25 @@ export function describeSelection(view, picked, orders) {
       + "those that can still act this month." : ""))];
 }
 
-function ownArmy(view, { unit, busy, enemies }, { entrench, deselect, openCity }) {
+function ownArmy(view, { unit, busy, enemies, stations }, { entrench, deselect, openCity }) {
   const able = canAct(unit, view);
   let hint = "This army has no moves left this month.";
   if (able) {
     hint = "Click a marked hex to move there. Next to an enemy army it has to stop, and can attack "
       + "from there next month."
-      + (enemies ? " Click an enemy army ringed in red to attack it now." : "");
+      + (enemies ? " Click an enemy army ringed in red to attack it now." : "")
+      + (stations ? " It can go by rail to a city marked with a blue ring and track. The journey "
+        + "takes the whole month." : "");
   } else if (view.phase !== "war") hint = "";
   return [
     element("h2", {}, UNIT_KINDS[unit.kind]),
-    facts([...armyFacts(unit), ["Moves left", unit.moves_left],
+    facts([...armyFacts(view, unit), ["Moves left", unit.moves_left],
       ["Where", placeName(view, unit.hex)]]),
     unit.supplied ? "" : element("p", { className: "warning" },
       "Cut off from supply. It fights far worse until your side holds land all the way to it."),
     element("p", { className: "hint" }, hint),
     element("div", { className: "buttons" },
-      button("Dig in (E)", entrench, { disabled: !able || busy }),
+      unit.can_entrench ? button("Dig in (E)", entrench, { disabled: busy }) : "",
       button("Deselect (Esc)", deselect), cityButton(view, unit.hex, openCity)),
   ];
 }
@@ -52,7 +54,7 @@ function place(view, hex, { openCity }) {
     element("h2", {}, placeName(view, hex)),
     element("p", {}, holderOf(view, hex)),
     ...(unit ? [element("h3", {}, `${UNIT_KINDS[unit.kind]} of ${inText(view.countries[unit.owner].name)}`),
-      facts(armyFacts(unit))] : []),
+      facts(armyFacts(view, unit))] : []),
     cityButton(view, hex, openCity),
   ];
 }
@@ -70,8 +72,9 @@ function commitmentChooser(view, { unit, target, busy }, { attack, cancelAttack 
   const cityName = city && view.cities[city].name;
   return [
     element("h2", {}, `Attack the army of ${inText(view.countries[enemy.owner].name)}?`),
-    facts([["Enemy strength", enemy.strength], ["Dug in", digging(enemy)],
-      ["Your strength", unit.strength], ["Your munitions", view.you.munitions]]),
+    facts([["Enemy strength", strength(view, enemy)], ["Dug in", digging(enemy)],
+      ["Your strength", strength(view, unit)],
+      ["Your munitions", `${view.you.munitions} ${view.measured_in.munitions}`]]),
     element("p", { className: "warning" }, attackWarning({ unit, enemy, terrain, cityName })),
     element("ul", { className: "commitments" }, ...commitmentsAgainst(unit, enemy, view).map(
       ({ id, name, meaning, warning }) => element("li", {}, button([
@@ -141,8 +144,12 @@ export function commitmentsAgainst(unit, enemy, { you, attack_shells: uses }) {
     ? "You have too few shells for this. It will be weaker, and cost you more men." : "" }));
 }
 
-function armyFacts(unit) {
-  return [["Strength", unit.strength], ["Dug in", digging(unit)]];
+function armyFacts(view, unit) {
+  return [["Strength", strength(view, unit)], ["Dug in", digging(unit)]];
+}
+
+function strength(view, unit) {
+  return `${unit.strength} ${view.measured_in.strength}`;
 }
 
 function digging(unit) {

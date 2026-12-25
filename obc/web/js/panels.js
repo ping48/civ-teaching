@@ -14,8 +14,7 @@ const TABS = [["map", "Map"], ["cities", "Cities", cityPanel],
   ["research", "Research", researchPanel], ["home", "Home front", homefrontPanel],
   ["diplomacy", "Diplomacy", diplomacyPanel], ["month", "This month", feedPanel]];
 // Where each thing that needs attention is dealt with. Armies are on the map.
-const PLACES = { decisions: "home", proposals: "diplomacy", cities: "cities",
-  research: "research" };
+const PLACES = { decisions: "home", proposals: "diplomacy", research: "research" };
 
 /**
  * giveOrder(action, report): send an order; report(text, isError) is called with what
@@ -187,10 +186,6 @@ export function createPanels({ giveOrder, nextArmy, endTurn }) {
       asking = false;
       nextArmy();
       return;
-    }
-    if (about === "cities") {
-      ui.cities.city = Object.values(view.cities)
-        .find((city) => city.controller === view.country && !city.queue.length).id;
     }
     open(PLACES[about]);
   }

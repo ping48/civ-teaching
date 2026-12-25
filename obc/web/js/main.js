@@ -17,7 +17,7 @@ import { realWarPanel } from "./realwar.js";
 import { openStart } from "./start.js";
 
 const FIGURES = [
-  ["manpower", "Manpower", "Men who can still be called up, in thousands"],
+  ["manpower", "Manpower", "Men who can still be called up"],
   ["industry", "Industry", "What the cities and factories can make in a month"],
   ["munitions", "Munitions", "Shells in store. Every attack uses some"],
   ["food", "Food", "Food in store"],
@@ -39,7 +39,8 @@ const map = createMap(byId("map"), {
   onHexClick: clickHex,
   onHover: showTooltip,
 });
-let destinations = new Set(); // where the selected army can go, as "q,r"
+let destinations = new Set(); // where the selected army can march or sail, as "q,r"
+let stations = new Set(); // and where only the railway takes it
 const panels = createPanels({ giveOrder, nextArmy, endTurn });
 
 // ---- Opening a game. Its id is in the address, so reloading the page resumes it.
@@ -128,7 +129,7 @@ function endTurn() {
 }
 
 function entrench() {
-  if (unitId && view.phase === "war") giveOrder({ type: "entrench", unit_id: unitId });
+  if (view.units[unitId]?.can_entrench) giveOrder({ type: "entrench", unit_id: unitId });
 }
 
 function attack(commitment) {
@@ -142,6 +143,8 @@ function clickHex({ q, r }) {
   const hex = [q, r];
   if (destinations.has(hex.join(","))) {
     giveOrder({ type: "move", unit_id: unitId, to: hex });
+  } else if (stations.has(hex.join(","))) {
+    giveOrder({ type: "rail", unit_id: unitId, to: hex });
   } else if (attackable().some((enemy) => sameHex(enemy.hex, hex))) {
     target = hex;
     showSelection();
@@ -187,15 +190,20 @@ async function showPicked() {
   const unit = view.units[unitId];
   const shown = view;
   destinations = new Set();
+  stations = new Set();
   const marks = { attack: attackable().map((enemy) => enemy.hex), from: unit?.hex ?? null };
   map.setHighlights([], marks);
   showSelection();
   if (!unit || !canAct(unit, view)) return;
   try {
-    const hexes = await api.reachable(gameId, unit.id);
+    const [hexes, cities] = await Promise.all(
+      [api.reachable(gameId, unit.id), api.railway(gameId, unit.id)]);
     if (view !== shown || unitId !== unit.id) return; // no longer what is asked
     destinations = new Set(hexes.map((hex) => hex.join(",")));
-    map.setHighlights(hexes, marks);
+    const rail = cities.filter((hex) => !destinations.has(hex.join(",")));
+    stations = new Set(rail.map((hex) => hex.join(",")));
+    map.setHighlights(hexes, { ...marks, rail });
+    showSelection(); // which now knows of the railway
   } catch (error) {
     if (view === shown) notify(error.message, true);
   }
@@ -219,7 +227,8 @@ function showTopBar() {
   byId("country").style.setProperty("--country", COUNTRY_COLOURS[view.country]);
   byId("figures").replaceChildren(...FIGURES.map(([key, label, meaning]) =>
     element("div", { title: meaning },
-      element("dt", {}, label), element("dd", {}, view.you[key]))));
+      element("dt", {}, label), element("dd", {}, view.you[key].toLocaleString("en"),
+        element("small", {}, ` ${view.measured_in[key]}`)))));
 }
 
 /** The page for this part of the game: the crisis, how the war began, the map or the ending. */
@@ -259,7 +268,7 @@ function showDrawer() {
 /** Describe in the drawer what is picked. */
 function showSelection() {
   const picked = { unit: view.units[unitId], target, lookedAt, busy: Boolean(underWay),
-    enemies: attackable().length };
+    enemies: attackable().length, stations: stations.size };
   byId("selection").replaceChildren(...describeSelection(view, picked,
     { attack, cancelAttack, entrench, deselect: () => pick({}), openCity: panels.openCity }));
   byId("drawer").classList.toggle("deciding", Boolean(target));

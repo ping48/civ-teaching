@@ -107,9 +107,10 @@ test("without its capital, home is a city it controls, then an army, then the ma
 });
 
 test("an army is named by its country, with what can be seen of it", () => {
-  const view = { countries: { germany: { name: "Germany" } } };
+  const view = { countries: { germany: { name: "Germany" } },
+    measured_in: { strength: "thousand men" } };
   assert.equal(describeArmy(view, { ...army(84, 2), owner: "germany" }),
-    "Army of Germany, strength 84, dug in to level 2");
+    "Army of Germany, strength 84 thousand men, dug in to level 2");
   assert.equal(describeArmy(view, { ...army(84), kind: "tank_corps", owner: "germany" }),
-    "Tank corps of Germany, strength 84, not dug in");
+    "Tank corps of Germany, strength 84 thousand men, not dug in");
 });

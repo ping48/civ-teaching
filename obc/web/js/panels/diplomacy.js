@@ -25,6 +25,21 @@ export function offersTo(relation) {
   }[relation];
 }
 
+/** The cities that can be named in an offer of this kind, by name: {cede, gain}. Only what
+ *  the two hold can change hands, and in a peace only what belongs to one of them. */
+export function citiesToPick({ country, cities }, other, kind) {
+  const heldBy = (...holders) => ({ controller }) => holders.includes(controller);
+  const those = (own, holds) => Object.values(cities).filter((city) => own(city) && holds(city))
+    .sort((a, b) => a.name.localeCompare(b.name, "en"));
+  const all = () => true;
+  if (kind === "peace") {
+    const either = heldBy(country, other);
+    return { cede: those(({ owner }) => owner === country, either),
+      gain: those(({ owner }) => owner === other, either) };
+  }
+  return { cede: those(all, heldBy(country)), gain: those(all, heldBy(other)) };
+}
+
 /** What it means to stop fighting this enemy while an ally fights on, or "". */
 function betrayal(view, enemy, isPeace) {
   const allies = view.you.allies.filter((ally) => view.countries[ally].at_war_with.includes(enemy))
@@ -199,10 +214,10 @@ function offerForm({ view, locked, send, refresh }, ui, country, kind) {
   }, { ...settings, ariaExpanded: String(ui.offer === kind) });
   if (ui.offer !== kind) return open;
 
-  const all = Object.values(view.cities);
+  const { cede, gain } = citiesToPick(view, id, kind);
   const terms = () => ({ cede: [...ui.cede], gain: [...ui.gain] });
   if (kind === "help_request") {
-    const fronts = all.filter((city) => city.controller === view.country);
+    const fronts = Object.values(view.cities).filter((city) => city.controller === view.country);
     const choice = element("select", { ariaLabel: "The city whose front needs help" },
       ...fronts.map((city) => element("option", { value: city.id }, city.name)));
     return element("div", { className: "terms" }, open,
@@ -211,9 +226,8 @@ function offerForm({ view, locked, send, refresh }, ui, country, kind) {
   }
   if (kind === "peace") {
     return element("div", { className: "terms" }, open,
-      cityPicker(view, `You give ${name}`, all.filter((city) => city.owner === view.country),
-        ui.cede),
-      cityPicker(view, `${inText(country.name, true)} gives you`, all.filter((city) => city.owner === id), ui.gain),
+      cityPicker(`You give ${name}`, cede, ui.cede),
+      cityPicker(`${inText(country.name, true)} gives you`, gain, ui.gain),
       element("p", { className: "hint" }, `${CEDED_LAND} Other occupied land goes back to `
         + `its owner. ${PEACE_AT_HOME} ${betrayal(view, id, true)}`),
       confirmButton("Send the offer", `If ${name} accepts, there is peace at once, on these terms.`,
@@ -221,27 +235,41 @@ function offerForm({ view, locked, send, refresh }, ui, country, kind) {
   }
   return element("div", { className: "terms" }, open,
     element("p", { className: "hint" }, "A promise is about the future: no land changes hands now."),
-    cityPicker(view, `Promised to ${name}`, all.filter((city) => city.owner !== id), ui.cede),
-    cityPicker(view, "Wanted for your own country", all
-      .filter((city) => city.owner !== view.country)
-      .sort((a, b) => (b.owner === id) - (a.owner === id)), ui.gain), // theirs first
+    cityPicker(`Your cities, promised to ${name}`, cede, ui.cede),
+    cityPicker(`Cities of ${name}, wanted for your country`, gain, ui.gain),
     button("Send the promise", () => propose(terms()), settings));
 }
 
-/** Cities to tick, under the names of their owners if there are several. */
-function cityPicker(view, title, cities, picked) {
-  const owners = [...new Set(cities.map((city) => city.owner))];
-  const box = (city) => {
+/** Cities to tick, with a box to search them by name. What is ticked is said above the
+ *  list, for it may be out of sight in it. */
+function cityPicker(title, cities, picked) {
+  const chosen = element("p", { className: "hint", role: "status" });
+  const sayChosen = () => {
+    chosen.textContent = `Chosen: ${listed(cities.filter(({ id }) => picked.has(id))
+      .map(({ name }) => name)) || "none"}`;
+  };
+  const rows = cities.map((city) => {
     const tick = element("input", { type: "checkbox", checked: picked.has(city.id) });
     tick.addEventListener("change", () => {
       if (tick.checked) picked.add(city.id);
       else picked.delete(city.id);
+      sayChosen();
     });
     return element("label", {}, tick, ` ${city.name}`);
-  };
+  });
+  const search = element("input", { type: "search", placeholder: "Search by name",
+    ariaLabel: `Search: ${title}` });
+  search.addEventListener("input", () => {
+    const wanted = plain(search.value);
+    rows.forEach((row, i) => { row.hidden = !plain(cities[i].name).includes(wanted); });
+  });
+  sayChosen();
   return element("fieldset", {}, element("legend", {}, title),
-    element("div", { className: "cities" }, ...(cities.length ? owners.flatMap((owner) => [
-      owners.length > 1 ? element("strong", {}, view.countries[owner].name) : "",
-      ...cities.filter((city) => city.owner === owner).map(box),
-    ]) : ["No cities"])));
+    ...(cities.length ? [chosen, cities.length > 8 ? search : "",
+      element("div", { className: "cities" }, ...rows)] : ["No cities"]));
+}
+
+/** For searching: "konig" finds Königsberg. */
+function plain(name) {
+  return name.trim().toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
 }

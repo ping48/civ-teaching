@@ -18,14 +18,13 @@ export function endOfMonth({ waiting, asking, clicks, confirmed = false }) {
   return asking ? "ignore" : "ask";
 }
 
-/** [{about, text}], first what will be settled without the player if left alone. */
+/** [{about, text}], first what will be settled without the player if left alone. A city
+ *  with no orders is not among them: it makes munitions, which is of use. */
 export function outstanding(view) {
   if (view.phase !== "war") return [];
   const { country, research } = view;
   const offers = view.proposals.filter((proposal) => proposal.to === country).length;
   const armies = Object.values(view.units).filter((unit) => awaitsOrders(unit, view)).length;
-  const cities = Object.values(view.cities)
-    .filter((city) => city.controller === country && !city.queue.length).length;
   const canResearch = !research.current && research.techs.some((t) => t.status === "available");
   return [
     { about: "decisions", count: view.decisions.length,
@@ -33,8 +32,6 @@ export function outstanding(view) {
     { about: "proposals", count: offers, text: `${counted(offers, "offer")} to answer` },
     { about: "armies", count: armies,
       text: `${counted(armies, "army", "armies")} ${armies === 1 ? "is" : "are"} waiting for orders` },
-    { about: "cities", count: cities,
-      text: `${counted(cities, "city", "cities")} ${cities === 1 ? "has" : "have"} no orders` },
     { about: "research", count: Number(canResearch), text: "No research chosen" },
   ].filter(({ count }) => count).map(({ about, text }) => ({ about, text }));
 }

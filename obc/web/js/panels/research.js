@@ -1,13 +1,14 @@
 // The research tree: what the country's researchers work on, and what they could.
 
-import { button, confirmButton, element, listed, monthName } from "../dom.js";
+import { button, confirmButton, counted, element, listed, monthName } from "../dom.js";
 
 /** The technologies by how things stand with them, each group in the server's order. */
 export function sortTechs({ current, techs }) {
   const those = (status) => techs.filter((t) => t.status === status && t.id !== current);
   return {
     current: techs.filter((t) => t.id === current),
-    available: those("available"),
+    available: those("available").filter((t) => !t.far_off),
+    farOff: those("available").filter((t) => t.far_off),
     locked: those("locked"),
     done: those("done"),
   };
@@ -21,8 +22,15 @@ export function techNote(tech, { current, date, names }) {
     return "The work is done, but it is too early to put to use. It will not be ready before "
       + `${monthName(tech.earliest)}.`;
   }
+  if (tech.far_off && tech.status === "available" && tech.id !== current) {
+    return `Cannot be finished before ${monthName(tech.earliest)}`;
+  }
   const parts = [];
   if (tech.id === current) parts.push(`${tech.progress} of ${tech.cost} done`);
+  if (tech.months) {
+    parts.push(`${tech.id === current ? "Ready" : "Would be ready"} in `
+      + counted(tech.months, "month"));
+  }
   if (tech.status === "locked") {
     parts.push(`Needs ${listed(tech.requires.map((id) => names[id].toLowerCase()))} first`);
   }
@@ -36,13 +44,11 @@ export function researchPanel({ view, locked, send, messageAt }) {
   const groups = sortTechs(research);
   const [current] = groups.current;
 
-  const item = (tech, ...more) => element("li", {},
+  const item = (tech, ...more) => element("li", { className: tech.far_off ? "far-off" : "" },
     element("strong", {}, tech.name),
     element("p", {}, tech.blurb),
     element("p", { className: "hint" },
-      [techNote(tech, { current: research.current, date, names }),
-        tech.status === "available" && tech !== current ? `Work needed: ${tech.cost}` : ""]
-        .filter(Boolean).join(". ")),
+      techNote(tech, { current: research.current, date, names })),
     ...more);
   const start = (tech) => {
     const go = () => send({ type: "set_research", tech_id: tech.id }, "research");
@@ -61,6 +67,7 @@ export function researchPanel({ view, locked, send, messageAt }) {
     ...(current ? group("Under way", [current], (tech) => item(tech))
       : [element("p", {}, "Your researchers have nothing to work on.")]),
     ...group("Can be started", groups.available, (tech) => item(tech, start(tech))),
+    ...group("Too early for now", groups.farOff, (tech) => item(tech, start(tech))),
     ...group("Not possible yet", groups.locked, (tech) => item(tech)),
     ...group("Finished", groups.done, (tech) => item(tech)),
   ];

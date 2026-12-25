@@ -81,6 +81,7 @@ button:disabled { opacity: 0.55; cursor: default; }
 #figures { display: flex; flex: 1; justify-content: space-evenly; gap: 14px; margin: 0; }
 #figures dt { color: var(--faded); font-size: 0.78rem; line-height: 1.2; }
 #figures dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+#figures small { color: var(--faded); font-weight: 400; font-size: 0.72rem; }
 #top-bar a { white-space: nowrap; }
 
 #stage { overflow: hidden; }
@@ -170,8 +171,13 @@ h4 { margin: 0 0 0.3em; }
 .dealings p { margin: 0; }
 .terms { display: grid; gap: 7px; justify-items: start; width: 100%; }
 fieldset { width: 100%; min-width: 0; margin: 0; padding: 4px 10px 8px; border: 1px solid var(--line); }
-.cities { max-height: 130px; overflow-y: auto; }
-.cities label, .cities strong { display: block; }
+.cities { max-height: 230px; overflow-y: auto; columns: 2; }
+.cities label { display: block; padding: 2px 0; break-inside: avoid; }
+fieldset input[type="search"] { width: 100%; margin-bottom: 6px; padding: 0.3em 0.5em; font: inherit; }
+.all-idle { margin-bottom: 14px; padding: 8px 11px; border: 1px solid var(--line); }
+select { padding: 0.35em; font: inherit; }
+.cards .far-off { padding: 5px 11px; color: var(--faded); background: none; border-style: dashed; }
+.far-off button { padding: 0.1em 0.6em; font-size: 0.88rem; }
 
 #stop:not(:empty) { padding: 0 16px 12px; }
 #stop button { padding: 0.3em 0.7em; }
