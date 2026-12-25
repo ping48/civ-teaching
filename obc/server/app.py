@@ -4,6 +4,7 @@ A request loads its game from the store, lets the engine act on it and saves it
 again. One lock per game keeps two requests from doing so at once.
 """
 
+import os
 import secrets
 import threading
 from pathlib import Path
@@ -123,12 +124,22 @@ def create_app(store: Store) -> FastAPI:
             return {"events": visible_events(state, events), "view": game_view(state)}
 
     @app.post("/api/games/{game_id}/end-turn")
-    def end_turn(game_id: str, ending: EndTurn) -> dict:
+    def end_turn(game_id: str, ending: EndTurn, fast: int | None = None) -> dict:
+        """End the month. For trying things out, and only with OBC_DEBUG=1 set, ?fast=N
+        ends N months in a row, or as many as there are until the game is over."""
+        if fast is not None and os.environ.get("OBC_DEBUG") != "1":
+            raise Refused(404, "Not Found")
+        if fast is not None and fast < 1:
+            raise Refused(400, "Only one month or more can be ended.")
         with lock(game_id):
             state = load(game_id)
             if ending.turn != state.turn:
                 raise Refused(409, "That month has already ended.")
             events = turn.end_turn(state, take_bot_turn)
+            for _ in range((fast or 1) - 1):
+                if state.phase == "ended":
+                    break
+                events += turn.end_turn(state, take_bot_turn)
             store.save(game_id, state)
             return {"events": visible_events(state, events), "view": game_view(state)}
 

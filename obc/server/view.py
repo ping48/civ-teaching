@@ -55,6 +55,14 @@ _EVENT_DATA = {
     "war_spreads": ("countries",),
 }
 
+# A decision's effects on the tracked figures, as a figure with "rises" or "falls".
+_FIGURES = {"manpower": ("manpower", "rises", "falls"),
+            "munitions": ("munitions", "rise", "fall"),
+            "food": ("food", "rises", "falls"),
+            "army_morale": ("army morale", "rises", "falls"),
+            "will": ("will at home", "rises", "falls"),
+            "stability": ("government stability", "rises", "falls")}
+
 
 def game_view(state: GameState) -> dict:
     player = state.player
@@ -163,7 +171,9 @@ def _policy_options(state: GameState) -> dict:
 
 
 def _decisions(state: GameState) -> list[dict]:
-    """The decisions waiting for the player, without what the options will do."""
+    """The decisions waiting for the player, with what the options do in words. Which
+    of them the real government took is never sent."""
+    policies = state.countries[state.player].policies
     waiting = []
     for pending in state.pending_decisions:
         if pending["country"] == state.player:
@@ -171,9 +181,31 @@ def _decisions(state: GameState) -> list[dict]:
             waiting.append({
                 "id": entry["id"], "title": entry["title"], "text": entry["text"],
                 "options": _shuffled(state, entry["id"], [
-                    {"id": o["id"], "label": o["label"]} for o in entry["options"]]),
+                    {"id": o["id"], "label": o["label"],
+                     "consequences": consequences(o["effects"], policies)}
+                    for o in entry["options"]]),
             })
     return waiting
+
+
+def consequences(effects: dict, policies: dict[str, str]) -> list[str]:
+    """What an option of a decision does, as directions without numbers. policies are
+    those in force, so that one the option leaves as it is does not read as a change."""
+    names = load_json("countries.json")["countries"]
+    words = []
+    for key, value in effects.items():
+        if key == "set_policy":
+            words += [f"keeps {policy} at {setting}" if policies.get(policy) == setting
+                      else f"sets {policy} to {setting}" for policy, setting in value.items()]
+        elif key == "trust":
+            words += [f"{names[other]['name']} trusts you {'more' if change > 0 else 'less'}"
+                      for other, change in value.items() if change]
+        elif value and key == "us_entry":
+            words.append(f"{'angers' if value > 0 else 'calms'} the United States")
+        elif value:
+            figure, rises, falls = _FIGURES[key]
+            words.append(f"{figure} {rises if value > 0 else falls}")
+    return words
 
 
 def _relation(state: GameState, other: str) -> str:

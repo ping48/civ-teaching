@@ -16,7 +16,8 @@ _OWN_COUNTRY = (*_PUBLIC_COUNTRY, "allies", "manpower", "munitions", "food", "ar
                 "research_done")
 # Of an army that is not its own, a country sees only this.
 _FOREIGN_UNIT = ("id", "owner", "kind", "hex", "strength", "entrench")
-_PUBLIC_CITY = ("id", "name", "hex", "owner", "controller", "port", "capital")
+# The industry is that of 1914. What has been built since is the holder's affair.
+_PUBLIC_CITY = ("id", "name", "hex", "owner", "controller", "port", "capital", "industry")
 
 
 def visible_hexes(state: GameState, country: str) -> set[Hex]:

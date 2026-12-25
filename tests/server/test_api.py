@@ -13,7 +13,7 @@ from obc.engine.fog import visible_hexes
 from obc.engine.state import Event
 from obc.server.app import create_app
 from obc.server.store import Store
-from obc.server.view import game_view
+from obc.server.view import consequences, game_view
 
 POWERS = {"germany", "austria", "ottoman", "france", "britain", "russia", "italy"}
 
@@ -501,3 +501,91 @@ def test_resume_mid_crisis_and_mid_turn_matches_uninterrupted_play(tmp_path):
     assert b.view() == a.view()
     assert moved and a.state.turn == 4
     assert Store(b.path).load(b.game_id).to_dict() == a.state.to_dict()
+
+
+def test_every_decision_says_what_its_options_do_in_words_only(client, store):
+    seen = {}
+    for player in sorted(POWERS):
+        game_id = new_game(client, player)
+        state = store.load(game_id)
+        state.phase = "war"
+        state.pending_decisions = [{"id": d["id"], "country": player}
+                                   for d in homefront.decisions().values()
+                                   if d["country"] == player]
+        store.save(game_id, state)
+        for decision in client.get(f"/api/games/{game_id}").json()["decisions"]:
+            for option in decision["options"]:
+                assert option.keys() == {"id", "label", "consequences"}
+                assert not any(ch.isdigit() or ch in "_-+%"
+                               for words in option["consequences"]
+                               for ch in words.replace("Austria-Hungary", ""))
+                seen[decision["id"], option["id"]] = option["consequences"]
+    assert seen["germany_bread_cards", "ration"] == [
+        "sets rationing to moderate", "food rises", "will at home falls"]
+    # France starts with general conscription, and Germany without rationing.
+    assert "keeps rationing at none" in seen["germany_bread_cards", "price_limits"]
+    assert "calms the United States" in seen["germany_liner", "spare_liners"]
+    assert "angers the United States" in seen["germany_liner", "no_limits"]
+
+
+def test_consequences_name_each_kind_of_effect():
+    policies = {"rationing": "none"}
+    effects = {"munitions": -3, "army_morale": 2, "stability": -1, "manpower": 50, "food": 0,
+               "trust": {"austria": -12, "britain": 3}, "set_policy": {"rationing": "strict"}}
+    assert consequences(effects, policies) == [
+        "munitions fall", "army morale rises", "government stability falls", "manpower rises",
+        "Austria-Hungary trusts you less", "Britain trusts you more", "sets rationing to strict"]
+
+
+def test_the_industry_of_foreign_cities_is_public_but_their_factories_are_not(client, store):
+    game_id = new_game(client, "france")
+    state = store.load(game_id)
+    state.cities["essen"].buildings.append("factory")
+    store.save(game_id, state)
+    essen = client.get(f"/api/games/{game_id}").json()["cities"]["essen"]
+    assert essen["industry"] == state.cities["essen"].industry
+    assert "buildings" not in essen
+
+
+def test_fast_forward_does_not_exist_without_the_debug_setting(client, store, monkeypatch):
+    game_id = new_game(client)
+    to_war(client, store, game_id)
+    before = store.load(game_id)
+    for setting in (None, "0", ""):
+        if setting is None:
+            monkeypatch.delenv("OBC_DEBUG", raising=False)
+        else:
+            monkeypatch.setenv("OBC_DEBUG", setting)
+        for months in (0, 3):
+            response = client.post(f"/api/games/{game_id}/end-turn?fast={months}",
+                                   json={"turn": 1})
+            assert response.status_code == 404 and response.json()["error"]
+    assert store.load(game_id) == before
+
+
+def test_fast_forward_is_the_same_as_ending_the_months_one_by_one(client, store, monkeypatch):
+    monkeypatch.setenv("OBC_DEBUG", "1")
+    fast, slow = new_game(client), new_game(client)
+    for game_id in (fast, slow):
+        to_war(client, store, game_id)
+    body = client.post(f"/api/games/{fast}/end-turn?fast=3", json={"turn": 1}).json()
+    for month in (1, 2, 3):
+        client.post(f"/api/games/{slow}/end-turn", json={"turn": month})
+    assert body["view"]["turn"] == 4
+    assert store.load(fast) == store.load(slow)
+    assert client.post(f"/api/games/{fast}/end-turn?fast=3",
+                       json={"turn": 1}).status_code == 409
+    assert client.post(f"/api/games/{fast}/end-turn?fast=0",
+                       json={"turn": 4}).status_code == 400
+
+
+def test_fast_forward_stops_when_the_game_ends(client, store, monkeypatch):
+    monkeypatch.setenv("OBC_DEBUG", "1")
+    game_id = new_game(client)
+    to_war(client, store, game_id)
+    state = store.load(game_id)
+    state.date = "1918-10"
+    store.save(game_id, state)
+    body = client.post(f"/api/games/{game_id}/end-turn?fast=9", json={"turn": 1}).json()
+    assert body["view"]["phase"] == "ended" and body["view"]["date"] == "1918-11"
+    assert body["view"]["verdict"]["summary"]
