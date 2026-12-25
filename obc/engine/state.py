@@ -132,6 +132,7 @@ class GameState:
     # "country|enemy|ally" -> month ends in a row the ally has fought on during the ceasefire
     deserted_months: dict[str, int] = field(default_factory=dict)
     minor_rules_fired: list[str] = field(default_factory=list)  # ids of minors.json rules
+    secret_alliances: list[str] = field(default_factory=list)  # "a|b" of allies who hide it
 
     def rng(self) -> random.Random:
         """A fresh generator for one use; the next call gives a different one."""

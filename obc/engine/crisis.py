@@ -19,7 +19,7 @@ from collections.abc import Callable
 
 from obc.engine import diplomacy, minors
 from obc.engine.content import load_json, load_rules
-from obc.engine.state import Event, GameState, in_range
+from obc.engine.state import Event, GameState, in_range, pair_key
 
 
 def crisis_view(state: GameState, country: str) -> dict:
@@ -223,8 +223,11 @@ def _open_wars(state: GameState, chosen: dict[str, dict]) -> list[Event]:
     _charge_broken_promises(state)
     _charge_british_neutrality(state)
     for country, option in chosen.items():
-        if "ally" in option["effects"]:
-            events.append(_sign_alliance(state, country, option["effects"]["ally"]))
+        effects = option["effects"]
+        if "ally" in effects:
+            events.append(_sign_alliance(state, country, effects["ally"]))
+            if "declare" not in effects:  # one who declares for a partner hides nothing
+                state.secret_alliances.append(pair_key(country, effects["ally"]))
     return events
 
 

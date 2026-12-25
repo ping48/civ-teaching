@@ -23,3 +23,5 @@ testpaths = ["tests"]
 pythonpath = ["."]
 addopts = "-m 'not slow'"
 markers = ["slow: long-running tests, deselected by default"]
+# Starlette's test client would rather have httpx2; httpx works.
+filterwarnings = ["ignore:Using `httpx` with `starlette.testclient` is deprecated"]

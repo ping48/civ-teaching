@@ -263,6 +263,8 @@ def _carry_out(state: GameState, offer: dict) -> list[Event]:
         case "alliance_call":
             return [_join(state, b, offer["terms"]["against"], a)]
         case "alliance":
+            if pair_key(a, b) in state.secret_alliances:  # an old one, made anew in the open
+                state.secret_alliances.remove(pair_key(a, b))
             first.allies.add(b)
             second.allies.add(a)
             return [_public(state, "alliance", f"{first.name} and {second.name} are now allies.",

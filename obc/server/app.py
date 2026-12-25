@@ -1,0 +1,120 @@
+"""The HTTP API, and the client's files at the root.
+
+A request loads its game from the store, lets the engine act on it and saves it
+again. One lock per game keeps two requests from doing so at once.
+"""
+
+import secrets
+import threading
+from pathlib import Path
+
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
+
+import obc.bots  # noqa: F401 -- lets the computer powers answer offers
+from obc.bots.bot import crisis_choice, take_bot_turn
+from obc.engine import movement, turn
+from obc.engine.actions import IllegalAction, apply_action, parse_action
+from obc.engine.content import load_json
+from obc.engine.state import GameState
+from obc.server.store import Store
+from obc.server.view import game_view, visible_events
+
+WEB_DIR = Path(__file__).parent.parent / "web"
+
+
+class NewGame(BaseModel):
+    player: str
+    seed: int | None = None
+
+
+class EndTurn(BaseModel):
+    turn: int
+
+
+class Refused(Exception):
+    def __init__(self, status: int, reason: str):
+        self.status, self.reason = status, reason
+
+
+def create_app(store: Store) -> FastAPI:
+    app = FastAPI(title="Over by Christmas")
+    locks: dict[str, threading.Lock] = {}
+
+    def lock(game_id: str) -> threading.Lock:
+        return locks.setdefault(game_id, threading.Lock())
+
+    def load(game_id: str) -> GameState:
+        try:
+            return store.load(game_id)
+        except KeyError:
+            raise Refused(404, "There is no such saved game.") from None
+
+    @app.exception_handler(Refused)
+    def refused(request: Request, error: Refused) -> JSONResponse:
+        return JSONResponse({"error": error.reason}, error.status)
+
+    @app.exception_handler(IllegalAction)
+    def illegal(request: Request, error: IllegalAction) -> JSONResponse:
+        return JSONResponse({"error": str(error)}, 400)
+
+    @app.get("/api/countries")
+    def countries() -> list[dict]:
+        briefings = load_json("briefings.json")["countries"]
+        return [{"id": cid, "name": entry["name"], "briefing": briefings[cid]["text"]}
+                for cid, entry in load_json("countries.json")["countries"].items()
+                if entry["playable"]]
+
+    @app.post("/api/games")
+    def create(game: NewGame) -> dict:
+        if game.player not in {country["id"] for country in countries()}:
+            raise Refused(400, "That country cannot be played.")
+        seed = secrets.randbelow(2**31) if game.seed is None else game.seed
+        return {"id": store.create(turn.new_game(game.player, seed))}
+
+    @app.get("/api/games")
+    def games() -> list[dict]:
+        return store.list()
+
+    @app.get("/api/games/{game_id}")
+    def view(game_id: str) -> dict:
+        with lock(game_id):
+            return game_view(load(game_id))
+
+    @app.get("/api/games/{game_id}/reachable/{unit_id}")
+    def reachable(game_id: str, unit_id: str) -> list[tuple[int, int]]:
+        with lock(game_id):
+            state = load(game_id)
+        unit = state.units.get(unit_id)
+        if unit is None or unit.owner != state.player:
+            raise Refused(404, "You have no such army.")
+        if state.phase != "war":
+            return []
+        return sorted(movement.reachable(state, unit_id))
+
+    @app.post("/api/games/{game_id}/actions")
+    def act(game_id: str, action: dict) -> dict:
+        with lock(game_id):
+            state = load(game_id)
+            events = apply_action(state, state.player, parse_action(action))
+            # The player's choice is the last one a step of the crisis waits for.
+            if state.phase == "crisis":
+                events += turn.continue_crisis(state, crisis_choice)
+            store.save(game_id, state)
+            return {"events": visible_events(state, events), "view": game_view(state)}
+
+    @app.post("/api/games/{game_id}/end-turn")
+    def end_turn(game_id: str, ending: EndTurn) -> dict:
+        with lock(game_id):
+            state = load(game_id)
+            if ending.turn != state.turn:
+                raise Refused(409, "That month has already ended.")
+            events = turn.end_turn(state, take_bot_turn)
+            store.save(game_id, state)
+            return {"events": visible_events(state, events), "view": game_view(state)}
+
+    if WEB_DIR.is_dir():
+        app.mount("/", StaticFiles(directory=WEB_DIR, html=True))
+    return app

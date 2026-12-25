@@ -1,8 +1,12 @@
 import json
 
+from obc.engine import crisis, turn
+from obc.engine.actions import CrisisChoice, apply_action
 from obc.engine.content import build_start_state
+from obc.engine.diplomacy import start_war
 from obc.engine.fog import view_for, visible_hexes
 from obc.engine.hexgrid import offset_to_axial as at
+from obc.engine.state import GameState
 from tests.helpers import tiny_state
 
 WAR = [("germany", "france")]
@@ -52,3 +56,64 @@ def test_view_of_the_real_map_holds_border_armies_but_no_distant_ones():
     assert {u for u in s.units if u.startswith("germany")} <= set(seen)
     assert "france_3" in seen  # Verdun, two hexes from Metz
     assert not {"britain", "ottoman", "greece"} & {u["owner"] for u in seen.values()}
+
+
+def after_ottoman_choice(option: str):
+    """August 1914, every government having done what it really did, but for the
+    Ottoman choice of the last step."""
+    state = turn.new_game("france", 1)
+
+    def choose(s, country):
+        if country == "ottoman" and s.crisis["step"] == 3:
+            return option
+        return crisis.historical_choice(s, country)
+
+    while state.phase == "crisis":
+        apply_action(state, "france", CrisisChoice(crisis.historical_choice(state, "france")))
+        turn.continue_crisis(state, choose)
+    return state
+
+
+def allies_seen(state, viewer: str, of: str) -> list[str]:
+    return view_for(state, viewer)["countries"][of]["allies"]
+
+
+def test_secret_alliance_is_hidden_from_those_not_party_to_it():
+    s = after_ottoman_choice("secret_alliance")
+    assert "germany" in s.countries["ottoman"].allies
+    assert allies_seen(s, "france", "ottoman") == []
+    assert "ottoman" not in allies_seen(s, "france", "germany")
+    assert "austria" in allies_seen(s, "france", "germany")  # a public alliance
+    assert "germany" in allies_seen(s, "ottoman", "ottoman")
+    assert "ottoman" in allies_seen(s, "germany", "germany")
+    assert GameState.from_dict(json.loads(json.dumps(s.to_dict()))) == s
+
+
+def test_secret_alliance_is_out_once_the_two_fight_the_same_enemy():
+    s = after_ottoman_choice("secret_alliance")
+    start_war(s, "ottoman", "russia")
+    assert allies_seen(s, "france", "ottoman") == ["germany"]
+
+
+def test_an_alliance_declared_openly_is_public():
+    s = after_ottoman_choice("join_war")
+    assert allies_seen(s, "france", "ottoman") == ["germany"]
+
+
+def test_wars_and_ceasefires_between_others_are_public():
+    s = front(war=[("austria", "russia"), ("britain", "russia")])
+    s.stop_fighting("austria", "russia")
+    countries = view_for(s, "germany")["countries"]
+    assert countries["russia"]["at_war_with"] == ["britain"]
+    assert countries["russia"]["ceasefires"] == ["austria"]
+
+
+def test_own_view_holds_what_the_screens_need_and_no_bookkeeping():
+    s = front(cities=[("berlin", 0, 0)])
+    you = view_for(s, "germany")["you"]
+    assert set(you) == {
+        "id", "name", "playable", "government", "belligerent", "at_war_with", "allies",
+        "ceasefires", "manpower", "industry", "munitions", "food", "army_morale", "will",
+        "stability", "policies", "research_current", "research_progress", "research_done",
+        "trust"}
+    assert you["industry"] == 1

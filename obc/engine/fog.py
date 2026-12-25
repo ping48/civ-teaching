@@ -1,12 +1,19 @@
 """What one country can see of the game."""
 
 from obc.engine.content import load_rules
+from obc.engine.economy import industry_of
 from obc.engine.hexgrid import Hex, distance
-from obc.engine.state import GameState
+from obc.engine.state import GameState, pair_key
 
 # Anything not listed is that country's (or that city's owner's) private affair.
-_PUBLIC_COUNTRY = ("id", "name", "playable", "belligerent", "at_war_with", "allies",
+# Allies are public too, except where the alliance is secret.
+_PUBLIC_COUNTRY = ("id", "name", "playable", "belligerent", "at_war_with", "ceasefires",
                    "government")
+# What a country's own screens show of it, with its industry. The rest of Country is
+# bookkeeping, some of which would give away the judgement at the end.
+_OWN_COUNTRY = (*_PUBLIC_COUNTRY, "allies", "manpower", "munitions", "food", "army_morale",
+                "will", "stability", "policies", "research_current", "research_progress",
+                "research_done", "trust")
 _PUBLIC_CITY = ("id", "name", "hex", "owner", "controller", "port", "capital")
 
 
@@ -36,9 +43,11 @@ def view_for(state: GameState, country: str) -> dict:
     full = state.to_dict()
     return {
         "country": country,
-        "you": full["countries"][country],
+        "you": {key: full["countries"][country][key] for key in _OWN_COUNTRY}
+        | {"industry": industry_of(state, country)},
         "countries": {
             cid: {key: entry[key] for key in _PUBLIC_COUNTRY}
+            | {"allies": _known_allies(state, country, cid)}
             for cid, entry in full["countries"].items()
         },
         "tiles": full["tiles"],
@@ -52,3 +61,14 @@ def view_for(state: GameState, country: str) -> dict:
         },
         "visible": sorted(list(place) for place in seen),
     }
+
+
+def _known_allies(state: GameState, viewer: str, country: str) -> list[str]:
+    return sorted(ally for ally in state.countries[country].allies
+                  if viewer in (country, ally) or not _is_secret(state, country, ally))
+
+
+def _is_secret(state: GameState, a: str, b: str) -> bool:
+    """A secret alliance is out once the two are fighting a common enemy."""
+    return (pair_key(a, b) in state.secret_alliances
+            and not state.countries[a].at_war_with & state.countries[b].at_war_with)
