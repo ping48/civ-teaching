@@ -14,7 +14,7 @@ from obc.engine.content import SEA, load_rules
 from obc.engine.hexgrid import distance
 from obc.engine.homefront import cost_of_peace
 from obc.engine.movement import hand_over, send_stranded_home
-from obc.engine.state import Event, GameState
+from obc.engine.state import Event, GameState, pair_key
 
 # The offers a government may make, with what the terms of each may hold.
 # "alliance_call" is not among them: it arises from a declaration of war.
@@ -268,7 +268,6 @@ def _carry_out(state: GameState, offer: dict) -> list[Event]:
                             countries=[a, b])]
         case "ceasefire":
             state.stop_fighting(a, b)
-            state.agreed_ceasefires.append(_pair(a, b))
             return [_public(state, "ceasefire",
                             f"{first.name} and {second.name} have agreed a ceasefire.",
                             countries=[a, b]), *send_stranded_home(state)]
@@ -304,14 +303,14 @@ def _waiting(state: GameState, proposal_id: str) -> dict | None:
 def why_not_end_ceasefire(state: GameState, country: str, target: str) -> str | None:
     if target not in state.countries[country].ceasefires:
         return "You have no ceasefire with that country."
-    if _pair(country, target) in state.ceasefire_notices:
+    if pair_key(country, target) in state.ceasefire_notices:
         return "Notice to end this ceasefire has already been given."
     return None
 
 
 def end_ceasefire(state: GameState, country: str, target: str) -> list[Event]:
     """Give notice. The fighting resumes when the notice has run out."""
-    state.ceasefire_notices[_pair(country, target)] = state.turn
+    state.ceasefire_notices[pair_key(country, target)] = state.turn
     return [_public(state, "ceasefire_ending",
                     f"{state.countries[country].name} has given notice that its ceasefire with "
                     f"{state.countries[target].name} will end.", country=country, target=target)]
@@ -361,9 +360,9 @@ def _count_deserted_allies(state: GameState) -> list[Event]:
     grace = load_rules()["diplomacy"]["ceasefire_grace"]
     events: list[Event] = []
     months = {}
-    for pair in state.agreed_ceasefires:
+    for pair in state.ceasefire_causes:
         a, b = pair.split("|")
-        if b not in state.countries[a].ceasefires or pair in state.ceasefire_notices:
+        if not is_agreed_ceasefire(state, a, b) or pair in state.ceasefire_notices:
             continue
         for side, enemy, ally in _deserted_allies(state, a, b):
             key = f"{side}|{enemy}|{ally}"
@@ -379,13 +378,12 @@ def make_peace(state: GameState, a: str, b: str, terms: dict) -> list[Event]:
 
     terms are a's: "cede" lists cities a gives to b, "gain" cities b gives to a.
     Land either has occupied and was not ceded goes back. A side that stops while
-    an ally of its own still fights the other betrays that ally, unless a
+    an ally of its own still fights the other betrays that ally, unless its own
     revolution stopped the war: the government that fell has paid for that.
     """
-    by_revolution = (b in state.countries[a].ceasefires
-                     and not is_agreed_ceasefire(state, a, b))
+    had_revolution = state.ceasefire_causes.get(pair_key(a, b))
     events = [event for side, _, ally in _deserted_allies(state, a, b)
-              if not (by_revolution and state.countries[side].government == "successor")
+              if side != had_revolution
               for event in break_alliance(state, side, ally)]
     first, second = state.countries[a], state.countries[b]
     state.stop_fighting(a, b)
@@ -450,17 +448,13 @@ def _deserted_allies(state: GameState, a: str, b: str) -> list[tuple[str, str, s
 
 def is_agreed_ceasefire(state: GameState, a: str, b: str) -> bool:
     """Whether the two agreed to stop, rather than a revolution stopping them."""
-    return b in state.countries[a].ceasefires and _pair(a, b) in state.agreed_ceasefires
+    return (b in state.countries[a].ceasefires
+            and state.ceasefire_causes[pair_key(a, b)] is None)
 
 
 def _forget_ceasefire(state: GameState, a: str, b: str) -> None:
-    if _pair(a, b) in state.agreed_ceasefires:
-        state.agreed_ceasefires.remove(_pair(a, b))
-    state.ceasefire_notices.pop(_pair(a, b), None)
-
-
-def _pair(a: str, b: str) -> str:
-    return "|".join(sorted((a, b)))
+    state.ceasefire_causes.pop(pair_key(a, b), None)
+    state.ceasefire_notices.pop(pair_key(a, b), None)
 
 
 def _public(state: GameState, kind: str, text: str, **data) -> Event:

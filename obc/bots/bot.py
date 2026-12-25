@@ -9,10 +9,12 @@ Every number is in rules.json -> bots.
 
 from collections.abc import Collection
 
-from obc.bots.script import (armies_of, can_attack, can_bear_peace, commitment_for, facing_enemy,
-                             fill_gaps, gaps, garrisons, intent_to_actions, intents_for,
-                             is_asked_for, march, peace_is_scripted, planned_research, ready_to_stop,
-                             standing_intent, ways_to)
+from obc.bots.line import facing_enemy, fill_gaps, gaps, garrisons
+from obc.bots.marching import armies_of, march, ways_to
+from obc.bots.offensive import can_attack, commitment_for
+from obc.bots.peace import can_bear_peace, ready_to_stop
+from obc.bots.script import (intent_to_actions, intents_for, is_asked_for, peace_is_scripted,
+                             planned_research, standing_intent)
 from obc.engine import crisis, diplomacy, homefront, research
 from obc.engine.actions import (Action, AnswerDecision, Attack, DeclareWar, Entrench,
                                 IllegalAction, Move, Propose, SetResearch, apply_action)

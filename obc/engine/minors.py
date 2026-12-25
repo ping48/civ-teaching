@@ -39,10 +39,6 @@ def _holds(state: GameState, country: str, check: str, args: dict) -> bool:
             return any(state.countries[c].at_war_with for c in args["countries"])
         case "side_advancing_in":
             return _advancing(state, set(args["side"]), set(args["against"]))
-        case "country_occupied_share":
-            land = [t for t in state.tiles.values() if t.owner == args["country"]]
-            held = sum(t.controller in args["by"] for t in land)
-            return bool(land) and held / len(land) >= args["at_least"]
     raise ValueError(f"unknown check {check}")
 
 
@@ -55,7 +51,6 @@ def _advancing(state: GameState, side: set[str], against: set[str]) -> bool:
 
 
 def _apply(state: GameState, country: str, effect: str, args: dict) -> list[Event]:
-    nation = state.countries[country]
     match effect:
         case "news":
             return [Event("minor_news", state.turn, ["*"], args["text"], {"country": country})]

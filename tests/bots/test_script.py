@@ -1,17 +1,18 @@
 import pytest
 
 from obc.bots import script
-from obc.bots.script import (fill_gaps, gaps, intent_to_actions, intents_for, planned_research,
-                             ready_to_stop, standing_intent, ways_to)
+from obc.bots.line import fill_gaps, gaps
+from obc.bots.marching import ways_to
+from obc.bots.peace import ready_to_stop
+from obc.bots.script import intent_to_actions, intents_for, planned_research, standing_intent
 from obc.engine.actions import (Attack, BreakAlliance, DeclareWar, Move, Propose, SetPolicy,
                                 SetQueue, SetResearch)
 from obc.engine.content import load_json, load_rules, policies_of
 from obc.engine.diplomacy import PROPOSAL_TERMS, start_war
 from obc.engine.hexgrid import distance
 from obc.engine.hexgrid import offset_to_axial as at
-from tests.helpers import tiny_state, war_start
+from tests.helpers import POWERS, tiny_state, war_start
 
-POWERS = ["germany", "austria", "ottoman", "france", "britain", "russia", "italy"]
 RULES = load_rules()["bots"]
 MONTHS = [f"{year}-{month:02}" for year in range(1914, 1919) for month in range(1, 13)
           if "1914-08" <= f"{year}-{month:02}" <= "1918-11"]
@@ -261,6 +262,15 @@ def test_production_feeds_the_country_first():
     assert "food" in ordered() and "army" not in ordered()
     nation.food, nation.manpower = 90, 0
     assert set(ordered()) == {"munitions"}
+
+
+def test_a_factory_is_built_where_there_is_none():
+    s = war_start("france", 1)
+    make = {"kind": "queue", "emphasis": "factory"}
+    [first] = [a for a in intent_to_actions(s, "germany", make) if a.items == ["factory"]]
+    s.cities[first.city_id].buildings.append("factory")
+    [second] = [a for a in intent_to_actions(s, "germany", make) if a.items == ["factory"]]
+    assert second.city_id != first.city_id
 
 
 def test_italy_changes_sides_without_a_war_on_germany():

@@ -8,10 +8,9 @@ from obc.engine.actions import (CrisisChoice, DeclareWar, Entrench, SetPolicy, a
 from obc.engine.content import build_start_state, load_json, load_rules
 from obc.engine.crisis import advance_crisis, crisis_view, historical_choice
 from obc.engine.state import GameState
-from tests.helpers import refused, war_start
+from tests.helpers import POWERS, refused, war_start
 
 RULES = load_rules()["crisis"]
-POWERS = ["germany", "austria", "russia", "france", "britain", "italy", "ottoman"]
 STEPS = ["blank_cheque", "ultimatum", "mobilization", "declarations"]
 
 

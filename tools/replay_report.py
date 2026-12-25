@@ -8,7 +8,6 @@ instrument for tuning the balance; tests/test_history_replay.py uses run_all_bot
 """
 
 import sys
-from collections.abc import Callable
 
 from obc.bots.bot import crisis_choice, respond_to_proposal, take_bot_turn
 from obc.engine import diplomacy
@@ -27,23 +26,26 @@ def great_powers() -> list[str]:
     return [cid for cid, entry in countries.items() if entry["playable"]]
 
 
-def run_all_bots(seed: int,
-                 watch: Callable[[GameState], None] = lambda state: None) -> tuple[GameState, dict]:
-    """The finished game and how things stood at the end of each month: date -> summary.
-    watch is called with the state after each month, for a closer look."""
-    diplomacy.set_responder(respond_to_proposal)  # another caller may have changed it
+def august_1914(seed: int) -> GameState:
+    """The war as it began, with every great power run by the computer."""
     powers = great_powers()
     state = new_game(powers[0], seed)
     for country in powers:
         state.countries[country].controller = "bot"
     while state.phase == "crisis":
         continue_crisis(state, crisis_choice)
+    return state
+
+
+def run_all_bots(seed: int) -> tuple[GameState, dict]:
+    """The finished game and how things stood at the end of each month: date -> summary."""
+    diplomacy.set_responder(respond_to_proposal)  # another caller may have changed it
+    state = august_1914(seed)
     months = {}
     while state.phase == "war":
         date = state.date
         end_turn(state, take_bot_turn)
         months[date] = summarize(state)
-        watch(state)
     return state, months
 
 

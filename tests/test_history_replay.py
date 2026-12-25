@@ -8,6 +8,7 @@ import pytest
 
 from obc.engine.content import load_json
 from obc.engine.hexgrid import distance
+from tests.helpers import assert_valid
 from tools.replay_report import great_powers, run_all_bots
 
 PLAYABLE = great_powers()
@@ -34,7 +35,10 @@ def test_all_bots_reproduce_the_shape_of_the_real_war(seed):
 
 @pytest.mark.slow
 def test_replay_is_deterministic():
-    assert run_all_bots(1)[0].to_dict() == run_all_bots(1)[0].to_dict()
+    s, _ = run_all_bots(1)
+    assert s.phase == "ended"
+    assert_valid(s)
+    assert run_all_bots(1)[0].to_dict() == s.to_dict()
 
 
 def controller(summary, city):

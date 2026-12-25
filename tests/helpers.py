@@ -9,6 +9,7 @@ from obc.engine.state import City, Country, GameState, Tile, Unit
 
 COUNTRY_LETTERS = {"G": "germany", "F": "france", "R": "russia", "A": "austria",
                    "B": "britain", "E": "belgium"}
+POWERS = ["germany", "austria", "ottoman", "france", "britain", "russia", "italy"]
 OWNER_LETTERS = COUNTRY_LETTERS | {"N": "neutral", " ": None}
 
 
@@ -74,6 +75,15 @@ def war_start(player: str, seed: int) -> GameState:
     state = build_start_state(player, seed)
     state.phase = "war"
     return state
+
+
+def assert_valid(state: GameState) -> None:
+    assert GameState.from_dict(state.to_dict()) == state
+    places = [u.hex for u in state.units.values()]
+    assert len(set(places)) == len(places)
+    for nation in state.countries.values():
+        assert nation.manpower >= 0 and nation.munitions >= 0
+        assert not nation.at_war_with & nation.allies
 
 
 def refused(state: GameState, country: str, action: Action) -> str:

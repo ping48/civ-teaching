@@ -321,6 +321,16 @@ def test_a_new_government_may_turn_its_ceasefire_into_peace():
     assert s.countries["germany"].allies == {"russia"}
 
 
+def test_the_revolution_of_an_enemy_excuses_no_one_else():
+    s = coalition()
+    s.countries["germany"].government = "successor"  # since before this ceasefire
+    s.countries["france"].stability = 0
+    month_end_homefront(s, "france")
+    declare_war(s, "russia", "france")
+    make_peace(s, "germany", "france", {})
+    assert not s.countries["germany"].allies
+
+
 def test_a_new_government_answers_for_the_ceasefires_it_agrees_itself():
     s = coalition()
     s.countries["germany"].government = "successor"

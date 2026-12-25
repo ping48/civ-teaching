@@ -78,8 +78,6 @@ MINOR_CHECKS = {
     "anyone_at_war": {"countries": list},
     # The side holds more land of those it is against than they hold of its land.
     "side_advancing_in": {"side": list, "against": list},
-    # The share of a country's land that the countries in "by" control.
-    "country_occupied_share": {"country": str, "by": list, "at_least": float},
 }
 MINOR_EFFECTS = {
     "outrage": {},                 # invaders: British pressure to join, and lost US trust

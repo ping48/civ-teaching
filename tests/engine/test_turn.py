@@ -9,9 +9,8 @@ from obc.engine.hexgrid import neighbors
 from obc.engine.judgement import judge
 from obc.engine.state import GameState, Unit
 from obc.engine.turn import TURN_ORDER, continue_crisis, end_turn, new_game
-from tests.helpers import refused, war_start
+from tests.helpers import POWERS, refused, war_start
 
-POWERS = ["germany", "austria", "ottoman", "france", "britain", "russia", "italy"]
 
 
 def idle(state, country):

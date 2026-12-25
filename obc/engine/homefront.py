@@ -234,7 +234,7 @@ def _revolution(state: GameState, nation: Country) -> list[Event]:
     """The government falls; the new one stops every war it was in."""
     enemies = sorted(nation.at_war_with)
     for enemy in enemies:
-        state.stop_fighting(nation.id, enemy)
+        state.stop_fighting(nation.id, enemy, revolution_in=nation.id)
     nation.government = "successor"
     nation.stability = load_rules()["homefront"]["revolution_stability"]
     ending = ", and the new government has stopped fighting" if enemies else ""

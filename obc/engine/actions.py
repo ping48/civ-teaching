@@ -98,8 +98,8 @@ Action = (Move | Entrench | Attack | SetQueue | SetResearch | SetPolicy | Answer
 def parse_action(d: dict) -> Action:
     """An action from its JSON form,
     {"type": "move" | "entrench" | "attack" | "set_queue" | "set_research"
-     | "set_policy" | "answer_decision" | "declare_war" | "propose" | "respond"
-     | "break_alliance" | "end_ceasefire" | "crisis_choice" | "stop", ...}."""
+     | "set_policy" | "answer_decision" | "declare_war" | "break_alliance"
+     | "propose" | "respond" | "end_ceasefire" | "crisis_choice" | "stop", ...}."""
     match d:
         case {"type": "move", "unit_id": str(unit_id), "to": [int(q), int(r)]}:
             return Move(unit_id, (q, r))

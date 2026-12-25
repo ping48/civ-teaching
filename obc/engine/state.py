@@ -127,7 +127,8 @@ class GameState:
     us_war_since: int | None = None  # turn the United States and Germany went to war
     proposals_made: int = 0  # numbers the proposals
     ceasefire_notices: dict[str, int] = field(default_factory=dict)  # "a|b" -> turn notice was given
-    agreed_ceasefires: list[str] = field(default_factory=list)  # "a|b"; not a revolution's
+    # "a|b" -> whose revolution stopped the war, or None if the two agreed to stop
+    ceasefire_causes: dict[str, str | None] = field(default_factory=dict)
     # "country|enemy|ally" -> month ends in a row the ally has fought on during the ceasefire
     deserted_months: dict[str, int] = field(default_factory=dict)
     minor_rules_fired: list[str] = field(default_factory=list)  # ids of minors.json rules
@@ -148,8 +149,10 @@ class GameState:
         return (({country_id} | country.allies | co_belligerents)
                 - country.at_war_with - country.ceasefires)
 
-    def stop_fighting(self, a: str, b: str) -> None:
-        """Turn the war between the two into a ceasefire."""
+    def stop_fighting(self, a: str, b: str, *, revolution_in: str | None = None) -> None:
+        """Turn the war between the two into a ceasefire: agreed, unless a revolution
+        in one of them made it."""
+        self.ceasefire_causes[pair_key(a, b)] = revolution_in
         for one, other in ((a, b), (b, a)):
             country = self.countries[one]
             country.at_war_with.discard(other)
@@ -183,6 +186,11 @@ class GameState:
 
 _COUNTRY_SETS = ("at_war_with", "allies", "research_done", "ceasefires",
                  "cities_lost", "cities_taken")
+
+
+def pair_key(a: str, b: str) -> str:
+    """The name of a pair of countries, whichever comes first."""
+    return "|".join(sorted((a, b)))
 
 
 def in_range(value: int) -> int:

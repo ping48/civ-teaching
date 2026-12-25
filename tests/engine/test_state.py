@@ -35,7 +35,7 @@ def test_every_field_that_starts_empty_survives_saving():
     s = build_start_state("france", 1)
     s.unrestricted_since, s.us_war_since, s.proposals_made = 30, 32, 4
     s.ceasefire_notices = {"austria|italy": 3}
-    s.agreed_ceasefires = ["austria|italy"]
+    s.ceasefire_causes = {"austria|italy": "austria", "france|italy": None}
     s.deserted_months = {"italy|austria|germany": 1}
     s.minor_rules_fired = ["belgium_resists"]
     france = s.countries["france"]
