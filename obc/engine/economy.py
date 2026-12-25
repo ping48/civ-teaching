@@ -9,7 +9,7 @@ from collections.abc import Callable
 from obc.engine import research
 from obc.engine.content import SEA, load_json, load_rules
 from obc.engine.hexgrid import Hex, neighbors
-from obc.engine.movement import full_moves, unit_at
+from obc.engine.movement import full_moves
 from obc.engine.state import City, Event, GameState, Unit
 
 STOCKS = ("munitions", "food")  # queue items that are never finished
@@ -40,6 +40,21 @@ def why_not_queue(state: GameState, city: City, items: list[str]) -> str | None:
     return None
 
 
+def set_queue(city: City, items: list[str]) -> None:
+    """Give the city new orders. Putting another item at the head loses the work so far."""
+    before = _in_work(city)
+    city.queue = list(items)
+    if _in_work(city) != before:
+        city.progress = 0
+
+
+def lose_strength(state: GameState, unit: Unit, strength: int) -> None:
+    """Take strength from a unit and count the men among its country's dead."""
+    unit.strength -= strength
+    state.countries[unit.owner].dead_military += (
+        strength * load_rules()["combat"]["men_per_strength"])
+
+
 def month_end_economy(state: GameState, country: str) -> list[Event]:
     """One month for one country: reinforcement and attrition, city production,
     food, then new manpower.
@@ -62,7 +77,12 @@ def _event(state: GameState, country: str, kind: str, text: str, **data) -> Even
 
 def _name(item: str) -> str:
     entries = load_json("units.json")["kinds"] | load_json("buildings.json")["buildings"]
-    return entries[item]["name"] if item in entries else item.title()
+    return entries[item]["name"]
+
+
+def _in_work(city: City) -> str:
+    """The item the city is working on. With nothing queued it makes munitions."""
+    return city.queue[0] if city.queue else "munitions"
 
 
 def _is_researched(state: GameState, country: str, item: str) -> bool:
@@ -100,8 +120,7 @@ def _reinforce_and_starve(state: GameState, country: str, events: list[Event]) -
             nation.manpower -= gain * rules["manpower_per_strength"]
             continue
         lost = min(rules["attrition"], unit.strength)
-        unit.strength -= lost
-        nation.dead_military += lost * load_rules()["combat"]["men_per_strength"]
+        lose_strength(state, unit, lost)
         if unit.strength == 0:
             del state.units[unit.id]
             events.append(_event(
@@ -112,11 +131,11 @@ def _reinforce_and_starve(state: GameState, country: str, events: list[Event]) -
 
 def _produce(state: GameState, city: City, effort: int, events: list[Event]) -> int:
     """Put the city's month of work into the head of its queue, and return the
-    food it made. A city with nothing queued makes munitions."""
+    food it made."""
     # A captured city may hold orders that its new controller cannot carry out.
     while city.queue and why_not_queue(state, city, city.queue[:1]):
-        city.queue.pop(0)
-    item = city.queue[0] if city.queue else "munitions"
+        set_queue(city, city.queue[1:])
+    item = _in_work(city)
     cost = load_rules()["economy"]["costs"][item]
     city.progress += effort
     if item in STOCKS:
@@ -144,8 +163,10 @@ def _finish(state: GameState, city: City, item: str, events: list[Event]) -> boo
         return True
     nation = state.countries[country]
     manpower = load_rules()["economy"]["manpower_cost"][item]
+    if nation.manpower < manpower:
+        return False
     place = _free_hex(state, country, city.hex)
-    if nation.manpower < manpower or place is None:
+    if place is None:
         return False
     nation.manpower -= manpower
     unit = _new_unit(state, country, item, place)
@@ -157,15 +178,18 @@ def _finish(state: GameState, city: City, item: str, events: list[Event]) -> boo
 
 def _free_hex(state: GameState, country: str, start: Hex) -> Hex | None:
     """The nearest hex with no unit, going from start over land the country holds."""
-    found = [start]
-    for place in found:  # grows as it is read: nearest first
-        if not unit_at(state, place):
+    occupied = {unit.hex for unit in state.units.values()}
+    found = {start}
+    queue = [start]
+    for place in queue:  # grows as it is read: nearest first
+        if place not in occupied:
             return place
-        found += [
-            step for step in neighbors(place)
-            if step not in found and (tile := state.tiles.get(step)) is not None
-            and tile.terrain != SEA and tile.controller == country
-        ]
+        for step in neighbors(place):
+            tile = state.tiles.get(step)
+            if (step not in found and tile is not None and tile.terrain != SEA
+                    and tile.controller == country):
+                found.add(step)
+                queue.append(step)
     return None
 
 

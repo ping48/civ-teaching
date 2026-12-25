@@ -1,12 +1,11 @@
 import pytest
 
 from obc.engine import economy, research
-from obc.engine.actions import (IllegalAction, SetQueue, SetResearch, apply_action,
-                                parse_action)
+from obc.engine.actions import SetQueue, SetResearch, apply_action, parse_action
 from obc.engine.combat import offensive_modifier, resolve_attack
 from obc.engine.content import build_start_state, load_json, load_rules
 from obc.engine.research import available_techs, effect_total, month_end_research
-from tests.helpers import tiny_state
+from tests.helpers import refused, tiny_state
 
 TREE = {entry["id"]: entry for entry in load_json("research.json")["technologies"]}
 REQUIRED = {"heavy_artillery", "creeping_barrage", "poison_gas", "gas_masks",
@@ -59,13 +58,8 @@ def test_cannot_research_without_prerequisite():
     state = home()
     assert "heavy_artillery" in available_techs(state, "germany")
     assert "creeping_barrage" not in available_techs(state, "germany")
-    before = state.to_dict()
-
     for tech_id in ("creeping_barrage", "death_ray"):
-        with pytest.raises(IllegalAction):
-            apply_action(state, "germany", SetResearch(tech_id))
-
-    assert state.to_dict() == before
+        refused(state, "germany", SetResearch(tech_id))
 
 
 def test_finished_research_cannot_be_chosen_again():
@@ -73,8 +67,7 @@ def test_finished_research_cannot_be_chosen_again():
     state.countries["germany"].research_done = {"heavy_artillery"}
     assert "heavy_artillery" not in available_techs(state, "germany")
     assert "creeping_barrage" in available_techs(state, "germany")
-    with pytest.raises(IllegalAction):
-        apply_action(state, "germany", SetResearch("heavy_artillery"))
+    refused(state, "germany", SetResearch("heavy_artillery"))
 
 
 def test_changing_research_loses_progress_but_choosing_it_again_does_not():
@@ -129,13 +122,11 @@ def test_not_completed_before_earliest_month():
 
 def test_offensive_modifier_sums_completed_effects_and_caps_at_rule_max(monkeypatch):
     germany = home().countries["germany"]
+    assert offensive_modifier(germany) == 0.0
     germany.research_done = {"creeping_barrage", "tanks", "gas_masks"}
     assert offensive_modifier(germany) == pytest.approx(
         TREE["creeping_barrage"]["effects"]["offensive_modifier"]
         + TREE["tanks"]["effects"]["offensive_modifier"])
-
-    germany.research_done = set(TREE)
-    assert offensive_modifier(germany) <= load_rules()["combat"]["max_offensive_modifier"]
 
     monkeypatch.setattr(research, "technologies",
                         lambda: {"wonder": {"effects": {"offensive_modifier": 5}}})
@@ -167,8 +158,7 @@ def test_offensive_research_reaches_the_breakthrough_level_in_early_1918(country
     ("tanks", "tank_corps"), ("heavy_artillery", "heavy_artillery")])
 def test_tanks_unlock_tank_corps_in_queues(technology, unit):
     state = home()
-    with pytest.raises(IllegalAction):
-        apply_action(state, "germany", SetQueue("town", [unit]))
+    refused(state, "germany", SetQueue("town", [unit]))
     state.countries["germany"].research_done = {technology}
     apply_action(state, "germany", SetQueue("town", [unit]))
     assert state.cities["town"].queue == [unit]
@@ -209,6 +199,21 @@ def test_industry_bonus_raises_industry_and_the_work_done_in_cities():
     economy.month_end_economy(state, "germany")
     made = germany.munitions - before
     assert made == expected // load_rules()["economy"]["costs"]["munitions"]
+
+
+def test_industry_bonus_is_shared_out_whole_among_several_cities():
+    state = tiny_state(["ppp"], ["GGG"], [],
+                       cities=[("large", 0, 0), ("middle", 1, 0), ("small", 2, 0)])
+    for name, industry in (("large", 20), ("middle", 10), ("small", 4)):
+        state.cities[name].industry = industry
+        state.cities[name].queue = ["factory"]
+    state.countries["germany"].research_done = {"war_industry_boards"}
+    assert economy.industry_of(state, "germany") == 34 + 5
+
+    economy.month_end_economy(state, "germany")
+
+    # 5 more points for 3 cities: 1 each, and the 2 left over to the largest two
+    assert [city.progress for city in state.cities.values()] == [22, 12, 5]
 
 
 def test_food_efficiency_stretches_the_harvest():

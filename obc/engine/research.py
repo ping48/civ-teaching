@@ -22,7 +22,7 @@ def effect_total(country: Country, key: str) -> float:
     round() one way in one game and the other way in the next.
     """
     tree = technologies()
-    return round(float(sum(tree.get(done, {}).get("effects", {}).get(key, 0)
+    return round(float(sum(tree[done]["effects"].get(key, 0)
                            for done in sorted(country.research_done))), 6)
 
 
@@ -37,14 +37,13 @@ def unlocked_units(country: Country) -> set[str]:
     """The unit kinds the country's finished research lets it raise."""
     tree = technologies()
     return {unlocked for done in country.research_done
-            if (unlocked := tree.get(done, {}).get("effects", {}).get("unlock_unit"))}
+            if (unlocked := tree[done]["effects"].get("unlock_unit"))}
 
 
 def available_techs(state: GameState, country: str) -> list[str]:
     """What the country may work on now: not finished, everything it needs is."""
-    done = state.countries[country].research_done
-    return [tech_id for tech_id, tech in technologies().items()
-            if tech_id not in done and done.issuperset(tech["requires"])]
+    return [tech_id for tech_id in technologies()
+            if why_not_research(state, country, tech_id) is None]
 
 
 def why_not_research(state: GameState, country: str, tech_id: str) -> str | None:

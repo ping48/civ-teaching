@@ -25,6 +25,13 @@ def test_sight_is_own_land_plus_two_hexes_around_own_and_allied_units():
     assert visible_hexes(s, "germany") == {at(c, 0) for c in (0, 2, 3, 4, 5, 6)}
 
 
+def test_co_belligerents_armies_lend_their_sight():
+    units = [("e1", "belgium", 4, 0)]
+    s = tiny_state(["p" * 8], ["BFFFFFFF"], units,
+                   war=[("britain", "germany"), ("belgium", "germany")])
+    assert visible_hexes(s, "britain") == {at(c, 0) for c in (0, 2, 3, 4, 5, 6)}
+
+
 def test_view_is_json_and_keeps_other_countries_affairs_private():
     s = front(cities=[("berlin", 0, 0), ("paris", 7, 0)])
     s.cities["paris"].queue.append("army")

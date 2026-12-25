@@ -1,11 +1,10 @@
 import pytest
 
-from obc.engine import research as research_module
 from obc.engine.actions import Attack, Entrench, IllegalAction, apply_action, parse_action
-from obc.engine.combat import offensive_modifier, resolve_attack
+from obc.engine.combat import resolve_attack
 from obc.engine.content import load_rules
 from obc.engine.hexgrid import offset_to_axial as at
-from tests.helpers import tiny_state
+from tests.helpers import refused, tiny_state
 
 WAR = [("germany", "france")]
 COMMITMENTS = ("probe", "assault", "all_out")
@@ -24,13 +23,6 @@ def duel(attacker=80, defender=80, entrench=0, seed=1, terrain="ppp", owners="GF
 
 def fight(s, commitment="assault"):
     return resolve_attack(s, s.units["g1"], s.units["f1"], commitment)
-
-
-def research(monkeypatch, state, country, modifier):
-    """Give the country one finished technology worth this much on the attack."""
-    monkeypatch.setattr(research_module, "technologies",
-                        lambda: {"new_tactics": {"effects": {"offensive_modifier": modifier}}})
-    state.countries[country].research_done.add("new_tactics")
 
 
 @pytest.mark.parametrize("commitment", COMMITMENTS)
@@ -72,21 +64,12 @@ def test_no_munitions_is_worse_for_the_attacker():
     assert empty.countries["germany"].munitions == 0
 
 
-def test_late_war_research_reduces_the_entrenchment_edge(monkeypatch):
+def test_late_war_research_reduces_the_entrenchment_edge():
     early = fight(duel(entrench=3))
     s = duel(entrench=3)
-    research(monkeypatch, s, "germany", 0.6)
+    s.countries["germany"].research_done = {"creeping_barrage", "tanks", "infiltration_tactics"}
     late = fight(s)
     assert late.attacker_loss / late.defender_loss < early.attacker_loss / early.defender_loss
-
-
-def test_offensive_modifier_is_nothing_in_1914_and_capped(monkeypatch):
-    s = duel()
-    germany = s.countries["germany"]
-    assert offensive_modifier(germany) == 0.0
-    research(monkeypatch, s, "germany", 5)
-    germany.research_done.add("something_else")
-    assert offensive_modifier(germany) == load_rules()["combat"]["max_offensive_modifier"]
 
 
 def test_weak_or_unsupplied_or_rough_ground_change_the_defence():
@@ -163,34 +146,26 @@ def test_attack_action_reports_the_battle_and_ends_the_units_turn():
         apply_action(s, "germany", Entrench("g1"))
 
 
-def refused(state, action, country="germany"):
-    before = state.to_dict()
-    with pytest.raises(IllegalAction) as error:
-        apply_action(state, country, action)
-    assert state.to_dict() == before
-    return str(error.value)
-
-
 def test_cannot_attack_ally_neutral_or_twice():
     east = Attack("g1", at(1, 0), "assault")
-    refused(duel(war=[], allies=WAR), east)
-    refused(duel(war=[]), east)
-    refused(duel(), Attack("g1", at(2, 0), "assault"))  # empty, and not adjacent
-    refused(duel(), Attack("g1", at(0, 0), "assault"))
-    refused(duel(), Attack("g1", at(1, 0), "reckless"))
-    refused(duel(), Attack("f1", at(0, 0), "assault"))  # not your army
+    refused(duel(war=[], allies=WAR), "germany", east)
+    refused(duel(war=[]), "germany", east)
+    refused(duel(), "germany", Attack("g1", at(2, 0), "assault"))  # empty, and not adjacent
+    refused(duel(), "germany", Attack("g1", at(0, 0), "assault"))
+    refused(duel(), "germany", Attack("g1", at(1, 0), "reckless"))
+    refused(duel(), "germany", Attack("f1", at(0, 0), "assault"))  # not your army
     spent = duel()
     spent.units["g1"].moves_left = 0
-    refused(spent, east)
+    refused(spent, "germany", east)
     twice = duel(entrench=3)
     apply_action(twice, "germany", east)
     twice.units["g1"].moves_left = 2
-    assert "already attacked" in refused(twice, east)
+    assert "already attacked" in refused(twice, "germany", east)
 
 
 def test_cannot_attack_an_enemy_that_is_not_adjacent():
     s = tiny_state(["ppp"], ["GFF"], [("g1", "germany", 0, 0), ("f1", "france", 2, 0)], war=WAR)
-    refused(s, Attack("g1", at(2, 0), "assault"))
+    refused(s, "germany", Attack("g1", at(2, 0), "assault"))
 
 
 def test_same_seed_same_result():
@@ -240,8 +215,6 @@ def test_retreat_prefers_its_own_land_to_a_friends_farther_off():
 
 def test_the_event_log_records_battles_and_nothing_for_a_refused_attack():
     s = duel()
-    with pytest.raises(IllegalAction):
-        apply_action(s, "germany", Attack("g1", at(2, 0), "assault"))
-    assert s.events == []
+    refused(s, "germany", Attack("g1", at(2, 0), "assault"))
     events = apply_action(s, "germany", Attack("g1", at(1, 0), "assault"))
     assert s.events == events and s.events[0].kind == "battle"

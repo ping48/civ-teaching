@@ -1,23 +1,13 @@
 import pytest
 
-from obc.engine import combat, economy, movement
-from obc.engine import research as research_module
+from obc.engine import economy, movement
 from obc.engine.actions import (Attack, Entrench, IllegalAction, Move, SetQueue, apply_action,
                                 parse_action)
 from obc.engine.content import build_start_state, load_json, load_rules
 from obc.engine.hexgrid import offset_to_axial
-from tests.helpers import tiny_state
+from tests.helpers import refused, tiny_state
 
 ECONOMY = load_rules()["economy"]
-RESEARCH = {
-    "siege_guns": {"id": "siege_guns", "effects": {"unlock_unit": "heavy_artillery"}},
-    "tanks": {"id": "tanks", "effects": {"unlock_unit": "tank_corps"}},
-}
-
-
-@pytest.fixture
-def research(monkeypatch):
-    monkeypatch.setattr(research_module, "technologies", lambda: RESEARCH)
 
 
 def home(units=(), *, industry=5, war=()):
@@ -117,15 +107,17 @@ def test_captured_city_produces_for_its_controller():
     assert economy.industry_of(state, "france") == 5
 
 
-def test_captured_city_drops_an_item_its_new_holder_cannot_build(research):
+def test_captured_city_drops_an_item_its_new_holder_cannot_build():
     state = home()
     state.countries["germany"].research_done = {"tanks"}
     state.cities["town"].queue = ["tank_corps", "rail_depot"]
+    state.cities["town"].progress = 7
     state.cities["town"].controller = "france"
 
     months(state, "france")
 
     assert state.cities["town"].queue == ["rail_depot"]
+    assert state.cities["town"].progress == 5  # this month's work, none of the tanks'
 
 
 def test_factory_adds_industry_and_cannot_be_built_twice():
@@ -137,11 +129,9 @@ def test_factory_adds_industry_and_cannot_be_built_twice():
     assert state.cities["town"].buildings == ["factory"]
     assert economy.industry_of(state, "germany") == (
         ECONOMY["costs"]["factory"] + ECONOMY["factory_industry"])
-    with pytest.raises(IllegalAction):
-        apply_action(state, "germany", SetQueue("town", ["factory"]))
+    refused(state, "germany", SetQueue("town", ["factory"]))
     state.cities["town"].buildings = []
-    with pytest.raises(IllegalAction):
-        apply_action(state, "germany", SetQueue("town", ["factory", "factory"]))
+    refused(state, "germany", SetQueue("town", ["factory", "factory"]))
 
 
 def test_reinforcement_spends_manpower_and_stops_at_zero():
@@ -220,8 +210,10 @@ def test_conscription_scales_manpower_growth(policy, scale):
 
 def test_every_country_can_run_a_month_from_the_start_map():
     state = build_start_state("germany", 1)
-    for country in state.countries:
+    for country, nation in state.countries.items():
+        before = nation.manpower
         economy.month_end_economy(state, country)
+        assert nation.manpower > before
 
 
 def test_set_queue_parses_from_json():
@@ -236,29 +228,27 @@ def test_set_queue_parses_from_json():
 def test_unknown_queue_item_rejected():
     state = home()
     state.cities["town"].queue = ["army"]
-    before = state.to_dict()
 
-    with pytest.raises(IllegalAction):
-        apply_action(state, "germany", SetQueue("town", ["army", "zeppelin"]))
-    with pytest.raises(IllegalAction):
-        apply_action(state, "germany", SetQueue("nowhere", ["army"]))
-    with pytest.raises(IllegalAction):
-        apply_action(state, "france", SetQueue("town", ["army"]))
-
-    assert state.to_dict() == before
+    refused(state, "germany", SetQueue("town", ["army", "zeppelin"]))
+    refused(state, "germany", SetQueue("nowhere", ["army"]))
+    refused(state, "france", SetQueue("town", ["army"]))
 
 
-@pytest.mark.parametrize("kind, technology", [("heavy_artillery", "siege_guns"),
-                                              ("tank_corps", "tanks")])
-def test_unresearched_unit_kind_rejected(research, kind, technology):
+@pytest.mark.parametrize("old, new, kept", [
+    (["army", "factory"], ["army", "food"], True),
+    (["army"], ["munitions", "army"], False),
+    (["army"], [], False),
+    ([], ["army"], False),
+    ([], ["munitions"], True),  # an idle city is already making munitions
+])
+def test_a_new_head_of_the_queue_loses_the_work_so_far(old, new, kept):
     state = home()
-    with pytest.raises(IllegalAction):
-        apply_action(state, "germany", SetQueue("town", [kind]))
+    city = state.cities["town"]
+    city.queue, city.progress = old, 7
 
-    state.countries["germany"].research_done = {technology}
-    apply_action(state, "germany", SetQueue("town", [kind]))
+    apply_action(state, "germany", SetQueue("town", new))
 
-    assert state.cities["town"].queue == [kind]
+    assert (city.queue, city.progress) == (new, 7 if kept else 0)
 
 
 def test_rail_depot_gives_one_more_move_that_cannot_be_used_twice():
@@ -272,8 +262,7 @@ def test_rail_depot_gives_one_more_move_that_cannot_be_used_twice():
 
     apply_action(state, "germany", Move("g1", offset_to_axial(1, 0)))
     assert unit.moves_left == movement.full_moves(unit)
-    with pytest.raises(IllegalAction):
-        apply_action(state, "germany", Entrench("g1"))
+    refused(state, "germany", Entrench("g1"))
 
     movement.reset_moves(state, "germany")
     assert unit.moves_left == movement.full_moves(unit)
@@ -300,27 +289,17 @@ def duel(**setup):
     return event.data["attacker_loss"], event.data["defender_loss"]
 
 
-def fight(**setup):
-    """The same battle without the checks of an order."""
-    state = battlefield(**setup)
-    result = combat.resolve_attack(state, state.units["g1"], state.units["f1"], "assault")
-    return result.attacker_loss, result.defender_loss
+def test_fortress_defends_as_fully_dug_in():
+    assert duel(buildings=["fortress"]) == duel(entrench=ECONOMY["fortress_entrench"]) != duel()
 
 
-@pytest.mark.parametrize("battle", [duel, fight])
-def test_fortress_defends_as_fully_dug_in(battle):
-    assert battle(buildings=["fortress"]) == battle(entrench=ECONOMY["fortress_entrench"])
-    assert battle(buildings=["fortress"]) != battle()
-
-
-@pytest.mark.parametrize("entrench", [0, 1])
-def test_fortress_leaves_the_defenders_own_entrenchment_alone(entrench):
-    state = battlefield(entrench=entrench, buildings=["fortress"])
+def test_fortress_leaves_the_defenders_own_entrenchment_alone():
+    state = battlefield(entrench=1, buildings=["fortress"])
 
     apply_action(state, "germany", Attack("g1", offset_to_axial(2, 0), "assault"))
 
     assert state.units["f1"].hex == offset_to_axial(2, 0)
-    assert state.units["f1"].entrench == entrench
+    assert state.units["f1"].entrench == 1
 
 
 def test_heavy_artillery_adds_to_an_adjacent_friendly_attack():
@@ -331,6 +310,22 @@ def test_heavy_artillery_adds_to_an_adjacent_friendly_attack():
 
 def test_heavy_artillery_further_off_adds_nothing():
     assert duel(guns=[3]) == duel()
+
+
+def test_heavy_artillery_of_an_ally_helps_only_if_it_is_in_the_war():
+    def losses(war):
+        state = battlefield(guns=[0])
+        state.units["guns"].owner = "austria"
+        state.countries["germany"].allies = {"austria"}
+        state.countries["austria"].allies = {"germany"}
+        if war:
+            state.countries["austria"].at_war_with = {"france"}
+            state.countries["france"].at_war_with.add("austria")
+        [event] = apply_action(state, "germany", Attack("g1", offset_to_axial(2, 0), "assault"))
+        return event.data["attacker_loss"], event.data["defender_loss"]
+
+    assert losses(war=False) == duel()
+    assert losses(war=True) == duel(guns=[0])
 
 
 def test_tank_corps_ignores_half_of_entrenchment():

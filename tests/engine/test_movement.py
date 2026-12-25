@@ -2,19 +2,10 @@ import pytest
 
 from obc.engine.actions import Entrench, IllegalAction, Move, apply_action, parse_action
 from obc.engine.hexgrid import find_path, offset_to_axial as at
-from obc.engine.movement import move_cost, reachable, refresh_supply, reset_moves
-from tests.helpers import tiny_state
+from obc.engine.movement import full_moves, move_cost, reachable, refresh_supply, reset_moves
+from tests.helpers import refused, tiny_state
 
 WAR = [("germany", "france")]
-
-
-def refused(state, country, action):
-    """The action is rejected and leaves no trace; returns the message."""
-    before = state.to_dict()
-    with pytest.raises(IllegalAction) as error:
-        apply_action(state, country, action)
-    assert state.to_dict() == before
-    return str(error.value)
 
 
 def line(owners, units=(("g1", "germany", 0, 0),), terrain=None, **kwargs):
@@ -193,6 +184,25 @@ def test_sea_move_to_an_allied_port_leaves_it_with_the_ally():
     apply_action(s, "germany", Move("g1", at(3, 0)))
     assert (s.units["g1"].hex, s.units["g1"].moves_left) == (at(3, 0), 0)
     assert s.cities["pola"].controller == s.tiles[at(3, 0)].controller == "austria"
+
+
+def test_sea_move_to_a_co_belligerents_port():
+    s = tiny_state(["p..p"], ["B  E"], [("b1", "britain", 0, 0)],
+                   war=[("britain", "germany"), ("belgium", "germany")],
+                   cities=[("dover", 0, 0, "port"), ("ostend", 3, 0, "port")])
+    apply_action(s, "britain", Move("b1", at(3, 0)))
+    assert s.units["b1"].hex == at(3, 0)
+    assert s.cities["ostend"].controller == "belgium"
+
+
+def test_an_army_from_a_rail_depot_cannot_move_and_then_sail():
+    s = tiny_state(["pp..p"], ["GG  G"], [("g1", "germany", 0, 0)],
+                   cities=[("berlin", 0, 0), ("kiel", 1, 0, "port"), ("danzig", 4, 0, "port")])
+    s.cities["berlin"].buildings = ["rail_depot"]
+    reset_moves(s, "germany")
+    apply_action(s, "germany", Move("g1", at(1, 0)))
+    assert s.units["g1"].moves_left == full_moves(s.units["g1"])
+    refused(s, "germany", Move("g1", at(4, 0)))
 
 
 def test_a_port_on_two_seas_sails_to_both_but_does_not_join_them():

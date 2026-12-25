@@ -152,7 +152,7 @@ def _set_queue(state: GameState, country: str, action: SetQueue) -> None:
     reason = economy.why_not_queue(state, city, action.items)
     if reason:
         raise IllegalAction(reason)
-    city.queue = list(action.items)
+    economy.set_queue(city, action.items)
 
 
 def _set_research(state: GameState, country: str, action: SetResearch) -> None:

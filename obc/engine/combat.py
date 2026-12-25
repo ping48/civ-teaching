@@ -10,6 +10,7 @@ from dataclasses import dataclass
 
 from obc.engine import movement
 from obc.engine.content import SEA, load_rules
+from obc.engine.economy import lose_strength
 from obc.engine.hexgrid import Hex, distance, neighbors
 from obc.engine.research import effect_total, offensive_modifier
 from obc.engine.state import Country, Event, GameState, Unit
@@ -36,7 +37,7 @@ def resolve_attack(state: GameState, attacker: Unit, defender: Unit,
     overcomes = offensive_modifier(country)  # how much of the defender's digging in
     if attacker.kind == "tank_corps":
         overcomes += (1 - overcomes) * load_rules()["economy"]["tank_entrenchment_ignored"]
-    strength = attacker.strength + _artillery_support(state, attacker)
+    strength = attacker.strength + _artillery_support(state, attacker, defender)
     ratio = (_attack_power(country, attacker, strength, committed["attack"], has_shells)
              / _defence_power(state, defender, overcomes))
     country.munitions = max(country.munitions - committed["munitions"], 0)
@@ -53,8 +54,8 @@ def resolve_attack(state: GameState, attacker: Unit, defender: Unit,
     attacker_loss = _whole_loss(attacker_loss, attacker)
     defender_loss = _whole_loss(scale * swing * rng.uniform(1 - spread, 1 + spread), defender)
 
-    _lose(state, attacker, attacker_loss)
-    _lose(state, defender, defender_loss)
+    lose_strength(state, attacker, attacker_loss)
+    lose_strength(state, defender, defender_loss)
     attacker_alive = attacker.strength > 0
     target = defender.hex
     destroyed = defender.strength == 0
@@ -63,7 +64,7 @@ def resolve_attack(state: GameState, attacker: Unit, defender: Unit,
         if refuge is None:
             destroyed = True
             defender_loss += defender.strength
-            _lose(state, defender, defender.strength)
+            lose_strength(state, defender, defender.strength)
         else:
             defender.hex = refuge
             defender.entrench = 0
@@ -115,9 +116,11 @@ def battle_event(state: GameState, attacker: Unit, defender: Unit, target: Hex,
     )
 
 
-def _artillery_support(state: GameState, attacker: Unit) -> float:
-    """Strength lent to an attack by friendly heavy artillery next to the attacker."""
-    friends = state.side(attacker.owner)
+def _artillery_support(state: GameState, attacker: Unit, defender: Unit) -> float:
+    """Strength lent to an attack by heavy artillery next to the attacker, of
+    its friends that are themselves at war with the defender."""
+    friends = {friend for friend in state.side(attacker.owner)
+               if defender.owner in state.countries[friend].at_war_with}
     guns = sum(u.strength for u in state.units.values()
                if u.kind == "heavy_artillery" and u.owner in friends
                and distance(u.hex, attacker.hex) == 1)
@@ -164,12 +167,6 @@ def _experience(unit: Unit) -> float:
 def _whole_loss(loss: float, unit: Unit) -> int:
     """A battle always costs something, and never more than the army has."""
     return min(max(round(loss), load_rules()["combat"]["min_loss"]), unit.strength)
-
-
-def _lose(state: GameState, unit: Unit, strength: int) -> None:
-    unit.strength -= strength
-    state.countries[unit.owner].dead_military += (
-        strength * load_rules()["combat"]["men_per_strength"])
 
 
 def _refuge(state: GameState, unit: Unit, threat: Hex) -> Hex | None:

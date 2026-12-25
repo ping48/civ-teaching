@@ -1,5 +1,8 @@
 """Small hand-drawn game states for tests."""
 
+import pytest
+
+from obc.engine.actions import Action, IllegalAction, apply_action
 from obc.engine.hexgrid import offset_to_axial
 from obc.engine.state import City, Country, GameState, Tile, Unit
 
@@ -63,6 +66,15 @@ def tiny_state(
         countries=countries, us_entry=0, crisis={}, proposals=[], pending_decisions=[],
         people={}, events=[],
     )
+
+
+def refused(state: GameState, country: str, action: Action) -> str:
+    """Check that the action is rejected and leaves no trace; returns the message."""
+    before = state.to_dict()
+    with pytest.raises(IllegalAction) as error:
+        apply_action(state, country, action)
+    assert state.to_dict() == before
+    return str(error.value)
 
 
 def _country(cid: str) -> Country:
