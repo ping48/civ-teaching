@@ -63,6 +63,10 @@ _FIGURES = {"manpower": ("manpower", "rises", "falls"),
             "will": ("will at home", "rises", "falls"),
             "stability": ("government stability", "rises", "falls")}
 
+# How to speak of policies and settings whose names say too little by themselves.
+_POLICY_WORDS = {"submarines": "submarine warfare", "regulars": "the peacetime call-up",
+                 "general": "the general call-up", "total": "the total call-up"}
+
 
 def game_view(state: GameState) -> dict:
     player = state.player
@@ -79,6 +83,9 @@ def game_view(state: GameState) -> dict:
         "proposals": [p for p in state.proposals if player in (p["from"], p["to"])],
         "research": _research(state),
         "policy_options": _policy_options(state),
+        # What each way to attack uses of the munitions.
+        "attack_shells": {name: way["munitions"] for name, way
+                          in load_rules()["combat"]["commitment"].items()},
         "can_stop": state.phase == "war" and why_not_stop(state, player) is None,
     }
     view["you"]["trust"] = {cid: _trust_word(trust)
@@ -195,8 +202,10 @@ def consequences(effects: dict, policies: dict[str, str]) -> list[str]:
     words = []
     for key, value in effects.items():
         if key == "set_policy":
-            words += [f"keeps {policy} at {setting}" if policies.get(policy) == setting
-                      else f"sets {policy} to {setting}" for policy, setting in value.items()]
+            for policy, setting in value.items():
+                verb, at = ("keeps", "at") if policies.get(policy) == setting else ("sets", "to")
+                words.append(f"{verb} {_POLICY_WORDS.get(policy, policy)} {at} "
+                             f"{_POLICY_WORDS.get(setting, setting)}")
         elif key == "trust":
             words += [f"{names[other]['name']} trusts you {'more' if change > 0 else 'less'}"
                       for other, change in value.items() if change]

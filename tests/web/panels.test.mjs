@@ -39,10 +39,22 @@ test("each thing left undone is counted, the ones that settle themselves first",
   assert.deepEqual(outstanding(view).map(({ about, text }) => [about, text]), [
     ["decisions", "1 decision to take"],
     ["proposals", "1 offer to answer"],
-    ["armies", "2 armies can still act"],
+    ["armies", "2 armies are waiting for orders"],
     ["cities", "1 city has no orders"],
     ["research", "No research chosen"],
   ]);
+});
+
+test("an army that is dug in and has stayed there is not waiting for orders", () => {
+  const armies = (more) => {
+    const view = quiet();
+    view.units.dug = { id: "dug", owner: "germany", moves_left: 2, entrench: 1, has_moved: false,
+      ...more };
+    return outstanding(view).length;
+  };
+  assert.equal(armies({}), 0);
+  assert.equal(armies({ entrench: 0 }), 1);
+  assert.equal(armies({ has_moved: true }), 1);
 });
 
 test("no research is asked for when there is none left, and nothing outside the war", () => {
@@ -144,7 +156,7 @@ test("technologies are sorted into what is under way, open, closed and finished"
 // ---- Diplomacy
 
 const world = {
-  country: "germany", turn: 3,
+  country: "germany", turn: 3, you: { allies: [], government: "original" },
   countries: { germany: { name: "Germany" }, france: { name: "France" },
     austria: { name: "Austria-Hungary" } },
   cities: { metz: { name: "Metz" }, reims: { name: "Reims" }, lille: { name: "Lille" } },

@@ -137,8 +137,8 @@ button:disabled { opacity: 0.55; cursor: default; }
 #attention p { margin: 0 0 4px; font-size: 0.88rem; }
 #attention ul { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
 #attention li button { padding: 0.15em 0.55em; font-size: 0.86rem; }
-#attention .go { background: var(--accent); color: #fff; }
-#attention .buttons { margin-bottom: 12px; }
+#attention .go { display: block; margin: 0 0 10px; }
+#attention .no { display: block; width: 100%; margin-bottom: 12px; padding: 0.7em; border-color: var(--accent); font-weight: 600; }
 /* While the player decides how to attack, all three ways must fit on a small screen. */
 .deciding #attention { display: none; }
 
@@ -169,7 +169,7 @@ h4 { margin: 0 0 0.3em; }
 .message { padding: 6px 10px; border: 1px solid var(--line); border-left: 4px solid var(--accent); }
 .message.error { border-left-color: var(--warning); }
 .confirm p { margin: 6px 0; }
-.confirm:has(p) { flex-basis: 100%; padding-left: 10px; border-left: 4px solid var(--warning); }
+.confirm.open { flex-basis: 100%; padding-left: 10px; border-left: 4px solid var(--warning); }
 .queue { list-style: decimal; padding-left: 1.4em; }
 .queue li { margin-bottom: 9px; }
 .queue li span { display: block; }

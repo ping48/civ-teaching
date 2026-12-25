@@ -67,16 +67,15 @@ function cityButton(view, hex, openCity) {
 function commitmentChooser(view, { unit, target, busy }, { attack, cancelAttack }) {
   const enemy = unitAt(view, target);
   const { terrain, city } = tileAt(view, target);
-  const { munitions } = view.you;
-  const warning = attackWarning(
-    { unit, enemy, terrain, cityName: city && view.cities[city].name, munitions });
+  const cityName = city && view.cities[city].name;
   return [
     element("h2", {}, `Attack the army of ${view.countries[enemy.owner].name}?`),
     facts([["Enemy strength", enemy.strength], ["Dug in", digging(enemy)],
-      ["Your strength", unit.strength], ["Your munitions", munitions]]),
-    element("p", { className: "warning" }, warning),
-    element("ul", { className: "commitments" }, ...commitmentsAgainst(unit, enemy).map(
-      ({ id, name, meaning }) => element("li", {}, button([element("strong", {}, name), element("span", {}, meaning)],
+      ["Your strength", unit.strength], ["Your munitions", view.you.munitions]]),
+    element("p", { className: "warning" }, attackWarning({ unit, enemy, terrain, cityName })),
+    element("ul", { className: "commitments" }, ...commitmentsAgainst(unit, enemy, view).map(
+      ({ id, name, meaning, warning }) => element("li", {}, button([element("strong", {}, name), element("span", {}, meaning),
+        warning ? element("span", { className: "error" }, warning) : ""],
         () => attack(id), { disabled: busy })))),
     button("Do not attack (Esc)", cancelAttack),
   ];
@@ -85,16 +84,13 @@ function commitmentChooser(view, { unit, target, busy }, { attack, cancelAttack 
 /** What attacking this enemy is likely to be like, from what can be seen of it. The
  *  server makes no forecast, so this gives no figures, and it hedges: research, morale
  *  and guns, which count too, change with the years. */
-export function attackWarning({ unit, enemy, terrain, cityName, munitions }) {
+export function attackWarning({ unit, enemy, terrain, cityName }) {
   const parts = [bargain(unit, enemy)];
   if (HARD_GROUND.includes(terrain)) {
     parts.push(`The ground (${TERRAINS[terrain].toLowerCase()}) shelters the defender.`);
   }
   if (cityName) parts.push(`If ${cityName} has a fortress, its walls protect the defender too.`);
   if (!unit.supplied) parts.push("Your army is cut off from supply and will fight far worse.");
-  if (!munitions) {
-    parts.push("You have no shells left, so the attack will be weaker and cost you more men.");
-  }
   return parts.join(" ");
 }
 
@@ -128,8 +124,9 @@ function bargain(unit, enemy) {
       + "similar, and seldom small.";
 }
 
-/** The ways to attack, and what each means against this enemy: [{id, name, meaning}]. */
-export function commitmentsAgainst(unit, enemy) {
+/** The ways to attack, what each means against this enemy, and a warning if there are too
+ *  few shells for it: [{id, name, meaning, warning}]. */
+export function commitmentsAgainst(unit, enemy, { you, attack_shells: uses }) {
   const costly = enemy.entrench >= 2 && enemy.strength > unit.strength * MUCH_WEAKER;
   return [
     { id: "probe", name: "Probe", meaning: "A small attack to test their line. It costs the "
@@ -139,7 +136,8 @@ export function commitmentsAgainst(unit, enemy) {
     { id: "all_out", name: "All-out attack", meaning: "Everything you have. It hits hardest, and "
       + "costs the most men and shells."
       + (costly ? " Against trenches like these it often costs many times what it gains." : "") },
-  ];
+  ].map((way) => ({ ...way, warning: you.munitions < uses[way.id]
+    ? "You have too few shells for this. It will be weaker, and cost you more men." : "" }));
 }
 
 function armyFacts(unit) {

@@ -30,20 +30,33 @@ export function monthName(date) {
   return `${MONTHS[month - 1]} ${year}`;
 }
 
-/** A button that first asks, in its own place on the page, whether it is meant. */
+/** A button that first asks, in its own place on the page, whether it is meant. The
+ *  focus goes to the safe answer. */
 export function confirmButton(label, question, yes, onYes, properties = {}) {
   const holder = element("div", { className: "confirm" });
   const ask = button(label, () => {
-    const go = button(yes, onYes);
-    holder.replaceChildren(element("p", {}, question), element("div", { className: "buttons" },
-      go, button("No, go back", () => {
-        holder.replaceChildren(ask);
-        ask.focus({ focusVisible: false });
-      })));
-    go.scrollIntoView({ block: "nearest" });
+    const no = button("No, go back", () => {
+      holder.classList.remove("open");
+      holder.replaceChildren(ask);
+      ask.focus();
+    }, { className: "no" });
+    holder.classList.add("open");
+    holder.replaceChildren(element("p", {}, question),
+      element("div", { className: "buttons" }, button(yes, onYes), no));
+    no.focus();
   }, properties);
   holder.append(ask);
   return holder;
+}
+
+/** Whether such a button is waiting for its answer somewhere on the page. */
+export function questionOpen() {
+  return Boolean(document.querySelector(".confirm.open"));
+}
+
+/** Answer it with no. */
+export function takeBackQuestion() {
+  document.querySelector(".confirm.open .no")?.click();
 }
 
 /** "A", "A and B", "A, B and C" */

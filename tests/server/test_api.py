@@ -516,12 +516,15 @@ def test_every_decision_says_what_its_options_do_in_words_only(client, store):
         for decision in client.get(f"/api/games/{game_id}").json()["decisions"]:
             for option in decision["options"]:
                 assert option.keys() == {"id", "label", "consequences"}
-                assert not any(ch.isdigit() or ch in "_-+%"
+                assert not any(ch.isdigit() or ch in "_+%"
                                for words in option["consequences"]
-                               for ch in words.replace("Austria-Hungary", ""))
+                               for ch in words)
                 seen[decision["id"], option["id"]] = option["consequences"]
     assert seen["germany_bread_cards", "ration"] == [
         "sets rationing to moderate", "food rises", "will at home falls"]
+    assert "sets submarine warfare to unrestricted" in seen["germany_liner", "no_limits"]
+    for words in seen.values():
+        assert not any("regulars" in word for word in words)
     # France starts with general conscription, and Germany without rationing.
     assert "keeps rationing at none" in seen["germany_bread_cards", "price_limits"]
     assert "calms the United States" in seen["germany_liner", "spare_liners"]
@@ -535,6 +538,12 @@ def test_consequences_name_each_kind_of_effect():
     assert consequences(effects, policies) == [
         "munitions fall", "army morale rises", "government stability falls", "manpower rises",
         "Austria-Hungary trusts you less", "Britain trusts you more", "sets rationing to strict"]
+
+
+def test_the_view_says_what_shells_each_attack_uses(client):
+    view = client.get(f"/api/games/{new_game(client)}").json()
+    assert view["attack_shells"].keys() == {"probe", "assault", "all_out"}
+    assert view["attack_shells"]["probe"] < view["attack_shells"]["all_out"]
 
 
 def test_the_industry_of_foreign_cities_is_public_but_their_factories_are_not(client, store):

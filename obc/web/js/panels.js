@@ -7,7 +7,7 @@ import { diplomacyPanel } from "./panels/diplomacy.js";
 import { feedPanel } from "./panels/feed.js";
 import { homefrontPanel } from "./panels/homefront.js";
 import { researchPanel } from "./panels/research.js";
-import { outstanding } from "./panels/strip.js";
+import { endOfMonth, outstanding } from "./panels/strip.js";
 
 // "map" is the account of what is picked on the map, which main.js fills in.
 const TABS = [["map", "Map"], ["cities", "Cities", cityPanel],
@@ -20,7 +20,7 @@ const PLACES = { decisions: "home", proposals: "diplomacy", cities: "cities",
 /**
  * giveOrder(action, report): send an order; report(text, isError) is called with what
  * came of it, if there is anything to say.
- * nextArmy(): select an army that can still act.
+ * nextArmy(): select an army that is waiting for orders.
  * endTurn(): end the month, whatever is outstanding.
  */
 export function createPanels({ giveOrder, nextArmy, endTurn }) {
@@ -59,22 +59,27 @@ export function createPanels({ giveOrder, nextArmy, endTurn }) {
     if (view) draw();
   }
 
+  function isAsking() {
+    return asking;
+  }
+
   function openCity(id) {
     ui.cities.city = id;
     open("cities");
   }
 
   /** End the month, but ask first, once, if anything is outstanding. */
-  function askToEnd() {
-    if (!asking && outstanding(view).length) {
-      asking = true;
+  function askToEnd({ clicks = 0, confirmed = false } = {}) {
+    const next = endOfMonth({ waiting: outstanding(view), asking, clicks, confirmed });
+    if (next === "ignore") return;
+    asking = next === "ask";
+    if (asking) {
       draw();
-      byId("attention").querySelector("button.go").focus({ focusVisible: true });
-      return;
+      byId("attention").querySelector(".no").focus();
+    } else {
+      message = null;
+      endTurn();
     }
-    asking = false;
-    message = null;
-    endTurn();
   }
 
   /** Take back the question. Returns whether there was one. */
@@ -163,9 +168,12 @@ export function createPanels({ giveOrder, nextArmy, endTurn }) {
       element("p", {}, asking ? "Some things are not settled yet:" : "Still to do:"),
       element("ul", {}, ...waiting.map(({ about, text }) => element("li", {},
         button(text, () => attendTo(about))))),
-      asking ? element("div", { className: "buttons" },
-        button(`End ${monthName(view.date)} anyway`, askToEnd, { className: "go", disabled: busy }),
-        button("Go back", stopAsking)) : "");
+      // "Go back" stands where the button to end the month was, for whoever clicks twice.
+      ...(asking ? [
+        button(`End ${monthName(view.date)} anyway`,
+          (event) => askToEnd({ clicks: event.detail, confirmed: true }), { className: "go" }),
+        button("Go back", (event) => event.detail > 1 || stopAsking(), { className: "no" }),
+      ] : []));
   }
 
   function attendTo(about) {
@@ -181,5 +189,5 @@ export function createPanels({ giveOrder, nextArmy, endTurn }) {
     open(PLACES[about]);
   }
 
-  return { render, open, openCity, reset, askToEnd, stopAsking };
+  return { render, open, openCity, reset, askToEnd, isAsking, stopAsking };
 }

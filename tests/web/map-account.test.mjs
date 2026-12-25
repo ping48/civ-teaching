@@ -7,7 +7,10 @@ import { attackWarning, commitmentsAgainst } from "../../obc/web/js/selection.js
 const army = (strength, entrench = 0, more = {}) => (
   { kind: "army", strength, entrench, supplied: true, ...more });
 const warn = (ours, theirs, more = {}) => attackWarning(
-  { unit: ours, enemy: theirs, terrain: "p", cityName: null, munitions: 50, ...more });
+  { unit: ours, enemy: theirs, terrain: "p", cityName: null, ...more });
+// As the view has them: the shells in store, and what each way to attack uses.
+const stores = (munitions) => (
+  { you: { munitions }, attack_shells: { probe: 1, assault: 3, all_out: 6 } });
 
 test("a much weaker enemy in the open is not made out to be a bad bargain", () => {
   const text = warn(army(100), army(20));
@@ -40,23 +43,31 @@ test("a weak enemy is not spoken of in the same way in a trench, a ditch and the
   for (const text of texts) assert.doesNotMatch(text, /many more men/);
 });
 
-test("ground, city, supply and shells are named only where they matter", () => {
+test("ground, city and supply are named only where they matter", () => {
   const plain = warn(army(100), army(100));
-  assert.doesNotMatch(plain, /ground|fortress|supply|shells/);
+  assert.doesNotMatch(plain, /ground|fortress|supply/);
   const all = warn(army(100, 0, { supplied: false }), army(100),
-    { terrain: "m", cityName: "Metz", munitions: 0 });
-  for (const word of [/mountains/, /If Metz has a fortress/, /supply/, /no shells/]) {
+    { terrain: "m", cityName: "Metz" });
+  for (const word of [/mountains/, /If Metz has a fortress/, /supply/]) {
     assert.match(all, word);
   }
 });
 
 test("only against trenches is an all-out attack said to cost many times its gain", () => {
-  const allOut = (enemy) => commitmentsAgainst(army(100), enemy).at(-1);
-  assert.deepEqual(commitmentsAgainst(army(100), army(100)).map(({ id }) => id),
+  const allOut = (enemy) => commitmentsAgainst(army(100), enemy, stores(50)).at(-1);
+  assert.deepEqual(commitmentsAgainst(army(100), army(100), stores(50)).map(({ id }) => id),
     ["probe", "assault", "all_out"]);
   assert.match(allOut(army(100, 2)).meaning, /many times/);
   assert.doesNotMatch(allOut(army(100)).meaning, /many times/);
   assert.doesNotMatch(allOut(army(20, 2)).meaning, /many times/);
+});
+
+test("a way to attack that needs more shells than there are says so", () => {
+  const short = (munitions) => commitmentsAgainst(army(100), army(100), stores(munitions))
+    .filter(({ warning }) => /too few shells/.test(warning)).map(({ id }) => id);
+  assert.deepEqual(short(6), []);
+  assert.deepEqual(short(5), ["all_out"]);
+  assert.deepEqual(short(0), ["probe", "assault", "all_out"]);
 });
 
 const city = (id, hex, owner, controller, capital = false) => ({ id, hex, owner, controller, capital });

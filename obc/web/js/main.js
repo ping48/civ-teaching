@@ -3,12 +3,14 @@
 // kept here are what the player has picked and whether an order is under way.
 
 import * as api from "./api.js";
-import { byId, button, element, monthName } from "./dom.js";
+import { byId, button, element, monthName, questionOpen, takeBackQuestion } from "./dom.js";
 import { distance } from "./hex.js";
+import { keyAction } from "./keys.js";
 import { COUNTRY_COLOURS, canAct, createMap } from "./map.js";
 import { describeArmy, holderOf, homeOf, placeName, sameHex, unitAt } from "./places.js";
 import { describeSelection } from "./selection.js";
 import { createPanels } from "./panels.js";
+import { awaitsOrders } from "./panels/strip.js";
 import { openStart } from "./start.js";
 
 const FIGURES = [
@@ -146,9 +148,9 @@ function selectUnit(id) {
   if (!underWay) pick({ unit: id });
 }
 
-/** Select an army that can still act: the one after the selected one, and round again. */
+/** Select an army that waits for orders: the one after the selected one, and round again. */
 function nextArmy() {
-  const able = Object.values(view.units).filter((unit) => canAct(unit, view));
+  const able = Object.values(view.units).filter((unit) => awaitsOrders(unit, view));
   const next = able[(able.findIndex((unit) => unit.id === unitId) + 1) % able.length];
   if (!next || underWay) return;
   map.lookAt(next.hex);
@@ -298,23 +300,26 @@ function clearNotice() {
 
 // ---- Keys and buttons
 
-byId("end-turn").addEventListener("click", panels.askToEnd);
+byId("end-turn").addEventListener("click", (event) => panels.askToEnd({ clicks: event.detail }));
 
 document.addEventListener("keydown", (event) => {
-  if (!view || event.ctrlKey || event.altKey || event.metaKey) return;
-  if (event.repeat) {
-    // A key held down must not end month after month.
-    if (event.key === "Enter") event.preventDefault();
-    return;
-  }
-  if (event.key === "Escape") {
-    if (target) cancelAttack();
-    else if (!panels.stopAsking()) pick({});
-  } else if (event.key.toLowerCase() === "e" && !event.target.closest("select")) {
-    entrench();
-  } else if (event.key === "Enter" && view.phase === "war" && !target
-    && !event.target.closest("button, a, input, select")) {
-    event.preventDefault(); // or it would also press the button that now asks
-    panels.askToEnd();
-  }
+  if (!view) return;
+  const control = event.target.closest("button, a, input, select");
+  const action = keyAction({
+    key: event.key,
+    repeat: event.repeat,
+    modified: event.ctrlKey || event.altKey || event.metaKey,
+    playing: view.phase === "war",
+    control: Boolean(control),
+    mapControl: Boolean(control?.closest("#selection")),
+    question: questionOpen() || panels.isAsking(),
+    choosingAttack: Boolean(target),
+  });
+  if (!action) return;
+  event.preventDefault(); // or Enter would also press the button that comes into focus
+  if (action === "end-month") panels.askToEnd();
+  else if (action === "entrench") entrench();
+  else if (action === "cancel-attack") cancelAttack();
+  else if (action === "deselect") pick({});
+  else if (action === "take-back" && !panels.stopAsking()) takeBackQuestion();
 });
