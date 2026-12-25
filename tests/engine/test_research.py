@@ -166,11 +166,13 @@ def test_tanks_unlock_tank_corps_in_queues(technology, unit):
 
 def test_effect_total_adds_up_one_key():
     britain = home().countries["britain"]
-    assert effect_total(britain, "blockade_resist") == 0.0
-    britain.research_done = {"convoy_system", "unrestricted_submarine_doctrine"}
-    assert effect_total(britain, "blockade_resist") == TREE["convoy_system"]["effects"]["blockade_resist"]
-    assert effect_total(britain, "sub_effect") == (
-        TREE["unrestricted_submarine_doctrine"]["effects"]["sub_effect"])
+    assert effect_total(britain, "food_efficiency") == 0.0
+    britain.research_done = {"railway_logistics", "rationing_administration", "convoy_system"}
+    assert effect_total(britain, "food_efficiency") == pytest.approx(
+        TREE["railway_logistics"]["effects"]["food_efficiency"]
+        + TREE["rationing_administration"]["effects"]["food_efficiency"])
+    assert effect_total(britain, "blockade_resist") == (
+        TREE["rationing_administration"]["effects"]["blockade_resist"])
 
 
 def test_defensive_research_strengthens_the_defender():

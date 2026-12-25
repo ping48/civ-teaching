@@ -8,7 +8,7 @@ from obc.engine import economy
 from obc.engine.content import load_rules
 from obc.engine.hexgrid import axial_to_offset, neighbors
 from obc.engine.movement import sea_around
-from obc.engine.research import effect_total
+from obc.engine.research import effect_total, technologies
 from obc.engine.state import City, Country, Event, GameState
 
 
@@ -19,7 +19,8 @@ def food_modifier(state: GameState, country: str) -> int:
     if not _is_blockaded(state, country):
         return 0
     nation = state.countries[country]
-    return -round(_blockade_depth(nation.blockaded_months) * _exposure(nation))
+    relief = effect_total(nation, "blockade_resist")
+    return -round(_blockade_depth(nation.blockaded_months) * max(1 - relief, 0))
 
 
 def industry_modifier(state: GameState, country: str) -> float:
@@ -47,18 +48,24 @@ def _submarine_policy(state: GameState) -> str:
 
 
 def _submarine_damage(state: GameState, target: str) -> float:
-    """The British food or industry that submarines cost each month."""
+    """The British food or industry that submarines cost each month.
+
+    A sub_effect above 0 makes the submarines of the country that has it more
+    dangerous; one below 0 protects the ships of the country that has it.
+    """
     policy = _submarine_policy(state)
     if policy == "none":
         return 0.0
-    skill = 1 + effect_total(state.countries["germany"], "sub_effect")
-    return (load_rules()["naval"]["submarines"][policy][target] * skill
-            * _exposure(state.countries["britain"]))
+    skill = sum(e for e in _sub_effects(state.countries["germany"]) if e > 0)
+    protection = -sum(e for e in _sub_effects(state.countries["britain"]) if e < 0)
+    return (load_rules()["naval"]["submarines"][policy][target]
+            * (1 + skill) * max(1 - protection, 0))
 
 
-def _exposure(nation: Country) -> float:
-    """The share of a threat to its shipping that a country's research leaves."""
-    return max(1 - effect_total(nation, "blockade_resist"), 0)
+def _sub_effects(nation: Country) -> list[float]:
+    """The sub_effect of each technology the country has finished, in file order."""
+    return [tech["effects"].get("sub_effect", 0) for tid, tech in technologies().items()
+            if tid in nation.research_done]
 
 
 def _is_blockaded(state: GameState, country: str) -> bool:

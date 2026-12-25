@@ -4,7 +4,7 @@ import sys
 import pytest
 
 from obc.engine import economy, movement, naval
-from obc.engine.content import build_start_state, load_json, load_rules
+from obc.engine.content import build_start_state, load_rules
 from obc.engine.hexgrid import distance
 from obc.engine.naval import food_modifier, month_end_naval
 from obc.engine.state import GameState
@@ -72,12 +72,15 @@ def test_blockade_has_a_limit_and_ends_with_the_policy():
     assert state.countries["germany"].blockaded_months == 0
 
 
-def test_blockade_is_eased_by_blockade_resist():
+@pytest.mark.parametrize("country", CENTRAL)
+def test_rationing_administration_eases_the_blockade_a_little_and_convoys_do_not(country):
     state = war_state(blockade="on")
     run(state, 100)
-    full = food_modifier(state, "germany")
-    state.countries["germany"].research_done = {"convoy_system"}
-    assert full < food_modifier(state, "germany") < 0
+    full = food_modifier(state, country)
+    state.countries[country].research_done = {"convoy_system"}
+    assert food_modifier(state, country) == full
+    state.countries[country].research_done = {"rationing_administration"}
+    assert full < food_modifier(state, country) <= 0.7 * full
 
 
 def test_blockade_news_comes_when_it_begins_and_deepens():
@@ -106,13 +109,21 @@ def test_submarine_doctrine_makes_submarines_more_dangerous():
 
 
 def test_convoys_blunt_submarines():
-    technologies = {t["id"]: t for t in load_json("research.json")["technologies"]}
-    assert technologies["convoy_system"]["effects"]["blockade_resist"] == 0.6
     state = war_state(submarines="unrestricted")
     food, industry = food_modifier(state, "britain"), naval.industry_modifier(state, "britain")
     state.countries["britain"].research_done = {"convoy_system"}
     assert food_modifier(state, "britain") == round(food * 0.4)
     assert naval.industry_modifier(state, "britain") == pytest.approx(industry * 0.4)
+
+
+def test_submarine_research_helps_only_the_side_it_is_for():
+    state = war_state(submarines="unrestricted")
+    food = food_modifier(state, "britain")
+    state.countries["germany"].research_done = {"convoy_system"}
+    assert food_modifier(state, "britain") == food  # German convoys do not hold back U-boats
+    state.countries["britain"].research_done = {"unrestricted_submarine_doctrine",
+                                                "rationing_administration"}
+    assert food_modifier(state, "britain") == food
 
 
 def test_us_entry_rises_with_submarine_warfare():
