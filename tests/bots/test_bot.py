@@ -254,8 +254,14 @@ state = new_game("france", 1)
 state.countries["france"].controller = "bot"
 while state.phase == "crisis":
     continue_crisis(state, crisis_choice)
-while state.date < "1915-02":
+while state.date < "1914-11":
     end_turn(state, take_bot_turn)
+for nation in state.countries.values():
+    nation.will = 10  # tired of it all: ceasefires and treaties follow
+while state.phase == "war" and state.date < "1915-04":
+    end_turn(state, take_bot_turn)
+assert any(event.kind == "ceasefire" for event in state.events)
+assert any(event.kind == "peace" for event in state.events)
 print(hashlib.sha256(json.dumps(state.to_dict(), sort_keys=True).encode()).hexdigest())
 """
 
@@ -330,15 +336,32 @@ def test_bot_turns_a_ceasefire_into_peace_if_it_can_afford_to():
     assert not respond_to_proposal(s, "france", offer("peace"))
 
 
-def test_a_bot_accepts_the_ceasefire_its_own_script_asks_for():
-    """However strong Germany is in December 1917, it wants its war in the east to end."""
+def asked_in(date, sender, country, sender_will, will):
+    """Whether the country takes a ceasefire the sender asks for that month."""
     s = august_1914(seed=1)
-    asked = offer("ceasefire", sender="russia") | {"to": "germany"}
-    s.date = "1917-11"
-    assert not respond_to_proposal(s, "germany", asked)
-    s.date = "1917-12"
-    assert respond_to_proposal(s, "germany", asked)
-    assert not respond_to_proposal(s, "germany", asked | {"from": "france"})
+    s.date = date
+    s.countries[sender].controller = "human"
+    s.countries[sender].will, s.countries[country].will = sender_will, will
+    return respond_to_proposal(s, country, offer("ceasefire", sender) | {"to": country})
+
+
+TIRED, STRONG = RULES["peace_will"] - 1, 80
+
+
+@pytest.mark.parametrize("date, country", [("1916-12", "germany"), ("1916-12", "austria"),
+                                           ("1918-09", "austria"), ("1918-10", "germany")])
+def test_a_peace_note_does_not_make_a_strong_government_take_any_offer(date, country):
+    assert not asked_in(date, "france", country, sender_will=TIRED, will=STRONG)
+    assert asked_in(date, "france", country, sender_will=STRONG, will=TIRED)
+
+
+def test_the_armistice_in_the_east_is_for_an_enemy_that_can_fight_no_longer():
+    """In December 1917 even a strong Germany wants an end to it, but only of a
+    Russia that is beaten."""
+    assert asked_in("1917-12", "russia", "germany", sender_will=TIRED, will=STRONG)
+    assert not asked_in("1917-12", "russia", "germany", sender_will=STRONG, will=STRONG)
+    assert not asked_in("1917-11", "russia", "germany", sender_will=TIRED, will=STRONG)
+    assert not asked_in("1917-12", "france", "germany", sender_will=TIRED, will=STRONG)
 
 
 def test_an_exhausted_bot_does_not_sign_a_treaty_that_would_topple_it():
@@ -456,6 +479,21 @@ def test_a_bot_that_has_lost_cities_waits_to_hear_the_price():
     take_bot_turn(s, "russia")
     assert "russia" in s.countries["germany"].ceasefires
     assert s.cities["warsaw"].controller == "germany"
+
+
+def test_two_bots_that_hold_cities_of_each_other_give_them_back():
+    """Neither waits for the other to name a price: the first in the order of turns asks."""
+    s = ceasefire_in_the_east("1918-04")
+    s.cities["konigsberg"].controller = "russia"
+    s.tiles[s.cities["konigsberg"].hex].controller = "russia"
+    s.countries["russia"].stability = s.countries["germany"].stability = 100
+    take_bot_turn(s, "russia")
+    assert "russia" in s.countries["germany"].ceasefires  # it is not its turn to ask
+    take_bot_turn(s, "germany")
+    assert "russia" not in s.countries["germany"].ceasefires
+    for city in ("warsaw", "konigsberg"):
+        assert s.cities[city].controller == s.cities[city].owner
+    assert s.cities["warsaw"].owner == "russia"
 
 
 def test_help_that_was_promised_comes():

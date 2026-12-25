@@ -117,8 +117,8 @@ def defend(state: GameState, country: str, city_id: str,
             and all(u.hex != city for u in state.units.values())):
         places.insert(0, city)
     actions = fill_gaps(state, country, places, busy)
-    busy = {action.unit_id for action in actions} | set(busy)
-    free = [u for u in armies_of(state, country) if u.id not in busy and not u.has_moved
+    tied = {action.unit_id for action in actions} | set(busy)
+    free = [u for u in armies_of(state, country) if u.id not in tied and not u.has_moved
             and u.moves_left >= full_moves(u) and not facing_enemy(state, u)]
     field = ways_to(state, country, [city])
     free = sorted((u for u in free if u.hex in field), key=lambda u: (field[u.hex], u.id))

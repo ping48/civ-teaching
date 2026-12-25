@@ -24,7 +24,7 @@ industry_modifier_hook: Callable[[GameState, str], float] = lambda state, countr
 
 def industry_of(state: GameState, country: str) -> int:
     """The production points the country's cities make in a month."""
-    return sum(effort for _, effort in _city_efforts(state, country))
+    return sum(effort for _, effort in city_efforts(state, country))
 
 
 def why_not_queue(state: GameState, city: City, items: list[str]) -> str | None:
@@ -65,7 +65,7 @@ def month_end_economy(state: GameState, country: str) -> list[Event]:
     events: list[Event] = []
     _reinforce_and_starve(state, country, events)
     food_made = sum(_produce(state, city, effort, events)
-                    for city, effort in _city_efforts(state, country))
+                    for city, effort in city_efforts(state, country))
     _feed(state, country, food_made)
     _raise_manpower(state, country)
     return events
@@ -106,7 +106,7 @@ def _industry_modifier(state: GameState, country: str) -> float:
             + industry_modifier_hook(state, country))
 
 
-def _city_efforts(state: GameState, country: str) -> list[tuple[City, int]]:
+def city_efforts(state: GameState, country: str) -> list[tuple[City, int]]:
     """Each of the country's cities with its work for the month: its industry,
     raised or cut by the same share everywhere.
 

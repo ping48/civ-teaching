@@ -13,14 +13,15 @@ from obc.bots.line import facing_enemy, fill_gaps, gaps, garrisons
 from obc.bots.marching import armies_of, march, ways_to
 from obc.bots.offensive import can_attack, commitment_for
 from obc.bots.peace import can_bear_peace, ready_to_stop
-from obc.bots.script import (intent_to_actions, intents_for, is_asked_for, peace_is_scripted,
-                             planned_research, standing_intent)
+from obc.bots.script import (intent_to_actions, intents_for, peace_is_scripted, planned_research,
+                             seeks_armistice, standing_intent)
 from obc.engine import crisis, diplomacy, homefront, research
 from obc.engine.actions import (Action, AnswerDecision, Attack, DeclareWar, Entrench,
                                 IllegalAction, Move, Propose, SetResearch, apply_action)
 from obc.engine.content import load_json, load_rules
 from obc.engine.hexgrid import distance, neighbors
 from obc.engine.state import GameState
+from obc.engine.turn import TURN_ORDER
 
 
 def take_bot_turn(state: GameState, country: str) -> None:
@@ -143,8 +144,8 @@ def _storm_cities(state: GameState, country: str, guards: Collection[str]) -> No
                            and defender.owner in state.countries[armies[n].owner].at_war_with)
             commitment = commitment_for(state, country, rules["storm_commitment"])
             if commitment and strength >= rules["storm_ratio"] * defender.strength:
-                _apply(state, country, Attack(unit.id, place, commitment))
-                break
+                if _apply(state, country, Attack(unit.id, place, commitment)):
+                    break
 
 
 def _help_friends(state: GameState, country: str, guards: Collection[str]) -> None:
@@ -199,13 +200,16 @@ def _seek_peace(state: GameState, country: str) -> None:
 
 def _peace_terms(state: GameState, country: str, enemy: str) -> dict | None:
     """What to ask for in a peace the script does not have: the enemy's cities the
-    country holds, but not its capital. None to wait: the peace the two really made
-    is still to come, or the enemy holds cities and is the one to name a price."""
-    if (peace_is_scripted(state, country, enemy) or peace_is_scripted(state, enemy, country)
-            or state.countries[enemy].controller == "bot" and _held(state, enemy, country)):
+    country holds, but not its capital. If both hold some, each gives them back. None to
+    wait: the peace the two really made is still to come, or the other bot is the one to
+    name terms, because it alone holds cities, or both do and its turn comes first."""
+    if peace_is_scripted(state, country, enemy) or peace_is_scripted(state, enemy, country):
         return None
-    gain = _held(state, country, enemy)
-    return {"gain": gain} if gain else {}
+    gain, lost = _held(state, country, enemy), _held(state, enemy, country)
+    if lost and state.countries[enemy].controller == "bot" and (
+            not gain or TURN_ORDER.index(enemy) < TURN_ORDER.index(country)):
+        return None
+    return {"gain": gain} if gain and not lost else {}
 
 
 def _held(state: GameState, holder: str, owner: str) -> list[str]:
@@ -260,9 +264,10 @@ def respond_to_proposal(state: GameState, country: str, proposal: dict) -> bool:
                 trust += rules["common_enemy_trust"]
             return trust >= rules["alliance_trust"]
         case "ceasefire":
-            # What its own script asks for it takes; the small countries have no script.
-            return (nation.playable and is_asked_for(country, state.date, sender, "ceasefire")
-                    or ready_to_stop(state, country, sender, {}))
+            # The small countries have no script.
+            return (ready_to_stop(state, country, sender, {})
+                    or nation.playable and seeks_armistice(country, state.date, sender)
+                    and ready_to_stop(state, sender, country, {}))
         case "peace":
             given_up = terms.get("gain", [])
             seen = {"cede": given_up, "gain": terms.get("cede", [])}

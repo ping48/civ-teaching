@@ -4,9 +4,11 @@ import sys
 import pytest
 
 from obc.engine import economy, movement, naval
+from obc.engine.actions import AnswerDecision, SetPolicy, apply_action
 from obc.engine.content import build_start_state, load_rules
 from obc.engine.diplomacy import start_war
 from obc.engine.hexgrid import distance
+from obc.engine.homefront import offer_decisions
 from obc.engine.naval import food_modifier, month_end_naval
 from obc.engine.state import GameState
 
@@ -129,12 +131,29 @@ def test_us_entry_rises_with_submarine_warfare():
         war_state(submarines=p) for p in ("none", "restricted", "unrestricted"))
     for state in (calm, restricted, unrestricted):
         run(state, 1)
-    assert [s.us_entry for s in (calm, restricted, unrestricted)] == [0, 2, 8 + 15]
+    some, more = (RULES["submarines"][p]["us_entry"] for p in ("restricted", "unrestricted"))
+    shock = RULES["us_entry_first_unrestricted"]
+    assert 0 < some < more < shock
+    assert [s.us_entry for s in (calm, restricted, unrestricted)] == [0, some, more + shock]
     unrestricted.countries["germany"].policies["submarines"] = "restricted"
     run(unrestricted, 1)
     unrestricted.countries["germany"].policies["submarines"] = "unrestricted"
     run(unrestricted, 1)
-    assert unrestricted.us_entry == 23 + 2 + 8  # the first shock comes only once
+    assert unrestricted.us_entry == shock + some + 2 * more  # the first shock comes only once
+
+
+def test_unrestricted_submarines_cost_the_same_by_policy_and_by_decision():
+    by_policy, by_decision = war_state(submarines="restricted"), war_state(submarines="restricted")
+    by_policy.phase = by_decision.phase = "war"
+    apply_action(by_policy, "germany", SetPolicy("submarines", "unrestricted"))
+    by_decision.date = "1917-01"
+    offer_decisions(by_decision, "germany")
+    apply_action(by_decision, "germany",
+                 AnswerDecision("germany_unrestricted_submarines", "unrestricted"))
+    for state in (by_policy, by_decision):
+        assert state.countries["germany"].policies["submarines"] == "unrestricted"
+        run(state, 1)
+    assert by_policy.us_entry == by_decision.us_entry > 0
 
 
 def test_unrestricted_submarines_bring_in_america_within_about_a_year():

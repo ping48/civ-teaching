@@ -135,9 +135,9 @@
     "blockade_food_max": 10,
     "submarines": {
       "restricted": {"food": 2, "industry": 0.05, "us_entry": 2},
-      "unrestricted": {"food": 4, "industry": 0.15, "us_entry": 8}
+      "unrestricted": {"food": 4, "industry": 0.15, "us_entry": 7}
     },
-    "us_entry_first_unrestricted": 15,
+    "us_entry_first_unrestricted": 40,
     "us_army_delay": 6
   },
   "turn": {

@@ -18,7 +18,9 @@ month from August 1914 to November 1918. An intent has a "kind" and:
     declare_war   target: only to join friends who are fighting the target
     join_war      side ("entente" or "central"), against (countries; all its enemies if
                   left out): declare war, and leave the alliances with the other side
-    propose       to, kind of offer as "offer", terms
+    propose       to, kind of offer as "offer", terms; with "armistice" true, a ceasefire
+                  the country wants even if it could fight on: it also takes one from
+                  that enemy, once the enemy is ready to stop
 
 intent_to_actions turns one into actions that fit the state of the game, or into
 none if it no longer applies. Every number is in rules.json -> bots.
@@ -69,10 +71,10 @@ def peace_is_scripted(state: GameState, country: str, enemy: str) -> bool:
                for month, intents in months.items() if month >= state.date for intent in intents)
 
 
-def is_asked_for(country: str, date: str, by: str, offer: str) -> bool:
-    """Whether the country's script makes the other this very offer this month."""
-    return any(intent["kind"] == "propose" and (intent["to"], intent["offer"]) == (by, offer)
-               for intent in intents_for(country, date))
+def seeks_armistice(country: str, date: str, enemy: str) -> bool:
+    """Whether the country's script has it wanting this enemy's surrender this month."""
+    return any(intent["kind"] == "propose" and intent["to"] == enemy
+               and intent.get("armistice", False) for intent in intents_for(country, date))
 
 
 def intent_to_actions(state: GameState, country: str, intent: dict,

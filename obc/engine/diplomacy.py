@@ -44,11 +44,12 @@ def _default_responder(state: GameState, country: str, proposal: dict) -> bool:
 _responder: Responder = _default_responder
 
 
-def set_responder(fn: Responder | None) -> None:
+def set_responder(fn: Responder | None) -> Responder:
     """Who answers for the countries no human plays: fn(state, country, proposal)
-    is True to accept. None brings back the default."""
+    is True to accept. None brings back the default. Returns who did so before."""
     global _responder
-    _responder = fn or _default_responder
+    before, _responder = _responder, fn or _default_responder
+    return before
 
 
 def all_at_peace(state: GameState) -> bool:

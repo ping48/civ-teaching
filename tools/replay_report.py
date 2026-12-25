@@ -39,14 +39,17 @@ def august_1914(seed: int) -> GameState:
 
 def run_all_bots(seed: int) -> tuple[GameState, dict]:
     """The finished game and how things stood at the end of each month: date -> summary."""
-    diplomacy.set_responder(respond_to_proposal)  # another caller may have changed it
-    state = august_1914(seed)
-    months = {}
-    while state.phase == "war":
-        date = state.date
-        end_turn(state, take_bot_turn)
-        months[date] = summarize(state)
-    return state, months
+    before = diplomacy.set_responder(respond_to_proposal)
+    try:
+        state = august_1914(seed)
+        months = {}
+        while state.phase == "war":
+            date = state.date
+            end_turn(state, take_bot_turn)
+            months[date] = summarize(state)
+        return state, months
+    finally:
+        diplomacy.set_responder(before)
 
 
 def west_land() -> list[Hex]:

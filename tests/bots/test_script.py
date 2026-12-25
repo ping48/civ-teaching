@@ -9,6 +9,7 @@ from obc.engine.actions import (Attack, BreakAlliance, DeclareWar, Move, Propose
                                 SetQueue, SetResearch)
 from obc.engine.content import load_json, load_rules, policies_of
 from obc.engine.diplomacy import PROPOSAL_TERMS, start_war
+from obc.engine.economy import nearest_free_hex, raise_unit
 from obc.engine.hexgrid import distance
 from obc.engine.hexgrid import offset_to_axial as at
 from tests.helpers import POWERS, tiny_state, war_start
@@ -58,7 +59,7 @@ def test_script_intents_reference_real_ids():
         where = f"{country} {month} {intent}"
         kind = intent["kind"]
         assert FIELDS[kind] <= set(intent), where
-        assert set(intent) <= FIELDS[kind] | {"kind", "otherwise", "against"}, where
+        assert set(intent) <= FIELDS[kind] | {"kind", "otherwise", "against", "armistice"}, where
         named = [intent[key] for key in ("toward", "front_city", "from_city", "to_city")
                  if key in intent] + intent.get("otherwise", [])
         named += [city for listed in intent.get("terms", {}).values() for city in listed]
@@ -262,6 +263,26 @@ def test_production_feeds_the_country_first():
     assert "food" in ordered() and "army" not in ordered()
     nation.food, nation.manpower = 90, 0
     assert set(ordered()) == {"munitions"}
+
+
+def test_production_counts_what_the_cities_really_make():
+    """A factory in a captured city, a strike or research change it."""
+    s = war_start("france", 1)
+    make = {"kind": "queue", "emphasis": "munitions"}
+    berlin = s.cities["berlin"].hex
+    for _ in range(10):  # more armies than the farms can feed
+        raise_unit(s, "germany", "army", nearest_free_hex(s, "germany", berlin))
+
+    def cities_on_food():
+        for city in s.cities.values():
+            city.queue = []
+        s.countries["germany"].food = 30
+        return sum(a.items == ["food"] for a in intent_to_actions(s, "germany", make))
+    before = cities_on_food()
+    for city in s.cities.values():
+        if city.controller == "germany":
+            city.buildings.append("factory")
+    assert 0 < cities_on_food() < before
 
 
 def test_a_factory_is_built_where_there_is_none():

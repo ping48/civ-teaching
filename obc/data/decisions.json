@@ -51,7 +51,7 @@
      "text": "The navy promises that Britain will be forced to give up within months if submarines may sink every ship near its coasts without warning. The Chancellor warns that this will almost certainly bring the United States into the war. The generals say that Germany cannot wait.",
      "default": "keep_limits",
      "options": [
-       {"id": "unrestricted", "label": "Begin unrestricted submarine warfare", "effects": {"set_policy": {"submarines": "unrestricted"}, "us_entry": 25}, "historical": true},
+       {"id": "unrestricted", "label": "Begin unrestricted submarine warfare", "effects": {"set_policy": {"submarines": "unrestricted"}}, "historical": true},
        {"id": "keep_limits", "label": "Keep the present limits", "effects": {"set_policy": {"submarines": "restricted"}}}],
      "review": "unreviewed",
      "sources": ["9 January 1917: conference at Pless decides for unrestricted submarine warfare", "1 February 1917: unrestricted submarine warfare begins"]},
