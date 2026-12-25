@@ -95,7 +95,7 @@ def reset_moves(state: GameState, country: str) -> None:
 
 def refresh_supply(state: GameState) -> None:
     """A unit is supplied if land held by its side connects it to a city its
-    owner controls."""
+    owner controls, or to a port of its side that the owner can ship to."""
     supplied = {owner: _supplied_hexes(state, state.countries[owner])
                 for owner in {u.owner for u in state.units.values()}}
     for unit in state.units.values():
@@ -104,8 +104,8 @@ def refresh_supply(state: GameState) -> None:
 
 def _supplied_hexes(state: GameState, country: Country) -> set[Hex]:
     side = {country.id, *country.allies}
-    found = {c.hex for c in state.cities.values()
-             if c.controller == country.id and state.tiles[c.hex].controller in side}
+    found = {place for place in _supply_sources(state, country)
+             if state.tiles[place].controller in side}
     frontier = list(found)
     while frontier:
         for place in neighbors(frontier.pop()):
@@ -114,6 +114,16 @@ def _supplied_hexes(state: GameState, country: Country) -> set[Hex]:
                 found.add(place)
                 frontier.append(place)
     return found
+
+
+def _supply_sources(state: GameState, country: Country) -> set[Hex]:
+    """The country's cities, and its allies' ports on a sea where it holds a port."""
+    own = [c for c in state.cities.values() if c.controller == country.id]
+    home_seas = set().union(*(_sea_around(state, c.hex) for c in own if c.port))
+    overseas = {c.hex for c in state.cities.values()
+                if c.port and c.controller in country.allies
+                and not home_seas.isdisjoint(neighbors(c.hex))}
+    return overseas | {c.hex for c in own}
 
 
 def _enemy_zone(state: GameState, owner: str) -> set[Hex]:

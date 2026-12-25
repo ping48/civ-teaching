@@ -223,3 +223,41 @@ def test_parse_action_reads_move_and_entrench():
 def test_parse_action_rejects_unknown_type(data):
     with pytest.raises(IllegalAction):
         parse_action(data)
+
+
+def expedition(army_col, *cities):
+    """A British army in France. London (col 0) shares a sea with cols 1-2."""
+    return tiny_state(["p..ppp.p"], ["B  FFF F"], [("b1", "britain", army_col, 0)],
+                      cities=[("london", 0, 0, "port"), *cities],
+                      allies=[("britain", "france")], war=[("britain", "germany")])
+
+
+def test_army_overseas_is_supplied_through_an_allied_port_on_its_home_sea():
+    s = expedition(5, ("calais", 3, 0, "port"))
+    refresh_supply(s)
+    assert s.units["b1"].supplied
+
+
+def test_army_overseas_cut_off_from_the_port_is_unsupplied():
+    s = expedition(5, ("calais", 3, 0, "port"))
+    s.tiles[at(4, 0)].controller = "germany"
+    refresh_supply(s)
+    assert not s.units["b1"].supplied
+
+
+def test_allied_port_on_another_sea_gives_no_supply():
+    # col 7 touches only the water at col 6, which London does not
+    s = expedition(7, ("baku", 7, 0, "port"))
+    refresh_supply(s)
+    assert not s.units["b1"].supplied
+
+
+def test_sea_supply_needs_a_home_port_and_an_allied_one():
+    s = expedition(5, ("calais", 3, 0, "port"))
+    s.cities["london"].controller = "germany"
+    refresh_supply(s)
+    assert not s.units["b1"].supplied
+    s = expedition(5, ("calais", 3, 0, "port"))
+    s.cities["calais"].controller = "germany"
+    refresh_supply(s)
+    assert not s.units["b1"].supplied
