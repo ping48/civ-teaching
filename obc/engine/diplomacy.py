@@ -137,7 +137,7 @@ def start_war(state: GameState, a: str, b: str) -> None:
         nation = state.countries[one]
         nation.at_war_with.add(other)
         nation.ceasefires.discard(other)
-        nation.belligerent = True
+        nation.belligerent = nation.has_fought = True
     _forget_ceasefire(state, a, b)
 
 

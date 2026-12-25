@@ -78,8 +78,9 @@ def _close_month(state: GameState) -> None:
                       homefront.month_end_homefront):
         for country in TURN_ORDER:
             state.events.extend(month_end(state, country))
-    for month_end in (naval.month_end_naval, minors.month_end_minors,
-                      diplomacy.month_end_diplomacy):
+    # Diplomacy may restart a war, and the small countries go by who is at war.
+    for month_end in (naval.month_end_naval, diplomacy.month_end_diplomacy,
+                      minors.month_end_minors):
         state.events.extend(month_end(state))
     recovery = load_rules()["turn"]["readiness_recovery"]
     for nation in state.countries.values():

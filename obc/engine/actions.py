@@ -284,6 +284,9 @@ def _stop(state: GameState, country: str) -> Event:
     if country != state.player:
         raise IllegalAction("Only the player can stop the game.")
     nation = state.countries[country]
+    if not nation.has_fought:
+        raise IllegalAction("Your country has not been in the war. You can stop only after it has "
+                            "fought and come out of it.")
     if nation.belligerent:
         raise IllegalAction("Your country is still at war. You can stop only once it is out of it.")
     state.phase, state.ending = "ended", "player_stopped"

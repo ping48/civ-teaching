@@ -19,7 +19,7 @@ def like_history(country):
     nation = state.countries[country]
     nation.dead_military = real["military_dead"]
     nation.government = "original" if real["government_survived"] else "successor"
-    starve(nation, real["hunger"])
+    nation.dead_civilian, nation.hunger_months = real["hunger_dead"], 30
     for city in real["cities_lost"]:
         state.cities[city].controller = "serbia"
     for city in real["cities_gained"]:
@@ -28,11 +28,11 @@ def like_history(country):
 
 
 def starve(nation, index):
-    """Give the country the hunger of this index."""
+    """Give the country the hunger of this level."""
     people = load_json("countries.json")["countries"][nation.id]["population_thousands"]
     nation.hunger_months = 10 if index else 0
     per_thousand = [0, 0, *load_rules()["judgement"]["hunger_levels"]][index]
-    nation.dead_civilian = per_thousand * people
+    nation.dead_civilian = round(per_thousand * people) or min(index, 1)
 
 
 def measure(verdict, key):
@@ -50,13 +50,37 @@ def test_outcomes_content_valid():
     assert set(OUTCOMES) == {c for c, entry in countries.items() if entry["playable"]}
     for country, real in OUTCOMES.items():
         assert real["review"] in ("unreviewed", "checked") and len(real["sources"]) >= 3
-        for key in ("military", "civilian"):
+        for key in ("military", "civilian", "hunger"):
             low, high = real[f"{key}_range"]
             assert low <= real[f"{key}_dead"] <= high
         assert all(owners[c] == country for c in real["cities_lost"])
         assert all(owners[c] != country for c in real["cities_gained"])
     assert {c for c, real in OUTCOMES.items() if not real["government_survived"]} == {
         "germany", "austria", "russia", "ottoman"}
+
+
+@pytest.mark.parametrize("country", POWERS)
+def test_real_hunger_deaths_are_chosen_alike_and_told_to_the_player(country):
+    """The middle of what historians have estimated, for every country."""
+    real = OUTCOMES[country]
+    assert abs(real["hunger_dead"] - sum(real["hunger_range"]) / 2) <= 5_000
+    assert f"{real['hunger_dead']:,}" in real["hunger_text"]
+    assert f"{real['civilian_dead']:,}" in real["civilian_text"]
+    assert real["civilian_dead"] >= real["hunger_dead"]
+
+
+def test_real_hunger_was_worst_in_the_central_powers():
+    level = {c: measure(judge(ended(c), c), "hunger")["real"] for c in POWERS}
+    assert level["ottoman"] == 4
+    assert level["germany"] == level["austria"] == 3 > max(
+        level["france"], level["britain"], level["russia"])
+    assert level["italy"] == 3  # its extra deaths, per head, were as many as Austria-Hungary's
+
+
+def test_british_dead_are_those_of_the_united_kingdom_only():
+    low, high = OUTCOMES["britain"]["military_range"]
+    assert high <= 750_000
+    assert "empire" in OUTCOMES["britain"]["civilian_text"]
 
 
 def test_what_one_power_gained_another_lost():
@@ -143,7 +167,7 @@ def test_ruinous_victory_ranks_below_early_compromise(country):
     compromise = ended(country, "general_peace", "1916-06")
     nation = compromise.countries[country]
     nation.dead_military = OUTCOMES[country]["military_dead"] // 2
-    starve(nation, OUTCOMES[country]["hunger"])
+    nation.dead_civilian, nation.hunger_months = OUTCOMES[country]["hunger_dead"], 30
     given_up = next(c for c in compromise.cities.values() if c.owner == country and not c.capital)
     given_up.controller = given_up.owner = "serbia"
 

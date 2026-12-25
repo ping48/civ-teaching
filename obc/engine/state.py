@@ -80,6 +80,7 @@ class Country:
     cities_lost: set[str] = field(default_factory=set)  # own, in other hands at the last month end
     cities_taken: set[str] = field(default_factory=set)  # others', held at the last month end
     blockaded_months: int = 0  # without a break
+    has_fought: bool = False  # has been belligerent at some time in this game
 
 
 @dataclass

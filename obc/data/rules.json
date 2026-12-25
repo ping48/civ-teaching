@@ -144,7 +144,7 @@
     "readiness_recovery": 5
   },
   "judgement": {
-    "hunger_levels": [1, 3, 12],
+    "hunger_levels": [1, 7.5, 15],
     "weights": {"dead": 40, "hunger": 15, "territory": 15, "government_fell": 50, "only_yours_fell": 30}
   }
 }

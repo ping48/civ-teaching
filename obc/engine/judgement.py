@@ -10,8 +10,9 @@ from dataclasses import dataclass
 from obc.engine.content import load_json, load_rules
 from obc.engine.state import GameState
 
-_HUNGER = ["always had enough to eat", "went short of food at times", "often went hungry",
-           "suffered severe hunger", "suffered a famine"]
+_HUNGER = ["always had enough to eat", "went short of food at times",
+           "went short of food, and the weakest suffered most", "suffered severe hunger",
+           "suffered a famine"]
 _SUMMARY = {  # measure -> what to say of it when it went better, worse, or the same
     "dead": ("fewer men were lost", "more men were lost", "as many men were lost"),
     "hunger": ("people went less hungry", "people went hungrier", "people went as hungry"),
@@ -66,24 +67,25 @@ def _dead(state: GameState, country: str, real: dict) -> dict:
 
 def _hunger(state: GameState, country: str, real: dict) -> dict:
     nation = state.countries[country]
-    index = _hunger_index(state, country)
-    sentence = f"Your people {_HUNGER[index]}."
-    if index:
+    level, really = (_hunger_level(country, nation.dead_civilian),
+                     _hunger_level(country, real["hunger_dead"]))
+    sentence = f"Your people {_HUNGER[level]}."
+    if level:
         months = "1 month" if nation.hunger_months == 1 else f"{nation.hunger_months} months"
         sentence += (f" Food was short for {months}, and hunger and the illnesses it brings "
                      f"killed about {nation.dead_civilian:,} people.")
-    return _measure("hunger", "Hunger at home", index, real["hunger"], index < real["hunger"],
+    return _measure("hunger", "Hunger at home", level, really, level < really,
                     f"{sentence} In the real war, {real['hunger_text']}")
 
 
-def _hunger_index(state: GameState, country: str) -> int:
-    """0 for no hunger, to 4 for famine, by how many in each thousand it killed."""
-    nation = state.countries[country]
-    if not nation.hunger_months:
+def _hunger_level(country: str, dead: int) -> int:
+    """0 for no hunger, to 4 for famine, by how many in each thousand it killed. The
+    same measure serves the game, where all civilian dead die of hunger, and history."""
+    if not dead:
         return 0
     people = load_json("countries.json")["countries"][country]["population_thousands"]
-    levels = load_rules()["judgement"]["hunger_levels"]
-    return 1 + sum(nation.dead_civilian / people >= level for level in levels)
+    return 1 + sum(dead / people >= level
+                   for level in load_rules()["judgement"]["hunger_levels"])
 
 
 def _territory(state: GameState, country: str, real: dict) -> dict:

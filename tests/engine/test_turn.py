@@ -1,10 +1,10 @@
 import pytest
 
 from obc.engine import crisis
-from obc.engine.actions import (Attack, CrisisChoice, DeclareWar, IllegalAction, SetPolicy, Stop,
-                                apply_action, parse_action)
+from obc.engine.actions import (Attack, CrisisChoice, DeclareWar, IllegalAction, Propose, SetPolicy,
+                                Stop, apply_action, parse_action)
 from obc.engine.content import load_rules
-from obc.engine.diplomacy import start_war
+from obc.engine.diplomacy import make_peace, start_war
 from obc.engine.hexgrid import neighbors
 from obc.engine.judgement import judge
 from obc.engine.state import GameState, Unit
@@ -189,6 +189,19 @@ def test_allied_guns_serve_once_a_month(gun_attacks_itself):
     assert not guns.has_attacked  # ready for the new month
 
 
+def test_a_war_resumed_this_month_is_seen_by_the_small_countries():
+    """Diplomacy comes before the minors: Greece joins France, which has only now
+    gone back to war."""
+    state = war_start("italy", 1)
+    state.date, state.turn = "1917-06", 35
+    state.countries["france"].ceasefires.add("germany")
+    state.countries["germany"].ceasefires.add("france")
+    state.ceasefire_notices["france|germany"] = 34
+    events = end_turn(state, idle)
+    assert kinds(events).index("war_resumed") < kinds(events).index("minor_joins")
+    assert "germany" in state.countries["greece"].at_war_with
+
+
 def test_a_player_out_of_the_war_still_governs():
     state = small_war("france")
     france = state.countries["france"]
@@ -282,6 +295,18 @@ def test_stop_only_when_out_of_the_war():
     events = apply_action(state, "germany", parse_action({"type": "stop"}))
     assert (state.phase, state.ending) == ("ended", "player_stopped")
     assert kinds(events) == ["player_stopped"]
+
+
+def test_a_country_that_never_fought_cannot_stop():
+    state = small_war("italy")
+    assert "has not been in the war" in refused(state, "italy", Stop())
+    apply_action(state, "italy", DeclareWar("austria"))
+    assert "still at war" in refused(state, "italy", Stop())
+    apply_action(state, "italy", Propose("austria", "ceasefire", {}))  # turned down
+    make_peace(state, "italy", "austria", {})
+    state = GameState.from_dict(state.to_dict())
+    apply_action(state, "italy", Stop())
+    assert state.ending == "player_stopped"
 
 
 def test_double_end_after_game_over_rejected():

@@ -217,6 +217,10 @@ def _crisis(data):
     ("outcomes.json.*each great power", lambda d: d["outcomes.json"]["countries"].pop("italy")),
     ("outcomes.json.*italy.*military_range",
      lambda d: d["outcomes.json"]["countries"]["italy"].update(military_dead=1)),
+    ("outcomes.json.*italy.*civilian_range",
+     lambda d: d["outcomes.json"]["countries"]["italy"].update(civilian_range=[1])),
+    ("outcomes.json.*italy.*hunger_range",
+     lambda d: d["outcomes.json"]["countries"]["italy"].update(hunger_range=["few", "many"])),
     ("outcomes.json.*italy.*its own cities",
      lambda d: d["outcomes.json"]["countries"]["italy"].update(cities_lost=["berlin"])),
 ])

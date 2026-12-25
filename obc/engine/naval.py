@@ -124,7 +124,7 @@ def _bring_in_america(state: GameState, events: list[Event]) -> None:
     state.us_war_since = state.turn
     for one, other in ((usa, germany), (germany, usa)):
         one.at_war_with.add(other.id)
-        one.belligerent = True
+        one.belligerent = one.has_fought = True
     events.append(Event("us_joined", state.turn, ["*"],
                         "The United States has declared war on Germany.",
                         {"country": usa.id, "target": germany.id}))
