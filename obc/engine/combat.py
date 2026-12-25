@@ -2,8 +2,8 @@
 
 resolve_attack changes the state and assumes the attack has been checked; the
 checks that answer a player are in actions.py. Every number is in
-rules.json -> combat, except those of the researched unit kinds, which are in
-rules.json -> economy.
+rules.json -> combat, except those of fortresses and the researched unit kinds,
+which are in rules.json -> economy.
 """
 
 from dataclasses import dataclass
@@ -158,10 +158,19 @@ def _attack_power(country: Country, unit: Unit, strength: float, commitment: flo
 
 def _defence_power(state: GameState, unit: Unit, attackers_modifier: float) -> float:
     rules = load_rules()["combat"]
-    dug_in = 1 + unit.entrench * rules["entrench_bonus"] * (1 - attackers_modifier)
+    dug_in = 1 + _entrenchment(state, unit) * rules["entrench_bonus"] * (1 - attackers_modifier)
     return (unit.strength * rules["terrain_defence"][state.tiles[unit.hex].terrain] * dug_in
             * _experience(unit)
             * (1 if unit.supplied else rules["unsupplied_defence"]))
+
+
+def _entrenchment(state: GameState, unit: Unit) -> int:
+    """How well the unit is dug in for a defence: its own digging, or a fortress
+    city's walls if those are better."""
+    city = state.tiles[unit.hex].city
+    if city is None or "fortress" not in state.cities[city].buildings:
+        return unit.entrench
+    return max(unit.entrench, load_rules()["economy"]["fortress_entrench"])
 
 
 def _spirit(value: int, floor: float) -> float:

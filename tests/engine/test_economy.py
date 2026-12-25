@@ -279,8 +279,8 @@ def test_rail_depot_gives_one_more_move_that_cannot_be_used_twice():
     apply_action(state, "germany", Entrench("g1"))
 
 
-def duel(*, kind="army", entrench=0, buildings=(), guns=()):
-    """A german army attacking a french one in a city, german guns where given."""
+def battlefield(*, kind="army", entrench=0, buildings=(), guns=()):
+    """A german army facing a french one in a city, german guns where given."""
     state = tiny_state(["pppp"], ["GGFF"],
                        [("g1", "germany", 1, 0), ("f1", "france", 2, 0),
                         *(("guns", "germany", col, 0) for col in guns)],
@@ -290,13 +290,36 @@ def duel(*, kind="army", entrench=0, buildings=(), guns=()):
     state.cities["fort"].buildings = list(buildings)
     if guns:
         state.units["guns"].kind = "heavy_artillery"
+    return state
+
+
+def duel(**setup):
+    state = battlefield(**setup)
     [event] = apply_action(state, "germany", Attack("g1", offset_to_axial(2, 0), "assault"))
     return event.data["attacker_loss"], event.data["defender_loss"]
 
 
-def test_fortress_defends_as_fully_dug_in():
-    assert duel(buildings=["fortress"]) == duel(entrench=ECONOMY["fortress_entrench"])
-    assert duel(buildings=["fortress"]) != duel()
+def fight(**setup):
+    """The same battle without the checks of an order."""
+    state = battlefield(**setup)
+    result = combat.resolve_attack(state, state.units["g1"], state.units["f1"], "assault")
+    return result.attacker_loss, result.defender_loss
+
+
+@pytest.mark.parametrize("battle", [duel, fight])
+def test_fortress_defends_as_fully_dug_in(battle):
+    assert battle(buildings=["fortress"]) == battle(entrench=ECONOMY["fortress_entrench"])
+    assert battle(buildings=["fortress"]) != battle()
+
+
+@pytest.mark.parametrize("entrench", [0, 1])
+def test_fortress_leaves_the_defenders_own_entrenchment_alone(entrench):
+    state = battlefield(entrench=entrench, buildings=["fortress"])
+
+    apply_action(state, "germany", Attack("g1", offset_to_axial(2, 0), "assault"))
+
+    assert state.units["f1"].hex == offset_to_axial(2, 0)
+    assert state.units["f1"].entrench == entrench
 
 
 def test_heavy_artillery_adds_to_an_adjacent_friendly_attack():

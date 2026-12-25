@@ -131,16 +131,8 @@ def _attack(state: GameState, country: str, action: Attack) -> Event:
     defender = movement.unit_at(state, action.target)
     if defender is None or defender.owner not in state.countries[country].at_war_with:
         raise IllegalAction("There is no enemy army there to attack.")
-    _man_fortress(state, defender)
     result = combat.resolve_attack(state, unit, defender, action.commitment)
     return combat.battle_event(state, unit, defender, action.target, action.commitment, result)
-
-
-def _man_fortress(state: GameState, unit: Unit) -> None:
-    """An army attacked in a fortress city is at least as dug in as the walls allow."""
-    city = state.tiles[unit.hex].city
-    if city is not None and "fortress" in state.cities[city].buildings:
-        unit.entrench = max(unit.entrench, load_rules()["economy"]["fortress_entrench"])
 
 
 def _set_queue(state: GameState, country: str, action: SetQueue) -> None:
