@@ -1,0 +1,7 @@
+{
+  "review": "unreviewed",
+  "sources": ["Game rule: a unit stands for one field army"],
+  "kinds": {
+    "army": {"name": "Army", "moves": 2}
+  }
+}

@@ -1,0 +1,140 @@
+"""The whole state of one game, and its JSON form."""
+
+import copy
+import random
+from dataclasses import asdict, dataclass
+
+from obc.engine.hexgrid import Hex
+
+
+@dataclass
+class Tile:
+    terrain: str  # a letter of map.txt: . sea, p plain, f forest, h hills, m mountain, s marsh, d desert
+    owner: str | None  # country id, "neutral" for land no one may enter, None for sea
+    controller: str | None
+    city: str | None
+
+
+@dataclass
+class City:
+    id: str
+    name: str
+    hex: Hex
+    owner: str
+    controller: str
+    industry: int
+    port: bool
+    capital: bool
+    buildings: list[str]
+    queue: list[str]
+    progress: int
+
+
+@dataclass
+class Unit:
+    id: str
+    owner: str
+    kind: str
+    hex: Hex
+    strength: int  # 0..100
+    entrench: int  # 0..3
+    experience: int
+    moves_left: int
+    supplied: bool
+    has_attacked: bool
+
+
+@dataclass
+class Country:
+    id: str
+    name: str
+    playable: bool
+    controller: str  # "human" | "bot" | "rules"
+    at_war_with: set[str]
+    allies: set[str]
+    belligerent: bool
+    manpower: int
+    munitions: int
+    food: int  # 0..100
+    army_morale: int  # 0..100
+    will: int  # 0..100
+    stability: int  # 0..100
+    policies: dict[str, str]
+    research_current: str | None
+    research_progress: int
+    research_done: set[str]
+    trust: dict[str, int]  # toward each other country, 0..100
+    dead_military: int
+    dead_civilian: int
+    hunger_months: int
+    government: str  # "original" | "successor"
+    readiness: int  # set by the crisis
+    aggressor: int  # set by the crisis
+
+
+@dataclass
+class Event:
+    kind: str
+    turn: int
+    visible_to: list[str]  # ["*"] = public
+    text: str
+    data: dict
+
+
+@dataclass
+class GameState:
+    seed: int
+    rng_calls: int
+    turn: int
+    date: str  # "1914-08"
+    phase: str  # "crisis" | "war" | "ended"
+    ending: str | None  # "peace_1914" | "general_peace" | "armistice_1918" | "player_stopped"
+    player: str
+    tiles: dict[Hex, Tile]
+    cities: dict[str, City]
+    units: dict[str, Unit]
+    countries: dict[str, Country]
+    us_entry: int  # 0..100
+    crisis: dict
+    proposals: list[dict]
+    pending_decisions: list[dict]
+    people: dict[str, dict]
+    events: list[Event]
+
+    def rng(self) -> random.Random:
+        """A fresh generator for one use; the next call gives a different one."""
+        generator = random.Random(f"{self.seed}:{self.rng_calls}")
+        self.rng_calls += 1
+        return generator
+
+    def to_dict(self) -> dict:
+        """A copy made only of JSON types."""
+        d = asdict(self)
+        d["tiles"] = {f"{q},{r}": tile for (q, r), tile in d["tiles"].items()}
+        for placed in (*d["cities"].values(), *d["units"].values()):
+            placed["hex"] = list(placed["hex"])
+        for country in d["countries"].values():
+            for name in _COUNTRY_SETS:
+                country[name] = sorted(country[name])
+        return d
+
+    @classmethod
+    def from_dict(cls, d: dict) -> "GameState":
+        d = copy.deepcopy(d)
+        d["tiles"] = {_parse_hex(key): Tile(**tile) for key, tile in d["tiles"].items()}
+        for name, kind in (("cities", City), ("units", Unit)):
+            d[name] = {i: kind(**v | {"hex": tuple(v["hex"])}) for i, v in d[name].items()}
+        d["countries"] = {
+            i: Country(**v | {name: set(v[name]) for name in _COUNTRY_SETS})
+            for i, v in d["countries"].items()
+        }
+        d["events"] = [Event(**e) for e in d["events"]]
+        return cls(**d)
+
+
+_COUNTRY_SETS = ("at_war_with", "allies", "research_done")
+
+
+def _parse_hex(key: str) -> Hex:
+    q, r = key.split(",")
+    return int(q), int(r)

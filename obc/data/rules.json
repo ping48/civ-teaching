@@ -1,0 +1,9 @@
+{
+  "start": {
+    "date": "1914-07",
+    "unit_strength": 100,
+    "trust_ally": 70,
+    "trust_other": 50,
+    "us_entry": 0
+  }
+}
