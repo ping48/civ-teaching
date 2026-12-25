@@ -11,13 +11,13 @@ import sys
 from collections.abc import Callable
 
 from obc.bots.bot import crisis_choice, take_bot_turn
-from obc.engine.content import load_json
-from obc.engine.hexgrid import axial_to_offset
+from obc.engine.content import load_json, load_lines
+from obc.engine.hexgrid import Hex, offset_to_axial
 from obc.engine.state import GameState
 from obc.engine.turn import continue_crisis, end_turn, new_game
 
 CENTRAL = {"germany", "austria", "ottoman", "bulgaria"}
-WEST_LAND = {"germany", "france", "belgium"}
+WEST_LAND = "GFL"  # letters of map_owners.txt: Germany, France, Belgium
 WEST_LAST_COL = 17  # of the map; German land further east is not the western front
 
 
@@ -45,14 +45,19 @@ def run_all_bots(seed: int,
     return state, months
 
 
+def west_land() -> list[Hex]:
+    """The land of 1914 on which the western front could run, whoever owns it later."""
+    return [offset_to_axial(col, row) for row, letters in enumerate(load_lines("map_owners.txt"))
+            for col, letter in enumerate(letters) if letter in WEST_LAND and col <= WEST_LAST_COL]
+
+
 def summarize(state: GameState) -> dict:
     """What the report and the test look at."""
     nations = state.countries.values()
     armies = {c.id: [u.strength for u in state.units.values() if u.owner == c.id] for c in nations}
     return {
         "cities": {city.id: city.controller for city in state.cities.values()},
-        "west": {place: tile.controller in CENTRAL for place, tile in state.tiles.items()
-                 if tile.owner in WEST_LAND and axial_to_offset(place)[0] <= WEST_LAST_COL},
+        "west": {place: state.tiles[place].controller in CENTRAL for place in west_land()},
         "units": {cid: len(strengths) for cid, strengths in armies.items()},
         "strength": {cid: sum(strengths) for cid, strengths in armies.items()},
         "enemies": {c.id: sorted(c.at_war_with) for c in nations},
