@@ -20,6 +20,7 @@ from obc.bots.bot import crisis_choice, take_bot_turn
 from obc.engine import movement, turn
 from obc.engine.actions import IllegalAction, apply_action, parse_action
 from obc.engine.content import load_json
+from obc.engine.fog import visible_hexes
 from obc.engine.state import GameState
 from obc.server.store import Store
 from obc.server.view import game_view, visible_events
@@ -44,8 +45,11 @@ class Refused(Exception):
 def create_app(store: Store) -> FastAPI:
     app = FastAPI(title="Over by Christmas")
     locks: dict[str, threading.Lock] = {}
+    app.state.locks = locks
 
     def lock(game_id: str) -> threading.Lock:
+        if game_id not in locks:
+            load(game_id)  # an unknown game gets a 404, and no lock
         return locks.setdefault(game_id, threading.Lock())
 
     def load(game_id: str) -> GameState:
@@ -105,7 +109,7 @@ def create_app(store: Store) -> FastAPI:
             raise Refused(404, "You have no such army.")
         if state.phase != "war":
             return []
-        return sorted(movement.reachable(state, unit_id))
+        return sorted(movement.reachable(state, unit_id, visible_hexes(state, state.player)))
 
     @app.post("/api/games/{game_id}/actions")
     def act(game_id: str, action: dict) -> dict:

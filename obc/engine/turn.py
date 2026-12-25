@@ -43,7 +43,7 @@ def end_turn(state: GameState, take_bot_turn: Callable[[GameState, str], None]) 
         raise IllegalAction("The July Crisis comes first. Decide what your government will do.")
     if state.phase == "ended":
         raise IllegalAction("The game is over.")
-    already_logged = len(state.events)
+    already_logged = state.events_at_end_turn = len(state.events)
     for country in TURN_ORDER:
         match state.countries[country].controller:
             case "bot":

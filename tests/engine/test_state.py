@@ -39,6 +39,7 @@ def test_every_field_that_starts_empty_survives_saving():
     s.deserted_months = {"italy|austria|germany": 1}
     s.minor_rules_fired = ["belgium_resists"]
     s.secret_alliances = ["germany|ottoman"]
+    s.events_at_end_turn = 12
     france = s.countries["france"]
     france.ceasefires, france.cities_lost, france.cities_taken = {"italy"}, {"lille"}, {"metz"}
     france.decisions, france.policies_changed = {"france_joffre": "petain"}, {"rationing": 5}

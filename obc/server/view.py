@@ -6,6 +6,7 @@ judgement only once the game is over.
 """
 
 from dataclasses import asdict
+from hashlib import sha256
 from math import ceil
 
 from obc.engine import crisis, economy, homefront, judgement, research
@@ -13,6 +14,46 @@ from obc.engine.actions import why_not_stop
 from obc.engine.content import load_json, load_rules, policies_of
 from obc.engine.fog import view_for
 from obc.engine.state import City, Event, GameState
+
+# What of an event's data goes to the browser, by kind. An event carries more than
+# its readers may know: which option another government took, what a country's
+# research has done for it, where an army out of sight is. What is not listed here
+# is not sent, and a kind that is not listed sends nothing.
+_EVENT_DATA = {
+    "alliance": ("countries",),
+    "alliance_broken": ("country", "ally"),
+    "battle": ("attacker", "defender", "target", "outcome", "took_hex", "attacker_destroyed",
+               "defender_destroyed"),
+    "blockade": ("country",),
+    "building_built": ("country", "city", "building"),
+    "ceasefire": ("countries",),
+    "ceasefire_ending": ("country", "target"),
+    "crisis_move": ("country", "step"),
+    "decision": ("country", "decision", "option"),  # the player's own only
+    "hunger": ("country", "dead"),  # the player's own only
+    "minor_joins": ("country", "allies"),
+    "minor_news": ("country",),
+    "move_stopped": ("unit", "hex"),
+    "mutiny": ("country",),
+    "outrage": ("country", "invaders"),
+    "peace": ("countries", "cede", "gain"),
+    "proposal": ("proposal",),
+    "proposal_accepted": ("proposal", "offer", "terms"),
+    "proposal_declined": ("proposal",),
+    "proposal_lapsed": ("proposal",),
+    "research_done": ("country", "tech_id"),
+    "revolution": ("country", "ceasefires"),
+    "strike": ("country",),
+    "unit_built": ("country", "city", "unit", "hex"),
+    "unit_disbanded": ("unit", "from", "hex"),
+    "unit_lost": ("country", "unit", "hex"),
+    "unit_withdrawn": ("unit", "from", "hex"),
+    "us_army_landed": ("city",),
+    "us_joined": ("country", "target"),
+    "war_declared": ("country", "target"),
+    "war_resumed": ("countries",),
+    "war_spreads": ("countries",),
+}
 
 
 def game_view(state: GameState) -> dict:
@@ -22,9 +63,8 @@ def game_view(state: GameState) -> dict:
         "phase": state.phase,
         "date": state.date,
         "turn": state.turn,
-        # This month and the last: what has happened since End Turn was pressed,
-        # and what led up to it.
-        "events": visible_events(state, [e for e in state.events if e.turn >= state.turn - 1]),
+        # Since the player last pressed End Turn.
+        "events": visible_events(state, state.events[state.events_at_end_turn:]),
         "letters": [],
         "realwar": None,
         "decisions": _decisions(state),
@@ -43,6 +83,8 @@ def game_view(state: GameState) -> dict:
         view["cities"][city.id] |= {"effort": effort, "options": _queue_options(state, city, effort)}
     if state.phase == "crisis":
         view["crisis"] = crisis.crisis_view(state, player)
+        view["crisis"]["options"] = _shuffled(state, view["crisis"]["step"],
+                                              view["crisis"]["options"])
         for option in view["crisis"]["options"]:
             option["trust"] = {cid: "rises" if change > 0 else "falls"
                                for cid, change in option["trust"].items()}
@@ -54,7 +96,23 @@ def game_view(state: GameState) -> dict:
 
 
 def visible_events(state: GameState, events: list[Event]) -> list[dict]:
-    return [asdict(e) for e in events if {"*", state.player} & set(e.visible_to)]
+    """The events the player hears of, each with only the data listed for its kind."""
+    seen = []
+    for event in events:
+        if {"*", state.player} & set(event.visible_to):
+            data = {key: event.data[key] for key in _EVENT_DATA.get(event.kind, ())
+                    if key in event.data}
+            seen.append(asdict(event) | {"data": data})
+    return seen
+
+
+def _shuffled(state: GameState, occasion: str, options: list[dict]) -> list[dict]:
+    """The options of a crisis step or a decision in an order of their own. The data
+    files list what the real government did first, which must not show. The order
+    differs from game to game and stays the same within one; state.rng() is not used,
+    so that looking changes nothing."""
+    return sorted(options, key=lambda option: sha256(
+        f"{state.seed}:{occasion}:{option['id']}".encode()).digest())
 
 
 def _queue_options(state: GameState, city: City, effort: int) -> list[dict]:
@@ -65,12 +123,15 @@ def _queue_options(state: GameState, city: City, effort: int) -> list[dict]:
     for item, cost in load_rules()["economy"]["costs"].items():
         if economy.why_not_queue(state, city, [item]):
             continue
-        months = None
-        if item not in economy.STOCKS and effort:
-            done = city.progress if city.queue[:1] == [item] else 0
-            months = max(ceil((cost - done) / effort), 1)
         name = names[item]["name"] if item in names else item.title()
-        options.append({"item": item, "name": name, "cost": cost, "months": months})
+        option = {"item": item, "name": name, "cost": cost, "months": None}
+        men = load_rules()["economy"]["manpower_cost"].get(item, 0)
+        if men > state.countries[city.controller].manpower:
+            option["blocked"] = "manpower"
+        elif item not in economy.STOCKS and effort:
+            done = city.progress if city.queue[:1] == [item] else 0
+            option["months"] = max(ceil((cost - done) / effort), 1)
+        options.append(option)
     return options
 
 
@@ -109,7 +170,8 @@ def _decisions(state: GameState) -> list[dict]:
             entry = homefront.decisions()[pending["id"]]
             waiting.append({
                 "id": entry["id"], "title": entry["title"], "text": entry["text"],
-                "options": [{"id": o["id"], "label": o["label"]} for o in entry["options"]],
+                "options": _shuffled(state, entry["id"], [
+                    {"id": o["id"], "label": o["label"]} for o in entry["options"]]),
             })
     return waiting
 

@@ -4,6 +4,7 @@ from dataclasses import dataclass
 
 from obc.engine import combat, crisis, diplomacy, economy, homefront, movement, research
 from obc.engine.content import NEUTRAL, SEA, load_rules
+from obc.engine.fog import visible_hexes
 from obc.engine.hexgrid import Hex, distance
 from obc.engine.state import Event, GameState, Unit
 
@@ -144,7 +145,7 @@ def apply_action(state: GameState, country: str, action: Action) -> list[Event]:
     events: list[Event] = []
     match action:
         case Move():
-            _move(state, country, action)
+            events = _move(state, country, action)
         case Entrench():
             _entrench(state, country, action)
         case Attack():
@@ -208,18 +209,45 @@ def _own_unit(state: GameState, country: str, unit_id: str) -> Unit:
     return unit
 
 
-def _move(state: GameState, country: str, action: Move) -> None:
+def _move(state: GameState, country: str, action: Move) -> list[Event]:
+    """Move the army. A human player does not know where the unseen armies are:
+    an order that only they make impossible is carried out as far as it can be,
+    and no refusal depends on them."""
     unit = _own_unit(state, country, action.unit_id)
     if unit.moves_left <= 0:
         raise IllegalAction("That army has no moves left this turn.")
     route = movement.routes(state, unit).get(action.to)
-    if route is None:
-        raise IllegalAction(_why_not(state, unit, action.to))
-    moves_left, path = route
-    movement.move_unit(state, unit, path, moves_left)
+    if route is not None:
+        moves_left, path = route
+        movement.move_unit(state, unit, path, moves_left)
+        return []
+    seen = None
+    if state.countries[country].controller == "human":
+        seen = visible_hexes(state, country)
+    planned = None if seen is None else movement.routes(state, unit, seen).get(action.to)
+    if planned is None:
+        raise IllegalAction(_why_not(state, unit, action.to, seen))
+    walked, moves_left = movement.walk(state, unit, planned[1])
+    if walked:
+        movement.move_unit(state, unit, walked, moves_left)
+    else:
+        unit.moves_left = 0  # trying costs something, or it would tell for nothing
+    return [_stopped_short(state, unit)]
 
 
-def _why_not(state: GameState, unit: Unit, to: Hex) -> str:
+def _stopped_short(state: GameState, unit: Unit) -> Event:
+    """Why the army is not where it was sent, in terms of what can be seen now."""
+    seen = visible_hexes(state, unit.owner)
+    enemies = state.countries[unit.owner].at_war_with
+    close = any(other.owner in enemies and other.hex in seen
+                and distance(other.hex, unit.hex) == 1 for other in state.units.values())
+    reason = "an enemy army is next to it" if close else "the way was not open"
+    return Event("move_stopped", state.turn, [unit.owner],
+                 f"Your army could not go as far as ordered: {reason}.",
+                 {"unit": unit.id, "hex": list(unit.hex)})
+
+
+def _why_not(state: GameState, unit: Unit, to: Hex, seen: set[Hex] | None) -> str:
     tile = state.tiles.get(to)
     if tile is None:
         return "That is off the map."
@@ -229,7 +257,7 @@ def _why_not(state: GameState, unit: Unit, to: Hex) -> str:
         return "That country is neutral and closed to all armies."
     if not movement.is_open(state, unit.owner, tile):
         return "That land is held by a country you are neither at war with nor fighting beside."
-    if movement.unit_at(state, to):
+    if (seen is None or to in seen) and movement.unit_at(state, to):
         return "There is already an army there."
     return "That army cannot get there with the moves it has left."
 

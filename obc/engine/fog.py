@@ -14,6 +14,8 @@ _PUBLIC_COUNTRY = ("id", "name", "playable", "belligerent", "at_war_with", "ceas
 _OWN_COUNTRY = (*_PUBLIC_COUNTRY, "allies", "manpower", "munitions", "food", "army_morale",
                 "will", "stability", "policies", "research_current", "research_progress",
                 "research_done")
+# Of an army that is not its own, a country sees only this.
+_FOREIGN_UNIT = ("id", "owner", "kind", "hex", "strength", "entrench")
 _PUBLIC_CITY = ("id", "name", "hex", "owner", "controller", "port", "capital")
 
 
@@ -57,7 +59,8 @@ def view_for(state: GameState, country: str) -> dict:
             for cid, city in full["cities"].items()
         },
         "units": {
-            uid: unit for uid, unit in full["units"].items() if tuple(unit["hex"]) in seen
+            uid: unit if unit["owner"] == country else {key: unit[key] for key in _FOREIGN_UNIT}
+            for uid, unit in full["units"].items() if tuple(unit["hex"]) in seen
         },
         "visible": sorted(list(place) for place in seen),
     }

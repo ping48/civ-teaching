@@ -28,29 +28,39 @@ def unit_at(state: GameState, place: Hex) -> Unit | None:
     return next((u for u in state.units.values() if u.hex == place), None)
 
 
-def move_cost(state: GameState, unit: Unit, frm: Hex, to: Hex) -> int | None:
+def _army_in_the_way(state: GameState, place: Hex, seen: set[Hex] | None) -> bool:
+    return (seen is None or place in seen) and unit_at(state, place) is not None
+
+
+def move_cost(state: GameState, unit: Unit, frm: Hex, to: Hex,
+              seen: set[Hex] | None = None) -> int | None:
     """The price of the overland step from frm to its neighbour to, or None if
-    the unit may never take it (off the map, sea, closed land, occupied)."""
+    the unit may never take it (off the map, sea, closed land, occupied).
+
+    seen, here and below, is what the mover can see: armies outside it are taken
+    not to be there. None means that all armies are known."""
     tile = state.tiles.get(to)
     if tile is None or tile.terrain == SEA:
         return None
-    if not is_open(state, unit.owner, tile) or unit_at(state, to):
+    if not is_open(state, unit.owner, tile) or _army_in_the_way(state, to, seen):
         return None
     return load_rules()["movement"]["terrain_cost"][tile.terrain]
 
 
-def reachable(state: GameState, unit_id: str) -> dict[Hex, int]:
+def reachable(state: GameState, unit_id: str, seen: set[Hex] | None = None) -> dict[Hex, int]:
     """Every hex the unit can move to now, with the moves it would have left."""
-    return {place: left for place, (left, _) in routes(state, state.units[unit_id]).items()}
+    found = routes(state, state.units[unit_id], seen)
+    return {place: left for place, (left, _) in found.items()}
 
 
-def routes(state: GameState, unit: Unit) -> dict[Hex, tuple[int, list[Hex]]]:
+def routes(state: GameState, unit: Unit,
+           seen: set[Hex] | None = None) -> dict[Hex, tuple[int, list[Hex]]]:
     """For each reachable hex: moves left on arrival, and the hexes entered on
     the way (the destination last), keeping as many moves as possible."""
     if unit.moves_left <= 0:
         return {}
     fresh = not unit.has_moved and unit.moves_left >= full_moves(unit)
-    enemy_zone = _enemy_zone(state, unit.owner)
+    enemy_zone = _enemy_zone(state, unit.owner, seen)
     best = {unit.hex: (unit.moves_left, [])}
     frontier = [(-unit.moves_left, unit.hex)]
     while frontier:
@@ -59,7 +69,7 @@ def routes(state: GameState, unit: Unit) -> dict[Hex, tuple[int, list[Hex]]]:
         if moves != -negated or moves == 0:
             continue  # stale entry, or nothing left to go on with
         for step in neighbors(here):
-            price = move_cost(state, unit, here, step)
+            price = move_cost(state, unit, here, step, seen)
             if price is None:
                 continue
             if price > moves and not (fresh and here == unit.hex):
@@ -70,9 +80,27 @@ def routes(state: GameState, unit: Unit) -> dict[Hex, tuple[int, list[Hex]]]:
                 heappush(frontier, (-left, step))
     del best[unit.hex]
     if fresh:
-        for port in _sea_destinations(state, unit):
+        for port in _sea_destinations(state, unit, seen):
             best.setdefault(port, (0, [port]))
     return best
+
+
+def walk(state: GameState, unit: Unit, path: list[Hex]) -> tuple[list[Hex], int]:
+    """How far the unit really gets along a path planned without knowing of every
+    army: the hexes it enters, and the moves it then has left."""
+    enemy_zone = _enemy_zone(state, unit.owner)
+    moves, here, walked = unit.moves_left, unit.hex, []
+    for step in path:
+        if unit_at(state, step):
+            break
+        # A step that is not next to the last is a voyage, which takes all moves.
+        price = move_cost(state, unit, here, step) if step in neighbors(here) else moves
+        moves = 0 if step in enemy_zone else max(moves - price, 0)
+        here = step
+        walked.append(step)
+        if not moves:
+            break
+    return walked, moves
 
 
 def move_unit(state: GameState, unit: Unit, path: list[Hex], moves_left: int) -> None:
@@ -165,12 +193,13 @@ def send_stranded_home(state: GameState) -> list[Event]:
     return events
 
 
-def _enemy_zone(state: GameState, owner: str) -> set[Hex]:
+def _enemy_zone(state: GameState, owner: str, seen: set[Hex] | None = None) -> set[Hex]:
     enemies = state.countries[owner].at_war_with
-    return {n for u in state.units.values() if u.owner in enemies for n in neighbors(u.hex)}
+    return {n for u in state.units.values()
+            if u.owner in enemies and (seen is None or u.hex in seen) for n in neighbors(u.hex)}
 
 
-def _sea_destinations(state: GameState, unit: Unit) -> list[Hex]:
+def _sea_destinations(state: GameState, unit: Unit, seen: set[Hex] | None) -> list[Hex]:
     """Free friendly ports on a sea that also touches the port the unit is in."""
     side = state.side(unit.owner)
     ports = {c.hex for c in state.cities.values()
@@ -180,7 +209,7 @@ def _sea_destinations(state: GameState, unit: Unit) -> list[Hex]:
         return []
     sea = sea_around(state, unit.hex)
     return sorted(p for p in ports
-                  if not unit_at(state, p) and not sea.isdisjoint(neighbors(p)))
+                  if not _army_in_the_way(state, p, seen) and not sea.isdisjoint(neighbors(p)))
 
 
 def sea_around(state: GameState, place: Hex) -> set[Hex]:

@@ -1,7 +1,13 @@
+import copy
+import dataclasses
+
 import pytest
 
-from obc.engine.actions import Entrench, IllegalAction, Move, apply_action, parse_action
-from obc.engine.hexgrid import find_path, offset_to_axial as at
+from obc.engine import crisis, turn
+from obc.engine.actions import (CrisisChoice, Entrench, IllegalAction, Move, apply_action,
+                                parse_action)
+from obc.engine.fog import visible_hexes
+from obc.engine.hexgrid import distance, find_path, offset_to_axial as at
 from obc.engine.movement import full_moves, move_cost, reachable, refresh_supply, reset_moves
 from tests.helpers import refused, tiny_state
 
@@ -348,3 +354,80 @@ def test_co_belligerents_port_and_land_count_for_supply():
                    war=[("britain", "germany"), ("belgium", "germany")])
     refresh_supply(s)
     assert s.units["b1"].supplied
+
+
+def france_in_august_1914():
+    state = turn.new_game("france", 1)
+    while state.phase == "crisis":
+        apply_action(state, "france", CrisisChoice(crisis.historical_choice(state, "france")))
+        turn.continue_crisis(state, crisis.historical_choice)
+    return state
+
+
+def answer(state, order: Move) -> str:
+    """What the player is told of a move order: the refusal, or that the army set out."""
+    if order.to in reachable(state, order.unit_id, visible_hexes(state, "france")):
+        state = copy.deepcopy(state)
+    try:
+        apply_action(state, "france", order)
+    except IllegalAction as refusal:
+        return str(refusal)
+    return "accepted"
+
+
+def test_refused_moves_do_not_give_away_unseen_armies():
+    empty = france_in_august_1914()
+    seen = visible_hexes(empty, "france")
+    empty.units = {uid: u for uid, u in empty.units.items() if u.hex in seen}
+    crowded = copy.deepcopy(empty)
+    unseen = [place for place, tile in empty.tiles.items()
+              if place not in seen and tile.terrain != "."]
+    model = next(u for u in empty.units.values() if u.owner == "france")
+    for number, place in enumerate(unseen):
+        crowded.units[f"hidden{number}"] = dataclasses.replace(
+            model, id=f"hidden{number}", owner="germany", hex=place)
+    assert visible_hexes(crowded, "france") == seen
+
+    told = set()
+    for unit_id in sorted(u.id for u in empty.units.values() if u.owner == "france"):
+        # Every hidden hex an army might get to, and a sample of those far beyond.
+        near = [p for p in unseen if distance(p, empty.units[unit_id].hex) <= 6]
+        for place in near + unseen[::40]:
+            order = Move(unit_id, place)
+            assert answer(crowded, order) == answer(empty, order), (unit_id, place)
+            told.add(answer(crowded, order))
+    assert "There is already an army there." not in told
+
+
+def behind_the_lines():
+    """An army with three moves; a French one waits out of sight, three hexes off."""
+    s = line("GFFFFF", units=[("g1", "germany", 0, 0), ("f1", "france", 3, 0)], war=WAR)
+    s.units["g1"].moves_left = 3
+    assert at(3, 0) not in visible_hexes(s, "germany")
+    return s
+
+
+def test_reach_is_worked_out_from_what_the_mover_can_see():
+    s = behind_the_lines()
+    assert set(reachable(s, "g1")) == {at(1, 0), at(2, 0)}
+    assert set(reachable(s, "g1", visible_hexes(s, "germany"))) == {at(1, 0), at(2, 0), at(3, 0)}
+
+
+def test_a_move_into_an_unseen_army_stops_short_and_says_what_is_now_seen():
+    s = behind_the_lines()
+    [event] = apply_action(s, "germany", Move("g1", at(3, 0)))
+    unit = s.units["g1"]
+    assert (unit.hex, unit.moves_left, unit.has_moved) == (at(2, 0), 0, True)
+    assert (event.kind, event.visible_to) == ("move_stopped", ["germany"])
+    assert "enemy army" in event.text and event in s.events
+
+
+def test_a_seen_army_is_still_a_reason_to_refuse():
+    s = line("GFFF", units=[("g1", "germany", 0, 0), ("f1", "france", 2, 0)], war=WAR)
+    assert refused(s, "germany", Move("g1", at(2, 0))) == "There is already an army there."
+
+
+def test_a_computer_power_is_refused_as_before():
+    s = behind_the_lines()
+    s.countries["germany"].controller = "bot"
+    refused(s, "germany", Move("g1", at(3, 0)))

@@ -116,3 +116,9 @@ def test_own_view_holds_what_the_screens_need_and_no_bookkeeping():
         "ceasefires", "manpower", "industry", "munitions", "food", "army_morale", "will",
         "stability", "policies", "research_current", "research_progress", "research_done"}
     assert you["industry"] == 1
+
+
+def test_of_a_foreign_army_only_what_can_be_seen_from_outside():
+    units = view_for(front(), "germany")["units"]
+    assert units["near"].keys() == {"id", "owner", "kind", "hex", "strength", "entrench"}
+    assert {"experience", "supplied", "moves_left", "has_moved", "has_attacked"} <= set(units["g1"])

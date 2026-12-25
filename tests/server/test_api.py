@@ -2,12 +2,15 @@ import json
 from concurrent.futures import ThreadPoolExecutor
 
 import pytest
+import uvicorn
 from fastapi.testclient import TestClient
 
 from obc.bots.bot import crisis_choice, take_bot_turn
-from obc.engine import crisis, turn
+from obc.__main__ import main
+from obc.engine import crisis, homefront, naval, turn
 from obc.engine.actions import apply_action, parse_action
 from obc.engine.fog import visible_hexes
+from obc.engine.state import Event
 from obc.server.app import create_app
 from obc.server.store import Store
 from obc.server.view import game_view
@@ -261,10 +264,156 @@ def test_view_never_contains_unseen_enemy_units(client, store):
         view = body["view"]
 
 
-def test_secret_alliance_does_not_reach_the_client(client, store):
-    game_id = new_game(client, "france")
-    view = to_war(client, store, game_id)
-    assert view["countries"]["ottoman"]["allies"] == []
+@pytest.mark.parametrize("player", sorted(POWERS - {"germany", "ottoman"}))
+def test_secret_alliance_does_not_reach_the_client(client, store, player):
+    game_id = new_game(client, player)
+    bodies = [client.get(f"/api/games/{game_id}").text]
+    while (state := store.load(game_id)).phase == "crisis":
+        bodies.append(client.post(f"/api/games/{game_id}/actions", json=historical(state)).text)
+        bodies.append(client.get(f"/api/games/{game_id}").text)
+    assert state.secret_alliances == ["germany|ottoman"]  # it was signed
+    for body in bodies:
+        assert "secret_alliance" not in body and "secret alliance" not in body.lower()
+        told = json.loads(body)
+        view = told.get("view", told)
+        assert "ottoman" not in view["countries"]["germany"]["allies"]
+        assert view["countries"]["ottoman"]["allies"] == []
+        for event in [*view["events"], *told.get("events", [])]:
+            assert not ("Ottoman" in event["text"] and "allian" in event["text"].lower())
+            if event["kind"] == "crisis_move":
+                assert event["data"].keys() == {"country", "step"}
+
+
+def test_an_event_of_an_unlisted_kind_sends_no_data(client, store):
+    game_id = new_game(client)
+    state = store.load(game_id)
+    state.events.append(Event("something_new", 0, ["*"], "News.", {"secret": 1}))
+    store.save(game_id, state)
+    [event] = client.get(f"/api/games/{game_id}").json()["events"]
+    assert event["data"] == {}
+
+
+@pytest.mark.parametrize("player", ["germany", "britain"])
+def test_the_submarine_report_holds_no_british_number(client, store, player):
+    game_id = new_game(client, player)
+    state = store.load(game_id)
+    state.phase, state.turn = "war", 1
+    state.countries["germany"].policies["submarines"] = "restricted"
+    state.countries["germany"].at_war_with.add("britain")
+    state.countries["britain"].at_war_with.add("germany")
+    state.events += naval.month_end_naval(state)
+    store.save(game_id, state)
+    events = client.get(f"/api/games/{game_id}").json()["events"]
+    [report] = [e for e in events if e["kind"] == "submarines"]
+    assert report["data"] == {}
+
+
+def test_events_are_those_since_the_last_end_turn(client, store):
+    game_id = new_game(client)
+    to_war(client, store, game_id)
+    view = client.post(f"/api/games/{game_id}/actions",
+                       json={"type": "declare_war", "target": "italy"}).json()["view"]
+    ours = {"country": "germany", "target": "italy"}
+    assert any(e["data"] == ours for e in view["events"])
+    body = client.post(f"/api/games/{game_id}/end-turn", json={"turn": 1}).json()
+    assert body["events"] == body["view"]["events"]
+    assert not any(e["data"] == ours for e in body["view"]["events"])
+
+
+def positions_of_the_historical_options(client, store) -> list[int]:
+    """Where the real choice stands in every crisis step of every power and in
+    every decision, checking that each order holds on a second fetch."""
+    positions = []
+    for player in sorted(POWERS):
+        game_id = new_game(client, player)
+        while (state := store.load(game_id)).phase == "crisis":
+            options = client.get(f"/api/games/{game_id}").json()["crisis"]["options"]
+            assert client.get(f"/api/games/{game_id}").json()["crisis"]["options"] == options
+            positions.append([o["id"] for o in options].index(
+                crisis.historical_choice(state, player)))
+            client.post(f"/api/games/{game_id}/actions", json=historical(state))
+        mine = [d for d in homefront.decisions().values() if d["country"] == player]
+        state.phase = "war"
+        state.pending_decisions = [{"id": d["id"], "country": player} for d in mine]
+        store.save(game_id, state)
+        shown = client.get(f"/api/games/{game_id}").json()["decisions"]
+        assert client.get(f"/api/games/{game_id}").json()["decisions"] == shown
+        for decision, entry in zip(shown, mine, strict=True):
+            real = next(o["id"] for o in entry["options"] if o.get("historical"))
+            positions.append([o["id"] for o in decision["options"]].index(real))
+    return positions
+
+
+def test_the_real_choice_is_not_always_in_one_place(client, store, tmp_path):
+    positions = positions_of_the_historical_options(client, store)
+    assert {0, 1, 2} <= set(positions)
+    assert positions.count(0) < len(positions) / 2
+    again = TestClient(create_app(Store(store.path)))  # reloaded, with the same seed
+    assert positions_of_the_historical_options(again, store) == positions
+
+
+def test_the_order_of_options_differs_between_games(client):
+    orders = {tuple(o["id"] for o in client.get(
+        f"/api/games/{new_game(client, seed=seed)}").json()["crisis"]["options"])
+        for seed in range(12)}
+    assert len(orders) > 1
+
+
+def test_an_army_that_cannot_be_manned_is_marked_blocked(client, store):
+    game_id = new_game(client)
+    to_war(client, store, game_id)
+    state = store.load(game_id)
+    state.countries["germany"].manpower = 0
+    store.save(game_id, state)
+    options = client.get(f"/api/games/{game_id}").json()["cities"]["berlin"]["options"]
+    army = next(o for o in options if o["item"] == "army")
+    assert (army["months"], army["blocked"]) == (None, "manpower")
+    factory = next(o for o in options if o["item"] == "factory")
+    assert factory["months"] >= 1 and "blocked" not in factory
+
+
+def test_reachable_does_not_show_where_unseen_armies_are(client, store):
+    game_id = new_game(client)
+    to_war(client, store, game_id)
+    state = store.load(game_id)
+    seen = visible_hexes(state, "germany")
+    armies = [u.id for u in state.units.values() if u.owner == "germany"]
+    ask = lambda uid: client.get(f"/api/games/{game_id}/reachable/{uid}").json()
+    for army in armies:
+        state.units[army].moves_left = 3
+    store.save(game_id, state)
+    before = {army: ask(army) for army in armies}
+    for uid in [u.id for u in state.units.values() if u.hex not in seen]:
+        del state.units[uid]
+    store.save(game_id, state)
+    assert {army: ask(army) for army in armies} == before
+
+
+def test_a_lock_is_made_only_for_a_game_that_exists(store):
+    app = create_app(store)
+    client = TestClient(app)
+    for n in range(3):
+        client.get(f"/api/games/nothing{n}")
+        client.post(f"/api/games/nothing{n}/actions", json={"type": "stop"})
+    assert app.state.locks == {}
+    game_id = new_game(client)
+    client.get(f"/api/games/{game_id}")
+    assert list(app.state.locks) == [game_id]
+
+
+@pytest.mark.parametrize("argv, port", [([], 8000), (["--port", "8123"], 8123)])
+def test_the_port_can_be_chosen_but_not_the_host(monkeypatch, tmp_path, argv, port):
+    calls = []
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(uvicorn, "run", lambda app, **kwargs: calls.append(kwargs))
+    main(argv)
+    assert calls == [{"host": "127.0.0.1", "port": port}]
+
+
+def test_britain_is_briefed_as_a_guarantor_of_belgium(client):
+    briefings = {c["id"]: c["briefing"] for c in client.get("/api/countries").json()}
+    assert "1839" in briefings["britain"] and "no alliance" in briefings["britain"]
+    assert "1908" in briefings["austria"]
 
 
 def test_static_files_are_served_at_the_root(client):
