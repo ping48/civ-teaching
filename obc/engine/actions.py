@@ -2,9 +2,9 @@
 
 from dataclasses import dataclass
 
-from obc.engine import movement
+from obc.engine import combat, movement
 from obc.engine.content import NEUTRAL, SEA, load_rules
-from obc.engine.hexgrid import Hex
+from obc.engine.hexgrid import Hex, distance
 from obc.engine.state import Event, GameState, Unit
 
 
@@ -23,16 +23,26 @@ class Entrench:
     unit_id: str
 
 
-Action = Move | Entrench
+@dataclass
+class Attack:
+    unit_id: str
+    target: Hex
+    commitment: str  # "probe" | "assault" | "all_out"
+
+
+Action = Move | Entrench | Attack
 
 
 def parse_action(d: dict) -> Action:
-    """An action from its JSON form, {"type": "move" | "entrench", ...}."""
+    """An action from its JSON form, {"type": "move" | "entrench" | "attack", ...}."""
     match d:
         case {"type": "move", "unit_id": str(unit_id), "to": [int(q), int(r)]}:
             return Move(unit_id, (q, r))
         case {"type": "entrench", "unit_id": str(unit_id)}:
             return Entrench(unit_id)
+        case {"type": "attack", "unit_id": str(unit_id), "target": [int(q), int(r)],
+              "commitment": str(commitment)}:
+            return Attack(unit_id, (q, r), commitment)
     raise IllegalAction("That order was not understood.")
 
 
@@ -43,6 +53,8 @@ def apply_action(state: GameState, country: str, action: Action) -> list[Event]:
             _move(state, country, action)
         case Entrench():
             _entrench(state, country, action)
+        case Attack():
+            return [_attack(state, country, action)]
         case _:
             raise IllegalAction("That order was not understood.")
     return []
@@ -88,3 +100,20 @@ def _entrench(state: GameState, country: str, action: Entrench) -> None:
     if unit.moves_left < movement.full_moves(unit):
         raise IllegalAction("An army needs all its moves to dig in.")
     movement.entrench_unit(unit)
+
+
+def _attack(state: GameState, country: str, action: Attack) -> Event:
+    unit = _own_unit(state, country, action.unit_id)
+    if action.commitment not in load_rules()["combat"]["commitment"]:
+        raise IllegalAction("An attack is a probe, an assault or all out.")
+    if unit.has_attacked:
+        raise IllegalAction("That army has already attacked this turn.")
+    if unit.moves_left < 1:
+        raise IllegalAction("That army has no moves left this turn.")
+    if distance(unit.hex, action.target) != 1:
+        raise IllegalAction("An army can only attack the hex next to it.")
+    defender = movement.unit_at(state, action.target)
+    if defender is None or defender.owner not in state.countries[country].at_war_with:
+        raise IllegalAction("There is no enemy army there to attack.")
+    result = combat.resolve_attack(state, unit, defender, action.commitment)
+    return combat.battle_event(state, unit, defender, action.target, action.commitment, result)

@@ -1,0 +1,173 @@
+"""One army attacking another.
+
+resolve_attack changes the state and assumes the attack has been checked; the
+checks that answer a player are in actions.py. Every number is in
+rules.json -> combat.
+"""
+
+from dataclasses import dataclass
+
+from obc.engine import movement
+from obc.engine.content import DATA_DIR, SEA, load_json, load_rules
+from obc.engine.hexgrid import Hex, distance, neighbors
+from obc.engine.state import Country, Event, GameState, Unit
+
+
+@dataclass
+class CombatResult:
+    attacker_loss: int
+    defender_loss: int
+    took_hex: bool
+    defender_destroyed: bool
+
+
+def offensive_modifier(country: Country) -> float:
+    """How far the country's finished research takes away the defender's gain
+    from being dug in: 0.0 is none of it, as in 1914."""
+    technologies = _technologies()
+    total = sum(technologies.get(done, {}).get("offensive_modifier", 0.0)
+                for done in country.research_done)
+    return float(min(total, load_rules()["combat"]["max_offensive_modifier"]))
+
+
+def _technologies() -> dict[str, dict]:
+    """Technologies by id; none until research.json is written."""
+    if not (DATA_DIR / "research.json").exists():
+        return {}
+    return {entry["id"]: entry for entry in load_json("research.json")["technologies"]}
+
+
+def resolve_attack(state: GameState, attacker: Unit, defender: Unit,
+                   commitment: str) -> CombatResult:
+    """Fight it out: losses, shells, the dead, and any retreat and advance.
+
+    An army left with no strength is removed from the game.
+    """
+    rules = load_rules()["combat"]
+    committed = rules["commitment"][commitment]
+    country = state.countries[attacker.owner]
+    has_shells = country.munitions > 0
+    ratio = (_attack_power(country, attacker, committed["attack"], has_shells)
+             / _defence_power(state, defender, offensive_modifier(country)))
+    country.munitions = max(country.munitions - committed["munitions"], 0)
+
+    # Both losses grow with the size of the armies and the weight of the attack;
+    # the odds then shift them from one side to the other.
+    size = (attacker.strength + defender.strength) / 2 / load_rules()["start"]["unit_strength"]
+    scale = rules["base_loss"] * committed["losses"] * size
+    swing = ratio ** rules["loss_exponent"]
+    rng, spread = state.rng(), rules["random_spread"]
+    attacker_loss = scale / swing * rng.uniform(1 - spread, 1 + spread)
+    if not has_shells:
+        attacker_loss *= rules["no_munitions_losses"]
+    attacker_loss = _whole_loss(attacker_loss, attacker)
+    defender_loss = _whole_loss(scale * swing * rng.uniform(1 - spread, 1 + spread), defender)
+
+    _lose(state, attacker, attacker_loss)
+    _lose(state, defender, defender_loss)
+    attacker_alive = attacker.strength > 0
+    target = defender.hex
+    destroyed = defender.strength == 0
+    if not destroyed and attacker_alive and ratio > rules["breakthrough_ratio"]:
+        refuge = _refuge(state, defender, attacker.hex)
+        if refuge is None:
+            destroyed = True
+            defender_loss += defender.strength
+            _lose(state, defender, defender.strength)
+        else:
+            defender.hex = refuge
+            defender.entrench = 0
+
+    for unit in (attacker, defender):
+        if unit.strength == 0:
+            del state.units[unit.id]
+        else:
+            unit.experience = min(unit.experience + 1, rules["max_experience"])
+
+    attacker.has_attacked = True
+    attacker.moves_left = 0
+    took_hex = (attacker_alive and (destroyed or defender.hex != target)
+                and movement.is_open(state, attacker.owner, state.tiles[target]))
+    if took_hex:
+        movement.move_unit(state, attacker, [target], moves_left=0)
+    return CombatResult(attacker_loss, defender_loss, took_hex, destroyed)
+
+
+def battle_event(state: GameState, attacker: Unit, defender: Unit, target: Hex,
+                 commitment: str, result: CombatResult) -> Event:
+    """The report of a battle that has been resolved, for the two countries in it."""
+    men = load_rules()["combat"]["men_per_strength"]
+    ours, theirs = state.countries[attacker.owner], state.countries[defender.owner]
+    if result.defender_destroyed:
+        outcome, ending = "destroyed", f"destroyed the army of {theirs.name}"
+    elif defender.hex != target:
+        outcome, ending = "retreated", f"drove the army of {theirs.name} back"
+    else:
+        outcome, ending = "held", f"failed to break the army of {theirs.name}"
+    attacker_destroyed = attacker.id not in state.units
+    cost = (f"at a cost of {result.attacker_loss * men:,} men "
+            f"against {result.defender_loss * men:,}")
+    if attacker_destroyed:
+        cost += ", and its attacking army was wiped out"
+    return Event(
+        kind="battle",
+        turn=state.turn,
+        visible_to=[ours.id, theirs.id],
+        text=f"{ours.name} attacked and {ending}, {cost}.",
+        data={
+            "attacker": ours.id, "defender": theirs.id,
+            "attacker_unit": attacker.id, "defender_unit": defender.id,
+            "target": list(target), "commitment": commitment, "outcome": outcome,
+            "attacker_loss": result.attacker_loss, "defender_loss": result.defender_loss,
+            "took_hex": result.took_hex, "attacker_destroyed": attacker_destroyed,
+            "defender_destroyed": result.defender_destroyed,
+        },
+    )
+
+
+def _attack_power(country: Country, unit: Unit, commitment: float, has_shells: bool) -> float:
+    rules = load_rules()["combat"]
+    return (unit.strength * commitment
+            * _spirit(country.army_morale, rules["morale_floor"])
+            * _spirit(country.readiness, rules["readiness_floor"])
+            * _experience(unit)
+            * (1 if has_shells else rules["no_munitions_attack"]))
+
+
+def _defence_power(state: GameState, unit: Unit, attackers_modifier: float) -> float:
+    rules = load_rules()["combat"]
+    dug_in = 1 + unit.entrench * rules["entrench_bonus"] * (1 - attackers_modifier)
+    return (unit.strength * rules["terrain_defence"][state.tiles[unit.hex].terrain] * dug_in
+            * _experience(unit)
+            * (1 if unit.supplied else rules["unsupplied_defence"]))
+
+
+def _spirit(value: int, floor: float) -> float:
+    """A factor for a 0..100 rating: 1.0 at 100, falling to the floor at 0."""
+    return floor + (1 - floor) * value / 100
+
+
+def _experience(unit: Unit) -> float:
+    return 1 + unit.experience * load_rules()["combat"]["experience_bonus"]
+
+
+def _whole_loss(loss: float, unit: Unit) -> int:
+    """A battle always costs something, and never more than the army has."""
+    return min(max(round(loss), load_rules()["combat"]["min_loss"]), unit.strength)
+
+
+def _lose(state: GameState, unit: Unit, strength: int) -> None:
+    unit.strength -= strength
+    state.countries[unit.owner].dead_military += (
+        strength * load_rules()["combat"]["men_per_strength"])
+
+
+def _refuge(state: GameState, unit: Unit, threat: Hex) -> Hex | None:
+    """A free neighbouring hex the unit's country controls, as far from the
+    attacker as there is."""
+    places = [
+        place for place in neighbors(unit.hex)
+        if (tile := state.tiles.get(place)) is not None and tile.terrain != SEA
+        and tile.controller == unit.owner and not movement.unit_at(state, place)
+    ]
+    return max(places, key=lambda place: (distance(place, threat), place), default=None)

@@ -1,0 +1,215 @@
+import pytest
+
+from obc.engine import combat
+from obc.engine.actions import Attack, Entrench, IllegalAction, apply_action, parse_action
+from obc.engine.combat import offensive_modifier, resolve_attack
+from obc.engine.content import load_rules
+from obc.engine.hexgrid import offset_to_axial as at
+from tests.helpers import tiny_state
+
+WAR = [("germany", "france")]
+COMMITMENTS = ("probe", "assault", "all_out")
+
+
+def duel(attacker=80, defender=80, entrench=0, seed=1, terrain="ppp", owners="GFF", **kwargs):
+    """g1 attacks f1 next door; f1 has a free French hex behind it."""
+    s = tiny_state([terrain], [owners], [("g1", "germany", 0, 0), ("f1", "france", 1, 0)],
+                   **{"war": WAR} | kwargs)
+    s.seed = seed
+    s.units["g1"].strength = attacker
+    s.units["f1"].strength = defender
+    s.units["f1"].entrench = entrench
+    return s
+
+
+def fight(s, commitment="assault"):
+    return resolve_attack(s, s.units["g1"], s.units["f1"], commitment)
+
+
+def research(monkeypatch, state, country, modifier):
+    """Give the country one finished technology worth this much on the attack."""
+    monkeypatch.setattr(combat, "_technologies",
+                        lambda: {"new_tactics": {"offensive_modifier": modifier}})
+    state.countries[country].research_done.add("new_tactics")
+
+
+@pytest.mark.parametrize("commitment", COMMITMENTS)
+@pytest.mark.parametrize("spirit", [0, 80, 100])
+def test_entrenched_defence_is_murderous_in_1914(commitment, spirit):
+    for seed in range(20):
+        s = duel(entrench=3, seed=seed)
+        s.countries["germany"].army_morale = s.countries["germany"].readiness = spirit
+        result = fight(s, commitment)
+        assert result.attacker_loss >= 3 * result.defender_loss > 0
+        assert not result.took_hex
+        assert s.units["f1"].hex == at(1, 0)
+
+
+def test_overwhelming_attack_on_open_ground_takes_the_hex():
+    for seed in range(20):
+        s = duel(attacker=100, defender=20, seed=seed)
+        result = fight(s)
+        assert result.took_hex
+        assert s.units["g1"].hex == at(1, 0)
+        assert s.tiles[at(1, 0)].controller == "germany"
+
+
+def test_all_out_costs_more_than_probe_for_both_sides():
+    for entrench in (0, 3):
+        probe = fight(duel(entrench=entrench), "probe")
+        all_out = fight(duel(entrench=entrench), "all_out")
+        assert all_out.attacker_loss > probe.attacker_loss
+        assert all_out.defender_loss > probe.defender_loss
+
+
+def test_no_munitions_is_worse_for_the_attacker():
+    stocked, empty = duel(), duel()
+    empty.countries["germany"].munitions = 0
+    with_shells, without = fight(stocked), fight(empty)
+    assert without.attacker_loss > with_shells.attacker_loss
+    assert without.defender_loss < with_shells.defender_loss
+    assert stocked.countries["germany"].munitions < 100
+    assert empty.countries["germany"].munitions == 0
+
+
+def test_late_war_research_reduces_the_entrenchment_edge(monkeypatch):
+    early = fight(duel(entrench=3))
+    s = duel(entrench=3)
+    research(monkeypatch, s, "germany", 0.6)
+    late = fight(s)
+    assert late.attacker_loss / late.defender_loss < early.attacker_loss / early.defender_loss
+
+
+def test_offensive_modifier_is_nothing_in_1914_and_capped(monkeypatch):
+    s = duel()
+    germany = s.countries["germany"]
+    assert offensive_modifier(germany) == 0.0
+    research(monkeypatch, s, "germany", 5)
+    germany.research_done.add("something_else")
+    assert offensive_modifier(germany) == load_rules()["combat"]["max_offensive_modifier"]
+
+
+def test_weak_or_unsupplied_or_rough_ground_change_the_defence():
+    open_ground = fight(duel(entrench=1))
+    assert fight(duel(entrench=1, terrain="pmp")).defender_loss < open_ground.defender_loss
+    starved = duel(entrench=1)
+    starved.units["f1"].supplied = False
+    assert fight(starved).defender_loss > open_ground.defender_loss
+
+
+def test_losses_are_counted_as_dead():
+    s = duel()
+    manpower = {c: s.countries[c].manpower for c in ("germany", "france")}
+    result = fight(s)
+    men = load_rules()["combat"]["men_per_strength"]
+    assert s.units["g1"].strength == 80 - result.attacker_loss
+    assert s.units["f1"].strength == 80 - result.defender_loss
+    assert s.countries["germany"].dead_military == result.attacker_loss * men
+    assert s.countries["france"].dead_military == result.defender_loss * men
+    assert {c: s.countries[c].manpower for c in manpower} == manpower
+
+
+def test_survivors_gain_experience_up_to_the_cap():
+    s = duel()
+    s.units["f1"].experience = 5
+    fight(s)
+    assert (s.units["g1"].experience, s.units["f1"].experience) == (1, 5)
+
+
+def test_a_beaten_defender_falls_back_to_land_it_controls():
+    s = duel(attacker=100, defender=30)
+    result = fight(s)
+    assert result.took_hex and not result.defender_destroyed
+    assert s.units["f1"].hex == at(2, 0)
+    assert s.units["f1"].entrench == 0
+
+
+def test_retreat_or_destroy_when_surrounded():
+    s = duel(attacker=100, defender=30, owners="GFG")
+    result = fight(s)
+    assert result.defender_destroyed and result.took_hex
+    assert "f1" not in s.units
+    assert result.defender_loss == 30
+    men = load_rules()["combat"]["men_per_strength"]
+    assert s.countries["france"].dead_military == 30 * men
+
+
+def test_an_attacker_that_is_wiped_out_leaves_the_field():
+    s = duel(attacker=3, entrench=3)
+    result = fight(s)
+    assert "g1" not in s.units
+    assert result.attacker_loss == 3 and not result.took_hex
+
+
+def test_taking_a_city_takes_control_of_it():
+    s = duel(attacker=100, defender=20, cities=[("lille", 1, 0)])
+    fight(s)
+    assert s.cities["lille"].controller == "germany"
+
+
+def test_attack_action_reports_the_battle_and_ends_the_units_turn():
+    s = duel(entrench=3)
+    events = apply_action(s, "germany", Attack("g1", at(1, 0), "assault"))
+    [event] = events
+    assert event.kind == "battle"
+    assert event.visible_to == ["germany", "france"]
+    assert event.data["attacker_loss"] == 80 - s.units["g1"].strength
+    assert event.data["defender_loss"] == 80 - s.units["f1"].strength
+    assert event.data["took_hex"] is False
+    assert event.text.endswith(".") and "Germany" in event.text and "France" in event.text
+    assert s.units["g1"].has_attacked
+    assert s.units["g1"].moves_left == 0
+    with pytest.raises(IllegalAction):
+        apply_action(s, "germany", Entrench("g1"))
+
+
+def refused(state, action, country="germany"):
+    before = state.to_dict()
+    with pytest.raises(IllegalAction) as error:
+        apply_action(state, country, action)
+    assert state.to_dict() == before
+    return str(error.value)
+
+
+def test_cannot_attack_ally_neutral_or_twice():
+    east = Attack("g1", at(1, 0), "assault")
+    refused(duel(war=[], allies=WAR), east)
+    refused(duel(war=[]), east)
+    refused(duel(), Attack("g1", at(2, 0), "assault"))  # empty, and not adjacent
+    refused(duel(), Attack("g1", at(0, 0), "assault"))
+    refused(duel(), Attack("g1", at(1, 0), "reckless"))
+    refused(duel(), Attack("f1", at(0, 0), "assault"))  # not your army
+    spent = duel()
+    spent.units["g1"].moves_left = 0
+    refused(spent, east)
+    twice = duel(entrench=3)
+    apply_action(twice, "germany", east)
+    twice.units["g1"].moves_left = 2
+    assert "already attacked" in refused(twice, east)
+
+
+def test_cannot_attack_an_enemy_that_is_not_adjacent():
+    s = tiny_state(["ppp"], ["GFF"], [("g1", "germany", 0, 0), ("f1", "france", 2, 0)], war=WAR)
+    refused(s, Attack("g1", at(2, 0), "assault"))
+
+
+def test_same_seed_same_result():
+    a, b = duel(seed=5), duel(seed=5)
+    assert fight(a) == fight(b)
+    assert a.to_dict() == b.to_dict()
+    assert a.rng_calls == 1
+    assert len({fight(duel(seed=seed)).attacker_loss for seed in range(20)}) > 1
+
+
+def test_parse_action_reads_attack():
+    data = {"type": "attack", "unit_id": "g1", "target": [1, 0], "commitment": "probe"}
+    assert parse_action(data) == Attack("g1", (1, 0), "probe")
+    with pytest.raises(IllegalAction):
+        parse_action(data | {"commitment": 2})
+
+
+def test_no_advance_onto_land_the_attacker_may_not_enter():
+    s = duel(attacker=100, defender=20)
+    s.tiles[at(1, 0)].controller = "britain"  # neither friend nor enemy of germany
+    assert not fight(s).took_hex
+    assert s.units["g1"].hex == at(0, 0)
