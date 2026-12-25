@@ -62,7 +62,7 @@ def build_start_state(player: str, seed: int) -> GameState:
         player=player,
         tiles=tiles,
         cities=cities,
-        units=_build_units(tiles, start),
+        units=_build_units(tiles, countries, start),
         countries=countries,
         us_entry=start["us_entry"],
         crisis={},
@@ -191,7 +191,9 @@ def _is_coastal(place: Hex, tiles: dict[Hex, Tile]) -> bool:
     return any(n in tiles and tiles[n].terrain == SEA for n in neighbors(place))
 
 
-def _build_units(tiles: dict[Hex, Tile], start: dict) -> dict[str, Unit]:
+def _build_units(
+    tiles: dict[Hex, Tile], countries: dict[str, Country], start: dict
+) -> dict[str, Unit]:
     kinds = load_json("units.json")["kinds"]
     units: dict[str, Unit] = {}
     taken: set[Hex] = set()
@@ -200,6 +202,7 @@ def _build_units(tiles: dict[Hex, Tile], start: dict) -> dict[str, Unit]:
         place = offset_to_axial(entry["col"], entry["row"])
         _require(uid not in units, f"duplicate unit id {uid}")
         _require(kind in kinds, f"{uid}: unknown kind {kind}")
+        _require(owner in countries, f"{uid}: owner {owner} is not a known country")
         _require(place in tiles and tiles[place].owner == owner, f"{uid}: must start on its own land")
         _require(place not in taken, f"{uid}: another unit already holds its hex")
         taken.add(place)

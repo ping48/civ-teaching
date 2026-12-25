@@ -126,6 +126,8 @@ def _swap_char(data, name, col, row, char):
     ("allies", lambda d: d["countries.json"]["countries"]["germany"].update(allies=["france"])),
     ("unknown kind", lambda d: d["start_units.json"]["units"][0].update(kind="tank")),
     ("own land", lambda d: d["start_units.json"]["units"][0].update(col=0, row=0)),
+    ("known country", lambda d: d["start_units.json"]["units"][0].update(owner=None, col=0, row=0)),
+    ("known country", lambda d: d["start_units.json"]["units"][0].update(owner="neutral", col=2, row=20)),
     ("already holds", lambda d: d["start_units.json"]["units"].append(
         d["start_units.json"]["units"][0] | {"id": "extra"})),
     ("duplicate unit id", lambda d: d["start_units.json"]["units"].append(
@@ -133,7 +135,7 @@ def _swap_char(data, name, col, row, char):
 ])
 def test_broken_content_is_rejected(monkeypatch, message, damage):
     data = {n: copy.deepcopy(load_json(n)) for n in
-            ("countries.json", "cities.json", "units.json", "start_units.json")}
+            ("rules.json", "countries.json", "cities.json", "units.json", "start_units.json")}
     data |= {n: list(content.load_lines(n)) for n in ("map.txt", "map_owners.txt")}
     damage(data)
     monkeypatch.setattr(content, "load_json", data.__getitem__)
@@ -150,4 +152,8 @@ def test_disputed_cities_have_their_1914_owners():
                        "uskub": "serbia", "salonika": "greece", "kars": "russia",
                        "adrianople": "ottoman", "baghdad": "ottoman", "dublin": "britain"}.items():
         assert s.cities[cid].owner == owner
+    assert s.tiles[offset_to_axial(25, 5)].owner == "germany"  # Memel
+    sarajevo = s.cities["sarajevo"]
+    assert not sarajevo.port
+    assert all(s.tiles[n].terrain != "." for n in neighbors(sarajevo.hex))  # Dalmatia lies between
     assert s.tiles[offset_to_axial(9, 10)].terrain == "."  # the Strait of Dover
