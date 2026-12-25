@@ -5,7 +5,7 @@ Every number is in rules.json -> naval.
 """
 
 from obc.engine import diplomacy, economy
-from obc.engine.content import load_rules
+from obc.engine.content import load_json, load_rules
 from obc.engine.hexgrid import axial_to_offset, neighbors
 from obc.engine.movement import sea_around
 from obc.engine.research import effect_total, technologies
@@ -20,7 +20,8 @@ def food_modifier(state: GameState, country: str) -> int:
         return 0
     nation = state.countries[country]
     relief = effect_total(nation, "blockade_resist")
-    return -round(_blockade_depth(nation.blockaded_months) * max(1 - relief, 0))
+    farms = load_json("countries.json")["countries"][country]["farm_base"]
+    return -round(farms * _blockade_share(nation.blockaded_months) * max(1 - relief, 0))
 
 
 def industry_modifier(state: GameState, country: str) -> float:
@@ -73,11 +74,13 @@ def _is_blockaded(state: GameState, country: str) -> bool:
     return britain.policies["blockade"] == "on" and country in britain.at_war_with
 
 
-def _blockade_depth(months: int) -> int:
-    """The food a blockade takes each month after it has lasted this long."""
+def _blockade_share(months: int) -> float:
+    """What a blockade that has lasted this long costs, as a share of what the farms of
+    1914 gave: fertiliser, fodder and seed came by sea too."""
     rules = load_rules()["naval"]
-    return min(rules["blockade_food"] + months // rules["blockade_deepens_every"],
-               rules["blockade_food_max"])
+    steps = months // rules["blockade_deepens_every"]
+    return min(rules["blockade_share"] + steps * rules["blockade_share_step"],
+               rules["blockade_share_max"])
 
 
 def _count_submarine_month(state: GameState, events: list[Event]) -> None:
@@ -109,7 +112,7 @@ def _count_blockade_month(state: GameState, events: list[Event]) -> None:
         nation.blockaded_months += 1
         if before == 0:
             text = f"The British navy is stopping ships that carry food to {nation.name}."
-        elif _blockade_depth(before + 1) > _blockade_depth(before):
+        elif _blockade_share(before + 1) > _blockade_share(before):
             text = f"The British blockade is cutting deeper into the food of {nation.name}."
         else:
             continue

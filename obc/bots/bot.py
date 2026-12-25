@@ -32,7 +32,8 @@ def take_bot_turn(state: GameState, country: str) -> None:
     _stand_by_belgium(state, country)
     # First of all, or the script would march the guards away.
     intents = intents_for(country, state.date)
-    guards = _guard_capital(state, country) | garrisons(state, country, intents)
+    holding = garrisons(state, country, intents)
+    guards = _guard_capital(state, country, holding) | holding
     fit_to_attack = (state.countries[country].army_morale
                      >= load_rules()["bots"]["attack_morale"])
     for intent in intents:
@@ -101,9 +102,10 @@ def _run_the_economy(state: GameState, country: str) -> None:
 # Departures from the script
 
 
-def _guard_capital(state: GameState, country: str) -> set[str]:
+def _guard_capital(state: GameState, country: str, holding: Collection[str]) -> set[str]:
     """With an enemy army near the capital, the nearest armies turn back to it, and
-    have no other task this month. Returns their ids."""
+    have no other task this month: the garrisons of other cities only if there are too
+    few others. Returns their ids."""
     rules = load_rules()["bots"]
     enemies = state.countries[country].at_war_with
     capital = next((c for c in state.cities.values() if c.owner == country and c.capital), None)
@@ -113,7 +115,7 @@ def _guard_capital(state: GameState, country: str) -> set[str]:
         return set()
     field = ways_to(state, country, [capital.hex])
     near = sorted((u for u in armies_of(state, country) if u.hex in field),
-                  key=lambda u: (field[u.hex], u.id))
+                  key=lambda u: (u.id in holding and u.hex != capital.hex, field[u.hex], u.id))
     guards = near[:rules["capital_guards"]]
     for unit in guards:
         step = march(state, unit, field)
@@ -143,7 +145,8 @@ def _storm_cities(state: GameState, country: str, guards: Collection[str]) -> No
             strength = sum(armies[n].strength for n in neighbors(place) if n in armies
                            and defender.owner in state.countries[armies[n].owner].at_war_with)
             commitment = commitment_for(state, country, rules["storm_commitment"])
-            if commitment and strength >= rules["storm_ratio"] * defender.strength:
+            worth = defender.strength * (1 + defender.entrench * rules["storm_entrench"])
+            if commitment and strength >= rules["storm_ratio"] * worth:
                 if _apply(state, country, Attack(unit.id, place, commitment)):
                     break
 

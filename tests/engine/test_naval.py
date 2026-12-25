@@ -5,7 +5,7 @@ import pytest
 
 from obc.engine import economy, movement, naval
 from obc.engine.actions import AnswerDecision, SetPolicy, apply_action
-from obc.engine.content import build_start_state, load_rules
+from obc.engine.content import build_start_state, load_json, load_rules
 from obc.engine.diplomacy import start_war
 from obc.engine.hexgrid import distance
 from obc.engine.homefront import offer_decisions
@@ -62,14 +62,52 @@ def test_blockade_starves_central_powers_over_time_not_britain():
         assert blockaded.countries[cid].food == open_seas.countries[cid].food
 
 
-def test_blockade_has_a_limit_and_ends_with_the_policy():
+def farms(country):
+    return load_json("countries.json")["countries"][country]["farm_base"]
+
+
+@pytest.mark.parametrize("country", [*CENTRAL, "bulgaria"])
+def test_blockade_takes_a_share_of_the_harvest_and_never_all_of_it(country):
+    state = war_state(blockade="on")
+    if country == "bulgaria":
+        start_war(state, "bulgaria", "britain")
+    run(state, 100)
+    assert RULES["blockade_share_max"] < 1
+    assert food_modifier(state, country) == -round(farms(country) * RULES["blockade_share_max"])
+    assert -food_modifier(state, country) < farms(country)
+
+
+def test_blockade_ends_with_the_policy():
     state = war_state(blockade="on")
     run(state, 100)
-    assert food_modifier(state, "germany") == -RULES["blockade_food_max"]
     state.countries["britain"].policies["blockade"] = "off"
     run(state, 1)
     assert food_modifier(state, "germany") == 0
     assert state.countries["germany"].blockaded_months == 0
+
+
+@pytest.mark.parametrize("cares", [True, False])
+def test_a_germany_that_puts_food_first_does_not_starve_in_1917(cares):
+    """With the real numbers, a full army in the field and no luck: the blockade is hard,
+    but not a sentence. Without that care the food runs out."""
+    state = war_state(blockade="on")
+    run(state, 17)  # to the end of 1915
+    germany = state.countries["germany"]
+    berlin = state.cities["berlin"].hex
+    while sum(u.owner == "germany" for u in state.units.values()) < 17:
+        economy.raise_unit(state, "germany", "army",
+                           economy.nearest_free_hex(state, "germany", berlin))
+    germany.food, lowest = 50, 50
+    if cares:
+        germany.policies["rationing"] = "strict"
+        germany.research_done = {"railway_logistics", "rationing_administration"}
+    for city in state.cities.values():
+        if city.controller == "germany":
+            city.queue = ["food" if cares else "munitions"]
+    for _ in range(24):
+        run(state, 1, ["germany"])
+        lowest = min(lowest, germany.food)
+    assert lowest > 0 if cares else lowest == 0
 
 
 @pytest.mark.parametrize("country", CENTRAL)

@@ -9,7 +9,7 @@ from obc.engine.actions import (Attack, BreakAlliance, DeclareWar, Move, Propose
                                 SetQueue, SetResearch)
 from obc.engine.content import load_json, load_rules, policies_of
 from obc.engine.diplomacy import PROPOSAL_TERMS, start_war
-from obc.engine.economy import nearest_free_hex, raise_unit
+from obc.engine.economy import city_efforts, nearest_free_hex, raise_unit
 from obc.engine.hexgrid import distance
 from obc.engine.hexgrid import offset_to_axial as at
 from tests.helpers import POWERS, tiny_state, war_start
@@ -265,12 +265,31 @@ def test_production_feeds_the_country_first():
     assert set(ordered()) == {"munitions"}
 
 
+def test_a_hungry_country_puts_only_part_of_its_work_into_food():
+    """More of it when the script puts food first. It begins while there is still enough."""
+    s = war_start("france", 1)
+    berlin = s.cities["berlin"].hex
+    for _ in range(20):
+        raise_unit(s, "germany", "army", nearest_free_hex(s, "germany", berlin))
+    s.countries["germany"].food = RULES["food_comfort"] - 1
+    assert RULES["food_comfort"] >= 50
+
+    def share_on_food(emphasis):
+        for city in s.cities.values():
+            city.queue = []
+        orders = intent_to_actions(s, "germany", {"kind": "queue", "emphasis": emphasis})
+        food = {a.city_id for a in orders if a.items == ["food"]}
+        output = {c.id: effort for c, effort in city_efforts(s, "germany")}
+        return sum(output[c] for c in food) / sum(output.values())
+    assert 0 < share_on_food("munitions") < share_on_food("food") < 1
+
+
 def test_production_counts_what_the_cities_really_make():
     """A factory in a captured city, a strike or research change it."""
     s = war_start("france", 1)
-    make = {"kind": "queue", "emphasis": "munitions"}
+    make = {"kind": "queue", "emphasis": "food"}
     berlin = s.cities["berlin"].hex
-    for _ in range(10):  # more armies than the farms can feed
+    for _ in range(7):  # more armies than the farms can feed
         raise_unit(s, "germany", "army", nearest_free_hex(s, "germany", berlin))
 
     def cities_on_food():

@@ -133,6 +133,21 @@ def test_a_border_city_the_script_defends_is_held_before_its_war_begins():
     assert garrison.hex == s.cities["kars"].hex
 
 
+def test_the_capital_calls_on_a_fortress_garrison_last():
+    """Paris was saved by armies from elsewhere, and Verdun was held."""
+    s = august_1914(seed=1)
+    paris, verdun = s.cities["paris"].hex, s.cities["verdun"].hex
+    [garrison] = [u for u in armies(s, "france") if u.hex == verdun]
+    for unit, place in zip([u for u in armies(s, "france") if u is not garrison],
+                           [h for h in s.tiles if s.tiles[h].owner == "france"
+                            and distance(h, paris) > distance(verdun, paris)]):
+        unit.hex = place  # farther off than Verdun is
+    s.units["germany_1"].hex = next(h for h, t in s.tiles.items() if t.owner == "france"
+                                    and distance(h, paris) == RULES["capital_radius"])
+    take_bot_turn(s, "france")
+    assert garrison.hex == verdun
+
+
 def test_an_army_that_cannot_enter_one_empty_city_takes_the_next():
     s = tiny_state(["ppp"] * 3, ["GFF"] * 3, [("g", "germany", 1, 1)],
                    war=[("germany", "france")])
@@ -159,15 +174,18 @@ def test_a_worn_out_army_can_still_walk_into_an_empty_city():
 
 
 def test_bot_storms_a_city_only_when_it_is_clearly_stronger():
-    def beside_the_city(attackers):
+    def beside_the_city(attackers, entrench=0):
         s = tiny_state(["ppppp"] * 3, ["GGFFF"] * 3,
                        [("f", "france", 2, 1), *attackers], cities=[("reims", 2, 1)],
                        war=[("germany", "france")])
         s.date = "1914-01"  # nothing scripted
+        s.units["f"].entrench = entrench
         take_bot_turn(s, "germany")
         return battles(s, "germany")
     assert not beside_the_city([("a", "germany", 1, 1)])
-    assert beside_the_city([("a", "germany", 1, 1), ("b", "germany", 2, 0)])
+    two = [("a", "germany", 1, 1), ("b", "germany", 2, 0)]
+    assert beside_the_city(two)
+    assert not beside_the_city(two, entrench=3)  # a trench is worth more armies
 
 
 def test_idle_armies_in_the_line_dig_in():

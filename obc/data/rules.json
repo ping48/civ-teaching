@@ -133,9 +133,10 @@
     "pressure_per_stability": 10
   },
   "naval": {
-    "blockade_food": 2,
+    "blockade_share": 0.3,
+    "blockade_share_step": 0.1,
     "blockade_deepens_every": 4,
-    "blockade_food_max": 10,
+    "blockade_share_max": 0.85,
     "submarines": {
       "restricted": {"food": 2, "industry": 0.05, "us_entry": 2},
       "unrestricted": {"food": 4, "industry": 0.15, "us_entry": 7}
@@ -151,6 +152,7 @@
     "attack_strength": 40,
     "attack_morale": 35,
     "storm_ratio": 2.0,
+    "storm_entrench": 0.5,
     "storm_commitment": "probe",
     "capital_radius": 2,
     "capital_guards": 3,
@@ -178,10 +180,11 @@
       "austria": ["russia", "italy"],
       "russia": ["germany"]
     },
-    "food_comfort": 36,
-    "food_alarm": 25,
-    "food_deficit": 3,
-    "shells_enough": 300,
+    "food_comfort": 60,
+    "food_alarm": 40,
+    "food_deficit": 2,
+    "army_food": 50,
+    "food_effort": {"armies": 0.15, "munitions": 0.15, "food": 0.4, "factory": 0.15},
     "army_share": {"armies": 0.7, "munitions": 0.3, "food": 0.2, "factory": 0.3},
     "manpower_reserve": 150,
     "armies_per_gun": 5,

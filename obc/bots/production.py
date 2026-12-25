@@ -18,7 +18,9 @@ def orders_for_cities(state: GameState, country: str, emphasis: str) -> list[Act
     industry = sum(output.values())
     orders: dict[str, list[str]] = {}
 
-    food = _food_wanted(state, country, emphasis) * rules["economy"]["costs"]["food"]
+    # A government at war feeds its people, but not with all it has.
+    food = min(_food_wanted(state, country, emphasis) * rules["economy"]["costs"]["food"],
+               industry * rules["bots"]["food_effort"][emphasis])
     for city in sorted(cities, key=lambda c: c.queue[:1] != ["food"]):  # those on it already
         if food > 0 and output[city.id]:
             orders[city.id] = ["food"]
@@ -39,11 +41,9 @@ def orders_for_cities(state: GameState, country: str, emphasis: str) -> list[Act
         orders[city.id] = [_unit_in_work(city) or next(kinds)]
         room -= 1
         effort -= output[city.id]
-    # With shells enough, the rest goes into food, from which more armies can live.
-    enough = state.countries[country].munitions >= rules["bots"]["shells_enough"]
-    stock = "food" if enough else "munitions"
-    return [SetQueue(city.id, orders.get(city.id, [stock])) for city in cities
-            if city.queue != orders.get(city.id, [stock])]
+    rest = ["munitions"]
+    return [SetQueue(city.id, orders.get(city.id, rest)) for city in cities
+            if city.queue != orders.get(city.id, rest)]
 
 
 def _unit_in_work(city: City) -> str | None:
@@ -69,7 +69,7 @@ def _room_for_units(state: GameState, country: str) -> int:
     nation = state.countries[country]
     spare = nation.manpower - rules["bots"]["manpower_reserve"]
     men = spare // rules["economy"]["manpower_cost"]["army"]
-    if nation.food < rules["bots"]["food_comfort"]:
+    if nation.food < rules["bots"]["army_food"]:
         return 0
     from_cities = sum(effort for city, effort in economy.city_efforts(state, country)
                       if city.queue[:1] == ["food"])
