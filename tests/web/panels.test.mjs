@@ -158,6 +158,8 @@ test("the note on a technology says what it waits for", () => {
     /^The work is done.*not be ready before September 1916/);
   assert.equal(note({ status: "locked", requires: ["guns"], earliest: "1916-09" }),
     "Needs heavy artillery first. Not before September 1916");
+  assert.equal(note({ status: "locked", requires: ["guns"], earliest: "1916-09", far_off: true }),
+    "Needs heavy artillery first. Cannot be finished before September 1916");
   assert.equal(note({ status: "done", progress: 20 }), "");
 });
 

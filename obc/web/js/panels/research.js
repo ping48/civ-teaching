@@ -22,19 +22,18 @@ export function techNote(tech, { current, date, names }) {
     return "The work is done, but it is too early to put to use. It will not be ready before "
       + `${monthName(tech.earliest)}.`;
   }
-  if (tech.far_off && tech.status === "available" && tech.id !== current) {
-    return `Cannot be finished before ${monthName(tech.earliest)}`;
-  }
   const parts = [];
   if (tech.id === current) parts.push(`${tech.progress} of ${tech.cost} done`);
-  if (tech.months) {
+  if (tech.months && (!tech.far_off || tech.id === current)) {
     parts.push(`${tech.id === current ? "Ready" : "Would be ready"} in `
       + counted(tech.months, "month"));
   }
   if (tech.status === "locked") {
     parts.push(`Needs ${listed(tech.requires.map((id) => names[id].toLowerCase()))} first`);
   }
-  if (early) parts.push(`Not before ${monthName(tech.earliest)}`);
+  if (early) {
+    parts.push(`${tech.far_off ? "Cannot be finished" : "Not"} before ${monthName(tech.earliest)}`);
+  }
   return parts.join(". ");
 }
 
