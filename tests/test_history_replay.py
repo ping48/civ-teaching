@@ -29,6 +29,14 @@ def test_all_bots_reproduce_the_shape_of_the_real_war(seed):
     assert (out_of_war_by(s, "germany") in months("1918-07", "1918-11")
             or s.ending == "armistice_1918")
     assert snap["1917-06"]["food"]["germany"] < 40
+    for c in ("britain", "france"):  # the blockade does this, not the war in general
+        assert snap["1917-06"]["food"][c] > snap["1917-06"]["food"]["germany"]
+    for d in ("1914-12", "1916-12"):
+        assert controller(snap[d], "verdun") == "france"
+    end = snap["1918-11"]
+    germany_is_out = not end["belligerent"]["germany"]
+    assert germany_is_out or ground_won_in_the_west(snap["1918-06"], end) >= 1  # hexes
+    assert germany_is_out or end["will"]["germany"] < 30
     for c in PLAYABLE:
         assert 0.5 <= s.countries[c].dead_military / real_dead(c) <= 2.0, c
 
@@ -48,9 +56,19 @@ def controller(summary, city):
 def west_front_moved(before, after):
     """How deep, in hexes, either side has got into land in the west that the other
     held before: 0 if the front is where it was."""
+    return max(_depth(before, after, central) for central in (True, False))
+
+
+def ground_won_in_the_west(before, after):
+    """How deep, in hexes, the Entente has got into land the Central Powers held."""
+    return _depth(before, after, False)
+
+
+def _depth(before, after, central):
+    """The farthest from its old line that the side has taken land in the west."""
     was, now = before["west"], after["west"]
-    return max((min(distance(place, old) for old in was if was[old] == now[place])
-                for place in was if now[place] != was[place]), default=0)
+    return max((min(distance(place, old) for old in was if was[old] == central)
+                for place in was if now[place] == central != was[place]), default=0)
 
 
 def months(first, last):
