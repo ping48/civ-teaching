@@ -1,0 +1,326 @@
+import pytest
+
+from obc.engine import diplomacy
+from obc.engine.actions import (Attack, DeclareWar, EndCeasefire, IllegalAction, Propose, Respond,
+                                apply_action, parse_action)
+from obc.engine.content import build_start_state, load_rules
+from obc.engine.diplomacy import (all_at_peace, break_alliance, declare_war, make_peace,
+                                  month_end_diplomacy)
+from obc.engine.hexgrid import offset_to_axial as at
+from obc.engine.homefront import cost_of_peace
+from obc.engine.minors import month_end_minors
+from tests.helpers import refused, tiny_state
+
+RULES = load_rules()["diplomacy"]
+
+
+@pytest.fixture(autouse=True)
+def default_responder():
+    diplomacy.set_responder(None)
+    yield
+    diplomacy.set_responder(None)
+
+
+def says(answer):
+    diplomacy.set_responder(lambda state, country, proposal: answer)
+
+
+def war(state, a, b):
+    for one, other in ((a, b), (b, a)):
+        state.countries[one].at_war_with.add(other)
+        state.countries[one].belligerent = True
+
+
+def trust_in(state, country):
+    return {c.id: c.trust[country] for c in state.countries.values() if c.id != country}
+
+
+def front(**kwargs):
+    """Germany (west) and France (east) on a strip of plain."""
+    return tiny_state(["pppppppp"], ["GGGGFFFF"], [("g", "germany", 3, 0), ("f", "france", 4, 0)],
+                      **kwargs)
+
+
+def test_declaring_war_calls_in_allies():
+    s = build_start_state("britain", 1)
+    events = apply_action(s, "germany", DeclareWar("russia"))
+    germany, russia, france = (s.countries[c] for c in ("germany", "russia", "france"))
+    assert germany.at_war_with == {"russia", "france"}
+    assert france.at_war_with == {"germany"}
+    assert germany.belligerent and russia.belligerent and france.belligerent
+    # Alliances are defensive: the attacker's own allies are not called.
+    assert not s.countries["austria"].at_war_with and not s.countries["italy"].at_war_with
+    assert [e.kind for e in events] == ["war_declared", "war_declared"]
+    assert s.events == events
+
+
+def test_human_ally_is_asked_and_stays_at_peace_until_answering():
+    s = build_start_state("france", 1)
+    apply_action(s, "germany", DeclareWar("russia"))
+    [call] = s.proposals
+    assert (call["kind"], call["from"], call["to"]) == ("alliance_call", "russia", "france")
+    assert call["terms"] == {"against": "germany"}
+    assert not s.countries["france"].at_war_with
+    apply_action(s, "france", Respond(call["id"], True))
+    assert s.countries["france"].at_war_with == {"germany"}
+    assert s.proposals == []
+
+
+def test_refusing_the_call_costs_stability_and_everyones_trust():
+    s = build_start_state("france", 1)
+    apply_action(s, "germany", DeclareWar("russia"))
+    stability, trust = s.countries["france"].stability, trust_in(s, "france")
+    apply_action(s, "france", Respond(s.proposals[0]["id"], False))
+    assert "russia" not in s.countries["france"].allies
+    assert "france" not in s.countries["russia"].allies
+    assert s.countries["france"].stability == stability - RULES["betrayal_stability"]
+    assert trust_in(s, "france") == {c: max(t - RULES["betrayal_trust"], 0)
+                                     for c, t in trust.items()}
+
+
+def test_a_bot_ally_may_refuse():
+    s = build_start_state("germany", 1)
+    says(False)
+    apply_action(s, "germany", DeclareWar("russia"))
+    assert not s.countries["france"].at_war_with
+    assert "russia" not in s.countries["france"].allies
+
+
+def test_an_unanswered_call_lapses_into_a_refusal_after_a_full_turn():
+    s = build_start_state("france", 1)
+    declare_war(s, "germany", "russia")
+    assert month_end_diplomacy(s) == [] and s.proposals
+    s.turn += 1
+    kinds = [e.kind for e in month_end_diplomacy(s)]
+    assert "alliance_broken" in kinds and s.proposals == []
+    assert "russia" not in s.countries["france"].allies
+
+
+def test_declaring_war_on_an_ally_breaks_the_alliance_first():
+    s = build_start_state("italy", 1)
+    stability = s.countries["italy"].stability
+    apply_action(s, "italy", DeclareWar("austria"))
+    assert s.countries["italy"].allies == {"germany"}
+    assert s.countries["italy"].stability == stability - RULES["betrayal_stability"]
+    # Germany is Italy's ally and Austria's: it takes neither side.
+    assert not s.countries["germany"].at_war_with
+
+
+def test_declarations_that_are_refused():
+    s = front(war=[("germany", "france")])
+    assert "already at war" in refused(s, "germany", DeclareWar("france"))
+    refused(s, "germany", DeclareWar("germany"))
+    refused(s, "germany", DeclareWar("narnia"))
+    s.countries["germany"].ceasefires.add("russia")
+    assert "ceasefire" in refused(s, "germany", DeclareWar("russia"))
+
+
+def test_separate_peace_counts_as_betrayal():
+    s = front(war=[("germany", "france"), ("russia", "france")], allies=[("germany", "russia")])
+    events = make_peace(s, "germany", "france", {})
+    assert "alliance_broken" in [e.kind for e in events]
+    assert "russia" not in s.countries["germany"].allies
+    assert s.countries["germany"].stability == (
+        80 - RULES["betrayal_stability"] - cost_of_peace(s, "germany", {}))
+    assert s.countries["france"].at_war_with == {"russia"}
+
+
+def test_peace_after_the_ally_has_stopped_is_no_betrayal():
+    s = front(war=[("germany", "france")], allies=[("germany", "russia")])
+    make_peace(s, "germany", "france", {})
+    assert s.countries["germany"].allies == {"russia"}
+
+
+def test_peace_transfers_ceded_city_and_charges_cost_of_peace():
+    s = front(war=[("germany", "france")], cities=[("metz", 1, 0), ("lyon", 6, 0)])
+    s.units["f"].hex = at(2, 0)  # a French army on the land that is to become French
+    s.countries["france"].dead_military = 300_000
+    for col in (4, 5):  # French land that Germany occupies
+        s.tiles[at(col, 0)].controller = "germany"
+    del s.units["g"]
+    costs = {"france": cost_of_peace(s, "france", {"gain": ["metz"]}),
+             "germany": cost_of_peace(s, "germany", {"cede": ["metz"]})}
+    # Germany cedes Metz to France.
+    make_peace(s, "germany", "france", {"cede": ["metz"]})
+    metz = s.cities["metz"]
+    assert (metz.owner, metz.controller) == ("france", "france")
+    radius = RULES["cede_radius"]
+    for col in range(0, 4):
+        tile = s.tiles[at(col, 0)]
+        expected = "france" if abs(col - 1) <= radius else "germany"
+        assert (tile.owner, tile.controller) == (expected, expected), col
+    # Occupied land that was not ceded goes back to its owner.
+    assert s.tiles[at(4, 0)].controller == "france"
+    assert {c: 80 - s.countries[c].stability for c in costs} == costs
+    assert not s.countries["germany"].at_war_with and not s.countries["france"].belligerent
+
+
+def test_units_on_ceded_land_move_to_the_nearest_hex_their_country_holds():
+    s = tiny_state(["pppppppp"], ["GGGGGGFF"], [("g", "germany", 1, 0), ("f", "france", 6, 0)],
+                   war=[("germany", "france")], cities=[("metz", 1, 0)])
+    make_peace(s, "germany", "france", {"cede": ["metz"]})
+    # Metz and the hexes within two of it are French now.
+    assert s.units["g"].hex == at(4, 0)
+    assert s.units["f"].hex == at(6, 0)
+
+
+def test_units_with_nowhere_to_go_are_removed():
+    s = tiny_state(["pp"], ["GF"], [("g", "germany", 0, 0)], war=[("germany", "france")],
+                   cities=[("metz", 0, 0)])
+    events = make_peace(s, "germany", "france", {"cede": ["metz"]})
+    assert "g" not in s.units
+    assert "unit_disbanded" in [e.kind for e in events]
+
+
+def test_ceasefire_blocks_attacks_both_ways():
+    s = front(war=[("germany", "france")])
+    says(True)
+    apply_action(s, "germany", Propose("france", "ceasefire", {}))
+    assert "france" in s.countries["germany"].ceasefires
+    assert "germany" in s.countries["france"].ceasefires
+    for country, unit, target in (("germany", "g", at(4, 0)), ("france", "f", at(3, 0))):
+        with pytest.raises(IllegalAction, match="ceasefire"):
+            apply_action(s, country, Attack(unit, target, "assault"))
+
+
+def test_ending_a_ceasefire_takes_a_months_notice():
+    s = front()
+    for a, b in (("germany", "france"), ("france", "germany")):
+        s.countries[a].ceasefires.add(b)
+    apply_action(s, "france", EndCeasefire("germany"))
+    assert "already" in refused(s, "germany", EndCeasefire("france"))
+    assert month_end_diplomacy(s) == []
+    assert not s.countries["germany"].at_war_with
+    s.turn += 1
+    assert [e.kind for e in month_end_diplomacy(s)] == ["war_resumed"]
+    assert s.countries["germany"].at_war_with == {"france"}
+    assert not s.countries["germany"].ceasefires and s.countries["france"].belligerent
+    assert s.ceasefire_notices == {}
+
+
+def test_bot_proposal_waits_for_player_and_lapses():
+    s = front(war=[("germany", "france")])
+    events = apply_action(s, "france", Propose("germany", "ceasefire", {}))
+    [waiting] = s.proposals
+    assert [e.kind for e in events] == ["proposal"]
+    assert s.countries["germany"].at_war_with == {"france"}
+    month_end_diplomacy(s)
+    assert s.proposals == [waiting]  # the player still has a turn to answer
+    s.turn += 1
+    month_end_diplomacy(s)
+    assert s.proposals == []
+    assert s.countries["germany"].at_war_with == {"france"}
+    refused(s, "germany", Respond(waiting["id"], True))
+
+
+def test_accepting_and_declining_a_proposal():
+    s = front(war=[("germany", "france")])
+    apply_action(s, "france", Propose("germany", "ceasefire", {}))
+    apply_action(s, "germany", Respond(s.proposals[0]["id"], False))
+    assert s.proposals == [] and s.countries["germany"].at_war_with
+    apply_action(s, "france", Propose("germany", "peace", {}))
+    refused(s, "france", Respond(s.proposals[0]["id"], True))  # not France's to answer
+    apply_action(s, "germany", Respond(s.proposals[0]["id"], True))
+    assert not s.countries["germany"].at_war_with
+
+
+def test_an_offer_overtaken_by_events_cannot_be_accepted():
+    s = front(war=[("germany", "france")])
+    apply_action(s, "france", Propose("germany", "ceasefire", {}))
+    make_peace(s, "germany", "france", {})
+    assert "no longer" in refused(s, "germany", Respond(s.proposals[0]["id"], True))
+
+
+def test_proposal_ids_are_the_same_every_time():
+    ids = []
+    for _ in range(2):
+        s = front(war=[("germany", "france")])
+        apply_action(s, "france", Propose("germany", "ceasefire", {}))
+        apply_action(s, "russia", Propose("germany", "alliance", {}))
+        ids.append([p["id"] for p in s.proposals])
+    assert ids[0] == ids[1] and len(set(ids[0])) == 2
+
+
+def test_the_default_responder_declines_offers():
+    s = front()
+    events = apply_action(s, "germany", Propose("russia", "alliance", {}))
+    assert [e.kind for e in events] == ["proposal_declined"]
+    assert not s.countries["germany"].allies
+    says(True)
+    apply_action(s, "germany", Propose("russia", "alliance", {}))
+    assert s.countries["germany"].allies == {"russia"}
+
+
+@pytest.mark.parametrize("to,kind,terms", [
+    ("germany", "alliance", {}),
+    ("narnia", "alliance", {}),
+    ("russia", "marriage", {}),
+    ("russia", "alliance_call", {"against": "france"}),
+    ("russia", "ceasefire", {}),            # not at war
+    ("russia", "peace", {}),
+    ("france", "alliance", {}),             # at war
+    ("france", "peace", {"cede": ["lyon"]}),   # not Germany's
+    ("france", "peace", {"gain": ["metz"]}),   # not France's
+    ("france", "peace", {"gain": ["lyon", "lyon"]}),
+    ("france", "peace", {"gain": "lyon"}),
+    ("france", "peace", {"gold": 1}),
+    ("russia", "help_request", {}),
+    ("russia", "help_request", {"front_city": "atlantis"}),
+    ("russia", "territory_promise", {}),
+])
+def test_proposals_that_are_refused(to, kind, terms):
+    s = front(war=[("germany", "france")], cities=[("metz", 1, 0), ("lyon", 6, 0)])
+    refused(s, "germany", Propose(to, kind, terms))
+
+
+def test_all_at_peace_true_only_when_no_wars_remain():
+    s = front()
+    assert all_at_peace(s)
+    declare_war(s, "germany", "france")
+    assert not all_at_peace(s)
+    make_peace(s, "germany", "france", {})
+    assert all_at_peace(s)
+
+
+def test_invading_belgium_makes_it_fight_and_raises_british_pressure():
+    s = build_start_state("germany", 1)
+    standing = s.countries["usa"].trust["germany"]
+    apply_action(s, "germany", DeclareWar("belgium"))
+    assert s.countries["belgium"].at_war_with == {"germany"}
+    assert s.countries["belgium"].belligerent
+    events = month_end_minors(s)
+    assert s.crisis["british_pressure"] == RULES["belgium_outrage"]
+    assert s.countries["usa"].trust["germany"] == standing - RULES["belgium_usa_standing"]
+    assert "outrage" in [e.kind for e in events]
+    assert not any(e in s.events for e in events)
+    assert month_end_minors(s) == []  # once only
+    assert s.crisis["british_pressure"] == RULES["belgium_outrage"]
+
+
+def test_break_alliance_keeps_ratings_in_range():
+    s = build_start_state("germany", 1)
+    s.countries["germany"].stability = 1
+    s.countries["france"].trust["germany"] = 1
+    break_alliance(s, "germany", "austria")
+    assert s.countries["germany"].stability == 0
+    assert s.countries["france"].trust["germany"] == 0
+
+
+def test_actions_parse():
+    assert parse_action({"type": "declare_war", "target": "france"}) == DeclareWar("france")
+    assert parse_action({"type": "propose", "to": "france", "kind": "peace",
+                         "terms": {}}) == Propose("france", "peace", {})
+    assert parse_action({"type": "respond", "proposal_id": "p1",
+                         "accept": True}) == Respond("p1", True)
+    assert parse_action({"type": "end_ceasefire", "target": "france"}) == EndCeasefire("france")
+    with pytest.raises(IllegalAction):
+        parse_action({"type": "respond", "proposal_id": "p1", "accept": "yes"})
+
+
+def test_state_round_trips_with_diplomacy_in_it():
+    s = build_start_state("france", 1)
+    declare_war(s, "germany", "russia")
+    s.ceasefire_notices["austria|italy"] = 3
+    s.minor_rules_fired.append("x")
+    copy = type(s).from_dict(s.to_dict())
+    assert copy.to_dict() == s.to_dict()

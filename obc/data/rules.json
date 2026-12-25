@@ -87,6 +87,14 @@
     "per_city_gained": 4,
     "per_city_ceded": 6
   },
+  "diplomacy": {
+    "betrayal_stability": 10,
+    "betrayal_trust": 20,
+    "cede_radius": 2,
+    "ceasefire_notice_months": 1,
+    "belgium_outrage": 50,
+    "belgium_usa_standing": 20
+  },
   "naval": {
     "blockade_food": 1,
     "blockade_deepens_every": 6,

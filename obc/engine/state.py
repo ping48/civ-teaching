@@ -102,13 +102,16 @@ class GameState:
     units: dict[str, Unit]
     countries: dict[str, Country]
     us_entry: int  # 0..100
-    crisis: dict
+    crisis: dict  # "british_pressure": int, how hard Britain is pushed to join (0 if absent)
     proposals: list[dict]
     pending_decisions: list[dict]  # {"id": of decisions.json, "country": who must answer}
     people: dict[str, dict]
     events: list[Event]
     unrestricted_since: int | None = None  # turn unrestricted submarine warfare first began
     us_war_since: int | None = None  # turn the United States joined over the submarines
+    proposals_made: int = 0  # numbers the proposals
+    ceasefire_notices: dict[str, int] = field(default_factory=dict)  # "a|b" -> turn notice was given
+    minor_rules_fired: list[str] = field(default_factory=list)  # ids of minors.json rules
 
     def rng(self) -> random.Random:
         """A fresh generator for one use; the next call gives a different one."""

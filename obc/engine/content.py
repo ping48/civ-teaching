@@ -51,6 +51,25 @@ DECISION_CONDITIONS = {
     "city_lost": str,          # one of the country's own cities, held by another
 }
 
+# What a rule of minors.json may check (name -> its arguments) and do. All of a
+# rule's checks must hold. A list is always a list of countries.
+MINOR_CHECKS = {
+    "date_at_least": {"date": str},          # the month has come
+    "at_peace": {},                          # the minor is at war with no one
+    "invaded": {},                           # at war; for countries that never start one
+    "at_war_with": {"country": str},
+    "anyone_at_war": {"countries": list},
+    # The side holds more land of those it is against than they hold of its land.
+    "side_advancing_in": {"side": list, "against": list},
+    # The share of a country's land that the countries in "by" control.
+    "country_occupied_share": {"country": str, "by": list, "at_least": float},
+}
+MINOR_EFFECTS = {
+    "outrage": {},                 # invaders: British pressure to join, and lost US trust
+    "join": {"allies": list},      # ally with these and go to war with their enemies
+    "news": {"text": str},
+}
+
 
 class ContentError(Exception):
     """A data file is wrong, or something was asked for that it does not hold."""
@@ -95,6 +114,7 @@ def build_start_state(player: str, seed: int) -> GameState:
     _check_production()
     _check_research()
     _check_decisions(countries, cities)
+    _check_minors(countries)
     return GameState(
         seed=seed,
         rng_calls=0,
@@ -398,3 +418,38 @@ def _check_effects(where: str, country: str, effects: dict,
             _require(name in DECISION_RATINGS | DECISION_STOCKS | {"us_entry"},
                      f"{where}: unknown effect {name}")
             _require(type(value) is int, f"{where}: {name} must be a whole number")
+
+
+def _check_minors(countries: dict[str, Country]) -> None:
+    entries = _entries("minors.json", "rules", {
+        "id": str, "country": str, "when": dict, "then": dict, "review": str, "sources": list})
+    ids = [entry["id"] for entry in entries]
+    for entry in entries:
+        where = f"minors.json, {entry['id']}"
+        _require(ids.count(entry["id"]) == 1, f"{where}: duplicate rule id")
+        _require(entry["country"] in countries and countries[entry["country"]].controller == "rules",
+                 f"{where}: country must be one that follows rules")
+        _require(entry["review"] in ("unreviewed", "checked"),
+                 f"{where}: review must be unreviewed or checked")
+        _require(bool(entry["sources"]), f"{where}: sources are missing")
+        for part, vocabulary in (("when", MINOR_CHECKS), ("then", MINOR_EFFECTS)):
+            _require(bool(entry[part]), f"{where}: {part} is empty")
+            for name, args in entry[part].items():
+                _require(name in vocabulary, f"{where}: unknown {name} in {part}")
+                _check_arguments(f"{where}: {name}", vocabulary[name], args, countries)
+
+
+def _check_arguments(where: str, fields: dict[str, type], args: Any,
+                     countries: dict[str, Country]) -> None:
+    _require(isinstance(args, dict) and set(args) == set(fields),
+             f"{where}: needs exactly the arguments {', '.join(fields) or '(none)'}")
+    for name, kind in fields.items():
+        value = args[name]
+        _require(type(value) is kind, f"{where}: {name} must be of type {kind.__name__}")
+        if kind is list:
+            _require(bool(value) and all(isinstance(c, str) and c in countries for c in value),
+                     f"{where}: {name} must list known countries")
+        elif name == "country":
+            _require(value in countries, f"{where}: unknown country {value}")
+        elif name == "date":
+            _require(MONTH.fullmatch(value) is not None, f"{where}: date must be a month")

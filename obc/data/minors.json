@@ -1,0 +1,33 @@
+{
+  "rules": [
+    {"id": "belgium_resists", "country": "belgium",
+     "when": {"invaded": {}},
+     "then": {"outrage": {}},
+     "review": "unreviewed",
+     "sources": ["Germany's ultimatum to Belgium, 2 August 1914, and its rejection", "Britain's declaration of war on Germany, 4 August 1914, citing the 1839 Treaty of London"]},
+    {"id": "serbia_fights", "country": "serbia",
+     "when": {"at_war_with": {"country": "austria"}},
+     "then": {"news": {"text": "Serbia has rallied to defend itself against Austria-Hungary."}},
+     "review": "unreviewed",
+     "sources": ["Austria-Hungary's declaration of war on Serbia, 28 July 1914", "Serbia's defeat of the Austro-Hungarian invasion at the Battle of Cer, August 1914"]},
+    {"id": "bulgaria_joins", "country": "bulgaria",
+     "when": {"date_at_least": {"date": "1915-10"}, "at_peace": {},
+              "side_advancing_in": {"side": ["germany", "austria"], "against": ["serbia", "russia"]},
+              "country_occupied_share": {"country": "serbia", "by": ["germany", "austria"], "at_least": 0.05}},
+     "then": {"join": {"allies": ["germany", "austria"]}},
+     "review": "unreviewed",
+     "sources": ["Bulgaria joined the Central Powers and attacked Serbia, October 1915"]},
+    {"id": "romania_joins", "country": "romania",
+     "when": {"date_at_least": {"date": "1916-08"}, "at_peace": {},
+              "side_advancing_in": {"side": ["russia"], "against": ["austria"]}},
+     "then": {"join": {"allies": ["russia", "france", "britain"]}},
+     "review": "unreviewed",
+     "sources": ["Treaty of Bucharest and Romania's declaration of war on Austria-Hungary, August 1916, during the Brusilov Offensive"]},
+    {"id": "greece_joins", "country": "greece",
+     "when": {"date_at_least": {"date": "1917-06"}, "at_peace": {},
+              "anyone_at_war": {"countries": ["france", "britain"]}},
+     "then": {"join": {"allies": ["france", "britain"]}},
+     "review": "unreviewed",
+     "sources": ["King Constantine I left the throne in June 1917, and Greece under Venizelos joined the Entente, June to July 1917"]}
+  ]
+}

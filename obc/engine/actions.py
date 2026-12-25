@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 
-from obc.engine import combat, economy, homefront, movement, research
+from obc.engine import combat, diplomacy, economy, homefront, movement, research
 from obc.engine.content import NEUTRAL, SEA, load_rules, policies_of
 from obc.engine.hexgrid import Hex, distance
 from obc.engine.state import Event, GameState, Unit
@@ -53,13 +53,38 @@ class AnswerDecision:
     option_id: str
 
 
-Action = Move | Entrench | Attack | SetQueue | SetResearch | SetPolicy | AnswerDecision
+@dataclass
+class DeclareWar:
+    target: str
+
+
+@dataclass
+class Propose:
+    to: str
+    kind: str  # "alliance" | "ceasefire" | "peace" | "territory_promise" | "help_request"
+    terms: dict  # "cede" and "gain": city ids, as the proposer sees them; "front_city": a city id
+
+
+@dataclass
+class Respond:
+    proposal_id: str
+    accept: bool
+
+
+@dataclass
+class EndCeasefire:
+    target: str
+
+
+Action = (Move | Entrench | Attack | SetQueue | SetResearch | SetPolicy | AnswerDecision
+          | DeclareWar | Propose | Respond | EndCeasefire)
 
 
 def parse_action(d: dict) -> Action:
     """An action from its JSON form,
     {"type": "move" | "entrench" | "attack" | "set_queue" | "set_research"
-     | "set_policy" | "answer_decision", ...}."""
+     | "set_policy" | "answer_decision" | "declare_war" | "propose" | "respond"
+     | "end_ceasefire", ...}."""
     match d:
         case {"type": "move", "unit_id": str(unit_id), "to": [int(q), int(r)]}:
             return Move(unit_id, (q, r))
@@ -78,6 +103,14 @@ def parse_action(d: dict) -> Action:
         case {"type": "answer_decision", "decision_id": str(decision_id),
               "option_id": str(option_id)}:
             return AnswerDecision(decision_id, option_id)
+        case {"type": "declare_war", "target": str(target)}:
+            return DeclareWar(target)
+        case {"type": "propose", "to": str(to), "kind": str(kind), "terms": dict(terms)}:
+            return Propose(to, kind, terms)
+        case {"type": "respond", "proposal_id": str(proposal_id), "accept": bool(accept)}:
+            return Respond(proposal_id, accept)
+        case {"type": "end_ceasefire", "target": str(target)}:
+            return EndCeasefire(target)
     raise IllegalAction("That order was not understood.")
 
 
@@ -102,10 +135,27 @@ def apply_action(state: GameState, country: str, action: Action) -> list[Event]:
             _set_policy(state, country, action)
         case AnswerDecision():
             events.append(_answer_decision(state, country, action))
+        case DeclareWar():
+            _check(diplomacy.why_not_declare(state, country, action.target))
+            events = diplomacy.declare_war(state, country, action.target)
+        case Propose():
+            _check(diplomacy.why_not_propose(state, country, action.to, action.kind, action.terms))
+            events = diplomacy.propose(state, country, action.to, action.kind, action.terms)
+        case Respond():
+            _check(diplomacy.why_not_respond(state, country, action.proposal_id, action.accept))
+            events = diplomacy.respond(state, action.proposal_id, action.accept)
+        case EndCeasefire():
+            _check(diplomacy.why_not_end_ceasefire(state, country, action.target))
+            events = diplomacy.end_ceasefire(state, country, action.target)
         case _:
             raise IllegalAction("That order was not understood.")
     state.events.extend(events)
     return events
+
+
+def _check(reason: str | None) -> None:
+    if reason:
+        raise IllegalAction(reason)
 
 
 def _own_unit(state: GameState, country: str, unit_id: str) -> Unit:

@@ -195,7 +195,7 @@ def _swap_char(data, name, col, row, char):
 def test_broken_content_is_rejected(monkeypatch, message, damage):
     data = {n: copy.deepcopy(load_json(n)) for n in
             ("rules.json", "countries.json", "cities.json", "units.json", "start_units.json",
-             "buildings.json", "research.json", "decisions.json")}
+             "buildings.json", "research.json", "decisions.json", "minors.json")}
     data |= {n: list(content.load_lines(n)) for n in ("map.txt", "map_owners.txt")}
     damage(data)
     monkeypatch.setattr(content, "load_json", data.__getitem__)
