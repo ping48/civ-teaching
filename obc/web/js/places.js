@@ -48,3 +48,9 @@ export function homeOf({ country, cities, units, tiles }) {
   const hexes = Object.keys(tiles).map((key) => key.split(",").map(Number));
   return [0, 1].map((axis) => hexes.reduce((sum, hex) => sum + hex[axis], 0) / hexes.length);
 }
+
+/** A country's name within a sentence, or at the start of one: "the Ottoman Empire". */
+export function inText(name, atStart = false) {
+  const article = /Empire|States/.test(name) ? (atStart ? "The " : "the ") : "";
+  return article + name;
+}

@@ -83,19 +83,20 @@ button:disabled { opacity: 0.55; cursor: default; }
 #figures dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
 #top-bar a { white-space: nowrap; }
 
-#stage { position: relative; overflow: hidden; }
+#stage { overflow: hidden; }
 #map { display: block; width: 100%; height: 100%; cursor: pointer; touch-action: none; }
 #map.dragging { cursor: grabbing; }
 
 #notice {
-  position: absolute;
-  top: 10px;
+  position: fixed;
+  top: 60px;
   left: 50%;
   z-index: 2;
   display: flex;
   align-items: center;
   gap: 14px;
-  max-width: calc(100% - 40px);
+  width: max-content;
+  max-width: min(640px, calc(100% - 40px));
   padding: 7px 8px 7px 14px;
   transform: translateX(-50%);
   border: 1px solid var(--ink);
@@ -104,21 +105,6 @@ button:disabled { opacity: 0.55; cursor: default; }
 }
 #notice.error { border-left-color: var(--warning); }
 #notice button { padding: 0.15em 0.6em; }
-
-#overlay {
-  position: absolute;
-  inset: 24px 0 auto;
-  max-width: 720px;
-  max-height: calc(100% - 48px);
-  margin: 0 auto;
-  padding: 20px 26px;
-  overflow-y: auto;
-  border: 1px solid var(--ink);
-  background: var(--sheet);
-}
-#overlay li { margin-top: 10px; }
-#overlay li button { width: 100%; text-align: left; }
-#overlay li strong, #overlay li span { display: block; }
 
 #drawer {
   display: flex;
@@ -186,6 +172,40 @@ h4 { margin: 0 0 0.3em; }
 fieldset { width: 100%; min-width: 0; margin: 0; padding: 4px 10px 8px; border: 1px solid var(--line); }
 .cities { max-height: 130px; overflow-y: auto; }
 .cities label, .cities strong { display: block; }
+
+#stop:not(:empty) { padding: 0 16px 12px; }
+#stop button { padding: 0.3em 0.7em; }
+
+/* The crisis, the beginning of the war and the ending */
+
+#page { height: 100vh; overflow-y: auto; }
+.page-bar { display: flex; justify-content: space-between; padding: 10px 24px; margin: 0; }
+#page-country { padding-left: 10px; border-left: 12px solid var(--country); font-weight: 600; }
+#story { max-width: 760px; margin: 0 auto; padding: 10px 24px 60px; font-size: 1.03rem; }
+#story h1 { font-size: 2rem; }
+#story h1:focus { outline: none; }
+#story h2 { margin-top: 1.5em; }
+.dateline { margin-bottom: 0.2em; color: var(--warning); font-weight: 600; }
+.narrative { font-size: 1.1rem; line-height: 1.55; }
+.news li { margin-bottom: 5px; padding-left: 12px; border-left: 3px solid var(--line); }
+.options li { margin-bottom: 12px; }
+.options button { width: 100%; padding: 12px 16px; text-align: left; }
+.options strong, .options span { display: block; }
+.options .consequences { margin-top: 5px; color: var(--faded); font-size: 0.92em; }
+#story .main { margin-top: 1.4em; padding: 0.7em 1.6em; background: var(--accent); color: #fff; font-weight: 600; }
+#story .main:hover { background: #25374a; }
+.measure { margin-bottom: 20px; padding: 12px 16px; border: 1px solid var(--line); background: var(--sheet); }
+.measure dl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 8px; }
+.measure dt { color: var(--faded); font-size: 0.88rem; }
+.measure dd { margin: 0; font-weight: 600; }
+.measure p { margin: 0; }
+
+/* Real history never looks like the game's own news. */
+.real-war, .measure .real { border-left: 5px solid #3d5a73; background: #e2e9ee; }
+.real-war { margin: 18px 0; padding: 12px 16px; font-family: Georgia, "Times New Roman", serif; }
+#story .real-war h2 { margin-top: 0; }
+.measure .real { padding: 2px 10px; }
+#real-war .real-war { max-height: 220px; margin: 0; overflow-y: auto; }
 
 #tooltip {
   position: fixed;

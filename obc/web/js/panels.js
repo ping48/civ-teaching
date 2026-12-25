@@ -1,7 +1,7 @@
 // The drawer beside the map: its tabs, the panel that is open, and at the foot what
 // still needs attention before the month ends.
 
-import { byId, button, element, monthName } from "./dom.js";
+import { byId, button, confirmButton, element, monthName } from "./dom.js";
 import { cityPanel } from "./panels/city.js";
 import { diplomacyPanel } from "./panels/diplomacy.js";
 import { feedPanel } from "./panels/feed.js";
@@ -164,6 +164,10 @@ export function createPanels({ giveOrder, nextArmy, endTurn }) {
     endButton.hidden = view.phase !== "war" || asking;
     endButton.disabled = busy;
     endButton.textContent = busy ? "Please wait" : `End ${monthName(view.date)} (Enter)`;
+    byId("stop").replaceChildren(view.can_stop ? confirmButton("End the game here",
+      `${view.you.name} is out of the war. If you stop, the game ends for good and shows what `
+      + "came of it.", "Yes, end the game", () => giveOrder({ type: "stop" }),
+      { disabled: busy }) : "");
     strip.replaceChildren(
       element("p", {}, asking ? "Some things are not settled yet:" : "Still to do:"),
       element("ul", {}, ...waiting.map(({ about, text }) => element("li", {},

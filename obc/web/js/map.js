@@ -246,7 +246,7 @@ export function createMap(canvas, { onSelectUnit, onHexClick, onHover = () => {}
 
   /** The ids of the cities whose names are shown at this zoom: all of them close by, the
    *  capitals always, and in between those whose names cover no counter and no other
-   *  name, the player's own first. Worked out anew only when the zoom or the view changes,
+   *  name, those with most industry first. Worked out anew only when the zoom or the view changes,
    *  for the whole map, so that names do not come and go as it is moved. */
   function citiesToName(size) {
     if (names.view === view && names.size === size) return names.ids;
@@ -256,7 +256,7 @@ export function createMap(canvas, { onSelectUnit, onHexClick, onHover = () => {}
         bottom: y + size * 0.5 };
     });
     const ids = new Set();
-    const rank = (city) => (city.capital ? 1000 : city.industry ?? 0);
+    const rank = (city) => (city.capital ? 1000 : city.industry);
     for (const city of Object.values(view.cities).sort((a, b) => rank(b) - rank(a))) {
       const { points, below } = setNameFont(city, size);
       const { x, y } = hexToPixel(...city.hex, size);

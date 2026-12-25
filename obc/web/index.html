@@ -30,18 +30,25 @@
     </header>
     <div id="stage">
       <canvas id="map" aria-label="Map of Europe"></canvas>
-      <div id="notice" role="status" hidden></div>
-      <!-- The crisis and the ending, over the map. -->
-      <section id="overlay" hidden></section>
     </div>
     <aside id="drawer">
       <nav id="tabs" aria-label="Panels"></nav>
       <section id="selection"></section>
       <section id="panels" hidden></section>
+      <!-- "In the real war": view.realwar, once the server sends it. -->
+      <div id="real-war"></div>
       <section id="attention" hidden></section>
       <button id="end-turn" type="button"></button>
+      <div id="stop"></div>
     </aside>
   </div>
+  <!-- The crisis, the beginning of the war and the ending: full pages, with no map. -->
+  <main id="page" hidden>
+    <p class="page-bar"><span id="page-country"></span> <a href="#">Saved games</a></p>
+    <article id="story"></article>
+  </main>
+
+  <div id="notice" role="status" hidden></div>
   <div id="tooltip" hidden></div>
 </body>
 </html>

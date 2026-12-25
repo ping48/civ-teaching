@@ -3,7 +3,9 @@
 // kept here are what the player has picked and whether an order is under way.
 
 import * as api from "./api.js";
+import { beginningPage, crisisPage } from "./crisis.js";
 import { byId, button, element, monthName, questionOpen, takeBackQuestion } from "./dom.js";
+import { endingPage } from "./ending.js";
 import { distance } from "./hex.js";
 import { keyAction } from "./keys.js";
 import { COUNTRY_COLOURS, canAct, createMap } from "./map.js";
@@ -11,6 +13,7 @@ import { describeArmy, holderOf, homeOf, placeName, sameHex, unitAt } from "./pl
 import { describeSelection } from "./selection.js";
 import { createPanels } from "./panels.js";
 import { awaitsOrders } from "./panels/strip.js";
+import { realWarPanel } from "./realwar.js";
 import { openStart } from "./start.js";
 
 const FIGURES = [
@@ -26,6 +29,7 @@ const FIGURES = [
 let gameId = null; // null on the start screen
 let view = null;
 let underWay = null; // the order that is with the server: a token of its own, or null
+let warHasBegun = false; // the crisis has just ended in war, and the player reads how
 let unitId = null; // the player's army that is selected
 let target = null; // the hex of the enemy army it may attack, while the player decides how
 let lookedAt = null; // the hex shown in the drawer when no army is selected
@@ -51,6 +55,7 @@ async function openFromAddress() {
   clearNotice();
   showTooltip(null);
   byId("game").hidden = true;
+  byId("page").hidden = true;
   byId("start").hidden = true;
   if (!id) {
     await openStart();
@@ -59,7 +64,7 @@ async function openFromAddress() {
   try {
     const opened = await api.getView(id);
     if (gameId !== id) return; // the player has gone elsewhere meanwhile
-    byId("game").hidden = false;
+    warHasBegun = false;
     panels.reset();
     pick({});
     show(opened);
@@ -198,10 +203,11 @@ async function showPicked() {
 // ---- Showing the view
 
 function show(newView) {
+  if (view?.phase === "crisis" && newView.phase === "war") warHasBegun = true;
   view = newView;
   map.render(view);
   showTopBar();
-  showOverlay();
+  showPage();
   showDrawer();
   showPicked();
 }
@@ -215,41 +221,33 @@ function showTopBar() {
       element("dt", {}, label), element("dd", {}, view.you[key]))));
 }
 
-/** The crisis or the ending, plainly for now: Task 21 gives them screens of their own. */
-function showOverlay() {
-  const overlay = byId("overlay");
-  overlay.hidden = view.phase === "war";
-  if (view.phase === "crisis") overlay.replaceChildren(...crisisStep(view.crisis));
-  if (view.phase === "ended") overlay.replaceChildren(...ending(view.verdict));
-  overlay.scrollTop = 0;
-}
-
-function crisisStep({ date, title, narrative, options }) {
-  return [
-    element("p", { className: "hint" }, date),
-    element("h2", {}, title),
-    element("p", {}, narrative),
-    element("h3", {}, "What will your government do?"),
-    element("ul", {}, ...options.map((option) => element("li", {},
-      button([
-        element("strong", {}, option.label),
-        element("span", {}, option.description),
-        ...Object.entries(option.trust).map(([country, change]) => element("span",
-          { className: "hint" }, `${view.countries[country].name}: trust ${change}`)),
-      ], () => giveOrder({ type: "crisis_choice", option_id: option.id }))))),
-  ];
-}
-
-function ending({ summary, measures }) {
-  return [
-    element("h2", {}, "The war is over"),
-    element("p", {}, summary),
-    ...measures.map((measure) => element("p", {}, measure.sentence)),
-  ];
+/** The page for this part of the game: the crisis, how the war began, the map or the ending. */
+function showPage() {
+  let story = null;
+  if (view.phase === "crisis") {
+    story = crisisPage(view, (id) => giveOrder({ type: "crisis_choice", option_id: id }));
+  } else if (view.phase === "ended") {
+    story = endingPage(view, () => { location.hash = ""; });
+  } else if (warHasBegun) {
+    story = beginningPage(view, () => {
+      warHasBegun = false;
+      showPage();
+    });
+  }
+  byId("game").hidden = Boolean(story);
+  byId("page").hidden = !story;
+  if (!story) return;
+  byId("page-country").textContent = view.you.name;
+  byId("page-country").style.setProperty("--country", COUNTRY_COLOURS[view.country]);
+  byId("story").replaceChildren(...story);
+  byId("page").scrollTop = 0;
+  byId("story").querySelector("h1").focus({ preventScroll: true });
 }
 
 function showDrawer() {
   panels.render(view, Boolean(underWay));
+  byId("real-war").replaceChildren(realWarPanel(view.realwar));
+  byId("page").inert = Boolean(underWay);
   showSelection();
 }
 
@@ -309,7 +307,7 @@ document.addEventListener("keydown", (event) => {
     key: event.key,
     repeat: event.repeat,
     modified: event.ctrlKey || event.altKey || event.metaKey,
-    playing: view.phase === "war",
+    playing: view.phase === "war" && !warHasBegun,
     control: Boolean(control),
     mapControl: Boolean(control?.closest("#selection")),
     question: questionOpen() || panels.isAsking(),
