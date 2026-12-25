@@ -86,6 +86,8 @@ export function createMap(canvas, { onSelectUnit, onHexClick, onHover = () => {}
   const camera = { x: 0, y: 0, size: DEFAULT_SIZE };
   let width = 0;
   let height = 0;
+  let ratio = 1; // screen pixels to a page pixel
+  let pixelQuery = null;
   let view = null;
   let tiles = []; // what drawing needs of each hex, worked out once per view
   let bounds = null;
@@ -132,7 +134,7 @@ export function createMap(canvas, { onSelectUnit, onHexClick, onHover = () => {}
   // ---- Drawing
 
   function draw() {
-    const ratio = window.devicePixelRatio || 1;
+    if (window.devicePixelRatio !== ratio) setPixels();
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
     context.fillStyle = PAPER; // beyond the edge of the map
     context.fillRect(0, 0, width, height);
@@ -447,28 +449,26 @@ export function createMap(canvas, { onSelectUnit, onHexClick, onHover = () => {}
     moveCamera(camera.x + x - newX, camera.y + y - newY);
   }, { passive: false });
 
+  function setPixels() {
+    ratio = window.devicePixelRatio;
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    // Another ratio, on another screen or with the page zoomed, needs another canvas:
+    // draw sees to that. A query stands for one ratio, so each gets its own.
+    pixelQuery?.removeEventListener("change", redraw);
+    pixelQuery = window.matchMedia(`(resolution: ${ratio}dppx)`);
+    pixelQuery.addEventListener("change", redraw);
+  }
+
   function fitCanvas() {
     width = canvas.clientWidth;
     height = canvas.clientHeight;
-    const ratio = window.devicePixelRatio || 1;
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height * ratio);
+    setPixels();
     // Resizing wipes the canvas, so draw now and not a frame later.
     if (view && width && height) draw();
   }
 
   new ResizeObserver(fitCanvas).observe(canvas);
-  watchPixelRatio();
-
-  /** Fit the canvas again when the window moves to a screen with other pixels, or the
-   *  page is zoomed. The query matches one ratio, so each change needs a new one. */
-  function watchPixelRatio() {
-    window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`)
-      .addEventListener("change", () => {
-        fitCanvas();
-        watchPixelRatio();
-      }, { once: true });
-  }
 
   return { render, setHighlights, centreOn };
 }
