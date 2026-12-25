@@ -225,3 +225,16 @@ def test_food_efficiency_stretches_the_harvest():
     extra = round(farm * (1 + efficiency)) - farm
     assert extra > 0
     assert food_after({"rationing_administration"}) == food_after(set()) + extra
+
+
+def test_effect_total_does_not_depend_on_the_order_of_addition(monkeypatch):
+    # 0.1 + 0.2 is a hair over 0.3, which would round 5 x 1.3 up instead of down.
+    monkeypatch.setattr(research, "technologies", lambda: {
+        "a": {"effects": {"food_efficiency": 0.1}},
+        "b": {"effects": {"food_efficiency": 0.2}},
+    })
+    germany = home().countries["germany"]
+    germany.research_done = {"a", "b"}
+    total = effect_total(germany, "food_efficiency")
+    assert total == 0.3
+    assert round(5 * (1 + total)) == round(5 * 1.3)

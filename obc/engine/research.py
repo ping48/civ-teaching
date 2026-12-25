@@ -16,10 +16,14 @@ def technologies() -> dict[str, dict]:
 
 
 def effect_total(country: Country, key: str) -> float:
-    """The sum of one numeric effect over the country's finished research."""
+    """The sum of one numeric effect over the country's finished research.
+
+    Added in a fixed order and rounded, so that float error cannot tip a later
+    round() one way in one game and the other way in the next.
+    """
     tree = technologies()
-    return float(sum(tree.get(done, {}).get("effects", {}).get(key, 0)
-                     for done in country.research_done))
+    return round(float(sum(tree.get(done, {}).get("effects", {}).get(key, 0)
+                           for done in sorted(country.research_done))), 6)
 
 
 def offensive_modifier(country: Country) -> float:
