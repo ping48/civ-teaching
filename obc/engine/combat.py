@@ -163,11 +163,13 @@ def _lose(state: GameState, unit: Unit, strength: int) -> None:
 
 
 def _refuge(state: GameState, unit: Unit, threat: Hex) -> Hex | None:
-    """A free neighbouring hex the unit's country controls, as far from the
-    attacker as there is."""
+    """A free neighbouring hex held by a friend of the unit's country: its own if
+    there is one, and then as far from the attacker as there is."""
+    friends = state.side(unit.owner)
     places = [
         place for place in neighbors(unit.hex)
         if (tile := state.tiles.get(place)) is not None and tile.terrain != SEA
-        and tile.controller == unit.owner and not movement.unit_at(state, place)
+        and tile.controller in friends and not movement.unit_at(state, place)
     ]
-    return max(places, key=lambda place: (distance(place, threat), place), default=None)
+    return max(places, default=None, key=lambda place: (
+        state.tiles[place].controller == unit.owner, distance(place, threat), place))

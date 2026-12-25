@@ -47,17 +47,22 @@ def parse_action(d: dict) -> Action:
 
 
 def apply_action(state: GameState, country: str, action: Action) -> list[Event]:
-    """Carry out one action for a country, or raise IllegalAction and change nothing."""
+    """Carry out one action for a country, or raise IllegalAction and change nothing.
+
+    What happened is returned and also added to the game's event log.
+    """
+    events: list[Event] = []
     match action:
         case Move():
             _move(state, country, action)
         case Entrench():
             _entrench(state, country, action)
         case Attack():
-            return [_attack(state, country, action)]
+            events.append(_attack(state, country, action))
         case _:
             raise IllegalAction("That order was not understood.")
-    return []
+    state.events.extend(events)
+    return events
 
 
 def _own_unit(state: GameState, country: str, unit_id: str) -> Unit:

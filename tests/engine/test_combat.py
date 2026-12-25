@@ -213,3 +213,35 @@ def test_no_advance_onto_land_the_attacker_may_not_enter():
     s.tiles[at(1, 0)].controller = "britain"  # neither friend nor enemy of germany
     assert not fight(s).took_hex
     assert s.units["g1"].hex == at(0, 0)
+
+
+def british_in_france(owners):
+    """A weak British army on French land, attacked from the west by Germany."""
+    s = tiny_state(["ppp", "ppp"], owners, [("g1", "germany", 0, 0), ("b1", "britain", 1, 0)],
+                   war=[("germany", "britain"), ("germany", "france")])
+    s.units["b1"].strength = 30
+    return s
+
+
+def test_a_beaten_army_falls_back_onto_friendly_land():
+    s = british_in_france(["GFF", "GGG"])
+    result = resolve_attack(s, s.units["g1"], s.units["b1"], "assault")
+    assert result.took_hex and not result.defender_destroyed
+    assert s.units["b1"].hex == at(2, 0)
+    assert s.tiles[at(2, 0)].controller == "france"
+
+
+def test_retreat_prefers_its_own_land_to_a_friends_farther_off():
+    s = british_in_france(["GFF", "GBG"])
+    s.tiles[at(1, 1)].controller = "britain"  # nearer the attacker than the French hex
+    resolve_attack(s, s.units["g1"], s.units["b1"], "assault")
+    assert s.units["b1"].hex == at(1, 1)
+
+
+def test_the_event_log_records_battles_and_nothing_for_a_refused_attack():
+    s = duel()
+    with pytest.raises(IllegalAction):
+        apply_action(s, "germany", Attack("g1", at(2, 0), "assault"))
+    assert s.events == []
+    events = apply_action(s, "germany", Attack("g1", at(1, 0), "assault"))
+    assert s.events == events and s.events[0].kind == "battle"
