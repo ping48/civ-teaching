@@ -37,6 +37,58 @@ def test_entrenched_defence_is_murderous_in_1914(commitment, spirit):
         assert s.units["f1"].hex == at(1, 0)
 
 
+def test_not_even_veterans_break_a_fresh_trench_in_1914():
+    for seed in range(40):
+        for strength in (80, 100):
+            s = duel(attacker=strength, defender=strength, entrench=3, seed=seed)
+            s.countries["germany"].army_morale = s.countries["germany"].readiness = 100
+            s.units["g1"].experience = load_rules()["combat"]["max_experience"]
+            result = fight(s, "all_out")
+            assert result.attacker_loss >= 3 * result.defender_loss > 0
+            assert not result.took_hex
+
+
+OFFENSIVE_1918 = {"heavy_artillery", "air_reconnaissance", "poison_gas", "creeping_barrage",
+                  "tanks", "infiltration_tactics", "combined_arms"}
+
+
+def attack_of_1918(**defender):
+    """All-out, with everything learned in the war, on a trench that is as well dug as
+    ever. defender: what is wrong with those who hold it."""
+    s = duel(attacker=100, defender=defender.get("strength", 100), entrench=3)
+    s.countries["germany"].research_done = set(OFFENSIVE_1918)
+    s.countries["germany"].army_morale = s.countries["germany"].readiness = 80
+    s.countries["france"].army_morale = defender.get("morale", 80)
+    s.countries["france"].munitions = defender.get("munitions", 100)
+    s.units["f1"].supplied = defender.get("supplied", True)
+    return fight(s, "all_out").took_hex
+
+
+def test_in_1918_a_fresh_army_still_holds_but_a_worn_out_one_gives_way():
+    assert not attack_of_1918()
+    assert not attack_of_1918(strength=80)
+    assert attack_of_1918(morale=0)
+    assert attack_of_1918(strength=70, morale=20)
+    assert attack_of_1918(strength=70, munitions=0)
+    assert attack_of_1918(strength=70, supplied=False)
+
+
+def test_defenders_without_shells_or_heart_do_more_poorly():
+    steady = load_rules()["combat"]["steady_morale"]
+    assert 30 <= steady <= 60
+
+    def losses(morale=80, munitions=100):
+        s = duel(entrench=2)
+        s.countries["france"].army_morale, s.countries["france"].munitions = morale, munitions
+        result = fight(s)
+        assert s.countries["france"].munitions == munitions  # defending costs no stock
+        return result.attacker_loss, result.defender_loss
+    fresh = losses()
+    assert losses(morale=steady) == fresh  # grumbling is not breaking
+    assert losses(morale=0)[0] < fresh[0] and losses(morale=0)[1] > fresh[1]
+    assert losses(munitions=0)[0] < fresh[0] and losses(munitions=0)[1] > fresh[1]
+
+
 def test_overwhelming_attack_on_open_ground_takes_the_hex():
     for seed in range(20):
         s = duel(attacker=100, defender=20, seed=seed)

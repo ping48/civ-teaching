@@ -148,9 +148,11 @@ def _attack_power(country: Country, unit: Unit, strength: float, commitment: flo
 def _defence_power(state: GameState, unit: Unit, attackers_modifier: float) -> float:
     rules = load_rules()["combat"]
     dug_in = 1 + _entrenchment(state, unit) * rules["entrench_bonus"] * (1 - attackers_modifier)
-    prepared = 1 + effect_total(state.countries[unit.owner], "defensive_modifier")
+    country = state.countries[unit.owner]
+    prepared = 1 + effect_total(country, "defensive_modifier")
     return (unit.strength * rules["terrain_defence"][state.tiles[unit.hex].terrain] * dug_in
-            * _experience(unit) * prepared
+            * _experience(unit) * prepared * _steadiness(country)
+            * (1 if country.munitions else rules["no_munitions_defence"])
             * (1 if unit.supplied else rules["unsupplied"]))
 
 
@@ -161,6 +163,14 @@ def _entrenchment(state: GameState, unit: Unit) -> int:
     if city is None or "fortress" not in state.cities[city].buildings:
         return unit.entrench
     return max(unit.entrench, load_rules()["economy"]["fortress_entrench"])
+
+
+def _steadiness(country: Country) -> float:
+    """How well the country's soldiers hold a trench: 1.0 as long as their morale is
+    steady, and from there falling to a floor at 0, as whole units give themselves up."""
+    rules = load_rules()["combat"]
+    held = min(country.army_morale / rules["steady_morale"], 1)
+    return rules["broken_defence"] + (1 - rules["broken_defence"]) * held
 
 
 def _spirit(value: int, floor: float) -> float:

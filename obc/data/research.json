@@ -142,7 +142,7 @@
      "cost": 36,
      "requires": ["tanks", "infiltration_tactics", "air_reconnaissance"],
      "earliest": "1917-11",
-     "effects": {"offensive_modifier": 0.1},
+     "effects": {"offensive_modifier": 0.2},
      "blurb": "Infantry, guns, tanks and aircraft are planned to work together, each covering the others' weak points.",
      "review": "unreviewed",
      "sources": ["November 1917: British attack at Cambrai", "August 1918: Allied attack at Amiens"]}
