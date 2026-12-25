@@ -30,19 +30,22 @@ export function monthName(date) {
   return `${MONTHS[month - 1]} ${year}`;
 }
 
-/** A button that first asks, in its own place on the page, whether it is meant. The
- *  focus goes to the safe answer. */
+/** A button that first asks, in its own place on the page, whether it is meant. The safe
+ *  answer comes first and has the focus, and the second click of a double-click, which
+ *  was meant for the button itself, answers nothing. */
 export function confirmButton(label, question, yes, onYes, properties = {}) {
   const holder = element("div", { className: "confirm" });
   const ask = button(label, () => {
-    const no = button("No, go back", () => {
+    const no = button("No, go back", (event) => {
+      if (event.detail > 1) return;
       holder.classList.remove("open");
       holder.replaceChildren(ask);
       ask.focus();
     }, { className: "no" });
     holder.classList.add("open");
     holder.replaceChildren(element("p", {}, question),
-      element("div", { className: "buttons" }, button(yes, onYes), no));
+      element("div", { className: "buttons" }, no,
+        button(yes, (event) => event.detail > 1 || onYes())));
     no.focus();
   }, properties);
   holder.append(ask);

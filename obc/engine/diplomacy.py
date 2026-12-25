@@ -218,7 +218,7 @@ def propose(state: GameState, country: str, to: str, kind: str, terms: dict) -> 
     if receiver.controller == "human":
         state.proposals.append(offer)
         return [_private(state, "proposal", [country, to],
-                         f"{sender.name} has sent {receiver.name} {_OFFERS[kind]}.",
+                         f"{sender.name} has made {receiver.name} an offer: {_OFFERS[kind]}.",
                          proposal=offer["id"])]
     if _responder(state, to, offer):
         return _carry_out(state, offer)
@@ -337,8 +337,10 @@ def month_end_diplomacy(state: GameState) -> list[Event]:
     for offer in [p for p in state.proposals if p["turn"] < state.turn]:
         state.proposals.remove(offer)
         if offer["kind"] != "alliance_call":
-            events.append(_private(state, "proposal_lapsed", [offer["from"], offer["to"]],
-                                   "An offer between governments has lapsed unanswered.",
+            sender, receiver = state.countries[offer["from"]], state.countries[offer["to"]]
+            events.append(_private(state, "proposal_lapsed", [sender.id, receiver.id],
+                                   f"{receiver.name} has let an offer from {sender.name} lapse: "
+                                   f"{_OFFERS[offer['kind']]}.",
                                    proposal=offer["id"]))
         elif _still_stands(state, offer):
             events += break_alliance(state, offer["to"], offer["from"])

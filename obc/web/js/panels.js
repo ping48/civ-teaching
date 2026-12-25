@@ -109,6 +109,7 @@ export function createPanels({ giveOrder, nextArmy, endTurn }) {
 
   function draw() {
     const waiting = outstanding(view);
+    asking &&= waiting.length > 0; // the last of it may have been dealt with on the map
     drawTabs(waiting);
     drawPanel();
     drawAttention(waiting);
@@ -129,6 +130,7 @@ export function createPanels({ giveOrder, nextArmy, endTurn }) {
     const build = TABS.find(([id]) => id === tab)[2];
     if (!build) {
       drawn = null;
+      body.replaceChildren(); // a question left open in it would still hold back the keys
       return;
     }
     const now = document.activeElement;

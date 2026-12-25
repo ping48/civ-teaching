@@ -2,8 +2,8 @@
 
 import { element } from "../dom.js";
 
-const BATTLES = new Set(["battle", "move_stopped", "unit_lost", "unit_disbanded",
-  "unit_withdrawn"]);
+const BATTLES = new Set(["battle", "city_taken", "move_stopped", "unit_lost",
+  "unit_disbanded", "unit_withdrawn"]);
 // The server tells only the country itself of these.
 const HOME = new Set(["building_built", "unit_built", "research_done", "decision", "hunger",
   "strike", "mutiny"]);

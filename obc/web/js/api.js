@@ -1,7 +1,7 @@
 // The server's routes. Every call returns the answer or throws an ApiError whose
 // message can be shown to the player.
 
-export class ApiError extends Error {
+class ApiError extends Error {
   constructor(message, status) {
     super(message);
     this.status = status; // 0 if the server could not be reached

@@ -143,13 +143,15 @@ def apply_action(state: GameState, country: str, action: Action) -> list[Event]:
     """
     _check(_why_not_now(state, action))
     events: list[Event] = []
+    held = {city.id: city.controller for city in state.cities.values()}
     match action:
         case Move():
-            events = _move(state, country, action)
+            events = _move(state, country, action) + _cities_taken(state, country, held)
         case Entrench():
             _entrench(state, country, action)
         case Attack():
             events.append(_attack(state, country, action))
+            events += _cities_taken(state, country, held)
         case SetQueue():
             _set_queue(state, country, action)
         case SetResearch():
@@ -233,6 +235,23 @@ def _move(state: GameState, country: str, action: Move) -> list[Event]:
     else:
         unit.moves_left = 0  # trying costs something, or it would tell for nothing
     return [_stopped_short(state, unit)]
+
+
+def _cities_taken(state: GameState, country: str, held: dict[str, str]) -> list[Event]:
+    """News of each city an army has just marched into, for everyone: who holds the map
+    is no secret. held: who controlled each city before."""
+    events = []
+    for city in state.cities.values():
+        if city.controller == held[city.id]:
+            continue
+        if city.controller != country:  # it goes back to an ally
+            text = f"won back {city.name} for {state.countries[city.controller].name}"
+        else:
+            text = f"{'won back' if city.owner == country else 'taken'} {city.name}"
+        events.append(Event("city_taken", state.turn, ["*"],
+                            f"{state.countries[country].name} has {text}.",
+                            {"country": country, "city": city.id}))
+    return events
 
 
 def _stopped_short(state: GameState, unit: Unit) -> Event:

@@ -2,8 +2,7 @@
 // orders, the choice of how hard to attack, or any other place.
 
 import { button, element, facts } from "./dom.js";
-import { canAct } from "./map.js";
-import { TERRAINS, UNIT_KINDS, holderOf, placeName, tileAt, unitAt } from "./places.js";
+import { TERRAINS, UNIT_KINDS, canAct, holderOf, inText, placeName, tileAt, unitAt } from "./places.js";
 
 const HARD_GROUND = "fhms"; // the ground that shelters a defender
 const MUCH_WEAKER = 0.5; // the enemy's strength as a share of one's own
@@ -30,8 +29,9 @@ function ownArmy(view, { unit, busy, enemies }, { entrench, deselect, openCity }
   const able = canAct(unit, view);
   let hint = "This army has no moves left this month.";
   if (able) {
-    hint = "Click a marked hex to move there."
-      + (enemies ? " Click an enemy army ringed in red to attack it." : "");
+    hint = "Click a marked hex to move there. Next to an enemy army it has to stop, and can attack "
+      + "from there next month."
+      + (enemies ? " Click an enemy army ringed in red to attack it now." : "");
   } else if (view.phase !== "war") hint = "";
   return [
     element("h2", {}, UNIT_KINDS[unit.kind]),
@@ -51,7 +51,7 @@ function place(view, hex, { openCity }) {
   return [
     element("h2", {}, placeName(view, hex)),
     element("p", {}, holderOf(view, hex)),
-    ...(unit ? [element("h3", {}, `${UNIT_KINDS[unit.kind]} of ${view.countries[unit.owner].name}`),
+    ...(unit ? [element("h3", {}, `${UNIT_KINDS[unit.kind]} of ${inText(view.countries[unit.owner].name)}`),
       facts(armyFacts(unit))] : []),
     cityButton(view, hex, openCity),
   ];
@@ -69,12 +69,13 @@ function commitmentChooser(view, { unit, target, busy }, { attack, cancelAttack 
   const { terrain, city } = tileAt(view, target);
   const cityName = city && view.cities[city].name;
   return [
-    element("h2", {}, `Attack the army of ${view.countries[enemy.owner].name}?`),
+    element("h2", {}, `Attack the army of ${inText(view.countries[enemy.owner].name)}?`),
     facts([["Enemy strength", enemy.strength], ["Dug in", digging(enemy)],
       ["Your strength", unit.strength], ["Your munitions", view.you.munitions]]),
     element("p", { className: "warning" }, attackWarning({ unit, enemy, terrain, cityName })),
     element("ul", { className: "commitments" }, ...commitmentsAgainst(unit, enemy, view).map(
-      ({ id, name, meaning, warning }) => element("li", {}, button([element("strong", {}, name), element("span", {}, meaning),
+      ({ id, name, meaning, warning }) => element("li", {}, button([
+        element("strong", {}, name), element("span", {}, meaning),
         warning ? element("span", { className: "error" }, warning) : ""],
         () => attack(id), { disabled: busy })))),
     button("Do not attack (Esc)", cancelAttack),

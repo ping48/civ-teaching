@@ -8,8 +8,8 @@ import { byId, button, element, monthName, questionOpen, takeBackQuestion } from
 import { endingPage } from "./ending.js";
 import { distance } from "./hex.js";
 import { keyAction } from "./keys.js";
-import { COUNTRY_COLOURS, canAct, createMap } from "./map.js";
-import { describeArmy, holderOf, homeOf, placeName, sameHex, unitAt } from "./places.js";
+import { COUNTRY_COLOURS, createMap } from "./map.js";
+import { canAct, describeArmy, holderOf, homeOf, placeName, sameHex, unitAt } from "./places.js";
 import { describeSelection } from "./selection.js";
 import { createPanels } from "./panels.js";
 import { awaitsOrders } from "./panels/strip.js";
@@ -103,6 +103,7 @@ async function order(send, report = notify) {
     if (underWay === mine) {
       underWay = null;
       showDrawer();
+      if (!byId("page").hidden) focusHeading(); // the page could not hold it while inert
     }
   }
 }
@@ -241,6 +242,10 @@ function showPage() {
   byId("page-country").style.setProperty("--country", COUNTRY_COLOURS[view.country]);
   byId("story").replaceChildren(...story);
   byId("page").scrollTop = 0;
+  focusHeading();
+}
+
+function focusHeading() {
   byId("story").querySelector("h1").focus({ preventScroll: true });
 }
 

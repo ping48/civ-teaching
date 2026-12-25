@@ -1,4 +1,5 @@
 import json
+import re
 from concurrent.futures import ThreadPoolExecutor
 
 import pytest
@@ -7,9 +8,10 @@ from fastapi.testclient import TestClient
 
 from obc.bots.bot import crisis_choice, take_bot_turn
 from obc.__main__ import main
-from obc.engine import crisis, homefront, naval, turn
+from obc.engine import crisis, economy, homefront, naval, turn
 from obc.engine.actions import apply_action, parse_action
 from obc.engine.fog import visible_hexes
+from obc.engine.hexgrid import neighbors
 from obc.engine.state import Event
 from obc.server.app import create_app
 from obc.server.store import Store
@@ -255,13 +257,78 @@ def test_view_never_contains_unseen_enemy_units(client, store):
     for _ in range(3):
         state = store.load(game_id)
         seen = visible_hexes(state, "germany")
-        assert set(view["units"]) == {u.id for u in state.units.values() if u.hex in seen}
-        assert set(view["units"]) < set(state.units)
-        assert all({"*", "germany"} & set(e["visible_to"]) for e in view["events"])
+        shown = sorted((u["owner"], u["hex"]) for u in view["units"].values())
+        assert shown == sorted((u.owner, list(u.hex)) for u in state.units.values()
+                               if u.hex in seen)
+        assert len(shown) < len(state.units)
+        told = {e.text for e in state.events if {"*", "germany"} & set(e.visible_to)}
+        assert {e["text"] for e in view["events"]} <= told
         assert all(e["turn"] >= view["turn"] - 1 for e in view["events"])
         body = client.post(f"/api/games/{game_id}/end-turn", json={"turn": view["turn"]}).json()
-        assert all({"*", "germany"} & set(e["visible_to"]) for e in body["events"])
+        assert body["events"] == body["view"]["events"]
         view = body["view"]
+
+
+def test_an_event_does_not_say_who_else_was_told(client, store):
+    game_id = new_game(client)
+    state = store.load(game_id)
+    state.events.append(Event("warning", 0, ["germany", "france"], "Britain warns you.", {}))
+    store.save(game_id, state)
+    response = client.get(f"/api/games/{game_id}")
+    [event] = response.json()["events"]
+    assert event["text"] == "Britain warns you."
+    assert "visible_to" not in response.text
+
+
+def test_the_id_of_a_foreign_army_gives_nothing_away_and_stays_the_same(client, store):
+    game_id = new_game(client)
+    to_war(client, store, game_id)
+    state = store.load(game_id)
+    seen = visible_hexes(state, "germany")
+    place = next(h for h, t in state.tiles.items() if h in seen and t.terrain == "p"
+                 and t.owner == "france" and not any(u.hex == h for u in state.units.values()))
+    raised = economy.raise_unit(state, "france", "army", place)
+    store.save(game_id, state)
+
+    units = client.get(f"/api/games/{game_id}").json()["units"]
+    assert units == client.get(f"/api/games/{game_id}").json()["units"]
+    assert raised.id not in units
+    by_hex = {tuple(u["hex"]): (key, u["id"]) for key, u in units.items()}
+    for unit in state.units.values():
+        if unit.hex not in seen:
+            continue
+        key, uid = by_hex[unit.hex]
+        assert key == uid
+        assert (uid == unit.id) == (unit.owner == "germany")
+        if unit.owner != "germany":
+            assert re.fullmatch("[0-9a-f]{12}", uid)
+    # Nor does the order in which they come tell the old from the new.
+    foreign = [uid for uid, u in units.items() if u["owner"] != "germany"]
+    assert foreign == sorted(foreign)
+
+
+def test_a_foreign_army_takes_no_orders_by_either_id_but_can_be_attacked(client, store):
+    game_id = new_game(client)
+    to_war(client, store, game_id)
+    state = store.load(game_id)
+    ours = next(u for u in state.units.values() if u.owner == "germany" and u.kind == "army")
+    enemy = next(u for u in state.units.values() if u.owner == "france")
+    enemy.hex = next(h for h in neighbors(ours.hex) if h in state.tiles
+                     and state.tiles[h].terrain != "."
+                     and not any(u.hex == h for u in state.units.values()))
+    store.save(game_id, state)
+    units = client.get(f"/api/games/{game_id}").json()["units"]
+    shown = next(uid for uid, u in units.items() if tuple(u["hex"]) == enemy.hex)
+    for uid in (shown, enemy.id):
+        assert client.get(f"/api/games/{game_id}/reachable/{uid}").status_code == 404
+        response = client.post(f"/api/games/{game_id}/actions",
+                               json={"type": "entrench", "unit_id": uid})
+        assert (response.status_code, response.json()["error"]) == (
+            400, "You have no such army.")
+    response = client.post(f"/api/games/{game_id}/actions", json={
+        "type": "attack", "unit_id": ours.id, "target": list(enemy.hex), "commitment": "probe"})
+    assert response.status_code == 200
+    assert "battle" in {e["kind"] for e in response.json()["events"]}
 
 
 @pytest.mark.parametrize("player", sorted(POWERS - {"germany", "ottoman"}))
@@ -420,6 +487,14 @@ def test_static_files_are_served_at_the_root(client):
     assert "js/main.js" in client.get("/").text
     for module in ("api", "hex", "map", "main", "panels", "panels/city", "crisis", "ending"):
         assert client.get(f"/js/{module}.js").status_code == 200
+
+
+def test_the_browser_checks_the_clients_files_every_time(client):
+    for path in ("/", "/style.css", "/js/main.js"):
+        response = client.get(path)
+        assert response.headers["cache-control"] == "no-cache"
+        again = client.get(path, headers={"If-None-Match": response.headers["etag"]})
+        assert again.status_code == 304 and again.headers["cache-control"] == "no-cache"
 
 
 class Uninterrupted:

@@ -1,11 +1,19 @@
 // Dealing with the other governments: their offers, and one row for each country.
 
 import { button, confirmButton, element, listed } from "../dom.js";
+import { inText } from "../places.js";
 
 const BREAKING = "Your government loses stability, every other country will trust you less, and "
   + "your armies in that country's land are sent home.";
 const RELATIONS = { war: "At war with you", ceasefire: "Ceasefire", ally: "Your ally",
   neutral: "Neutral towards you" };
+
+/** How a country stands to the player, in words. */
+export function standing(view, { relation, at_war_with: enemies }) {
+  const shared = enemies.some((id) => view.countries[id]?.relation === "war");
+  return relation === "neutral" && shared ? "Not your ally, but fighting an enemy of yours"
+    : RELATIONS[relation];
+}
 
 /** The offers that make sense to a country that stands like this to the player. */
 export function offersTo(relation) {
@@ -20,13 +28,15 @@ export function offersTo(relation) {
 /** What it means to stop fighting this enemy while an ally fights on, or "". */
 function betrayal(view, enemy, isPeace) {
   const allies = view.you.allies.filter((ally) => view.countries[ally].at_war_with.includes(enemy))
-    .map((ally) => view.countries[ally].name);
+    .map((ally) => inText(view.countries[ally].name));
   if (!allies.length) return "";
   const many = allies.length > 1;
-  const still = `${listed(allies)} still ${many ? "fight" : "fights"} ${view.countries[enemy].name}.`;
+  const names = listed(allies);
+  const still = `${names[0].toUpperCase()}${names.slice(1)} still ${many ? "fight" : "fights"} `
+    + `${inText(view.countries[enemy].name)}.`;
   // A government that a revolution brought in may be let off: the old one has paid.
   const can = view.you.government === "successor" ? "can break" : "breaks";
-  const breaks = `${can} your alliance with ${listed(allies)}, which costs your government `
+  const breaks = `${can} your alliance with ${names}, which costs your government `
     + "stability and other countries' trust.";
   return isPeace ? `${still} Making peace alone ${breaks}`
     : `${still} A ceasefire that lasts some months while ${many ? "they do" : "it does"} ${breaks}`;
@@ -40,7 +50,8 @@ const CEDED_LAND = "With a city goes the land around it.";
  *  askAccept or askDecline if that answer has to be confirmed. The terms are the
  *  sender's: "cede" is what it gives up, "gain" what it wants. */
 export function describeProposal(view, { kind, from, terms, turn }) {
-  const name = view.countries[from].name;
+  const name = inText(view.countries[from].name);
+  const starting = inText(view.countries[from].name, true);
   const places = (ids) => listed(ids.map((id) => view.cities[id].name));
   const { cede = [], gain = [] } = terms;
   const lapses = turn < view.turn;
@@ -48,17 +59,17 @@ export function describeProposal(view, { kind, from, terms, turn }) {
   const answers = { accept: "Accept", decline: "Decline", deadline };
   switch (kind) {
     case "alliance":
-      return { title: `${name} offers you an alliance`,
+      return { title: `${starting} offers you an alliance`,
         terms: "If either of you is attacked, the other is called on to join the war.", ...answers };
     case "ceasefire":
-      return { title: `${name} offers you a ceasefire`,
+      return { title: `${starting} offers you a ceasefire`,
         terms: ["The fighting between you stops, and each side keeps the land it holds for now.",
           betrayal(view, from, false)].filter(Boolean).join(" "),
         ...answers, askAccept: `Stop fighting ${name}?` };
     case "peace":
-      return { title: `${name} offers you peace`,
+      return { title: `${starting} offers you peace`,
         terms: [
-          cede.length ? `${name} would give you ${places(cede)}.` : "",
+          cede.length ? `${starting} would give you ${places(cede)}.` : "",
           gain.length ? `You would give ${name} ${places(gain)}.` : "",
           cede.length || gain.length ? CEDED_LAND : "No city changes owner.",
           "Other occupied land goes back to its owner.",
@@ -67,20 +78,20 @@ export function describeProposal(view, { kind, from, terms, turn }) {
         ].filter(Boolean).join(" "),
         ...answers, askAccept: `Make peace with ${name} on these terms?` };
     case "territory_promise":
-      return { title: `${name} makes a promise of territory`,
+      return { title: `${starting} makes a promise of territory`,
         terms: [
           cede.length ? `It promises you ${places(cede)}.` : "",
           gain.length ? `It wants ${places(gain)} for itself.` : "",
           "This is only a promise: no land changes hands now.",
         ].filter(Boolean).join(" "), ...answers };
     case "help_request":
-      return { title: `${name} asks for your help`,
+      return { title: `${starting} asks for your help`,
         terms: `It asks you to send armies to the front near ${places([terms.front_city])}. Saying `
           + "yes is a promise. The armies stay yours to command.", ...answers };
     case "alliance_call": {
-      const enemy = view.countries[terms.against].name;
-      return { title: `${name} calls on you to honour your alliance`,
-        terms: `${name} has been attacked by ${enemy}. Refusing costs your government stability, `
+      const enemy = inText(view.countries[terms.against].name);
+      return { title: `${starting} calls on you to honour your alliance`,
+        terms: `${starting} has been attacked by ${enemy}. Refusing costs your government stability, `
           + "and every other country will trust you less.",
         accept: `Stand by ${name}: war with ${enemy}`, decline: "Refuse, and break the alliance",
         askAccept: `This puts your country at war with ${enemy}.`,
@@ -88,7 +99,7 @@ export function describeProposal(view, { kind, from, terms, turn }) {
         deadline: `Not answering${lapses ? " this month" : ""} counts as refusing.` };
     }
     default:
-      return { title: `${name} makes you an offer`, terms: "", ...answers };
+      return { title: `${starting} makes you an offer`, terms: "", ...answers };
   }
 }
 
@@ -127,11 +138,12 @@ function offerToAnswer({ view, locked, send }, proposal) {
 }
 
 function countryRow(context, ui, country) {
+  const { view } = context;
   const isOpen = ui.country === country.id;
   return element("li", {},
     button([
       element("strong", {}, country.name),
-      element("span", {}, `${RELATIONS[country.relation]}. Its trust in you: ${country.trust}`),
+      element("span", {}, `${standing(view, country)}. Its trust in you: ${country.trust}`),
     ], () => {
       Object.assign(ui, { country: isOpen ? null : country.id, offer: null, cede: new Set(),
         gain: new Set() });
@@ -142,8 +154,9 @@ function countryRow(context, ui, country) {
 
 function dealings(context, ui, country) {
   const { view, locked, send, messageAt } = context;
-  const { id, name, relation } = country;
-  const names = (ids) => listed(ids.map((other) => view.countries[other].name)) || "no one";
+  const { id, relation } = country;
+  const name = inText(country.name);
+  const names = (ids) => listed(ids.map((other) => inText(view.countries[other].name))) || "no one";
   const act = (action) => () => send(action, id);
   const settings = { disabled: locked };
   return element("div", { className: "dealings" },
@@ -160,14 +173,16 @@ function dealings(context, ui, country) {
       BREAKING,
       "Yes, break it", act({ type: "break_alliance", ally: id }), settings) : "",
     relation === "neutral" || relation === "ally" ? confirmButton("Declare war",
-      `${name}'s allies may join the war against you, and others will see you as the attacker.`
+      `${inText(country.name, true)}'s allies may join the war against you, and others will see you as the attacker.`
       + (relation === "ally" ? " It also breaks your alliance, which costs stability and trust."
         : ""),
       `Yes, go to war with ${name}`, act({ type: "declare_war", target: id }), settings) : "");
 }
 
 /** One kind of offer: a button, or a button that opens the terms to fill in. */
-function offerForm({ view, locked, send, refresh }, ui, { id, name }, kind) {
+function offerForm({ view, locked, send, refresh }, ui, country, kind) {
+  const { id } = country;
+  const name = inText(country.name);
   const propose = (terms) => send({ type: "propose", to: id, kind, terms }, id);
   const settings = { disabled: locked };
   if (kind === "alliance") return button("Offer an alliance", () => propose({}), settings);
@@ -198,7 +213,7 @@ function offerForm({ view, locked, send, refresh }, ui, { id, name }, kind) {
     return element("div", { className: "terms" }, open,
       cityPicker(view, `You give ${name}`, all.filter((city) => city.owner === view.country),
         ui.cede),
-      cityPicker(view, `${name} gives you`, all.filter((city) => city.owner === id), ui.gain),
+      cityPicker(view, `${inText(country.name, true)} gives you`, all.filter((city) => city.owner === id), ui.gain),
       element("p", { className: "hint" }, `${CEDED_LAND} Other occupied land goes back to `
         + `its owner. ${PEACE_AT_HOME} ${betrayal(view, id, true)}`),
       confirmButton("Send the offer", `If ${name} accepts, there is peace at once, on these terms.`,
@@ -207,8 +222,9 @@ function offerForm({ view, locked, send, refresh }, ui, { id, name }, kind) {
   return element("div", { className: "terms" }, open,
     element("p", { className: "hint" }, "A promise is about the future: no land changes hands now."),
     cityPicker(view, `Promised to ${name}`, all.filter((city) => city.owner !== id), ui.cede),
-    cityPicker(view, "Wanted for your own country",
-      all.filter((city) => city.owner !== view.country), ui.gain),
+    cityPicker(view, "Wanted for your own country", all
+      .filter((city) => city.owner !== view.country)
+      .sort((a, b) => (b.owner === id) - (a.owner === id)), ui.gain), // theirs first
     button("Send the promise", () => propose(terms()), settings));
 }
 

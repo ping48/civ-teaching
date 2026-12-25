@@ -13,7 +13,7 @@ COMMITMENTS = ("probe", "assault", "all_out")
 def duel(attacker=80, defender=80, entrench=0, seed=1, terrain="ppp", owners="GFF", **kwargs):
     """g1 attacks f1 next door; f1 has a free French hex behind it."""
     s = tiny_state([terrain], [owners], [("g1", "germany", 0, 0), ("f1", "france", 1, 0)],
-                   **{"war": WAR} | kwargs)
+                   **{"war": WAR, "cities": [("koeln", 0, 0)]} | kwargs)
     s.seed = seed
     s.units["g1"].strength = attacker
     s.units["f1"].strength = defender
@@ -223,6 +223,12 @@ def test_attack_action_reports_the_battle_and_ends_the_units_turn():
     assert s.units["g1"].moves_left == 0
     with pytest.raises(IllegalAction):
         apply_action(s, "germany", Entrench("g1"))
+
+
+def test_the_report_of_a_battle_names_the_city_nearest_to_it():
+    s = duel(cities=[("koeln", 0, 0), ("lille", 2, 0), ("metz", 1, 0)])
+    [event] = apply_action(s, "germany", Attack("g1", at(1, 0), "probe"))
+    assert event.text.startswith(f"Germany attacked near {s.cities['metz'].name} and ")
 
 
 def test_cannot_attack_ally_neutral_or_twice():

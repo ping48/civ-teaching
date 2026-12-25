@@ -31,10 +31,15 @@ export function holderOf(view, hex) {
   return controller === owner ? name : `${name}, held by ${view.countries[controller].name}`;
 }
 
+/** Whether an army is the player's and still has moves this month. */
+export function canAct(unit, view) {
+  return view.phase === "war" && unit.owner === view.country && unit.moves_left > 0;
+}
+
 /** An army as anyone who sees it knows it. */
 export function describeArmy(view, { kind, owner, strength, entrench }) {
   const dugIn = entrench ? `dug in to level ${entrench}` : "not dug in";
-  return `${UNIT_KINDS[kind]} of ${view.countries[owner].name}, strength ${strength}, ${dugIn}`;
+  return `${UNIT_KINDS[kind]} of ${inText(view.countries[owner].name)}, strength ${strength}, ${dugIn}`;
 }
 
 /** The hex [q, r] to open the map at: the player's capital, or if that has been given

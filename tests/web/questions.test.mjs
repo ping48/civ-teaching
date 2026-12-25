@@ -51,6 +51,10 @@ test("ending the month asks once, and only the answer ends it", () => {
   assert.equal(endOfMonth({ waiting: some, asking: true, clicks: 1, confirmed: true }), "end");
 });
 
+test("a question about things that have since been settled does not hold up the month", () => {
+  assert.equal(endOfMonth({ waiting: [], asking: true, clicks: 0 }), "end");
+});
+
 test("the second click of a double-click never ends a month", () => {
   const some = [{ about: "armies" }];
   assert.equal(endOfMonth({ waiting: some, asking: true, clicks: 2, confirmed: true }), "ignore");
@@ -91,6 +95,15 @@ test("stopping while an ally fights on is said to break that alliance, by name",
   }
   assert.match(describeProposal(world(["russia"], ["germany"], "successor"),
     offer("peace", "germany")).terms, /can break your alliance/);
+});
+
+test("the Ottoman Empire has its article, also at the start of a sentence", () => {
+  const view = world(["ottoman"], []);
+  view.countries.ottoman = { name: "Ottoman Empire", at_war_with: ["germany"] };
+  assert.match(describeProposal(view, offer("alliance", "ottoman")).title,
+    /^The Ottoman Empire offers/);
+  assert.match(describeProposal(view, offer("peace", "germany")).terms,
+    /The Ottoman Empire still fights Germany.*alliance with the Ottoman Empire/);
 });
 
 test("giving up a city is said to give up its land", () => {

@@ -1,6 +1,6 @@
 // The July Crisis: a page for each step, and one on how the war has begun.
 
-import { button, element, listed } from "./dom.js";
+import { button, element, listed, monthName } from "./dom.js";
 import { inText } from "./places.js";
 
 /** What the other powers did in the step before this one, as far as the player heard. */
@@ -51,9 +51,11 @@ export function howItBegan({ country, countries }) {
   const side = friends.length
     ? `Its ${friends.length === 1 ? "ally is" : "allies are"} ${names(friends)}.`
     : "It has no allies.";
-  const common = enemies.length === 1 ? "enemy" : "enemies";
+  const shareAll = beside.every((other) => enemies.every((id) => other.at_war_with.includes(id)));
+  const common = enemies.length === 1 ? "the same enemy"
+    : `${shareAll ? "" : "some of "}the same enemies`;
   sentences.push(beside.length
-    ? `${side} ${start(names(beside))} ${isAre(beside)} fighting the same ${common}.` : side);
+    ? `${side} ${start(names(beside))} ${isAre(beside)} fighting ${common}.` : side);
   if (out.length) {
     sentences.push(`Of the ${enemies.length ? "" : "other "}great powers, ${names(out)} `
       + `${out.length === 1 ? "has" : "have"} stayed out so far.`);
@@ -90,7 +92,7 @@ export function crisisPage(view, choose) {
 /** openMap(): the player has read it. */
 export function beginningPage(view, openMap) {
   return [
-    element("p", { className: "dateline" }, "August 1914"),
+    element("p", { className: "dateline" }, monthName(view.date)),
     element("h1", { tabIndex: -1 }, "The war has begun"),
     ...howItBegan(view).map((sentence) => element("p", { className: "narrative" }, sentence)),
     button("Open the map", openMap, { className: "main" }),

@@ -86,7 +86,8 @@ def test_repeating_history_is_neither_better_nor_worse(country):
     verdict = judge(like_history(country), country)
     assert [m["key"] for m in verdict.measures] == ["dead", "hunger", "territory", "government"]
     for m in verdict.measures:
-        assert set(m) == {"key", "label", "yours", "real", "better", "sentence"}
+        assert set(m) == {"key", "label", "yours", "real", "better", "yours_text",
+                          "real_text", "sentence"}
         assert m["yours"] == m["real"] and m["better"] is False
     assert "Better" not in verdict.summary and "Worse" not in verdict.summary
 
@@ -111,6 +112,77 @@ def test_hunger_grows_with_the_dead():
         seen.append(measure(judge(state, "germany"), "hunger"))
     assert [m["yours"] for m in seen] == [0, 1, 2, 3, 4]
     assert [m["better"] for m in seen] == [True, True, True, False, False]
+
+
+def test_the_values_are_put_as_a_reader_would():
+    state = ended()
+    state.countries["germany"].dead_military = 1_398_000
+    def row(key):
+        m = measure(judge(state, "germany"), key)
+        return m["yours_text"], m["real_text"]
+    assert row("dead") == ("1,398,000", "2,037,000")
+    assert row("territory") == ("As many as in 1914", "4 fewer")
+    assert row("government") == ("Survived", "Did not survive")
+    seen = []
+    for index in range(5):
+        starve(state.countries["germany"], index)
+        seen.append(row("hunger")[0])
+    assert seen == ["Always enough to eat", "Short of food at times",
+                    "Short of food, the weakest suffering most", "Severe hunger", "Famine"]
+
+
+@pytest.mark.parametrize("dead, says", [
+    (530_000, "The same as in the real war: people went as hungry."),
+    (570_000, "The same as in the real war: people went as hungry."),
+    (750_400, "People went about as hungry as in the real war, though more of them died of it."),
+    (445_000, None),  # a lower level: less hungry
+])
+def test_hunger_is_called_the_same_only_if_as_many_died_of_it(dead, says):
+    state = ended()
+    state.countries["germany"].dead_civilian = dead
+    summary = judge(state, "germany").summary
+    if says:
+        assert says in summary
+    else:
+        assert "people went less hungry" in summary
+    assert ("as hungry" in summary) == bool(says)
+
+
+def test_hunger_that_killed_clearly_fewer_says_so():
+    state = ended("austria")  # really 467,000, of 52,000,000
+    state.countries["austria"].dead_civilian = 400_000
+    verdict = judge(state, "austria")
+    assert measure(verdict, "hunger")["yours"] == measure(verdict, "hunger")["real"]
+    assert "though fewer of them died of it" in verdict.summary
+
+
+@pytest.mark.parametrize("country, change, says", [
+    ("germany", -1, "Better than in the real war: fewer men were lost, people went less hungry, "
+                    "the country lost fewer cities"),
+    ("germany", 0, "the country held as many cities as in 1914"),
+    ("germany", 2, "the country gained cities"),
+    ("germany", -4, "The same as in the real war: the country lost as many cities"),
+    ("germany", -5, "Worse than in the real war: the country lost more cities"),
+    ("france", -1, "Worse than in the real war: the country lost cities"),
+    ("france", 0, "Worse than in the real war: the country held no more cities than in 1914"),
+    ("france", 1, "Worse than in the real war: the country gained fewer cities"),
+    ("france", 5, "the country gained as many cities"),
+    ("france", 6, "the country gained more cities"),
+])
+def test_the_summary_agrees_with_the_cities_held(country, change, says):
+    state = ended(country)
+    from_, to = (country, "serbia") if change < 0 else ("russia", country)
+    moved = [c for c in state.cities.values() if c.owner == from_][:abs(change)]
+    for city in moved:
+        city.controller = to
+    verdict = judge(state, country)
+    assert measure(verdict, "territory")["yours"] == change
+    assert says in verdict.summary
+
+
+def test_the_summary_says_what_became_of_a_government_as_in_reality():
+    assert judge(like_history("germany"), "germany").summary.endswith("the government fell.")
+    assert judge(like_history("france"), "france").summary.endswith("the government survived.")
 
 
 def test_territory_is_what_the_country_holds_against_1914():

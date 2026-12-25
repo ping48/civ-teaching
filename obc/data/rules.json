@@ -193,6 +193,7 @@
   },
   "judgement": {
     "hunger_levels": [1, 7.5, 15],
+    "same_hunger_margin": 0.1,
     "weights": {"dead": 40, "hunger": 15, "territory": 15, "government_fell": 50, "only_yours_fell": 30}
   },
   "trust_bands": [[0, "hostile"], [25, "wary"], [40, "neutral"], [60, "friendly"], [75, "trusting"]]

@@ -85,6 +85,10 @@ def resolve_attack(state: GameState, attacker: Unit, defender: Unit,
     return CombatResult(attacker_loss, defender_loss, took_hex, destroyed)
 
 
+def _nearest_city(state: GameState, place: Hex) -> str:
+    return min(state.cities.values(), key=lambda city: (distance(city.hex, place), city.id)).name
+
+
 def battle_event(state: GameState, attacker: Unit, defender: Unit, target: Hex,
                  commitment: str, result: CombatResult) -> Event:
     """The report of a battle that has been resolved, for the two countries in it."""
@@ -105,7 +109,7 @@ def battle_event(state: GameState, attacker: Unit, defender: Unit, target: Hex,
         kind="battle",
         turn=state.turn,
         visible_to=[ours.id, theirs.id],
-        text=f"{ours.name} attacked and {ending}, {cost}.",
+        text=f"{ours.name} attacked near {_nearest_city(state, target)} and {ending}, {cost}.",
         data={
             "attacker": ours.id, "defender": theirs.id,
             "attacker_unit": attacker.id, "defender_unit": defender.id,

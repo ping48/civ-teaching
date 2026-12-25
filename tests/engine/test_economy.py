@@ -43,6 +43,7 @@ def test_city_finishes_army_after_enough_months_and_spends_manpower():
     assert state.countries["germany"].manpower == (
         500 - ECONOMY["manpower_cost"]["army"] + needed * growth)
     assert [(e.kind, e.visible_to) for e in events] == [("unit_built", ["germany"])]
+    assert events[0].text.endswith("has raised a new unit: army.")
     assert state.events == []  # the month loop records them
 
 

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
+import { byClaimToName, keepInside } from "../../obc/web/js/map.js";
 import { describeArmy, homeOf } from "../../obc/web/js/places.js";
 import { attackWarning, commitmentsAgainst } from "../../obc/web/js/selection.js";
 
@@ -73,6 +74,22 @@ test("a way to attack that needs more shells than there are says so", () => {
 const city = (id, hex, owner, controller, capital = false) => ({ id, hex, owner, controller, capital });
 const world = (cities, units = {}) => ({
   country: "serbia", cities, units, tiles: { "0,0": {}, "4,0": {}, "0,2": {}, "4,2": {} } });
+
+test("the window onto the map stays inside the map, or shows all of it in the middle", () => {
+  assert.equal(keepInside(50, 0, 100, 20), 50);
+  assert.equal(keepInside(0, 0, 100, 20), 20);
+  assert.equal(keepInside(99, 0, 100, 20), 80);
+  assert.equal(keepInside(0, 0, 100, 60), 50);
+});
+
+test("the player's own cities are named before foreign ones, and capitals before all", () => {
+  const cities = [{ id: "essen", controller: "germany", industry: 7 },
+    { id: "lille", controller: "france", industry: 3 },
+    { id: "lyon", controller: "france", industry: 4 },
+    { id: "berlin", controller: "germany", industry: 5, capital: true }];
+  assert.deepEqual(byClaimToName(cities, "france").map(({ id }) => id),
+    ["berlin", "lyon", "lille", "essen"]);
+});
 
 test("home is the capital while the country owns it, even if it is occupied", () => {
   const cities = { nis: city("nis", [1, 1], "serbia", "serbia"),

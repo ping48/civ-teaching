@@ -179,7 +179,7 @@ def _finish(state: GameState, city: City, item: str, events: list[Event]) -> boo
         return False
     unit = raise_unit(state, country, item, place)
     events.append(_event(state, country, "unit_built",
-                         f"{city.name} has raised a new {_name(item).lower()}.",
+                         f"{city.name} has raised a new unit: {_name(item).lower()}.",
                          city=city.id, unit=unit.id, hex=list(place)))
     return True
 

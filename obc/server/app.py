@@ -9,12 +9,13 @@ import secrets
 import threading
 from pathlib import Path
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from starlette.exceptions import HTTPException
+from starlette.types import Scope
 
 import obc.bots  # noqa: F401 -- lets the computer powers answer offers
 from obc.bots.bot import crisis_choice, take_bot_turn
@@ -36,6 +37,16 @@ class NewGame(BaseModel):
 
 class EndTurn(BaseModel):
     turn: int
+
+
+class ClientFiles(StaticFiles):
+    """The client's files, which the browser may keep but must ask about every time:
+    after an update, old and new modules do not work together."""
+
+    async def get_response(self, path: str, scope: Scope) -> Response:
+        response = await super().get_response(path, scope)
+        response.headers["Cache-Control"] = "no-cache"
+        return response
 
 
 class Refused(Exception):
@@ -143,5 +154,5 @@ def create_app(store: Store) -> FastAPI:
             store.save(game_id, state)
             return {"events": visible_events(state, events), "view": game_view(state)}
 
-    app.mount("/", StaticFiles(directory=WEB_DIR, html=True))
+    app.mount("/", ClientFiles(directory=WEB_DIR, html=True))
     return app

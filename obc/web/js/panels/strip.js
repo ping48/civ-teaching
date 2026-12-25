@@ -1,7 +1,7 @@
 // What still needs the player's attention before the month ends.
 
 import { counted } from "../dom.js";
-import { canAct } from "../map.js";
+import { canAct } from "../places.js";
 
 /** Whether an army of the player's may be waiting to be told what to do. One that is dug
  *  in and has stayed there this month is doing its work. */
@@ -14,7 +14,7 @@ export function awaitsOrders(unit, view) {
  *  clicks: how many came in quick succession, 0 for a key. confirmed: this is the answer. */
 export function endOfMonth({ waiting, asking, clicks, confirmed = false }) {
   if (clicks > 1) return "ignore"; // the first of a double-click has been dealt with
-  if (confirmed || (!waiting.length && !asking)) return "end";
+  if (confirmed || !waiting.length) return "end";
   return asking ? "ignore" : "ask";
 }
 
@@ -31,7 +31,8 @@ export function outstanding(view) {
     { about: "decisions", count: view.decisions.length,
       text: `${counted(view.decisions.length, "decision")} to take` },
     { about: "proposals", count: offers, text: `${counted(offers, "offer")} to answer` },
-    { about: "armies", count: armies, text: `${counted(armies, "army", "armies")} ${armies === 1 ? "is" : "are"} waiting for orders` },
+    { about: "armies", count: armies,
+      text: `${counted(armies, "army", "armies")} ${armies === 1 ? "is" : "are"} waiting for orders` },
     { about: "cities", count: cities,
       text: `${counted(cities, "city", "cities")} ${cities === 1 ? "has" : "have"} no orders` },
     { about: "research", count: Number(canResearch), text: "No research chosen" },

@@ -5,7 +5,6 @@ the client needs no rules of its own. Only the player's affairs go in, and the
 judgement only once the game is over.
 """
 
-from dataclasses import asdict
 from hashlib import sha256
 from math import ceil
 
@@ -28,6 +27,7 @@ _EVENT_DATA = {
     "building_built": ("country", "city", "building"),
     "ceasefire": ("countries",),
     "ceasefire_ending": ("country", "target"),
+    "city_taken": ("country", "city"),
     "crisis_move": ("country", "step"),
     "decision": ("country", "decision", "option"),  # the player's own only
     "hunger": ("country", "dead"),  # the player's own only
@@ -88,6 +88,7 @@ def game_view(state: GameState) -> dict:
                           in load_rules()["combat"]["commitment"].items()},
         "can_stop": state.phase == "war" and why_not_stop(state, player) is None,
     }
+    view["units"] = _units(state, view["units"])
     view["you"]["trust"] = {cid: _trust_word(trust)
                             for cid, trust in state.countries[player].trust.items()}
     for cid, entry in view["countries"].items():
@@ -117,8 +118,22 @@ def visible_events(state: GameState, events: list[Event]) -> list[dict]:
         if {"*", state.player} & set(event.visible_to):
             data = {key: event.data[key] for key in _EVENT_DATA.get(event.kind, ())
                     if key in event.data}
-            seen.append(asdict(event) | {"data": data})
+            # Not who else was told: that is for them to say.
+            seen.append({"kind": event.kind, "turn": event.turn, "text": event.text,
+                         "data": data})
     return seen
+
+
+def _units(state: GameState, units: dict[str, dict]) -> dict[str, dict]:
+    """The armies in sight, the foreign ones under other ids and sorted by them. The real
+    ids, and the order of the armies in the state, tell when each was raised. Only the
+    player's own armies are ever named in an order, so no id needs to be read back."""
+    own = {uid: unit for uid, unit in units.items() if unit["owner"] == state.player}
+    foreign = {}
+    for uid in units.keys() - own.keys():
+        alias = sha256(f"{state.seed}:unit:{uid}".encode()).hexdigest()[:12]
+        foreign[alias] = units[uid] | {"id": alias}
+    return own | dict(sorted(foreign.items()))
 
 
 def _shuffled(state: GameState, occasion: str, options: list[dict]) -> list[dict]:

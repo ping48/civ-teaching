@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { losesWork, moveItem, queueNotes, removeItem } from "../../obc/web/js/panels/city.js";
-import { describeProposal, offersTo } from "../../obc/web/js/panels/diplomacy.js";
+import { describeProposal, offersTo, standing } from "../../obc/web/js/panels/diplomacy.js";
 import { groupEvents } from "../../obc/web/js/panels/feed.js";
 import { sortTechs, techNote } from "../../obc/web/js/panels/research.js";
 import { outstanding } from "../../obc/web/js/panels/strip.js";
@@ -70,10 +70,11 @@ const event = (kind, data = {}) => ({ kind, data, text: kind });
 
 test("events are grouped by kind, in the order they came, without empty groups", () => {
   const events = [event("war_declared", { country: "germany" }), event("battle"),
-    event("unit_built", { country: "germany" }), event("move_stopped"), event("brand_new_kind")];
+    event("unit_built", { country: "germany" }), event("move_stopped"),
+    event("city_taken", { country: "france" }), event("brand_new_kind")];
   assert.deepEqual(
     groupEvents(events, "germany").map(({ name, events: own }) => [name, own.map((e) => e.kind)]), [
-      ["Battles and armies", ["battle", "move_stopped"]],
+      ["Battles and armies", ["battle", "move_stopped", "city_taken"]],
       ["At home", ["unit_built"]],
       ["Abroad", ["war_declared", "brand_new_kind"]],
     ]);
@@ -190,6 +191,14 @@ test("every kind of offer can be put into words", () => {
       assert.match(words, new RegExp(world.cities[id].name));
     }
   }
+});
+
+test("a country that fights the same enemy is not called neutral", () => {
+  const serbia = { relation: "neutral", at_war_with: ["austria"] };
+  const views = ["war", "neutral"].map((relation) => ({ countries: { austria: { relation } } }));
+  assert.deepEqual(views.map((view) => standing(view, serbia)),
+    ["Not your ally, but fighting an enemy of yours", "Neutral towards you"]);
+  assert.equal(standing(views[0], { ...serbia, relation: "ally" }), "Your ally");
 });
 
 test("the offers on hand fit how the two countries stand", () => {

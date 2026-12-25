@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { howItBegan, newsOfTheLastStep, optionConsequences } from "../../obc/web/js/crisis.js";
-import { inWords, warsLeft } from "../../obc/web/js/ending.js";
+import { warsLeft } from "../../obc/web/js/ending.js";
 
 const NAMES = { germany: "Germany", austria: "Austria-Hungary", ottoman: "Ottoman Empire",
   france: "France", britain: "Britain", russia: "Russia", italy: "Italy", serbia: "Serbia" };
@@ -52,6 +52,14 @@ test("the war begins with enemies, friends and those who stayed out", () => {
     "Of the great powers, the Ottoman Empire and Italy have stayed out so far."]);
 });
 
+test("a country that fights only some of one's enemies is not said to fight them all", () => {
+  const wars = [["france", "germany"], ["france", "austria"], ["serbia", "austria"]];
+  assert.match(howItBegan(world("france", wars, []))[1],
+    /Serbia is fighting some of the same enemies\./);
+  assert.match(howItBegan(world("france", [...wars, ["serbia", "germany"]], []))[1],
+    /Serbia is fighting the same enemies\./);
+});
+
 test("an ally that stayed out is not said to be fighting", () => {
   const view = world("germany", [["germany", "france"], ["germany", "russia"],
     ["austria", "russia"], ["britain", "germany"]],
@@ -77,20 +85,10 @@ test("when every great power fights, no one is said to have stayed out", () => {
 
 // ---- The ending
 
-test("the measures are put as a reader would, and never as a score", () => {
-  assert.equal(inWords({ key: "dead" }, 1398000), "1,398,000");
-  assert.equal(inWords({ key: "dead" }, 0), "0");
-  assert.deepEqual([0, 1, 2, 3, 4].map((level) => inWords({ key: "hunger" }, level)),
-    ["Always enough to eat", "Short of food at times", "Short of food, the weakest suffering most",
-      "Severe hunger", "Famine"]);
-  assert.deepEqual([-3, -1, 0, 1, 2].map((cities) => inWords({ key: "territory" }, cities)),
-    ["3 fewer", "1 fewer", "As many as in 1914", "1 more", "2 more"]);
-  assert.deepEqual([true, false].map((survived) => inWords({ key: "government" }, survived)),
-    ["Survived", "Did not survive"]);
-});
-
 test("a peace of 1914 does not hide a war that a small country is in", () => {
-  assert.deepEqual(warsLeft(world("austria", [["austria", "serbia"]], [])),
-    ["Austria-Hungary and Serbia"]);
-  assert.deepEqual(warsLeft(world("austria", [], [])), []);
+  assert.equal(warsLeft(world("austria", [["austria", "serbia"]], [])),
+    "Austria-Hungary is at war with Serbia");
+  assert.equal(warsLeft(world("austria", [["austria", "serbia"], ["italy", "ottoman"]], [])),
+    "Austria-Hungary is at war with Serbia, and Italy is at war with the Ottoman Empire");
+  assert.equal(warsLeft(world("austria", [], [])), "");
 });

@@ -48,6 +48,13 @@ def test_declaring_war_calls_in_allies():
     assert s.events == events
 
 
+def test_an_offer_to_a_human_is_told_as_an_offer():
+    s = war_start("france", 1)
+    [event] = apply_action(s, "britain", Propose("france", "alliance", {}))
+    assert event.text == "Britain has made France an offer: an alliance."
+    assert event.visible_to == ["britain", "france"]
+
+
 def test_human_ally_is_asked_and_stays_at_peace_until_answering():
     s = war_start("france", 1)
     apply_action(s, "germany", DeclareWar("russia"))
@@ -421,7 +428,8 @@ def test_bot_proposal_waits_for_player_and_lapses():
     month_end_diplomacy(s)
     assert s.proposals == [waiting]  # the player still has a turn to answer
     s.turn += 1
-    month_end_diplomacy(s)
+    [lapsed] = month_end_diplomacy(s)
+    assert lapsed.text == "Germany has let an offer from France lapse: a ceasefire."
     assert s.proposals == []
     assert s.countries["germany"].at_war_with == {"france"}
     refused(s, "germany", Respond(waiting["id"], True))

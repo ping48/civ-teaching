@@ -121,6 +121,27 @@ def test_entering_an_enemy_city_takes_it_and_retaking_restores_the_owner():
     assert s.tiles[at(1, 0)].controller == "france"
 
 
+def test_everyone_hears_of_a_city_that_is_taken_or_won_back():
+    s = line("GFFA", cities=[("lille", 1, 0), ("wien", 3, 0)],
+             war=[("germany", "france"), ("austria", "france")], allies=[("germany", "austria")],
+             units=[("g1", "germany", 0, 0), ("f1", "france", 2, 0)])
+    def news(country, unit, column):
+        s.units[unit].moves_left = 2
+        [event] = apply_action(s, country, Move(unit, at(column, 0)))
+        assert (event.kind, event.visible_to) == ("city_taken", ["*"])
+        assert event in s.events
+        return event.text.replace(s.cities["lille"].name, "Lille").replace(
+            s.cities["wien"].name, "Vienna")
+    assert news("germany", "g1", 1) == "Germany has taken Lille."
+    assert news("france", "f1", 3) == "France has taken Vienna."
+    s.units["g1"].hex, s.units["f1"].hex = at(2, 0), at(0, 0)
+    assert news("france", "f1", 1) == "France has won back Lille."
+    assert news("germany", "g1", 3) == "Germany has won back Vienna for Austria."
+    # Land without a city is no news, and nor is a city that was held already.
+    s.units["f1"].moves_left = 2
+    assert apply_action(s, "france", Move("f1", at(2, 0))) == []
+
+
 def test_retaking_an_allys_land_gives_it_back_to_the_ally():
     s = line("GA", war=[("germany", "russia")], allies=[("germany", "austria")])
     s.tiles[at(1, 0)].controller = "russia"

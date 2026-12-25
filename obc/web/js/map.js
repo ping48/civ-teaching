@@ -5,6 +5,7 @@
 // middle of the canvas and the hex size on screen.
 
 import { hexToPixel, pixelToHex } from "./hex.js";
+import { canAct } from "./places.js";
 
 // Chosen, as they look on the map, to stay apart from each other, from the sea and from
 // neutral land for people with each kind of colour blindness. Counters carry the
@@ -122,10 +123,10 @@ export function createMap(canvas, { onSelectUnit, onHexClick, onHover = () => {}
     lookAt(hex);
   }
 
-  /** Bring a hex to the middle. */
+  /** Bring a hex to the middle, or as near to it as the edge of the map allows. */
   function lookAt([q, r]) {
-    Object.assign(camera, hexToPixel(q, r, 1));
-    redraw();
+    const { x, y } = hexToPixel(q, r, 1);
+    moveCamera(x, y);
   }
 
   function redraw() {
@@ -141,6 +142,9 @@ export function createMap(canvas, { onSelectUnit, onHexClick, onHover = () => {}
 
   function draw() {
     if (window.devicePixelRatio !== ratio) setPixels();
+    // One hex beyond the outermost centres, so that nothing of the map is out of reach.
+    camera.x = keepInside(camera.x, bounds.left - 1, bounds.right + 1, width / 2 / camera.size);
+    camera.y = keepInside(camera.y, bounds.top - 1, bounds.bottom + 1, height / 2 / camera.size);
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
     context.fillStyle = PAPER; // beyond the edge of the map
     context.fillRect(0, 0, width, height);
@@ -246,8 +250,8 @@ export function createMap(canvas, { onSelectUnit, onHexClick, onHover = () => {}
 
   /** The ids of the cities whose names are shown at this zoom: all of them close by, the
    *  capitals always, and in between those whose names cover no counter and no other
-   *  name, those with most industry first. Worked out anew only when the zoom or the view changes,
-   *  for the whole map, so that names do not come and go as it is moved. */
+   *  name. Worked out anew only when the zoom or the view changes, for the whole map, so
+   *  that names do not come and go as it is moved. */
   function citiesToName(size) {
     if (names.view === view && names.size === size) return names.ids;
     const taken = Object.values(view.units).map(({ hex: [q, r] }) => {
@@ -256,8 +260,7 @@ export function createMap(canvas, { onSelectUnit, onHexClick, onHover = () => {}
         bottom: y + size * 0.5 };
     });
     const ids = new Set();
-    const rank = (city) => (city.capital ? 1000 : city.industry);
-    for (const city of Object.values(view.cities).sort((a, b) => rank(b) - rank(a))) {
+    for (const city of byClaimToName(Object.values(view.cities), view.country)) {
       const { points, below } = setNameFont(city, size);
       const { x, y } = hexToPixel(...city.hex, size);
       const half = context.measureText(city.name).width / 2 + 3;
@@ -389,8 +392,7 @@ export function createMap(canvas, { onSelectUnit, onHexClick, onHover = () => {}
   }
 
   function moveCamera(x, y) {
-    camera.x = clamp(x, bounds.left, bounds.right);
-    camera.y = clamp(y, bounds.top, bounds.bottom);
+    Object.assign(camera, { x, y });
     redraw();
   }
 
@@ -479,9 +481,12 @@ export function createMap(canvas, { onSelectUnit, onHexClick, onHover = () => {}
   return { render, setHighlights, centreOn, lookAt };
 }
 
-/** Whether an army is the player's and still has moves this month. */
-export function canAct(unit, view) {
-  return view.phase === "war" && unit.owner === view.country && unit.moves_left > 0;
+/** Cities in the order in which their names get a place on the map: the capitals, then the
+ *  player's own, and of each those with most industry first. */
+export function byClaimToName(cities, country) {
+  const claim = (city) => (city.capital ? 200 : 0) + (city.controller === country ? 100 : 0)
+    + city.industry;
+  return [...cities].sort((a, b) => claim(b) - claim(a));
 }
 
 function prepareTiles(view) {
@@ -515,6 +520,12 @@ function boundsOf(tiles) {
   const ys = tiles.map((tile) => tile.y);
   return { left: Math.min(...xs), right: Math.max(...xs),
     top: Math.min(...ys), bottom: Math.max(...ys) };
+}
+
+/** Where to look along one axis so that a window reaching this far to each side shows
+ *  nothing beyond the map, or, if the map is smaller than that, shows it in the middle. */
+export function keepInside(value, low, high, reach) {
+  return high - low <= 2 * reach ? (low + high) / 2 : clamp(value, low + reach, high - reach);
 }
 
 function clamp(value, least, most) {

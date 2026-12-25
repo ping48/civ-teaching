@@ -3,6 +3,7 @@
 import * as api from "./api.js";
 import { byId, button, element, monthName } from "./dom.js";
 import { COUNTRY_COLOURS } from "./map.js";
+import { inText } from "./places.js";
 
 let starting = false; // a new game is being made
 
@@ -29,7 +30,7 @@ function countryCard({ id, name, briefing }) {
   const card = element("li", {},
     element("h3", {}, name),
     element("p", {}, briefing),
-    button(`Choose ${name}`, () => startGame(id)));
+    button(`Choose ${inText(name)}`, () => startGame(id)));
   card.style.setProperty("--country", COUNTRY_COLOURS[id]);
   return card;
 }

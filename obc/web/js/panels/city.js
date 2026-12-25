@@ -1,6 +1,6 @@
 // The cities the player holds, and what each of them makes.
 
-import { button, confirmButton, element, facts } from "../dom.js";
+import { button, confirmButton, counted, element, facts } from "../dom.js";
 
 const ENDLESS = ["munitions", "food"]; // made month after month
 const PURPOSES = {
@@ -44,7 +44,7 @@ export function queueNotes({ queue, options }) {
     const option = options.find((entry) => entry.item === item);
     if (option?.blocked) return `waiting: ${blockedBy(option)}`;
     if (!option?.months) return "";
-    const months = `${option.months} month${option.months === 1 ? "" : "s"}`;
+    const months = counted(option.months, "month");
     return i ? `then ${months}` : `${months} left`;
   });
 }
@@ -131,8 +131,7 @@ function costOf(option) {
   const work = `Work needed: ${option.cost}`;
   if (option.blocked) return `${work}. Cannot be raised now: ${blockedBy(option)}`;
   if (ENDLESS.includes(option.item)) return `${work} for each`;
-  return option.months ? `${work}, ${option.months} month${option.months === 1 ? "" : "s"} here`
-    : work;
+  return option.months ? `${work}, ${counted(option.months, "month")} here` : work;
 }
 
 /** Buildings that stand already are not among the options, so their names come from the id. */
