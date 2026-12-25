@@ -9,8 +9,9 @@ which are in rules.json -> economy.
 from dataclasses import dataclass
 
 from obc.engine import movement
-from obc.engine.content import DATA_DIR, SEA, load_json, load_rules
+from obc.engine.content import SEA, load_rules
 from obc.engine.hexgrid import Hex, distance, neighbors
+from obc.engine.research import effect_total, offensive_modifier
 from obc.engine.state import Country, Event, GameState, Unit
 
 
@@ -20,29 +21,6 @@ class CombatResult:
     defender_loss: int
     took_hex: bool
     defender_destroyed: bool
-
-
-def offensive_modifier(country: Country) -> float:
-    """How far the country's finished research takes away the defender's gain
-    from being dug in: 0.0 is none of it, as in 1914."""
-    technologies = _technologies()
-    total = sum(technologies.get(done, {}).get("effects", {}).get("offensive_modifier", 0.0)
-                for done in country.research_done)
-    return float(min(total, load_rules()["combat"]["max_offensive_modifier"]))
-
-
-def unlocked_units(country: Country) -> set[str]:
-    """The unit kinds the country's finished research lets it raise."""
-    technologies = _technologies()
-    return {unlocked for done in country.research_done
-            if (unlocked := technologies.get(done, {}).get("effects", {}).get("unlock_unit"))}
-
-
-def _technologies() -> dict[str, dict]:
-    """Technologies by id; none until research.json is written."""
-    if not (DATA_DIR / "research.json").exists():
-        return {}
-    return {entry["id"]: entry for entry in load_json("research.json")["technologies"]}
 
 
 def resolve_attack(state: GameState, attacker: Unit, defender: Unit,
@@ -159,8 +137,9 @@ def _attack_power(country: Country, unit: Unit, strength: float, commitment: flo
 def _defence_power(state: GameState, unit: Unit, attackers_modifier: float) -> float:
     rules = load_rules()["combat"]
     dug_in = 1 + _entrenchment(state, unit) * rules["entrench_bonus"] * (1 - attackers_modifier)
+    prepared = 1 + effect_total(state.countries[unit.owner], "defensive_modifier")
     return (unit.strength * rules["terrain_defence"][state.tiles[unit.hex].terrain] * dug_in
-            * _experience(unit)
+            * _experience(unit) * prepared
             * (1 if unit.supplied else rules["unsupplied_defence"]))
 
 

@@ -1,6 +1,7 @@
 import pytest
 
 from obc.engine import combat, economy, movement
+from obc.engine import research as research_module
 from obc.engine.actions import (Attack, Entrench, IllegalAction, Move, SetQueue, apply_action,
                                 parse_action)
 from obc.engine.content import build_start_state, load_json, load_rules
@@ -16,7 +17,7 @@ RESEARCH = {
 
 @pytest.fixture
 def research(monkeypatch):
-    monkeypatch.setattr(combat, "_technologies", lambda: RESEARCH)
+    monkeypatch.setattr(research_module, "technologies", lambda: RESEARCH)
 
 
 def home(units=(), *, industry=5, war=()):

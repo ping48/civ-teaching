@@ -34,6 +34,9 @@
     "max_experience": 5,
     "men_per_strength": 1000
   },
+  "research": {
+    "share": 0.35
+  },
   "economy": {
     "costs": {"army": 12, "heavy_artillery": 18, "tank_corps": 24, "factory": 24, "fortress": 18, "rail_depot": 12, "munitions": 1, "food": 5},
     "manpower_cost": {"army": 100, "heavy_artillery": 40, "tank_corps": 50},

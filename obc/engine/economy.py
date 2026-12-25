@@ -6,7 +6,7 @@ number is in rules.json -> economy.
 
 from collections.abc import Callable
 
-from obc.engine import combat
+from obc.engine import research
 from obc.engine.content import SEA, load_json, load_rules
 from obc.engine.hexgrid import Hex, neighbors
 from obc.engine.movement import full_moves, unit_at
@@ -20,9 +20,11 @@ food_modifier_hook: Callable[[GameState, str], int] = lambda state, country: 0
 
 
 def industry_of(state: GameState, country: str) -> int:
-    """The production points the country's cities make in a month."""
-    return sum(_city_industry(city) for city in state.cities.values()
-               if city.controller == country)
+    """The production points the country's cities make in a month, with what its
+    research adds."""
+    made = sum(_city_industry(city) for city in state.cities.values()
+              if city.controller == country)
+    return round(made * (1 + research.effect_total(state.countries[country], "industry_bonus")))
 
 
 def why_not_queue(state: GameState, city: City, items: list[str]) -> str | None:
@@ -47,8 +49,8 @@ def month_end_economy(state: GameState, country: str) -> list[Event]:
     """
     events: list[Event] = []
     _reinforce_and_starve(state, country, events)
-    food_made = sum(_produce(state, city, events) for city in state.cities.values()
-                    if city.controller == country)
+    food_made = sum(_produce(state, city, effort, events)
+                    for city, effort in _city_efforts(state, country))
     _feed(state, country, food_made, events)
     _raise_manpower(state, country)
     return events
@@ -66,12 +68,24 @@ def _name(item: str) -> str:
 def _is_researched(state: GameState, country: str, item: str) -> bool:
     kind = load_json("units.json")["kinds"].get(item, {})
     return (not kind.get("needs_research")
-            or item in combat.unlocked_units(state.countries[country]))
+            or item in research.unlocked_units(state.countries[country]))
 
 
 def _city_industry(city: City) -> int:
     bonus = load_rules()["economy"]["factory_industry"]
     return city.industry + (bonus if "factory" in city.buildings else 0)
+
+
+def _city_efforts(state: GameState, country: str) -> list[tuple[City, int]]:
+    """Each of the country's cities with its work for the month. The points that
+    research adds go one at a time to the most industrious cities first."""
+    cities = [city for city in state.cities.values() if city.controller == country]
+    if not cities:
+        return []
+    extra = industry_of(state, country) - sum(map(_city_industry, cities))
+    share, left = divmod(extra, len(cities))
+    best = sorted(cities, key=lambda city: (-_city_industry(city), city.id))[:left]
+    return [(city, _city_industry(city) + share + (city in best)) for city in cities]
 
 
 def _reinforce_and_starve(state: GameState, country: str, events: list[Event]) -> None:
@@ -96,7 +110,7 @@ def _reinforce_and_starve(state: GameState, country: str, events: list[Event]) -
                 unit=unit.id, hex=list(unit.hex)))
 
 
-def _produce(state: GameState, city: City, events: list[Event]) -> int:
+def _produce(state: GameState, city: City, effort: int, events: list[Event]) -> int:
     """Put the city's month of work into the head of its queue, and return the
     food it made. A city with nothing queued makes munitions."""
     # A captured city may hold orders that its new controller cannot carry out.
@@ -104,7 +118,7 @@ def _produce(state: GameState, city: City, events: list[Event]) -> int:
         city.queue.pop(0)
     item = city.queue[0] if city.queue else "munitions"
     cost = load_rules()["economy"]["costs"][item]
-    city.progress += _city_industry(city)
+    city.progress += effort
     if item in STOCKS:
         made, city.progress = divmod(city.progress, cost)
         if item == "food":
@@ -171,7 +185,8 @@ def _feed(state: GameState, country: str, food_made: int, events: list[Event]) -
     nation = state.countries[country]
     armies = sum(u.owner == country for u in state.units.values())
     before = nation.food
-    change = (load_json("countries.json")["countries"][country]["farm_base"]
+    farms = load_json("countries.json")["countries"][country]["farm_base"]
+    change = (round(farms * (1 + research.effect_total(nation, "food_efficiency")))
               - armies * rules["upkeep_food"]
               + food_modifier_hook(state, country)
               + food_made)

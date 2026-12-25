@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 
-from obc.engine import combat, economy, movement
+from obc.engine import combat, economy, movement, research
 from obc.engine.content import NEUTRAL, SEA, load_rules
 from obc.engine.hexgrid import Hex, distance
 from obc.engine.state import Event, GameState, Unit
@@ -36,11 +36,17 @@ class SetQueue:
     items: list[str]  # unit kinds, buildings, "munitions" or "food"
 
 
-Action = Move | Entrench | Attack | SetQueue
+@dataclass
+class SetResearch:
+    tech_id: str
+
+
+Action = Move | Entrench | Attack | SetQueue | SetResearch
 
 
 def parse_action(d: dict) -> Action:
-    """An action from its JSON form, {"type": "move" | "entrench" | "attack" | "set_queue", ...}."""
+    """An action from its JSON form,
+    {"type": "move" | "entrench" | "attack" | "set_queue" | "set_research", ...}."""
     match d:
         case {"type": "move", "unit_id": str(unit_id), "to": [int(q), int(r)]}:
             return Move(unit_id, (q, r))
@@ -52,6 +58,8 @@ def parse_action(d: dict) -> Action:
         case {"type": "set_queue", "city_id": str(city_id), "items": list(items)} if all(
                 isinstance(item, str) for item in items):
             return SetQueue(city_id, items)
+        case {"type": "set_research", "tech_id": str(tech_id)}:
+            return SetResearch(tech_id)
     raise IllegalAction("That order was not understood.")
 
 
@@ -70,6 +78,8 @@ def apply_action(state: GameState, country: str, action: Action) -> list[Event]:
             events.append(_attack(state, country, action))
         case SetQueue():
             _set_queue(state, country, action)
+        case SetResearch():
+            _set_research(state, country, action)
         case _:
             raise IllegalAction("That order was not understood.")
     state.events.extend(events)
@@ -143,3 +153,10 @@ def _set_queue(state: GameState, country: str, action: SetQueue) -> None:
     if reason:
         raise IllegalAction(reason)
     city.queue = list(action.items)
+
+
+def _set_research(state: GameState, country: str, action: SetResearch) -> None:
+    reason = research.why_not_research(state, country, action.tech_id)
+    if reason:
+        raise IllegalAction(reason)
+    research.set_research(state, country, action.tech_id)

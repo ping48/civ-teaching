@@ -1,6 +1,6 @@
 import pytest
 
-from obc.engine import combat
+from obc.engine import research as research_module
 from obc.engine.actions import Attack, Entrench, IllegalAction, apply_action, parse_action
 from obc.engine.combat import offensive_modifier, resolve_attack
 from obc.engine.content import load_rules
@@ -28,7 +28,7 @@ def fight(s, commitment="assault"):
 
 def research(monkeypatch, state, country, modifier):
     """Give the country one finished technology worth this much on the attack."""
-    monkeypatch.setattr(combat, "_technologies",
+    monkeypatch.setattr(research_module, "technologies",
                         lambda: {"new_tactics": {"effects": {"offensive_modifier": modifier}}})
     state.countries[country].research_done.add("new_tactics")
 
