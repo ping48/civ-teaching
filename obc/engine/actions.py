@@ -74,8 +74,8 @@ def _why_not(state: GameState, unit: Unit, to: Hex) -> str:
         return "Armies cannot stop at sea. They sail only from one friendly port to another."
     if tile.owner == NEUTRAL:
         return "That country is neutral and closed to all armies."
-    if not movement.is_open(state.countries[unit.owner], tile.owner):
-        return "You are neither at war nor allied with that country."
+    if not movement.is_open(state, unit.owner, tile):
+        return "That land is held by a country you are neither at war with nor fighting beside."
     if movement.unit_at(state, to):
         return "There is already an army there."
     return "That army cannot get there with the moves it has left."

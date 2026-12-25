@@ -11,10 +11,10 @@ _PUBLIC_CITY = ("id", "name", "hex", "owner", "controller", "port", "capital")
 
 
 def visible_hexes(state: GameState, country: str) -> set[Hex]:
-    """The country's own land, and all that is near its own or allied units."""
+    """The country's own land, and all that is near its own or friendly units."""
     sight = load_rules()["movement"]["sight"]
     seen = {place for place, tile in state.tiles.items() if tile.owner == country}
-    side = state.countries[country].side
+    side = state.side(country)
     for unit in state.units.values():
         if unit.owner in side:
             q, r = unit.hex

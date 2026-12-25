@@ -71,11 +71,6 @@ class Country:
     readiness: int  # set by the crisis
     aggressor: int  # set by the crisis
 
-    @property
-    def side(self) -> set[str]:
-        """The country and its allies."""
-        return {self.id, *self.allies}
-
 
 @dataclass
 class Event:
@@ -111,6 +106,15 @@ class GameState:
         generator = random.Random(f"{self.seed}:{self.rng_calls}")
         self.rng_calls += 1
         return generator
+
+    def side(self, country_id: str) -> set[str]:
+        """Who is friendly to the country: itself, its allies and its
+        co-belligerents (anyone at war with a country it is at war with), but
+        never a country it is itself at war with."""
+        country = self.countries[country_id]
+        co_belligerents = {other.id for other in self.countries.values()
+                           if other.at_war_with & country.at_war_with}
+        return ({country_id} | country.allies | co_belligerents) - country.at_war_with
 
     def to_dict(self) -> dict:
         """A copy made only of JSON types."""

@@ -6,18 +6,22 @@ checks that answer a player are in actions.py.
 
 from heapq import heappop, heappush
 
-from obc.engine.content import SEA, load_json, load_rules
+from obc.engine.content import NEUTRAL, SEA, load_json, load_rules
 from obc.engine.hexgrid import Hex, neighbors
-from obc.engine.state import Country, GameState, Unit
+from obc.engine.state import GameState, Tile, Unit
 
 
 def full_moves(unit: Unit) -> int:
     return load_json("units.json")["kinds"][unit.kind]["moves"]
 
 
-def is_open(country: Country, owner: str | None) -> bool:
-    """Whether the country's units may enter land of this owner."""
-    return owner in country.side or owner in country.at_war_with
+def is_open(state: GameState, country: str, tile: Tile) -> bool:
+    """Whether the country's units may enter this land: it must be held by a
+    friend or an enemy, and never belong to a neutral."""
+    if tile.owner == NEUTRAL:
+        return False
+    return (tile.controller in state.side(country)
+            or tile.controller in state.countries[country].at_war_with)
 
 
 def unit_at(state: GameState, place: Hex) -> Unit | None:
@@ -30,7 +34,7 @@ def move_cost(state: GameState, unit: Unit, frm: Hex, to: Hex) -> int | None:
     tile = state.tiles.get(to)
     if tile is None or tile.terrain == SEA:
         return None
-    if not is_open(state.countries[unit.owner], tile.owner) or unit_at(state, to):
+    if not is_open(state, unit.owner, tile) or unit_at(state, to):
         return None
     return load_rules()["movement"]["terrain_cost"][tile.terrain]
 
@@ -74,7 +78,7 @@ def routes(state: GameState, unit: Unit) -> dict[Hex, tuple[int, list[Hex]]]:
 def move_unit(state: GameState, unit: Unit, path: list[Hex], moves_left: int) -> None:
     """Move along a path from routes(), taking over what it passes through."""
     for place in path:
-        _take_control(state, state.countries[unit.owner], place)
+        _take_control(state, unit.owner, place)
     unit.hex = path[-1]
     unit.moves_left = moves_left
     unit.entrench = 0
@@ -96,14 +100,14 @@ def reset_moves(state: GameState, country: str) -> None:
 def refresh_supply(state: GameState) -> None:
     """A unit is supplied if land held by its side connects it to a city its
     owner controls, or to a port of its side that the owner can ship to."""
-    supplied = {owner: _supplied_hexes(state, state.countries[owner])
+    supplied = {owner: _supplied_hexes(state, owner)
                 for owner in {u.owner for u in state.units.values()}}
     for unit in state.units.values():
         unit.supplied = unit.hex in supplied[unit.owner]
 
 
-def _supplied_hexes(state: GameState, country: Country) -> set[Hex]:
-    side = country.side
+def _supplied_hexes(state: GameState, country: str) -> set[Hex]:
+    side = state.side(country)
     found = {place for place in _supply_sources(state, country)
              if state.tiles[place].controller in side}
     frontier = list(found)
@@ -116,12 +120,13 @@ def _supplied_hexes(state: GameState, country: Country) -> set[Hex]:
     return found
 
 
-def _supply_sources(state: GameState, country: Country) -> set[Hex]:
-    """The country's cities, and its allies' ports on a sea where it holds a port."""
-    own = [c for c in state.cities.values() if c.controller == country.id]
+def _supply_sources(state: GameState, country: str) -> set[Hex]:
+    """The country's cities, and friendly ports on a sea where it holds a port."""
+    friends = state.side(country) - {country}
+    own = [c for c in state.cities.values() if c.controller == country]
     home_seas = set().union(*(_sea_around(state, c.hex) for c in own if c.port))
     overseas = {c.hex for c in state.cities.values()
-                if c.port and c.controller in country.allies
+                if c.port and c.controller in friends
                 and not home_seas.isdisjoint(neighbors(c.hex))}
     return overseas | {c.hex for c in own}
 
@@ -133,11 +138,10 @@ def _enemy_zone(state: GameState, owner: str) -> set[Hex]:
 
 def _sea_destinations(state: GameState, unit: Unit) -> list[Hex]:
     """Free friendly ports on a sea that also touches the port the unit is in."""
-    country = state.countries[unit.owner]
-    side = country.side
+    side = state.side(unit.owner)
     ports = {c.hex for c in state.cities.values()
              if c.port and c.controller in side
-             and is_open(country, state.tiles[c.hex].owner)}
+             and is_open(state, unit.owner, state.tiles[c.hex])}
     if unit.hex not in ports:
         return []
     sea = _sea_around(state, unit.hex)
@@ -157,19 +161,17 @@ def _sea_around(state: GameState, place: Hex) -> set[Hex]:
     return found
 
 
-def _take_control(state: GameState, country: Country, place: Hex) -> None:
+def _take_control(state: GameState, country: str, place: Hex) -> None:
     tile = state.tiles[place]
-    tile.controller = _controller_after_entry(country, tile.owner, tile.controller)
+    tile.controller = _controller_after_entry(state, country, tile.owner, tile.controller)
     if tile.city is not None:
         city = state.cities[tile.city]
-        city.controller = _controller_after_entry(country, city.owner, city.controller)
+        city.controller = _controller_after_entry(state, country, city.owner, city.controller)
 
 
-def _controller_after_entry(country: Country, owner: str, controller: str) -> str:
-    """Enemy land passes to the country entering; an enemy's hold on its own or
-    an ally's land is lifted, giving it back to the owner."""
-    if owner in country.at_war_with:
-        return country.id
-    if controller in country.at_war_with:
-        return owner
-    return controller
+def _controller_after_entry(state: GameState, country: str, owner: str, controller: str) -> str:
+    """A friend's hold is left alone. What is taken from an enemy goes back to
+    its owner if the owner is a friend, and otherwise to the country entering."""
+    if controller not in state.countries[country].at_war_with:
+        return controller
+    return owner if owner in state.side(country) else country

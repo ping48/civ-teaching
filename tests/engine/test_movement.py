@@ -283,3 +283,58 @@ def test_sea_supply_needs_a_home_port_and_an_allied_one():
     s.cities["calais"].controller = "germany"
     refresh_supply(s)
     assert not s.units["b1"].supplied
+
+
+BELGIAN_FRONT = [("germany", "france"), ("germany", "belgium")]
+
+
+def test_french_army_enters_german_held_belgium_and_gives_it_back():
+    s = line("FE", units=[("f1", "france", 0, 0)], war=BELGIAN_FRONT)
+    s.tiles[at(1, 0)].controller = "germany"
+    apply_action(s, "france", Move("f1", at(1, 0)))
+    assert s.tiles[at(1, 0)].controller == "belgium"
+
+
+def test_co_belligerents_held_land_is_open_and_stays_theirs():
+    s = line("FE", units=[("f1", "france", 0, 0)], war=BELGIAN_FRONT)
+    apply_action(s, "france", Move("f1", at(1, 0)))
+    assert s.tiles[at(1, 0)].controller == "belgium"
+
+
+def test_enemy_land_taken_from_a_stranger_goes_to_the_taker():
+    # Germany holds Belgian land; France fights Germany, but Belgium is not in the war.
+    s = line("FE", units=[("f1", "france", 0, 0)], war=[("germany", "france")])
+    s.tiles[at(1, 0)].controller = "germany"
+    apply_action(s, "france", Move("f1", at(1, 0)))
+    assert s.tiles[at(1, 0)].controller == "france"
+
+
+def test_an_army_entering_its_allys_city_leaves_it_with_the_ally():
+    s = line("GA", cities=[("wien", 1, 0)], allies=[("germany", "austria")])
+    apply_action(s, "germany", Move("g1", at(1, 0)))
+    assert s.cities["wien"].controller == s.tiles[at(1, 0)].controller == "austria"
+
+
+def test_neutral_owned_land_is_closed_whoever_controls_it():
+    s = line("GN", war=[("germany", "france")])
+    s.tiles[at(1, 0)].controller = "france"
+    refused(s, "germany", Move("g1", at(1, 0)))
+
+
+def test_side_is_allies_and_co_belligerents_but_never_an_enemy():
+    s = line("G", war=BELGIAN_FRONT, allies=[("germany", "austria")])
+    assert s.side("france") == {"france", "belgium"}
+    assert s.side("belgium") == {"belgium", "france"}
+    assert s.side("germany") == {"germany", "austria"}
+    assert s.side("russia") == {"russia"}
+    # a three-way fight: sharing an enemy does not make an enemy a friend
+    s = line("G", war=[*BELGIAN_FRONT, ("france", "belgium")])
+    assert s.side("france") == {"france"}
+
+
+def test_co_belligerents_port_and_land_count_for_supply():
+    s = tiny_state(["p..ppp.p"], ["B  EEE F"], [("b1", "britain", 5, 0)],
+                   cities=[("london", 0, 0, "port"), ("ostend", 3, 0, "port")],
+                   war=[("britain", "germany"), ("belgium", "germany")])
+    refresh_supply(s)
+    assert s.units["b1"].supplied
