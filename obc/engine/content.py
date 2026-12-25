@@ -132,6 +132,7 @@ def build_start_state(player: str, seed: int) -> GameState:
     _check_decisions(countries, cities)
     _check_minors(countries)
     _check_crisis(countries)
+    _check_outcomes(countries, cities)
     return GameState(
         seed=seed,
         rng_calls=0,
@@ -531,6 +532,29 @@ def _check_crisis_option(where: str, country: str, option: dict, countries: dict
         _require(effects.get("stability", 0) < 0 and min(effects.get("trust", {}).values(),
                                                          default=0) < 0,
                  f"{where}: restraint must cost stability and trust")
+
+
+def _check_outcomes(countries: dict[str, Country], cities: dict[str, City]) -> None:
+    """What really happened to each great power, for the judgement at the end."""
+    entries = _entries("outcomes.json", "countries", {
+        "military_dead": int, "military_range": list, "civilian_dead": int,
+        "civilian_range": list, "civilian_text": str, "hunger": int, "hunger_text": str,
+        "cities_lost": list, "cities_gained": list, "territory_text": str,
+        "government_survived": bool, "government_text": str, "review": str, "sources": list})
+    _require(set(entries) == {c.id for c in countries.values() if c.playable},
+             "outcomes.json: must cover each great power and no one else")
+    for country, entry in entries.items():
+        where = f"outcomes.json, {country}"
+        _check_reviewed(where, entry)
+        for who in ("military", "civilian"):
+            low, high = entry[f"{who}_range"]
+            _require(0 < low <= entry[f"{who}_dead"] <= high,
+                     f"{where}: {who}_dead must lie within {who}_range")
+        _require(0 <= entry["hunger"] <= 4, f"{where}: hunger must be from 0 to 4")
+        _require(all(c in cities and cities[c].owner == country for c in entry["cities_lost"]),
+                 f"{where}: cities_lost must be its own cities")
+        _require(all(c in cities and cities[c].owner != country for c in entry["cities_gained"]),
+                 f"{where}: cities_gained must be cities of others")
 
 
 def _check_reviewed(where: str, item: dict) -> None:

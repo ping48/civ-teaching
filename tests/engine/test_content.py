@@ -211,12 +211,17 @@ def _crisis(data):
      lambda d: _crisis(d)["options"]["germany"][0]["effects"].update(honour=True)),
     ("rules.json.*neighbours.*mutual",
      lambda d: d["rules.json"]["crisis"]["neighbours"]["russia"].remove("ottoman")),
+    ("outcomes.json.*each great power", lambda d: d["outcomes.json"]["countries"].pop("italy")),
+    ("outcomes.json.*italy.*military_range",
+     lambda d: d["outcomes.json"]["countries"]["italy"].update(military_dead=1)),
+    ("outcomes.json.*italy.*its own cities",
+     lambda d: d["outcomes.json"]["countries"]["italy"].update(cities_lost=["berlin"])),
 ])
 def test_broken_content_is_rejected(monkeypatch, message, damage):
     data = {n: copy.deepcopy(load_json(n)) for n in
             ("rules.json", "countries.json", "cities.json", "units.json", "start_units.json",
              "buildings.json", "research.json", "decisions.json", "minors.json",
-             "crisis.json")}
+             "crisis.json", "outcomes.json")}
     data |= {n: list(content.load_lines(n)) for n in ("map.txt", "map_owners.txt")}
     damage(data)
     monkeypatch.setattr(content, "load_json", data.__getitem__)

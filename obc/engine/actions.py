@@ -81,15 +81,20 @@ class CrisisChoice:
     option_id: str
 
 
+@dataclass
+class Stop:
+    """The player ends the game, once out of the war."""
+
+
 Action = (Move | Entrench | Attack | SetQueue | SetResearch | SetPolicy | AnswerDecision
-          | DeclareWar | Propose | Respond | EndCeasefire | CrisisChoice)
+          | DeclareWar | Propose | Respond | EndCeasefire | CrisisChoice | Stop)
 
 
 def parse_action(d: dict) -> Action:
     """An action from its JSON form,
     {"type": "move" | "entrench" | "attack" | "set_queue" | "set_research"
      | "set_policy" | "answer_decision" | "declare_war" | "propose" | "respond"
-     | "end_ceasefire" | "crisis_choice", ...}."""
+     | "end_ceasefire" | "crisis_choice" | "stop", ...}."""
     match d:
         case {"type": "move", "unit_id": str(unit_id), "to": [int(q), int(r)]}:
             return Move(unit_id, (q, r))
@@ -118,6 +123,8 @@ def parse_action(d: dict) -> Action:
             return EndCeasefire(target)
         case {"type": "crisis_choice", "option_id": str(option_id)}:
             return CrisisChoice(option_id)
+        case {"type": "stop"}:
+            return Stop()
     raise IllegalAction("That order was not understood.")
 
 
@@ -159,6 +166,8 @@ def apply_action(state: GameState, country: str, action: Action) -> list[Event]:
         case CrisisChoice():
             _check(crisis.why_not_choose(state, country, action.option_id))
             events = crisis.apply_crisis_choice(state, country, action.option_id)
+        case Stop():
+            events.append(_stop(state, country))
         case _:
             raise IllegalAction("That order was not understood.")
     state.events.extend(events)
@@ -269,3 +278,14 @@ def _answer_decision(state: GameState, country: str, action: AnswerDecision) -> 
     if all(option["id"] != action.option_id for option in options):
         raise IllegalAction("That is not one of the choices.")
     return homefront.take_decision(state, country, action.decision_id, action.option_id)
+
+
+def _stop(state: GameState, country: str) -> Event:
+    if country != state.player:
+        raise IllegalAction("Only the player can stop the game.")
+    nation = state.countries[country]
+    if nation.belligerent:
+        raise IllegalAction("Your country is still at war. You can stop only once it is out of it.")
+    state.phase, state.ending = "ended", "player_stopped"
+    return Event("player_stopped", state.turn, ["*"],
+                 f"The story of {nation.name} ends here, with the country out of the war.", {})

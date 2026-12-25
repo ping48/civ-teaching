@@ -139,5 +139,13 @@
     },
     "us_entry_first_unrestricted": 15,
     "us_army_delay": 6
+  },
+  "turn": {
+    "last_month": "1918-11",
+    "readiness_recovery": 5
+  },
+  "judgement": {
+    "hunger_levels": [1, 3, 12],
+    "weights": {"dead": 40, "hunger": 15, "territory": 15, "government_fell": 50, "only_yours_fell": 30}
   }
 }
