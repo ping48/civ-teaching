@@ -1,0 +1,165 @@
+"""Where units may go, what moving takes over, and who is in supply.
+
+The functions that change the state assume the change has been checked; the
+checks that answer a player are in actions.py.
+"""
+
+from heapq import heappop, heappush
+
+from obc.engine.content import SEA, load_json, load_rules
+from obc.engine.hexgrid import Hex, neighbors
+from obc.engine.state import Country, GameState, Unit
+
+
+def full_moves(unit: Unit) -> int:
+    return load_json("units.json")["kinds"][unit.kind]["moves"]
+
+
+def is_open(country: Country, owner: str | None) -> bool:
+    """Whether the country's units may enter land of this owner."""
+    return owner == country.id or owner in country.allies or owner in country.at_war_with
+
+
+def unit_at(state: GameState, place: Hex) -> Unit | None:
+    return next((u for u in state.units.values() if u.hex == place), None)
+
+
+def move_cost(state: GameState, unit: Unit, frm: Hex, to: Hex) -> int | None:
+    """The price of the overland step from frm to its neighbour to, or None if
+    the unit may never take it (off the map, sea, closed land, occupied)."""
+    tile = state.tiles.get(to)
+    if tile is None or tile.terrain == SEA:
+        return None
+    if not is_open(state.countries[unit.owner], tile.owner) or unit_at(state, to):
+        return None
+    return load_rules()["movement"]["terrain_cost"][tile.terrain]
+
+
+def reachable(state: GameState, unit_id: str) -> dict[Hex, int]:
+    """Every hex the unit can move to now, with the moves it would have left."""
+    return {place: left for place, (left, _) in routes(state, state.units[unit_id]).items()}
+
+
+def routes(state: GameState, unit: Unit) -> dict[Hex, tuple[int, list[Hex]]]:
+    """For each reachable hex: moves left on arrival, and the hexes entered on
+    the way (the destination last), keeping as many moves as possible."""
+    if unit.moves_left <= 0:
+        return {}
+    fresh = unit.moves_left == full_moves(unit)
+    enemy_zone = _enemy_zone(state, unit.owner)
+    best = {unit.hex: (unit.moves_left, [])}
+    frontier = [(-unit.moves_left, unit.hex)]
+    while frontier:
+        negated, here = heappop(frontier)
+        moves, path = best[here]
+        if moves != -negated or moves == 0:
+            continue  # stale entry, or nothing left to go on with
+        for step in neighbors(here):
+            price = move_cost(state, unit, here, step)
+            if price is None:
+                continue
+            if price > moves and not (fresh and here == unit.hex):
+                continue  # only an unmoved unit may overspend, on its first step
+            left = 0 if step in enemy_zone else max(moves - price, 0)
+            if step not in best or left > best[step][0]:
+                best[step] = (left, [*path, step])
+                heappush(frontier, (-left, step))
+    del best[unit.hex]
+    if fresh:
+        for port in _sea_destinations(state, unit):
+            best.setdefault(port, (0, [port]))
+    return best
+
+
+def move_unit(state: GameState, unit: Unit, path: list[Hex], moves_left: int) -> None:
+    """Move along a path from routes(), taking over what it passes through."""
+    for place in path:
+        _take_control(state, state.countries[unit.owner], place)
+    unit.hex = path[-1]
+    unit.moves_left = moves_left
+    unit.entrench = 0
+
+
+def entrench_unit(unit: Unit) -> None:
+    unit.entrench += 1
+    unit.moves_left = 0
+
+
+def reset_moves(state: GameState, country: str) -> None:
+    """Give the country's units a new turn: full moves and an attack."""
+    for unit in state.units.values():
+        if unit.owner == country:
+            unit.moves_left = full_moves(unit)
+            unit.has_attacked = False
+
+
+def refresh_supply(state: GameState) -> None:
+    """A unit is supplied if land held by its side connects it to a city its
+    owner controls."""
+    supplied = {owner: _supplied_hexes(state, state.countries[owner])
+                for owner in {u.owner for u in state.units.values()}}
+    for unit in state.units.values():
+        unit.supplied = unit.hex in supplied[unit.owner]
+
+
+def _supplied_hexes(state: GameState, country: Country) -> set[Hex]:
+    side = {country.id, *country.allies}
+    found = {c.hex for c in state.cities.values()
+             if c.controller == country.id and state.tiles[c.hex].controller in side}
+    frontier = list(found)
+    while frontier:
+        for place in neighbors(frontier.pop()):
+            tile = state.tiles.get(place)
+            if place not in found and tile is not None and tile.controller in side:
+                found.add(place)
+                frontier.append(place)
+    return found
+
+
+def _enemy_zone(state: GameState, owner: str) -> set[Hex]:
+    enemies = state.countries[owner].at_war_with
+    return {n for u in state.units.values() if u.owner in enemies for n in neighbors(u.hex)}
+
+
+def _sea_destinations(state: GameState, unit: Unit) -> list[Hex]:
+    """Free friendly ports on a sea that also touches the port the unit is in."""
+    country = state.countries[unit.owner]
+    friendly = {country.id, *country.allies}
+    ports = {c.hex for c in state.cities.values()
+             if c.port and c.controller in friendly
+             and is_open(country, state.tiles[c.hex].owner)}
+    if unit.hex not in ports:
+        return []
+    sea = _sea_around(state, unit.hex)
+    return sorted(p for p in ports
+                  if not unit_at(state, p) and not sea.isdisjoint(neighbors(p)))
+
+
+def _sea_around(state: GameState, place: Hex) -> set[Hex]:
+    """All sea hexes connected to the sea that touches this hex."""
+    found: set[Hex] = set()
+    frontier = [place]
+    while frontier:
+        for step in neighbors(frontier.pop()):
+            if step not in found and step in state.tiles and state.tiles[step].terrain == SEA:
+                found.add(step)
+                frontier.append(step)
+    return found
+
+
+def _take_control(state: GameState, country: Country, place: Hex) -> None:
+    tile = state.tiles[place]
+    tile.controller = _controller_after_entry(country, tile.owner, tile.controller)
+    if tile.city is not None:
+        city = state.cities[tile.city]
+        city.controller = _controller_after_entry(country, city.owner, city.controller)
+
+
+def _controller_after_entry(country: Country, owner: str, controller: str) -> str:
+    """Enemy land passes to the country entering; an enemy's hold on its own or
+    an ally's land is lifted, giving it back to the owner."""
+    if owner in country.at_war_with:
+        return country.id
+    if controller in country.at_war_with:
+        return owner
+    return controller

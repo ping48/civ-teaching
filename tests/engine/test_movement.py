@@ -1,0 +1,225 @@
+import pytest
+
+from obc.engine.actions import Entrench, IllegalAction, Move, apply_action, parse_action
+from obc.engine.hexgrid import find_path, offset_to_axial as at
+from obc.engine.movement import move_cost, reachable, refresh_supply, reset_moves
+from tests.helpers import tiny_state
+
+WAR = [("germany", "france")]
+
+
+def refused(state, country, action):
+    """The action is rejected and leaves no trace; returns the message."""
+    before = state.to_dict()
+    with pytest.raises(IllegalAction) as error:
+        apply_action(state, country, action)
+    assert state.to_dict() == before
+    return str(error.value)
+
+
+def line(owners, units=(("g1", "germany", 0, 0),), terrain=None, **kwargs):
+    return tiny_state([terrain or "p" * len(owners)], [owners], list(units), **kwargs)
+
+
+def test_move_spends_terrain_cost_and_takes_control():
+    s = line("GFFF", war=WAR)
+    apply_action(s, "germany", Move("g1", at(1, 0)))
+    assert s.units["g1"].hex == at(1, 0)
+    assert s.units["g1"].moves_left == 1
+    assert s.tiles[at(1, 0)].controller == "germany"
+    assert s.tiles[at(1, 0)].owner == "france"
+
+
+def test_a_two_hex_move_takes_every_hex_passed():
+    s = line("GFFF", war=WAR)
+    apply_action(s, "germany", Move("g1", at(2, 0)))
+    assert [s.tiles[at(c, 0)].controller for c in (1, 2, 3)] == ["germany", "germany", "france"]
+
+
+@pytest.mark.parametrize("terrain, cost", [("p", 1), ("f", 2), ("h", 2), ("m", 3), ("s", 2),
+                                           ("d", 2)])
+def test_terrain_costs(terrain, cost):
+    s = line("GG", terrain="p" + terrain)
+    assert move_cost(s, s.units["g1"], at(0, 0), at(1, 0)) == cost
+
+
+def test_mountain_takes_all_moves_of_a_fresh_unit_only():
+    s = line("GGGG", terrain="ppmp")
+    assert at(2, 0) not in reachable(s, "g1")  # one move left when it gets to the foot
+    apply_action(s, "germany", Move("g1", at(1, 0)))
+    refused(s, "germany", Move("g1", at(2, 0)))
+    reset_moves(s, "germany")
+    apply_action(s, "germany", Move("g1", at(2, 0)))
+    assert s.units["g1"].moves_left == 0
+
+
+def test_cannot_move_twice_beyond_allowance_and_state_unchanged_on_error():
+    s = line("GGGG")
+    apply_action(s, "germany", Move("g1", at(1, 0)))
+    apply_action(s, "germany", Move("g1", at(2, 0)))
+    assert "moves" in refused(s, "germany", Move("g1", at(3, 0)))
+
+
+def test_cannot_move_another_countrys_unit():
+    s = line("GFF", units=[("f1", "france", 2, 0)], war=WAR)
+    refused(s, "germany", Move("f1", at(1, 0)))
+    refused(s, "germany", Entrench("f1"))
+    refused(s, "germany", Move("nobody", at(1, 0)))
+
+
+def test_cannot_enter_neutral_land():
+    s = line("GNG")
+    refused(s, "germany", Move("g1", at(1, 0)))
+
+
+def test_cannot_enter_land_of_a_country_at_peace_but_allies_land_is_open():
+    s = line("GE")
+    refused(s, "germany", Move("g1", at(1, 0)))
+    s = line("GA", allies=[("germany", "austria")])
+    apply_action(s, "germany", Move("g1", at(1, 0)))
+    assert s.tiles[at(1, 0)].controller == "austria"
+
+
+def test_cannot_enter_sea_or_leave_the_map():
+    s = line("G ", terrain="p.")
+    refused(s, "germany", Move("g1", at(1, 0)))
+    refused(s, "germany", Move("g1", at(-1, 0)))
+
+
+def test_move_cost_keeps_path_search_finite_when_the_goal_is_unreachable():
+    s = line("GNG")
+    cost = lambda a, b: move_cost(s, s.units["g1"], a, b)
+    assert find_path(at(0, 0), at(2, 0), cost) is None
+
+
+def test_enemy_adjacent_hex_ends_movement():
+    s = line("GGFF", units=[("g1", "germany", 0, 0), ("f1", "france", 2, 0)], war=WAR)
+    apply_action(s, "germany", Move("g1", at(1, 0)))
+    assert s.units["g1"].moves_left == 0
+
+
+def test_cannot_pass_through_an_enemy_zone():
+    s = tiny_state(["ppppp", "ppppp"], ["GGGGG", "GGGGG"],
+                   [("g1", "germany", 0, 0), ("f1", "france", 1, 1)], war=WAR)
+    assert reachable(s, "g1")[at(1, 0)] == 0
+    assert at(2, 0) not in reachable(s, "g1")
+
+
+def test_one_unit_per_hex():
+    s = line("GGG", units=[("g1", "germany", 0, 0), ("g2", "germany", 1, 0)])
+    refused(s, "germany", Move("g1", at(1, 0)))
+    refused(s, "germany", Move("g1", at(2, 0)))  # nor through it
+    refused(s, "germany", Move("g1", at(0, 0)))  # nor to where it already is
+
+
+def test_entering_an_enemy_city_takes_it_and_retaking_restores_the_owner():
+    s = line("GFFF", cities=[("lille", 1, 0)], war=WAR,
+             units=[("g1", "germany", 0, 0), ("f1", "france", 3, 0)])
+    apply_action(s, "germany", Move("g1", at(1, 0)))
+    assert s.cities["lille"].controller == "germany"
+    assert s.cities["lille"].owner == "france"
+    s.units["g1"].hex = at(0, 0)
+    apply_action(s, "france", Move("f1", at(1, 0)))
+    assert s.cities["lille"].controller == "france"
+    assert s.tiles[at(1, 0)].controller == "france"
+
+
+def test_retaking_an_allys_land_gives_it_back_to_the_ally():
+    s = line("GA", war=[("germany", "russia")], allies=[("germany", "austria")])
+    s.tiles[at(1, 0)].controller = "russia"
+    apply_action(s, "germany", Move("g1", at(1, 0)))
+    assert s.tiles[at(1, 0)].controller == "austria"
+
+
+def test_entrench_caps_at_three_and_moving_resets_it():
+    s = line("GG")
+    for level in (1, 2, 3):
+        apply_action(s, "germany", Entrench("g1"))
+        assert (s.units["g1"].entrench, s.units["g1"].moves_left) == (level, 0)
+        refused(s, "germany", Entrench("g1"))  # no moves left
+        reset_moves(s, "germany")
+    refused(s, "germany", Entrench("g1"))  # fully dug in
+    apply_action(s, "germany", Move("g1", at(1, 0)))
+    assert s.units["g1"].entrench == 0
+
+
+def test_entrench_needs_full_moves():
+    s = line("GG")
+    apply_action(s, "germany", Move("g1", at(1, 0)))
+    refused(s, "germany", Entrench("g1"))
+
+
+def test_reset_moves_restores_only_that_countrys_units():
+    s = line("GFF", units=[("g1", "germany", 0, 0), ("f1", "france", 2, 0)])
+    for unit in s.units.values():
+        unit.moves_left, unit.has_attacked = 0, True
+    reset_moves(s, "germany")
+    assert (s.units["g1"].moves_left, s.units["g1"].has_attacked) == (2, False)
+    assert (s.units["f1"].moves_left, s.units["f1"].has_attacked) == (0, True)
+
+
+def coast(*cities, units=(("g1", "germany", 0, 0),), **kwargs):
+    """Ports on two seas: cols 1-2 are one body of water, col 6 another."""
+    return tiny_state(["p..ppp."], ["G  GFG "], list(units), cities=list(cities), **kwargs)
+
+
+def test_sea_move_only_between_friendly_ports():
+    home, far = ("kiel", 0, 0, "port"), ("danzig", 3, 0, "port")
+    s = coast(home, far)
+    assert reachable(s, "g1")[at(3, 0)] == 0
+    apply_action(s, "germany", Move("g1", at(3, 0)))
+    assert (s.units["g1"].hex, s.units["g1"].moves_left) == (at(3, 0), 0)
+
+
+def test_sea_move_refusals():
+    home = ("kiel", 0, 0, "port")
+    # not a port, a port on another sea, an enemy port
+    refused(coast(home, ("town", 3, 0)), "germany", Move("g1", at(3, 0)))
+    refused(coast(home, ("baku", 5, 0, "port")), "germany", Move("g1", at(5, 0)))
+    s = coast(home, ("brest", 3, 0, "port"), war=WAR)
+    s.cities["brest"].controller = "france"
+    refused(s, "germany", Move("g1", at(3, 0)))
+    # from a place that is no port
+    refused(coast(("town", 0, 0), ("danzig", 3, 0, "port")), "germany", Move("g1", at(3, 0)))
+    # without full moves
+    s = coast(home, ("danzig", 3, 0, "port"))
+    s.units["g1"].moves_left = 1
+    refused(s, "germany", Move("g1", at(3, 0)))
+
+
+def test_cut_off_unit_is_unsupplied():
+    s = line("GGGG", units=[("g1", "germany", 3, 0)], cities=[("berlin", 0, 0)], war=WAR)
+    refresh_supply(s)
+    assert s.units["g1"].supplied
+    s.tiles[at(1, 0)].controller = "france"
+    refresh_supply(s)
+    assert not s.units["g1"].supplied
+
+
+def test_supply_runs_over_allied_land_but_only_from_the_owners_cities():
+    s = line("GAA", units=[("g1", "germany", 2, 0)], cities=[("berlin", 0, 0), ("wien", 1, 0)],
+             allies=[("germany", "austria")])
+    refresh_supply(s)
+    assert s.units["g1"].supplied
+    s.cities["berlin"].controller = "france"
+    refresh_supply(s)
+    assert not s.units["g1"].supplied
+
+
+def test_parse_action_reads_move_and_entrench():
+    assert parse_action({"type": "move", "unit_id": "g1", "to": [1, -2]}) == Move("g1", (1, -2))
+    assert parse_action({"type": "entrench", "unit_id": "g1"}) == Entrench("g1")
+
+
+@pytest.mark.parametrize("data", [
+    {"type": "teleport"}, {}, {"type": ["move"]}, None, "move",
+    {"type": "move", "unit_id": "g1"},
+    {"type": "move", "unit_id": "g1", "to": [1]},
+    {"type": "move", "unit_id": "g1", "to": [1, "2"]},
+    {"type": "move", "unit_id": "g1", "to": "12"},
+    {"type": "move", "unit_id": 7, "to": [1, 2]},
+    {"type": "entrench"},
+])
+def test_parse_action_rejects_unknown_type(data):
+    with pytest.raises(IllegalAction):
+        parse_action(data)
