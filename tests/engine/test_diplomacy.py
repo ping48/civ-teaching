@@ -5,7 +5,7 @@ from obc.engine.actions import (Attack, DeclareWar, EndCeasefire, IllegalAction,
                                 apply_action, parse_action)
 from obc.engine.content import load_rules
 from obc.engine.diplomacy import (all_at_peace, break_alliance, declare_war, make_peace,
-                                  month_end_diplomacy)
+                                  month_end_diplomacy, start_war)
 from obc.engine.hexgrid import offset_to_axial as at
 from obc.engine.homefront import cost_of_peace, month_end_homefront
 from obc.engine.minors import month_end_minors
@@ -336,6 +336,23 @@ def test_declaring_war_after_the_crisis_marks_the_aggressor():
     assert s.countries["italy"].aggressor == before + RULES["declare_aggressor"]
     assert s.countries["italy"].aggressor >= load_rules()["homefront"]["defender_aggressor_below"]
     assert s.countries["austria"].aggressor == 0
+
+
+def test_a_guarantor_who_answers_an_invasion_is_no_aggressor():
+    """Britain had guaranteed Belgium in the treaty of 1839; Italy had not."""
+    s = war_start("germany", 1)
+    for enemy in ("germany", "austria"):
+        start_war(s, enemy, "belgium")
+    apply_action(s, "britain", DeclareWar("germany"))
+    apply_action(s, "italy", DeclareWar("austria"))
+    assert s.countries["britain"].aggressor == 0
+    assert s.countries["italy"].aggressor == RULES["declare_aggressor"]
+
+
+def test_a_guarantor_that_attacks_a_country_which_invaded_no_one_is_an_aggressor():
+    s = war_start("germany", 1)
+    apply_action(s, "britain", DeclareWar("germany"))
+    assert s.countries["britain"].aggressor == RULES["declare_aggressor"]
 
 
 # Armies left on land that is closed to them

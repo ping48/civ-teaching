@@ -111,6 +111,16 @@ def test_an_offensive_marches_on_the_city():
     assert action == Move("g", at(3, 0))
 
 
+def test_an_offensive_does_not_set_out_for_a_place_out_of_reach():
+    """Or a British army would leave France to walk to Baghdad through Germany."""
+    long = "p" * (RULES["offensive_reach"] + 2)
+    s = tiny_state([long], ["G" + "F" * (len(long) - 1)], [("g", "germany", 0, 0)],
+                   cities=[("near", len(long) - 2, 0), ("far", len(long) - 1, 0)],
+                   war=[("germany", "france")])
+    assert intent_to_actions(s, "germany", go_for("near"))
+    assert not intent_to_actions(s, "germany", go_for("far"))
+
+
 def test_an_offensive_attacks_what_is_in_the_way():
     s = front()
     s.units["g"].hex = at(5, 0)
@@ -126,6 +136,14 @@ def test_an_offensive_makes_do_with_the_shells_there_are():
     assert intent_to_actions(s, "germany", go_for("paris")) == [Attack("g", at(6, 0), "probe")]
     s.countries["germany"].munitions = 0
     assert not any(isinstance(a, Attack) for a in intent_to_actions(s, "germany", go_for("paris")))
+
+
+def test_a_port_on_two_seas_leads_on_to_both():
+    """Like Kiel, between the North Sea and the Baltic."""
+    s = tiny_state(["p.p.p"], ["G G G"], [("g", "germany", 4, 0)],
+                   cities=[("hamburg", 0, 0, "port"), ("kiel", 2, 0, "port"),
+                           ("danzig", 4, 0, "port")])
+    assert set(ways_to(s, "germany", [at(0, 0)])) == {at(0, 0), at(2, 0), at(4, 0)}
 
 
 def test_a_worn_out_army_makes_room_for_a_fresh_one():

@@ -28,6 +28,7 @@
     "1915-03": [],
     "1915-04": [{"kind": "propose", "to": "britain", "offer": "alliance", "terms": {}},
                 {"kind": "propose", "to": "france", "offer": "alliance", "terms": {}},
+                {"kind": "propose", "to": "russia", "offer": "alliance", "terms": {}},
                 {"kind": "transfer", "from_city": "genoa", "to_city": "venice", "units": 1},
                 {"kind": "transfer", "from_city": "milan", "to_city": "venice", "units": 1}],
     "1915-05": [{"kind": "join_war", "side": "entente", "against": ["austria"]},

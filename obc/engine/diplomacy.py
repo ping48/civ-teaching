@@ -82,7 +82,8 @@ def declare_war(state: GameState, attacker: str, target: str, *,
     The July Crisis passes the allies whom the treaty does not bind, and a
     responder that answers at once for every ally, the human one too."""
     aggressor, victim = state.countries[attacker], state.countries[target]
-    if state.phase == "war":  # what a declaration in the crisis counts for is in crisis.json
+    # What a declaration in the crisis counts for is in crisis.json.
+    if state.phase == "war" and not _answers_invasion(state, attacker, target):
         aggressor.change("aggressor", load_rules()["diplomacy"]["declare_aggressor"])
     events = break_alliance(state, attacker, target) if target in aggressor.allies else []
     start_war(state, attacker, target)
@@ -107,6 +108,13 @@ def declare_war(state: GameState, attacker: str, target: str, *,
         else:
             events += break_alliance(state, ally, target)
     return events
+
+
+def _answers_invasion(state: GameState, country: str, target: str) -> bool:
+    """Whether the target is at war with a neutral that the country has guaranteed.
+    Such a neutral never starts a war, so the target invaded it or helps an invader."""
+    return any(country in guarantors and target in state.countries[neutral].at_war_with
+               for neutral, guarantors in load_rules()["diplomacy"]["guarantors"].items())
 
 
 def why_not_break_alliance(state: GameState, country: str, ally: str) -> str | None:

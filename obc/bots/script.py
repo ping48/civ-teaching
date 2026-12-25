@@ -59,16 +59,29 @@ def planned_research(country: str, date: str) -> list[str]:
             for intent in months[month] if intent["kind"] == "research"]
 
 
-def intent_to_actions(state: GameState, country: str, intent: dict) -> list[Action]:
+def peace_is_scripted(state: GameState, country: str, enemy: str) -> bool:
+    """Whether the country's script has a peace with the enemy this month or later.
+    A human government follows no script."""
+    if state.countries[country].controller != "bot":
+        return False
+    months = load_json(f"scripts/{country}.json")["months"]
+    return any(intent["kind"] == "propose" and intent["offer"] == "peace"
+               and intent["to"] == enemy
+               for month, intents in months.items() if month >= state.date for intent in intents)
+
+
+def intent_to_actions(state: GameState, country: str, intent: dict,
+                      busy: Collection[str] = ()) -> list[Action]:
     """The actions as things stand now. An army gets one action at most, so that a
-    march blocked by an army of its own country goes on when asked again."""
+    march blocked by an army of its own country goes on when asked again. busy:
+    armies with another task, which are left out."""
     match intent["kind"]:
         case "offensive":
-            return _offensive(state, country, intent)
+            return _offensive(state, country, intent, busy)
         case "defend":
-            return _defend(state, country, intent["front_city"])
+            return _defend(state, country, intent["front_city"], busy)
         case "transfer":
-            return _transfer(state, country, intent)
+            return _transfer(state, country, intent, busy)
         case "policy":
             unchanged = state.countries[country].policies.get(intent["name"]) == intent["value"]
             return [] if unchanged else [SetPolicy(intent["name"], intent["value"])]
@@ -117,8 +130,10 @@ def ways_to(state: GameState, country: str, goals: Iterable[Hex]) -> Field:
         for step in neighbors(here):
             if step not in field:
                 heappush(frontier, (onward, step, goal))
-        if here in ports and crossed.isdisjoint(neighbors(here)):
-            sea = sea_around(state, here)
+        for water in neighbors(here) if here in ports else []:
+            if water in crossed or water not in state.tiles or state.tiles[water].terrain != SEA:
+                continue
+            sea = sea_around(state, water) | {water}  # a port may lie on two seas
             crossed |= sea
             for port in ports:
                 if port not in field and not sea.isdisjoint(neighbors(port)):
@@ -158,7 +173,8 @@ def commitment_for(state: GameState, country: str, wanted: str) -> str | None:
     return max(affordable, key=lambda name: kinds[name]["munitions"], default=None)
 
 
-def _offensive(state: GameState, country: str, intent: dict) -> list[Action]:
+def _offensive(state: GameState, country: str, intent: dict,
+               busy: Collection[str]) -> list[Action]:
     enemies = state.countries[country].at_war_with
     target = next((state.cities[c] for c in (intent["toward"], *intent.get("otherwise", []))
                    if state.cities[c].controller in enemies), None)
@@ -167,7 +183,10 @@ def _offensive(state: GameState, country: str, intent: dict) -> list[Action]:
     field = ways_to(state, country, [target.hex])
     armies = armies_of(state, country)
     size = max(round(len(armies) * intent["share"]), 1)
-    near = sorted((u for u in armies if u.hex in field), key=lambda u: (field[u.hex], u.id))
+    reach = load_rules()["bots"]["offensive_reach"]
+    near = sorted((u for u in armies if u.id not in busy and u.hex in field
+                   and field[u.hex][0] <= reach),
+                  key=lambda u: (field[u.hex], u.id))
     actions: list[Action] = []
     taken: set[Hex] = set()
     for unit in near[:size]:
@@ -251,11 +270,13 @@ def gaps(state: GameState, country: str, near: Hex | None = None) -> list[Hex]:
     return found
 
 
-def fill_gaps(state: GameState, country: str, places: list[Hex]) -> list[Action]:
+def fill_gaps(state: GameState, country: str, places: list[Hex],
+              busy: Collection[str] = ()) -> list[Action]:
     """Send the armies that are free towards the places, one to each. An empty city
     is worth more than the line beside it, and is manned from there."""
     ready = [u for u in armies_of(state, country)
-             if not u.has_moved and not u.has_attacked and u.moves_left >= full_moves(u)]
+             if u.id not in busy and not u.has_moved and not u.has_attacked
+             and u.moves_left >= full_moves(u)]
     actions: list[Action] = []
     taken: set[Hex] = set()
     open_places = set(places)
@@ -292,15 +313,16 @@ def fill_gaps(state: GameState, country: str, places: list[Hex]) -> list[Action]
     return actions
 
 
-def _defend(state: GameState, country: str, city_id: str) -> list[Action]:
+def _defend(state: GameState, country: str, city_id: str,
+            busy: Collection[str]) -> list[Action]:
     """Fill the gaps near the city, and keep a few armies in reserve behind the line."""
     rules, city = load_rules()["bots"], state.cities[city_id].hex
     enemies = state.countries[country].at_war_with
     if not any(tile.controller in enemies and distance(place, city) <= rules["front_radius"]
                for place, tile in state.tiles.items()):
         return []  # no enemy land near: there is no front here
-    actions = fill_gaps(state, country, gaps(state, country, city))
-    busy = {action.unit_id for action in actions}
+    actions = fill_gaps(state, country, gaps(state, country, city), busy)
+    busy = {action.unit_id for action in actions} | set(busy)
     free = [u for u in armies_of(state, country) if u.id not in busy and not u.has_moved
             and u.moves_left >= full_moves(u) and not facing_enemy(state, u)]
     field = ways_to(state, country, [city])
@@ -315,13 +337,15 @@ def _defend(state: GameState, country: str, city_id: str) -> list[Action]:
     return actions
 
 
-def _transfer(state: GameState, country: str, intent: dict) -> list[Action]:
+def _transfer(state: GameState, country: str, intent: dict,
+              busy: Collection[str]) -> list[Action]:
     start, goal = state.cities[intent["from_city"]], state.cities[intent["to_city"]]
     if goal.controller not in state.side(country):
         return []
     field = ways_to(state, country, [goal.hex])
+    radius = load_rules()["bots"]["transfer_radius"]
     near = sorted((distance(u.hex, start.hex), u.id) for u in armies_of(state, country)
-                  if distance(u.hex, start.hex) <= load_rules()["bots"]["transfer_radius"])
+                  if u.id not in busy and distance(u.hex, start.hex) <= radius)
     actions: list[Action] = []
     taken: set[Hex] = set()
     for _, unit_id in near[:intent["units"]]:

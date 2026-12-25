@@ -7,9 +7,11 @@ not allowed is left out; any other error is a fault in the program and is not hi
 Every number is in rules.json -> bots.
 """
 
+from collections.abc import Collection
+
 from obc.bots.script import (armies_of, can_attack, can_bear_peace, commitment_for, facing_enemy,
-                             fill_gaps, gaps, intent_to_actions, intents_for, march, ready_to_stop,
-                             planned_research, standing_intent, ways_to)
+                             fill_gaps, gaps, intent_to_actions, intents_for, march, peace_is_scripted,
+                             planned_research, ready_to_stop, standing_intent, ways_to)
 from obc.engine import crisis, diplomacy, homefront, research
 from obc.engine.actions import (Action, AnswerDecision, Attack, DeclareWar, Entrench,
                                 IllegalAction, Move, Propose, SetResearch, apply_action)
@@ -22,23 +24,33 @@ def take_bot_turn(state: GameState, country: str) -> None:
     """Everything a government does in one month of the war."""
     _answer_decisions(state, country)
     _seek_peace(state, country)
+    _follow_up_human_ceasefires(state, country)
     _stand_by_belgium(state, country)
     # First of all, or the script would march the guards away.
-    _guard_capital(state, country)
+    guards = _guard_capital(state, country)
     fit_to_attack = (state.countries[country].army_morale
                      >= load_rules()["bots"]["attack_morale"])
     for intent in intents_for(country, state.date):
         if fit_to_attack or intent["kind"] != "offensive":
-            _follow(state, country, intent)
+            _follow(state, country, intent, guards)
     _run_the_economy(state, country)
     if fit_to_attack:
-        _storm_cities(state, country)
-    _help_friends(state, country)
-    _apply_all(state, country, fill_gaps(state, country, gaps(state, country)))
+        _storm_cities(state, country, guards)
+    _help_friends(state, country, guards)
+    _apply_all(state, country, fill_gaps(state, country, gaps(state, country), guards))
     _dig_in(state, country)
 
 
 def _apply(state: GameState, country: str, action: Action) -> bool:
+    if not _try(state, country, action):
+        return False
+    if (isinstance(action, Propose) and action.kind == "ceasefire"
+            and action.to in state.countries[country].ceasefires):
+        _spread_ceasefire(state, country, action.to)
+    return True
+
+
+def _try(state: GameState, country: str, action: Action) -> bool:
     try:
         apply_action(state, country, action)
     except IllegalAction:
@@ -51,11 +63,12 @@ def _apply_all(state: GameState, country: str, actions: list[Action]) -> bool:
     return any([_apply(state, country, action) for action in actions])
 
 
-def _follow(state: GameState, country: str, intent: dict) -> None:
-    """Carry out one intent. Armies that were in each other's way try again."""
+def _follow(state: GameState, country: str, intent: dict, guards: Collection[str] = ()) -> None:
+    """Carry out one intent, without the guards. Armies that were in each other's way
+    try again."""
     passes = load_rules()["bots"]["passes"] if intent["kind"] in ("offensive", "transfer") else 1
     for _ in range(passes):
-        if not _apply_all(state, country, intent_to_actions(state, country, intent)):
+        if not _apply_all(state, country, intent_to_actions(state, country, intent, guards)):
             return
 
 
@@ -83,29 +96,32 @@ def _run_the_economy(state: GameState, country: str) -> None:
 # Departures from the script
 
 
-def _guard_capital(state: GameState, country: str) -> None:
-    """With an enemy army near the capital, the nearest armies turn back to it."""
+def _guard_capital(state: GameState, country: str) -> set[str]:
+    """With an enemy army near the capital, the nearest armies turn back to it, and
+    have no other task this month. Returns their ids."""
     rules = load_rules()["bots"]
     enemies = state.countries[country].at_war_with
     capital = next((c for c in state.cities.values() if c.owner == country and c.capital), None)
     if capital is None or not any(
             u.owner in enemies and distance(u.hex, capital.hex) <= rules["capital_radius"]
             for u in state.units.values()):
-        return
+        return set()
     field = ways_to(state, country, [capital.hex])
     near = sorted((u for u in armies_of(state, country) if u.hex in field),
                   key=lambda u: (field[u.hex], u.id))
-    for unit in near[:rules["capital_guards"]]:
+    guards = near[:rules["capital_guards"]]
+    for unit in guards:
         step = march(state, unit, field)
         # One that cannot get nearer stays where it is.
         _apply(state, country, Move(unit.id, step) if step else Entrench(unit.id))
+    return {unit.id for unit in guards}
 
 
-def _storm_cities(state: GameState, country: str) -> None:
+def _storm_cities(state: GameState, country: str, guards: Collection[str]) -> None:
     """Take a neighbouring enemy city that is empty or clearly outnumbered."""
     rules = load_rules()["bots"]
     for unit in armies_of(state, country):
-        if unit.id not in state.units or not can_attack(unit):
+        if unit.id in guards or unit.id not in state.units or not can_attack(unit):
             continue
         enemies = state.countries[country].at_war_with
         armies = {u.hex: u for u in state.units.values()}
@@ -115,8 +131,8 @@ def _storm_cities(state: GameState, country: str) -> None:
                 continue
             defender = armies.get(place)
             if defender is None and tile.controller in enemies:
-                _apply(state, country, Move(unit.id, place))
-                break
+                if _apply(state, country, Move(unit.id, place)):
+                    break
             if defender is None or defender.owner not in enemies:
                 continue
             strength = sum(armies[n].strength for n in neighbors(place) if n in armies
@@ -127,12 +143,12 @@ def _storm_cities(state: GameState, country: str) -> None:
                 break
 
 
-def _help_friends(state: GameState, country: str) -> None:
+def _help_friends(state: GameState, country: str, guards: Collection[str]) -> None:
     """Send free armies where help has been promised, this month or the last."""
     for event in state.events:
         if (event.kind == "proposal_accepted" and event.data["offer"] == "help_request"
                 and event.turn >= state.turn - 1 and event.visible_to[1] == country):
-            _follow(state, country, {"kind": "defend", **event.data["terms"]})
+            _follow(state, country, {"kind": "defend", **event.data["terms"]}, guards)
 
 
 def _dig_in(state: GameState, country: str) -> None:
@@ -163,16 +179,64 @@ def _seek_peace(state: GameState, country: str) -> None:
     stopped = {e for e in nation.ceasefires if diplomacy.is_agreed_ceasefire(state, country, e)}
     exhausted = (nation.will < load_rules()["bots"]["peace_feeler_will"]
                  and state.turn % load_rules()["bots"]["peace_feeler_every"] == 0)
+    for enemy in sorted(stopped):
+        terms = _peace_terms(state, country, enemy)
+        if (terms is not None
+                and not any(enemy in ally.at_war_with for ally in allies)
+                and can_bear_peace(state, country, terms)):
+            _apply(state, country, Propose(enemy, "peace", terms))
     for enemy in sorted(nation.at_war_with):
         friends_of_enemy = state.side(enemy)
         ally_stopped = any(enemy in ally.ceasefires for ally in allies)
         if (exhausted or stopped & friends_of_enemy
                 or ally_stopped and ready_to_stop(state, country, enemy, {})):
             _apply(state, country, Propose(enemy, "ceasefire", {}))
-    for enemy in sorted(stopped):
-        if (not any(enemy in ally.at_war_with for ally in allies)
-                and can_bear_peace(state, country, {})):
-            _apply(state, country, Propose(enemy, "peace", {}))
+
+
+def _peace_terms(state: GameState, country: str, enemy: str) -> dict | None:
+    """What to ask for in a peace the script does not have: the enemy's cities the
+    country holds, but not its capital. None to wait: the peace the two really made
+    is still to come, or the enemy holds cities and is the one to name a price."""
+    if (peace_is_scripted(state, country, enemy) or peace_is_scripted(state, enemy, country)
+            or state.countries[enemy].controller == "bot" and _held(state, enemy, country)):
+        return None
+    gain = _held(state, country, enemy)
+    return {"gain": gain} if gain else {}
+
+
+def _held(state: GameState, holder: str, owner: str) -> list[str]:
+    """The cities of the owner, except its capital, that the holder has taken."""
+    return sorted(c.id for c in state.cities.values()
+                  if c.owner == owner and c.controller == holder and not c.capital)
+
+
+def _spread_ceasefire(state: GameState, country: str, enemy: str) -> None:
+    """The two have just stopped fighting: the same is offered at once to the friends
+    of each who are still at war with the other, and between those friends. A
+    government has to be ready for it; a human one is always asked, never spoken for."""
+    ours = [country, *sorted(state.side(country) - {country})]
+    theirs = [enemy, *sorted(state.side(enemy) - {enemy})]
+    for one in ours:
+        for other in theirs:
+            if other not in state.countries[one].at_war_with:
+                continue
+            for sender, receiver in ((one, other), (other, one)):
+                if (state.countries[sender].controller == "human"
+                        or sender not in (country, enemy)
+                        and not ready_to_stop(state, sender, receiver, {})):
+                    continue
+                _try(state, sender, Propose(receiver, "ceasefire", {}))
+                break
+
+
+def _follow_up_human_ceasefires(state: GameState, country: str) -> None:
+    """A human government has no turn of a bot's in which to follow up a ceasefire of
+    its own: the bot it was agreed with does so."""
+    for event in list(state.events):
+        if event.kind == "ceasefire" and event.turn == state.turn:
+            others = [c for c in event.data["countries"] if c != country]
+            if len(others) == 1 and state.countries[others[0]].controller == "human":
+                _spread_ceasefire(state, country, others[0])
 
 
 def respond_to_proposal(state: GameState, country: str, proposal: dict) -> bool:
