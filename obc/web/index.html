@@ -2,9 +2,49 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Over by Christmas</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/main.js"></script>
 </head>
 <body>
-  <p>The game client is not built yet. The server is running.</p>
+  <main id="start" hidden>
+    <h1>Over by Christmas</h1>
+    <p>It is July 1914. Choose a country and lead it through what comes.</p>
+    <p id="start-error" class="error" role="alert" hidden></p>
+    <section id="saved" hidden>
+      <h2>Saved games</h2>
+      <ul id="saved-games"></ul>
+    </section>
+    <h2>New game</h2>
+    <ul id="countries"></ul>
+  </main>
+
+  <div id="game" hidden>
+    <header id="top-bar">
+      <strong id="date"></strong>
+      <span id="country"></span>
+      <dl id="figures"></dl>
+      <a href="#">Saved games</a>
+    </header>
+    <div id="stage">
+      <canvas id="map" aria-label="Map of Europe"></canvas>
+      <div id="notice" role="status" hidden></div>
+      <!-- The crisis and the ending, over the map. -->
+      <section id="overlay" hidden></section>
+    </div>
+    <aside id="drawer">
+      <section id="selection"></section>
+      <!-- Task 20: cities, research, home front and diplomacy go here. -->
+      <section id="panels" hidden></section>
+      <section id="feed">
+        <h2>What happened</h2>
+        <ol id="events"></ol>
+      </section>
+      <button id="end-turn" type="button"></button>
+    </aside>
+  </div>
+  <div id="tooltip" hidden></div>
 </body>
 </html>

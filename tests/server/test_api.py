@@ -417,7 +417,9 @@ def test_britain_is_briefed_as_a_guarantor_of_belgium(client):
 
 
 def test_static_files_are_served_at_the_root(client):
-    assert "not built yet" in client.get("/").text
+    assert "js/main.js" in client.get("/").text
+    for module in ("api", "hex", "map", "main"):
+        assert client.get(f"/js/{module}.js").status_code == 200
 
 
 class Uninterrupted:
