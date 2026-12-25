@@ -1,6 +1,6 @@
 import pytest
 
-from obc.engine import economy, movement
+from obc.engine import economy, movement, research
 from obc.engine.actions import (Attack, Entrench, IllegalAction, Move, SetQueue, apply_action,
                                 parse_action)
 from obc.engine.content import build_start_state, load_json, load_rules
@@ -118,6 +118,45 @@ def test_captured_city_drops_an_item_its_new_holder_cannot_build():
 
     assert state.cities["town"].queue == ["rail_depot"]
     assert state.cities["town"].progress == 5  # this month's work, none of the tanks'
+
+
+def test_a_cut_in_industry_never_makes_a_city_produce_less_than_nothing(monkeypatch):
+    state = tiny_state(["pppp"], ["GGGG"], [],
+                       cities=[("large", 0, 0), ("one", 1, 0), ("two", 2, 0), ("none", 3, 0)])
+    for name, industry in (("large", 20), ("one", 1), ("two", 1), ("none", 0)):
+        state.cities[name].industry = industry
+        state.cities[name].queue = ["factory"]
+    monkeypatch.setattr(research, "effect_total", lambda country, key: -0.2)
+
+    months(state)
+
+    # 16, 0.8 and 0.8 make 17.6, rounded to 18
+    assert [city.progress for city in state.cities.values()] == [16, 1, 1, 0]
+
+    monkeypatch.setattr(research, "effect_total", lambda country, key: -3)
+    assert economy.industry_of(state, "germany") == 0
+
+
+def test_a_captured_city_starts_its_work_again():
+    state = tiny_state(["pp"], ["GF"], [("g1", "germany", 0, 0)], cities=[("lille", 1, 0)],
+                       war=[("germany", "france")])
+    city = state.cities["lille"]
+    city.queue, city.progress = ["army"], 9
+
+    apply_action(state, "germany", Move("g1", city.hex))
+
+    assert (city.controller, city.progress) == ("germany", 0)
+
+
+def test_passing_through_a_friends_city_leaves_its_work_alone():
+    state = tiny_state(["pp"], ["GA"], [("g1", "germany", 0, 0)], cities=[("linz", 1, 0)],
+                       allies=[("germany", "austria")])
+    city = state.cities["linz"]
+    city.queue, city.progress = ["army"], 9
+
+    apply_action(state, "germany", Move("g1", city.hex))
+
+    assert (city.controller, city.progress) == ("austria", 9)
 
 
 def test_factory_adds_industry_and_cannot_be_built_twice():
@@ -306,6 +345,22 @@ def test_heavy_artillery_adds_to_an_adjacent_friendly_attack():
     alone, supported = duel(), duel(guns=[0])
 
     assert supported[0] < alone[0] and supported[1] > alone[1]
+
+
+def test_heavy_artillery_supports_only_one_attack_a_turn():
+    state = battlefield(guns=[0])
+    order = Attack("g1", offset_to_axial(2, 0), "assault")
+    apply_action(state, "germany", order)
+    assert state.units["guns"].has_attacked
+    assert "already attacked" in refused(state, "germany", Attack("guns", (0, 0), "probe"))
+
+    spent = battlefield(guns=[0])
+    spent.units["guns"].has_attacked = True
+    [event] = apply_action(spent, "germany", order)
+    assert (event.data["attacker_loss"], event.data["defender_loss"]) == duel()
+
+    movement.reset_moves(state, "germany")
+    assert not state.units["guns"].has_attacked
 
 
 def test_heavy_artillery_further_off_adds_nothing():

@@ -133,7 +133,7 @@ def _attack(state: GameState, country: str, action: Attack) -> Event:
     if action.commitment not in load_rules()["combat"]["commitment"]:
         raise IllegalAction("An attack is a probe, an assault or all out.")
     if unit.has_attacked:
-        raise IllegalAction("That army has already attacked this turn.")
+        raise IllegalAction("That army has already attacked or supported an attack this turn.")
     if unit.moves_left < 1:
         raise IllegalAction("That army has no moves left this turn.")
     if distance(unit.hex, action.target) != 1:

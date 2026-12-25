@@ -33,7 +33,7 @@ def resolve_attack(state: GameState, attacker: Unit, defender: Unit,
     rules = load_rules()["combat"]
     committed = rules["commitment"][commitment]
     country = state.countries[attacker.owner]
-    has_shells = country.munitions > 0
+    has_shells = country.munitions >= committed["munitions"]  # otherwise it fires what is left
     overcomes = offensive_modifier(country)  # how much of the defender's digging in
     if attacker.kind == "tank_corps":
         overcomes += (1 - overcomes) * load_rules()["economy"]["tank_entrenchment_ignored"]
@@ -118,13 +118,18 @@ def battle_event(state: GameState, attacker: Unit, defender: Unit, target: Hex,
 
 def _artillery_support(state: GameState, attacker: Unit, defender: Unit) -> float:
     """Strength lent to an attack by heavy artillery next to the attacker, of
-    its friends that are themselves at war with the defender."""
+    its friends that are themselves at war with the defender.
+
+    Guns can do this once a turn, and not after an attack of their own.
+    """
     friends = {friend for friend in state.side(attacker.owner)
                if defender.owner in state.countries[friend].at_war_with}
-    guns = sum(u.strength for u in state.units.values()
-               if u.kind == "heavy_artillery" and u.owner in friends
-               and distance(u.hex, attacker.hex) == 1)
-    return guns * load_rules()["economy"]["artillery_support"]
+    guns = [u for u in state.units.values()
+            if u.kind == "heavy_artillery" and u.owner in friends and not u.has_attacked
+            and distance(u.hex, attacker.hex) == 1]
+    for unit in guns:
+        unit.has_attacked = True
+    return sum(u.strength for u in guns) * load_rules()["economy"]["artillery_support"]
 
 
 def _attack_power(country: Country, unit: Unit, strength: float, commitment: float,
@@ -134,6 +139,7 @@ def _attack_power(country: Country, unit: Unit, strength: float, commitment: flo
             * _spirit(country.army_morale, rules["morale_floor"])
             * _spirit(country.readiness, rules["readiness_floor"])
             * _experience(unit)
+            * (1 if unit.supplied else rules["unsupplied"])
             * (1 if has_shells else rules["no_munitions_attack"]))
 
 
@@ -143,7 +149,7 @@ def _defence_power(state: GameState, unit: Unit, attackers_modifier: float) -> f
     prepared = 1 + effect_total(state.countries[unit.owner], "defensive_modifier")
     return (unit.strength * rules["terrain_defence"][state.tiles[unit.hex].terrain] * dug_in
             * _experience(unit) * prepared
-            * (1 if unit.supplied else rules["unsupplied_defence"]))
+            * (1 if unit.supplied else rules["unsupplied"]))
 
 
 def _entrenchment(state: GameState, unit: Unit) -> int:

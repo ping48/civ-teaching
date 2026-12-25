@@ -1,6 +1,7 @@
 """Loads and checks the files in obc/data, and builds the opening state from them."""
 
 import json
+import re
 from collections.abc import Iterable
 from dataclasses import dataclass
 from functools import cache
@@ -16,6 +17,10 @@ MAP_ROWS = 36
 SEA = "."
 TERRAINS = frozenset(".pfhmsd")
 NEUTRAL = "neutral"  # owns land that no one may enter; not a country
+MONTH = re.compile(r"19\d\d-(0[1-9]|1[0-2])")
+TECH_EFFECTS = frozenset({  # numbers; besides these, unlock_unit names a unit kind
+    "offensive_modifier", "defensive_modifier", "sub_effect", "blockade_resist",
+    "food_efficiency", "industry_bonus"})
 
 
 class ContentError(Exception):
@@ -52,6 +57,8 @@ def build_start_state(player: str, seed: int) -> GameState:
     countries = _build_countries(player, start)
     tiles = _build_tiles(countries)
     cities = _build_cities(tiles, countries)
+    _check_production()
+    _check_research()
     return GameState(
         seed=seed,
         rng_calls=0,
@@ -213,7 +220,7 @@ def _is_coastal(place: Hex, tiles: dict[Hex, Tile]) -> bool:
 def _build_units(
     tiles: dict[Hex, Tile], countries: dict[str, Country], start: dict
 ) -> dict[str, Unit]:
-    kinds = _entries("units.json", "kinds", {"moves": int})
+    kinds = _unit_kinds()
     entries = _entries("start_units.json", "units", {
         "id": str, "owner": str, "kind": str, "col": int, "row": int})
     units: dict[str, Unit] = {}
@@ -240,3 +247,43 @@ def _build_units(
             has_attacked=False,
         )
     return units
+
+
+def _unit_kinds() -> dict[str, dict]:
+    return _entries("units.json", "kinds", {"name": str, "moves": int})
+
+
+def _check_production() -> None:
+    """Everything a city can make has a price."""
+    costs = load_rules()["economy"]["costs"]
+    buildings = _entries("buildings.json", "buildings", {"name": str})
+    for file, items in (("units.json", _unit_kinds()), ("buildings.json", buildings)):
+        for item in items:
+            _require(item in costs, f"{file}, {item}: has no cost in rules.json")
+
+
+def _check_research() -> None:
+    entries = _entries("research.json", "technologies", {
+        "id": str, "name": str, "cost": int, "requires": list, "earliest": str,
+        "effects": dict, "blurb": str})
+    needs = {entry["id"]: entry["requires"] for entry in entries}
+    kinds = _unit_kinds()
+    for number, entry in enumerate(entries):
+        where = f"research.json, {entry['id']}"
+        _require(all(entry["id"] != other["id"] for other in entries[:number]),
+                 f"research.json: duplicate technology id {entry['id']}")
+        _require(MONTH.fullmatch(entry["earliest"]) is not None,
+                 f"{where}: earliest must be a month like 1916-09")
+        for need in entry["requires"]:
+            _require(need in needs, f"{where}: requires unknown technology {need}")
+        for effect, value in entry["effects"].items():
+            if effect == "unlock_unit":
+                _require(value in kinds, f"{where}: unlocks unknown unit kind {value}")
+                continue
+            _require(effect in TECH_EFFECTS, f"{where}: unknown effect {effect}")
+            _require(type(value) in (int, float), f"{where}: {effect} must be a number")
+    for tech in needs:
+        before = list(needs[tech])
+        for need in before:  # grows as it is read
+            before.extend(n for n in needs[need] if n not in before)
+        _require(tech not in before, f"research.json, {tech}: requires itself")

@@ -20,11 +20,8 @@ food_modifier_hook: Callable[[GameState, str], int] = lambda state, country: 0
 
 
 def industry_of(state: GameState, country: str) -> int:
-    """The production points the country's cities make in a month, with what its
-    research adds."""
-    made = sum(_city_industry(city) for city in state.cities.values()
-              if city.controller == country)
-    return round(made * (1 + research.effect_total(state.countries[country], "industry_bonus")))
+    """The production points the country's cities make in a month."""
+    return sum(effort for _, effort in _city_efforts(state, country))
 
 
 def why_not_queue(state: GameState, city: City, items: list[str]) -> str | None:
@@ -97,15 +94,19 @@ def _city_industry(city: City) -> int:
 
 
 def _city_efforts(state: GameState, country: str) -> list[tuple[City, int]]:
-    """Each of the country's cities with its work for the month. The points that
-    research adds go one at a time to the most industrious cities first."""
-    cities = [city for city in state.cities.values() if city.controller == country]
-    if not cities:
-        return []
-    extra = industry_of(state, country) - sum(map(_city_industry, cities))
-    share, left = divmod(extra, len(cities))
-    best = sorted(cities, key=lambda city: (-_city_industry(city), city.id))[:left]
-    return [(city, _city_industry(city) + share + (city in best)) for city in cities]
+    """Each of the country's cities with its work for the month: its industry,
+    raised or cut by the same share everywhere.
+
+    Points are whole. Those left over from rounding down go one each to the
+    cities that came closest to earning another.
+    """
+    factor = max(1 + research.effect_total(state.countries[country], "industry_bonus"), 0)
+    earned = {city.id: _city_industry(city) * factor
+              for city in state.cities.values() if city.controller == country}
+    left = round(sum(earned.values())) - sum(map(int, earned.values()))
+    closest = sorted(earned, key=lambda cid: (int(earned[cid]) - earned[cid], cid))[:left]
+    return [(state.cities[cid], int(points) + (cid in closest))
+            for cid, points in earned.items()]
 
 
 def _reinforce_and_starve(state: GameState, country: str, events: list[Event]) -> None:

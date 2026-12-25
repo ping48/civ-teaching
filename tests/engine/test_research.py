@@ -201,7 +201,7 @@ def test_industry_bonus_raises_industry_and_the_work_done_in_cities():
     assert made == expected // load_rules()["economy"]["costs"]["munitions"]
 
 
-def test_industry_bonus_is_shared_out_whole_among_several_cities():
+def test_industry_bonus_goes_to_each_city_by_its_own_industry():
     state = tiny_state(["ppp"], ["GGG"], [],
                        cities=[("large", 0, 0), ("middle", 1, 0), ("small", 2, 0)])
     for name, industry in (("large", 20), ("middle", 10), ("small", 4)):
@@ -212,8 +212,8 @@ def test_industry_bonus_is_shared_out_whole_among_several_cities():
 
     economy.month_end_economy(state, "germany")
 
-    # 5 more points for 3 cities: 1 each, and the 2 left over to the largest two
-    assert [city.progress for city in state.cities.values()] == [22, 12, 5]
+    # 15% more is 23, 11.5 and 4.6: the odd point goes where most of one was earned
+    assert [city.progress for city in state.cities.values()] == [23, 11, 5]
 
 
 def test_food_efficiency_stretches_the_harvest():

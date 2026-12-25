@@ -64,6 +64,33 @@ def test_no_munitions_is_worse_for_the_attacker():
     assert empty.countries["germany"].munitions == 0
 
 
+@pytest.mark.parametrize("commitment", COMMITMENTS)
+def test_too_few_munitions_for_the_attack_are_spent_and_count_as_none(commitment):
+    price = load_rules()["combat"]["commitment"][commitment]["munitions"]
+    enough, short, empty = duel(), duel(), duel()
+    enough.countries["germany"].munitions = price
+    short.countries["germany"].munitions = price - 1
+    empty.countries["germany"].munitions = 0
+
+    full, weak, bare = (fight(s, commitment) for s in (enough, short, empty))
+
+    assert weak == bare != full
+    assert short.countries["germany"].munitions == enough.countries["germany"].munitions == 0
+
+
+def test_an_unsupplied_attacker_is_as_weak_as_an_unsupplied_defender():
+    # Half the attack against half the defence is an even fight again.
+    assert load_rules()["combat"]["unsupplied"] == 0.5
+    supplied, starved, both = duel(), duel(), duel()
+    starved.units["g1"].supplied = both.units["g1"].supplied = both.units["f1"].supplied = False
+
+    normal, weak, even = fight(supplied), fight(starved), fight(both)
+
+    assert weak.attacker_loss > normal.attacker_loss
+    assert weak.defender_loss < normal.defender_loss
+    assert even == normal
+
+
 def test_late_war_research_reduces_the_entrenchment_edge():
     early = fight(duel(entrench=3))
     s = duel(entrench=3)

@@ -101,6 +101,10 @@ def _city(data, cid):
     return next(c for c in data["cities.json"]["cities"] if c["id"] == cid)
 
 
+def _tech(data, tid):
+    return next(t for t in data["research.json"]["technologies"] if t["id"] == tid)
+
+
 def _swap_char(data, name, col, row, char):
     line = data[name][row]
     data[name][row] = line[:col] + char + line[col + 1:]
@@ -139,14 +143,32 @@ def _swap_char(data, name, col, row, char):
     ("units.json.*army.*moves is missing", lambda d: d["units.json"]["kinds"]["army"].pop("moves")),
     ("start_units.json.*germany_1.*owner.*str",
      lambda d: d["start_units.json"]["units"][0].update(owner=None)),
+    ("units.json.*army.*cost", lambda d: d["rules.json"]["economy"]["costs"].pop("army")),
+    ("buildings.json.*factory.*name is missing",
+     lambda d: d["buildings.json"]["buildings"]["factory"].pop("name")),
+    ("buildings.json.*fortress.*cost", lambda d: d["rules.json"]["economy"]["costs"].pop("fortress")),
+    ("research.json.*tanks.*cost.*int", lambda d: _tech(d, "tanks").update(cost="30")),
+    ("research.json.*tanks.*blurb is missing", lambda d: _tech(d, "tanks").pop("blurb")),
+    ("research.json.*duplicate.*tanks", lambda d: _tech(d, "gas_masks").update(id="tanks")),
+    ("research.json.*tanks.*zeppelins", lambda d: _tech(d, "tanks").update(requires=["zeppelins"])),
+    ("research.json.*heavy_artillery.*itself",
+     lambda d: _tech(d, "heavy_artillery").update(requires=["tanks"])),
+    ("research.json.*tanks.*earliest", lambda d: _tech(d, "tanks").update(earliest="Sept 1916")),
+    ("research.json.*tanks.*luck", lambda d: _tech(d, "tanks").update(effects={"luck": 1})),
+    ("research.json.*tanks.*industry_bonus.*number",
+     lambda d: _tech(d, "tanks").update(effects={"industry_bonus": "much"})),
+    ("research.json.*tanks.*zeppelin",
+     lambda d: _tech(d, "tanks").update(effects={"unlock_unit": "zeppelin"})),
 ])
 def test_broken_content_is_rejected(monkeypatch, message, damage):
     data = {n: copy.deepcopy(load_json(n)) for n in
-            ("rules.json", "countries.json", "cities.json", "units.json", "start_units.json")}
+            ("rules.json", "countries.json", "cities.json", "units.json", "start_units.json",
+             "buildings.json", "research.json")}
     data |= {n: list(content.load_lines(n)) for n in ("map.txt", "map_owners.txt")}
     damage(data)
     monkeypatch.setattr(content, "load_json", data.__getitem__)
     monkeypatch.setattr(content, "load_lines", data.__getitem__)
+    monkeypatch.setattr(content, "load_rules", lambda: content.Rules(data["rules.json"]))
     with pytest.raises(ContentError, match=message):
         build_start_state("germany", 1)
 

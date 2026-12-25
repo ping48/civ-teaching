@@ -171,7 +171,10 @@ def _take_control(state: GameState, country: str, place: Hex) -> None:
     tile.controller = _controller_after_entry(state, country, tile.owner, tile.controller)
     if tile.city is not None:
         city = state.cities[tile.city]
-        city.controller = _controller_after_entry(state, country, city.owner, city.controller)
+        controller = _controller_after_entry(state, country, city.owner, city.controller)
+        if controller != city.controller:
+            city.controller = controller
+            city.progress = 0
 
 
 def _controller_after_entry(state: GameState, country: str, owner: str, controller: str) -> str:

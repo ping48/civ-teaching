@@ -24,7 +24,7 @@
     "terrain_defence": {"p": 1.0, "f": 1.3, "h": 1.4, "m": 1.8, "s": 1.4, "d": 1.0},
     "entrench_bonus": 1.0,
     "max_offensive_modifier": 0.8,
-    "unsupplied_defence": 0.5,
+    "unsupplied": 0.5,
     "base_loss": 12,
     "loss_exponent": 0.75,
     "min_loss": 1,
