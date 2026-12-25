@@ -1,7 +1,8 @@
 import pytest
 
 from obc.engine import economy, homefront
-from obc.engine.actions import (AnswerDecision, Attack, SetPolicy, apply_action, parse_action)
+from obc.engine.actions import (AnswerDecision, Attack, IllegalAction, SetPolicy, apply_action,
+                                parse_action)
 from obc.engine.content import build_start_state, load_json, load_rules, policies_of
 from obc.engine.hexgrid import offset_to_axial as at
 from obc.engine.homefront import cost_of_peace, month_end_homefront, offer_decisions
@@ -87,6 +88,7 @@ def test_only_the_new_dead_of_each_month_count():
 
 def test_small_losses_add_up_over_the_months():
     state = quiet_state()
+    state.countries["germany"].aggressor = 100  # no lift for a defender
     before = state.countries["germany"].will
     for _ in range(20):
         lose_men(state, "germany", 0.3)
@@ -170,6 +172,15 @@ def test_strikes_then_mutiny_then_revolution_in_that_order_under_sustained_press
 def test_fragile_empires_break_sooner_than_britain_under_identical_pressure():
     broke = {c: pressed(c)[1]["revolution"] for c in [*FRAGILE, "britain"]}
     assert all(broke[c] <= broke["britain"] - 6 for c in FRAGILE), broke
+
+
+def test_a_government_at_peace_can_fall():
+    state = quiet_state()
+    austria = state.countries["austria"]
+    austria.stability = 0
+    [event] = [e for e in month_end(state, "austria") if e.kind == "revolution"]
+    assert event.data["ceasefires"] == []
+    assert (austria.government, austria.stability) == ("successor", RULES["revolution_stability"])
 
 
 def test_a_country_that_is_fed_and_loses_few_men_does_not_break():
@@ -269,6 +280,71 @@ def test_every_country_starts_with_a_valid_value_for_each_of_its_policies():
     assert state.countries["britain"].policies["conscription"] == "regulars"
 
 
+def test_a_policy_cannot_be_changed_again_at_once():
+    state = quiet_state()
+    apply_action(state, "germany", SetPolicy("rationing", "moderate"))
+    for state.turn in range(1, 1 + RULES["policy_change_cooldown"]):
+        assert "rationing" in refused(state, "germany", SetPolicy("rationing", "none"))
+    apply_action(state, "germany", SetPolicy("censorship", "heavy"))  # each has its own wait
+    state.turn += 1
+    apply_action(state, "germany", SetPolicy("rationing", "none"))
+    assert GameState.from_dict(state.to_dict()) == state
+
+
+def test_choosing_the_policy_already_in_force_changes_nothing():
+    state = quiet_state()
+    before = state.to_dict()
+    apply_action(state, "germany", SetPolicy("rationing", "none"))
+    assert state.to_dict() == before
+
+
+@pytest.mark.parametrize("name, value, steps", [
+    ("rationing", "moderate", 1), ("rationing", "strict", 2), ("conscription", "total", 1),
+    ("censorship", "heavy", 1), ("submarines", "unrestricted", 0), ("conscription", "regulars", 0)])
+def test_tightening_a_policy_costs_something_once(name, value, steps):
+    state = quiet_state()
+    apply_action(state, "germany", SetPolicy(name, value))
+    price = RULES["policy_tightening"].get(name, {})
+    germany = state.countries["germany"]
+    assert germany.will == 80 - steps * price.get("will", 0)
+    assert germany.stability == 80 - steps * price.get("stability", 0)
+    assert (germany.will + germany.stability < 160) == (steps > 0)
+
+
+@pytest.mark.parametrize("name, tight, rating", [
+    ("rationing", "strict", "will"), ("censorship", "heavy", "stability")])
+def test_switching_a_policy_on_and_off_does_not_dodge_its_cost(name, tight, rating):
+    def lost_per_month_in_force(toggling):
+        state = quiet_state()
+        nation = state.countries["germany"]
+        nation.aggressor = 100
+        loose = nation.policies[name]
+        apply_action(state, "germany", SetPolicy(name, tight))
+        in_force = 0
+        for state.turn in range(1, 49):
+            if toggling:  # off on every even month, as far as the rules allow
+                try:
+                    apply_action(state, "germany",
+                                 SetPolicy(name, tight if state.turn % 2 else loose))
+                except IllegalAction:
+                    pass
+            in_force += nation.policies[name] == tight
+            month_end(state)
+        return (80 - getattr(nation, rating)) / in_force
+
+    assert lost_per_month_in_force(toggling=True) >= lost_per_month_in_force(toggling=False) > 0
+
+
+def test_policy_costs_build_up_whatever_month_it_is():
+    state = quiet_state()
+    germany = state.countries["germany"]
+    germany.aggressor = 100
+    germany.policies["rationing"] = "strict"
+    for _ in range(10):  # the turn stands still
+        month_end(state)
+    assert germany.will == 80 - 10 * RULES["policy_costs"]["rationing"]["strict"]["will"]
+
+
 def test_strict_rationing_stretches_food_and_costs_will(monkeypatch):
     monkeypatch.setattr(economy, "food_modifier_hook", lambda state, country: -20)
     food, will = [], []
@@ -285,7 +361,7 @@ def test_strict_rationing_stretches_food_and_costs_will(monkeypatch):
             month_end(state)
         will.append(state.countries["germany"].will)
     assert food[0] < food[1] < food[2]
-    assert will[0] == will[1] > will[2]
+    assert will[0] > will[1] > will[2]
 
 
 def test_rationing_does_not_make_food_out_of_nothing(monkeypatch):
@@ -348,6 +424,7 @@ def decision_state(did):
         nation.allies.add(ally)
     for name, values in condition.get("policies", {}).items():
         nation.policies[name] = values[0]
+    nation.government = condition.get("government", nation.government)
     if below := condition.get("army_morale_below"):
         nation.army_morale = below - 1
     if below := condition.get("food_below"):
@@ -424,12 +501,16 @@ def test_unanswered_decision_takes_default_at_month_end():
 
 
 def test_decision_effects_stay_in_range_and_reach_beyond_the_country():
-    state, _ = decision_state("germany_unrestricted_submarines")
+    state, _ = decision_state("germany_voting_reform")
     state.countries["germany"].will = 99
+    offer_decisions(state, "germany")
+    apply_action(state, "germany", AnswerDecision("germany_voting_reform", "reform_now"))
+    assert state.countries["germany"].will == 100
+
+    state, _ = decision_state("germany_unrestricted_submarines")
     offer_decisions(state, "germany")
     apply_action(state, "germany",
                  AnswerDecision("germany_unrestricted_submarines", "unrestricted"))
-    assert state.countries["germany"].will == 100
     assert state.countries["germany"].policies["submarines"] == "unrestricted"
 
     state, _ = decision_state("germany_liner")
@@ -441,6 +522,49 @@ def test_decision_effects_stay_in_range_and_reach_beyond_the_country():
     offer_decisions(state, "austria")
     apply_action(state, "austria", AnswerDecision("austria_sixtus", "secret_letter"))
     assert state.countries["germany"].trust["austria"] < trust
+
+
+def test_a_decision_sets_its_policy_at_its_own_price():
+    state, _ = decision_state("germany_bread_cards")
+    germany = state.countries["germany"]
+    germany.policies_changed["rationing"] = state.turn  # no waiting for a decision
+    will, stability = germany.will, germany.stability
+    offer_decisions(state, "germany")
+    apply_action(state, "germany", AnswerDecision("germany_bread_cards", "ration"))
+    option = homefront.decisions()["germany_bread_cards"]["options"][0]["effects"]
+    assert germany.policies["rationing"] == option["set_policy"]["rationing"] != "none"
+    assert germany.will == will + option["will"] and germany.stability == stability
+    refused(state, "germany", SetPolicy("rationing", "none"))  # the answer holds for a while
+
+
+def test_decisions_about_a_policy_always_say_what_it_becomes():
+    for did, policy in (("germany_bread_cards", "rationing"), ("britain_food_queues", "rationing"),
+                        ("britain_conscription", "conscription"), ("germany_liner", "submarines"),
+                        ("germany_unrestricted_submarines", "submarines")):
+        entry = homefront.decisions()[did]
+        assert all(policy in o["effects"]["set_policy"] for o in entry["options"]), did
+        assert policy in entry["condition"]["policies"]
+
+
+def test_unrestricted_submarine_warfare_is_never_rewarded_at_home():
+    seen = 0
+    for entry in DECISIONS:
+        choices = {o["effects"].get("set_policy", {}).get("submarines"): o["effects"]
+                   for o in entry["options"]}
+        if "unrestricted" not in choices:
+            continue
+        seen += 1
+        for rating in ("will", "stability"):
+            harsh = choices["unrestricted"].get(rating, 0)
+            assert harsh <= 0 and harsh <= choices["restricted"].get(rating, 0)
+    assert seen == 2
+
+
+def test_the_land_question_waits_for_a_new_government():
+    state, _ = decision_state("russia_land")
+    state.countries["russia"].government = "original"
+    offer_decisions(state, "russia")
+    assert "russia_land" not in {d["id"] for d in state.pending_decisions}
 
 
 def test_decisions_content_valid():

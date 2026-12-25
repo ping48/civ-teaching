@@ -227,6 +227,23 @@ def test_food_falls_when_armies_outgrow_farms():
     assert months(state) == []  # only said once
 
 
+def test_armies_eat_by_their_strength():
+    def eaten(strengths):
+        count = len(strengths)
+        state = tiny_state(["p" * count], ["G" * count],
+                           [(f"g{i}", "germany", i, 0) for i in range(count)])
+        for unit, strength in zip(state.units.values(), strengths):
+            unit.strength = strength
+        state.countries["germany"].manpower = 0  # no reinforcement
+        state.countries["germany"].food = 50
+        months(state)
+        farm = load_json("countries.json")["countries"]["germany"]["farm_base"]
+        return 50 + farm - state.countries["germany"].food
+
+    assert eaten([100] * 4) == 4 * ECONOMY["upkeep_food"]
+    assert eaten([50] * 4) == eaten([100] * 2) == 2 * ECONOMY["upkeep_food"]
+
+
 def test_blockade_hook_changes_food_and_food_stays_in_range(monkeypatch):
     monkeypatch.setattr(economy, "food_modifier_hook", lambda state, country: -500)
     state = home()

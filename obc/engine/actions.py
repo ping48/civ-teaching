@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 
 from obc.engine import combat, diplomacy, economy, homefront, movement, research
-from obc.engine.content import NEUTRAL, SEA, load_rules, policies_of
+from obc.engine.content import NEUTRAL, SEA, load_rules
 from obc.engine.hexgrid import Hex, distance
 from obc.engine.state import Event, GameState, Unit
 
@@ -132,7 +132,8 @@ def apply_action(state: GameState, country: str, action: Action) -> list[Event]:
         case SetResearch():
             _set_research(state, country, action)
         case SetPolicy():
-            _set_policy(state, country, action)
+            _check(homefront.why_not_set_policy(state, country, action.name, action.value))
+            homefront.set_policy(state, country, action.name, action.value)
         case AnswerDecision():
             events.append(_answer_decision(state, country, action))
         case DeclareWar():
@@ -237,15 +238,6 @@ def _set_research(state: GameState, country: str, action: SetResearch) -> None:
     if reason:
         raise IllegalAction(reason)
     research.set_research(state, country, action.tech_id)
-
-
-def _set_policy(state: GameState, country: str, action: SetPolicy) -> None:
-    allowed = policies_of(country)
-    if action.name not in allowed:
-        raise IllegalAction("Your government has no such policy.")
-    if action.value not in allowed[action.name]:
-        raise IllegalAction(f"The choices for {action.name} are {', '.join(allowed[action.name])}.")
-    state.countries[country].policies[action.name] = action.value
 
 
 def _answer_decision(state: GameState, country: str, action: AnswerDecision) -> Event:

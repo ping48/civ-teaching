@@ -208,6 +208,11 @@ def test_america_does_not_rejoin_after_a_ceasefire():
     assert usa.at_war_with == set() and americans(state) == []
 
 
+def test_the_months_news_is_returned_and_not_logged():
+    state = war_state(blockade="on", submarines="unrestricted")
+    assert run(state, 1) and state.events == []
+
+
 def test_submarine_news_is_a_plain_sentence():
     [event, *_] = run(war_state(submarines="unrestricted"), 1)
     assert event.visible_to == ["britain", "germany"] and event.kind == "submarines"

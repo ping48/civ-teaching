@@ -188,7 +188,7 @@ def _swap_char(data, name, col, row, char):
     ("decisions.json.*russia_vodka.*ban.*will.*number",
      lambda d: _decision(d, "russia_vodka")["options"][0].update(effects={"will": "up"})),
     ("decisions.json.*russia_vodka.*ban.*no policy blockade",
-     lambda d: _decision(d, "russia_vodka")["options"][0].update(effects={"policies": {"blockade": "on"}})),
+     lambda d: _decision(d, "russia_vodka")["options"][0].update(effects={"set_policy": {"blockade": "on"}})),
     ("decisions.json.*russia_vodka.*ban.*trust",
      lambda d: _decision(d, "russia_vodka")["options"][0].update(effects={"trust": {"narnia": 1}})),
 ])

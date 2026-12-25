@@ -21,7 +21,7 @@ MONTH = re.compile(r"19\d\d-(0[1-9]|1[0-2])")
 TECH_EFFECTS = frozenset({  # numbers; besides these, unlock_unit names a unit kind
     "offensive_modifier", "defensive_modifier", "sub_effect", "blockade_resist",
     "food_efficiency", "industry_bonus"})
-POLICIES = {
+POLICIES = {  # the loosest value of each first
     "rationing": ["none", "moderate", "strict"],
     "conscription": ["regulars", "general", "total"],
     "censorship": ["light", "heavy"],
@@ -36,7 +36,8 @@ DECISION_STOCKS = frozenset({"manpower", "munitions"})  # stay at 0 or more
 # and three named effects:
 #   "us_entry": n             added to GameState.us_entry
 #   "trust": {country: n}     added to how far that country trusts the one deciding
-#   "policies": {name: value} sets the deciding country's own policies
+#   "set_policy": {name: value} sets the deciding country's own policies, at no
+#                             cost but the other effects of the option
 
 # What a decision may ask before it comes up; all of it must hold.
 DECISION_CONDITIONS = {
@@ -406,8 +407,8 @@ def _check_condition(where: str, entry: dict, countries: dict[str, Country],
 def _check_effects(where: str, country: str, effects: dict,
                    countries: dict[str, Country]) -> None:
     for name, value in effects.items():
-        if name == "policies":
-            _require(isinstance(value, dict), f"{where}: policies must be an object")
+        if name == "set_policy":
+            _require(isinstance(value, dict), f"{where}: set_policy must be an object")
             _check_policy_values(where, country, value)
         elif name == "trust":
             _require(isinstance(value, dict) and all(

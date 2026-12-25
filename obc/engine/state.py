@@ -73,6 +73,9 @@ class Country:
     aggressor: int  # set by the crisis
     ceasefires: set[str] = field(default_factory=set)  # wars that have stopped; mutual, like at_war_with
     decisions: dict[str, str] = field(default_factory=dict)  # decision id -> the option taken
+    policies_changed: dict[str, int] = field(default_factory=dict)  # policy -> turn it was last set
+    will_fraction: float = 0.0  # change in will not yet amounting to a whole point
+    stability_fraction: float = 0.0
     dead_military_at_month_start: int = 0
     cities_lost: int = 0  # own cities in other hands, as of the last month end
     cities_taken: int = 0  # other countries' cities held, as of the last month end

@@ -7,7 +7,8 @@ what their conditions and effects may be.
 """
 
 # The policies are part of this module's interface.
-from obc.engine.content import DECISION_RATINGS, POLICIES as POLICIES, load_json, load_rules
+from obc.engine.content import (DECISION_RATINGS, POLICIES as POLICIES, load_json, load_rules,
+                                policies_of)
 from obc.engine.state import Country, Event, GameState
 
 
@@ -46,8 +47,9 @@ def month_end_homefront(state: GameState, country: str) -> list[Event]:
     hunger = _go_hungry(state, nation, events)
     _change(nation, "will", _will_change(state, nation) - hunger)
     _change(nation, "army_morale", _morale_change(state, nation))
-    _change(nation, "stability", _stability_change(state, nation))
-    if not nation.at_war_with:
+    _change(nation, "stability", _stability_change(nation))
+    has_fallen = nation.stability == 0
+    if not nation.at_war_with and not has_fallen:
         _recover(nation)
     if is_on_strike(nation):
         events.append(_event(state, country, "strike",
@@ -56,10 +58,45 @@ def month_end_homefront(state: GameState, country: str) -> list[Event]:
     if is_in_mutiny(nation):
         events.append(_event(state, country, "mutiny",
                              f"Soldiers of {nation.name} are refusing to attack."))
-    if nation.stability == 0:
+    if has_fallen:
         events.append(_revolution(state, nation))
     nation.dead_military_at_month_start = nation.dead_military
     return events
+
+
+def why_not_set_policy(state: GameState, country: str, name: str, value: str) -> str | None:
+    """Why the country may not choose this policy now, or None if it may."""
+    allowed = policies_of(country)
+    if name not in allowed:
+        return "Your government has no such policy."
+    if value not in allowed[name]:
+        return f"The choices for {name} are {', '.join(allowed[name])}."
+    nation = state.countries[country]
+    if value == nation.policies[name] or name not in nation.policies_changed:
+        return None
+    wait = (nation.policies_changed[name] + load_rules()["homefront"]["policy_change_cooldown"]
+            - state.turn)
+    if wait > 0:
+        return (f"Your government has only just settled its policy on {name}. "
+                f"Months to wait before changing it: {wait}.")
+    return None
+
+
+def set_policy(state: GameState, country: str, name: str, value: str) -> None:
+    """Change a policy. People and parliament resent each step to a tighter one."""
+    nation = state.countries[country]
+    if value == nation.policies[name]:
+        return
+    steps = POLICIES[name].index(value) - POLICIES[name].index(nation.policies[name])
+    price = load_rules()["homefront"]["policy_tightening"].get(name, {})
+    for rating, cost in price.items():
+        _change(nation, rating, -cost * max(steps, 0))
+    _put_in_force(state, nation, name, value)
+
+
+def _put_in_force(state: GameState, nation: Country, name: str, value: str) -> None:
+    nation.policies[name] = value
+    nation.policies_changed[name] = state.turn
 
 
 def decisions() -> dict[str, dict]:
@@ -102,9 +139,20 @@ def _change(nation: Country, rating: str, change: int) -> None:
     setattr(nation, rating, min(max(getattr(nation, rating) + change, 0), 100))
 
 
-def _is_month_of(state: GameState, every: int) -> bool:
-    """For slow effects: true once in this many months."""
-    return state.turn % every == 0
+def _whole_points(nation: Country, rating: str, change: float) -> int:
+    """The whole points of a slow change that have built up; the rest is kept
+    for the coming months."""
+    total = getattr(nation, f"{rating}_fraction") + change
+    whole = int(total)
+    setattr(nation, f"{rating}_fraction", round(total - whole, 6))
+    return whole
+
+
+def _policy_cost(nation: Country, rating: str) -> float:
+    """What the policies in force cost each month."""
+    costs = load_rules()["homefront"]["policy_costs"]
+    return sum(costs.get(name, {}).get(value, {}).get(rating, 0)
+               for name, value in nation.policies.items())
 
 
 def _go_hungry(state: GameState, nation: Country, events: list[Event]) -> int:
@@ -130,22 +178,17 @@ def _will_change(state: GameState, nation: Country) -> int:
     per_dead = rules["will_per_dead_per_thousand"] / _population_thousands(nation)
     if nation.policies["censorship"] == "heavy":
         per_dead *= rules["heavy_censorship_dead"]
-    # Whole points of the running total, so that small monthly losses still add up.
-    change = (int(nation.dead_military_at_month_start * per_dead)
-              - int(nation.dead_military * per_dead))
+    slow = -per_dead * (nation.dead_military - nation.dead_military_at_month_start)
+    slow -= _policy_cost(nation, "will")
+    if nation.at_war_with and nation.aggressor < rules["defender_aggressor_below"]:
+        slow += rules["defender_will_per_month"]
+    change = _whole_points(nation, "will", slow)
 
     lost = sum(c.owner == nation.id != c.controller for c in state.cities.values())
     taken = sum(c.controller == nation.id != c.owner for c in state.cities.values())
     change -= rules["will_per_city_lost"] * (lost - nation.cities_lost)
     change += rules["will_per_city_taken"] * (taken - nation.cities_taken)
     nation.cities_lost, nation.cities_taken = lost, taken
-
-    if (nation.at_war_with and nation.aggressor < rules["defender_aggressor_below"]
-            and _is_month_of(state, rules["defender_will_every"])):
-        change += 1
-    if (nation.policies["rationing"] == "strict"
-            and _is_month_of(state, rules["strict_rationing_will_every"])):
-        change -= 1
     return change
 
 
@@ -167,13 +210,9 @@ def _morale_change(state: GameState, nation: Country) -> int:
     return change
 
 
-def _stability_change(state: GameState, nation: Country) -> int:
-    rules = load_rules()["homefront"]
-    change = -rules["low_will_stability"] * _low_will_steps(nation)
-    if (nation.policies["censorship"] == "heavy"
-            and _is_month_of(state, rules["heavy_censorship_stability_every"])):
-        change -= 1
-    return change
+def _stability_change(nation: Country) -> int:
+    return (_whole_points(nation, "stability", -_policy_cost(nation, "stability"))
+            - load_rules()["homefront"]["low_will_stability"] * _low_will_steps(nation))
 
 
 def _low_will_steps(nation: Country) -> int:
@@ -240,8 +279,9 @@ def _holds(state: GameState, nation: Country, condition: dict) -> bool:
 
 def _apply_effects(state: GameState, nation: Country, effects: dict) -> None:
     for name, value in effects.items():
-        if name == "policies":
-            nation.policies.update(value)
+        if name == "set_policy":
+            for policy, setting in value.items():
+                _put_in_force(state, nation, policy, setting)
         elif name == "trust":
             for other, change in value.items():
                 trust = state.countries[other].trust

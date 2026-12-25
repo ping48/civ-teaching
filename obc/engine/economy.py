@@ -220,11 +220,12 @@ def raise_unit(state: GameState, country: str, kind: str, place: Hex) -> Unit:
 def _feed(state: GameState, country: str, food_made: int, events: list[Event]) -> None:
     rules = load_rules()["economy"]
     nation = state.countries[country]
-    armies = sum(u.owner == country for u in state.units.values())
+    armies = (sum(u.strength for u in state.units.values() if u.owner == country)
+              / load_rules()["start"]["unit_strength"])  # in armies of full strength
     before = nation.food
     farms = load_json("countries.json")["countries"][country]["farm_base"]
     change = (round(farms * (1 + research.effect_total(nation, "food_efficiency")))
-              - armies * rules["upkeep_food"]
+              - round(armies * rules["upkeep_food"])
               + food_modifier_hook(state, country)
               + food_made)
     if change < 0:

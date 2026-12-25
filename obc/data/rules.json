@@ -57,10 +57,18 @@
   "homefront": {
     "will_per_dead_per_thousand": 1.5,
     "heavy_censorship_dead": 0.7,
-    "heavy_censorship_stability_every": 4,
-    "strict_rationing_will_every": 2,
     "defender_aggressor_below": 20,
-    "defender_will_every": 4,
+    "defender_will_per_month": 0.25,
+    "policy_costs": {
+      "rationing": {"moderate": {"will": 0.2}, "strict": {"will": 0.5}},
+      "censorship": {"heavy": {"stability": 0.25}}
+    },
+    "policy_tightening": {
+      "rationing": {"will": 1},
+      "conscription": {"will": 2, "stability": 1},
+      "censorship": {"stability": 2}
+    },
+    "policy_change_cooldown": 3,
     "will_per_city_lost": 4,
     "will_per_city_taken": 1,
     "hunger": [
