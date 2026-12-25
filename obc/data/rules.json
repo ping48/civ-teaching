@@ -25,12 +25,12 @@
     "entrench_bonus": 1.0,
     "max_offensive_modifier": 0.8,
     "unsupplied": 0.5,
-    "base_loss": 12,
+    "base_loss": 10,
     "loss_exponent": 0.75,
     "min_loss": 1,
     "random_spread": 0.1,
     "breakthrough_ratio": 1.5,
-    "experience_bonus": 0.03,
+    "experience_bonus": 0.02,
     "max_experience": 5,
     "men_per_strength": 1000
   },
@@ -54,7 +54,7 @@
     "rationing_saves": {"none": 0, "moderate": 1, "strict": 2}
   },
   "homefront": {
-    "will_per_dead_per_thousand": 1.5,
+    "will_per_dead_per_thousand": 0.85,
     "heavy_censorship_dead": 0.7,
     "defender_aggressor_below": 20,
     "defender_will_per_month": 0.25,
@@ -90,8 +90,8 @@
   },
   "peace": {
     "base": 5,
-    "per_100k_dead": 2,
-    "per_city_gained": 4,
+    "per_100k_dead": 1.2,
+    "per_city_gained": 6,
     "per_city_ceded": 6
   },
   "diplomacy": {
@@ -130,12 +130,12 @@
     "pressure_per_stability": 10
   },
   "naval": {
-    "blockade_food": 1,
-    "blockade_deepens_every": 6,
-    "blockade_food_max": 6,
+    "blockade_food": 2,
+    "blockade_deepens_every": 4,
+    "blockade_food_max": 10,
     "submarines": {
       "restricted": {"food": 2, "industry": 0.05, "us_entry": 2},
-      "unrestricted": {"food": 6, "industry": 0.15, "us_entry": 8}
+      "unrestricted": {"food": 4, "industry": 0.15, "us_entry": 8}
     },
     "us_entry_first_unrestricted": 15,
     "us_army_delay": 6
@@ -148,7 +148,7 @@
     "attack_strength": 40,
     "attack_morale": 35,
     "storm_ratio": 2.0,
-    "storm_commitment": "assault",
+    "storm_commitment": "probe",
     "capital_radius": 2,
     "capital_guards": 3,
     "front_radius": 4,
@@ -158,11 +158,11 @@
     "enemy_in_the_way": 2,
     "sea_crossing": 3,
     "passes": 3,
-    "peace_will": 40,
-    "weary_will": 45,
-    "weary_will_after_ally": 50,
+    "peace_will": 35,
+    "weary_will": 40,
+    "weary_will_after_ally": 45,
     "peace_stability_margin": 20,
-    "peace_feeler_will": 25,
+    "peace_feeler_will": 20,
     "peace_feeler_every": 3,
     "alliance_trust": 55,
     "common_enemy_trust": 10,
@@ -175,10 +175,10 @@
       "austria": ["russia", "italy"],
       "russia": ["germany"]
     },
-    "food_comfort": 60,
-    "food_alarm": 40,
+    "food_comfort": 36,
+    "food_alarm": 25,
     "food_deficit": 3,
-    "shells_enough": 120,
+    "shells_enough": 300,
     "army_share": {"armies": 0.7, "munitions": 0.3, "food": 0.2, "factory": 0.3},
     "manpower_reserve": 150,
     "armies_per_gun": 5,
