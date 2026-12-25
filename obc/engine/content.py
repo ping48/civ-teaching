@@ -315,13 +315,17 @@ def _build_units(
         _require(owner in countries, f"{uid}: owner {owner} is not a known country")
         _require(place in tiles and tiles[place].owner == owner, f"{uid}: must start on its own land")
         _require(place not in taken, f"{uid}: another unit already holds its hex")
+        full = start["unit_strength"]
+        strength = entry.get("strength", full)  # optional: some armies began the war small
+        _require(type(strength) is int and 0 < strength <= full,
+                 f"{uid}: strength must be a whole number from 1 to {full}")
         taken.add(place)
         units[uid] = Unit(
             id=uid,
             owner=owner,
             kind=kind,
             hex=place,
-            strength=start["unit_strength"],
+            strength=strength,
             entrench=0,
             experience=0,
             moves_left=kinds[kind]["moves"],

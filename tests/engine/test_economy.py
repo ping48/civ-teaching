@@ -253,6 +253,8 @@ def test_conscription_scales_manpower_growth(policy, scale):
 
 def test_every_country_can_run_a_month_from_the_start_map():
     state = build_start_state("germany", 1)
+    for unit in state.units.values():
+        unit.strength = 100  # nothing to reinforce
     for country, nation in state.countries.items():
         before = nation.manpower
         economy.month_end_economy(state, country)

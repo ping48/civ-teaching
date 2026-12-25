@@ -77,6 +77,12 @@ def test_start_army_counts():
                      "romania": 3, "greece": 2, "usa": 0}
 
 
+def test_an_army_may_start_below_full_strength():
+    """The Belgian field army and the British Expeditionary Force were small."""
+    s = build_start_state("germany", 1)
+    assert 0 < s.units["belgium_1"].strength < s.units["germany_1"].strength == 100
+
+
 def test_neutral_land_is_owned_but_is_not_a_country():
     s = build_start_state("germany", 1)
     assert any(t.owner == "neutral" for t in s.tiles.values())
@@ -133,6 +139,9 @@ def _crisis(data):
     ("allies", lambda d: d["countries.json"]["countries"]["germany"].update(allies=["narnia"])),
     ("allies", lambda d: d["countries.json"]["countries"]["germany"].update(allies=["france"])),
     ("unknown kind", lambda d: d["start_units.json"]["units"][0].update(kind="tank")),
+    ("strength must be", lambda d: d["start_units.json"]["units"][0].update(strength=0)),
+    ("strength must be", lambda d: d["start_units.json"]["units"][0].update(strength=101)),
+    ("strength must be", lambda d: d["start_units.json"]["units"][0].update(strength="50")),
     ("own land", lambda d: d["start_units.json"]["units"][0].update(col=0, row=0)),
     ("known country", lambda d: d["start_units.json"]["units"][0].update(owner="narnia")),
     ("known country", lambda d: d["start_units.json"]["units"][0].update(owner="neutral", col=2, row=20)),
