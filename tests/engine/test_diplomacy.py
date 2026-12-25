@@ -642,3 +642,45 @@ def test_actions_parse():
     assert parse_action({"type": "end_ceasefire", "target": "france"}) == EndCeasefire("france")
     with pytest.raises(IllegalAction):
         parse_action({"type": "respond", "proposal_id": "p1", "accept": "yes"})
+
+
+@pytest.mark.parametrize("giver, other", [("germany", "france"), ("france", "germany")])
+def test_the_side_that_ended_the_ceasefire_loses_the_ally_of_both(giver, other):
+    s = front(war=[("germany", "france")], allies=[("germany", "russia"), ("france", "russia")])
+    s.stop_fighting("germany", "france")
+    apply_action(s, giver, EndCeasefire(other))
+    s.turn += RULES["ceasefire_notice_months"]
+    events = month_end_diplomacy(s)
+    assert [e.data["countries"] for e in events if e.kind == "alliance_lapsed"] == [
+        [giver, "russia"]]
+    assert "russia" in s.countries[other].allies
+    assert s.ceasefire_notices == {} and s.ceasefire_notices_by == {}
+
+
+def test_the_ottoman_empire_and_the_united_states_have_their_article_in_every_event():
+    s = war_start("ottoman", 1)
+    texts = []
+
+    def act(country, action):
+        texts.extend(e.text for e in apply_action(s, country, action))
+
+    act("ottoman", Propose("usa", "alliance", {}))
+    act("usa", Propose("ottoman", "alliance", {}))
+    act("ottoman", Respond(s.proposals[0]["id"], True))
+    act("germany", DeclareWar("usa"))
+    act("ottoman", Respond(s.proposals[0]["id"], True))
+    says(True)
+    act("ottoman", Propose("germany", "ceasefire", {}))
+    act("ottoman", EndCeasefire("germany"))
+    act("ottoman", Propose("germany", "peace", {}))
+    act("ottoman", Propose("russia", "help_request", {"front_city": "kars"}))
+    act("usa", Propose("ottoman", "help_request", {"front_city": "kars"}))
+    s.turn += 1
+    texts.extend(e.text for e in month_end_diplomacy(s))
+    act("ottoman", DeclareWar("serbia"))
+    joined = " | ".join(texts)
+    for name in ("Ottoman Empire", "United States"):
+        assert name in joined
+        assert not re.search(rf"(?<![Tt]he ){name}", joined)
+        assert not re.search(rf"(?<!^)(?<![.:|] )The {name}", joined)
+    assert "let an offer from the United States lapse" in joined

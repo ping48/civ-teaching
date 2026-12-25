@@ -280,14 +280,14 @@ def _why_not_rail(state: GameState, unit: Unit, to: Hex, seen: set[Hex] | None) 
         return "Trains run only from one city your country holds to another."
     if (seen is None or to in seen) and movement.unit_at(state, to):
         return "There is already an army there."
-    if distance(unit.hex, to) > load_rules()["movement"]["rail_range"]:
-        return "That is too far to go by rail in one month."
     enemies = state.countries[unit.owner].at_war_with
     if any(other.owner in enemies and (seen is None or other.hex in seen)
            and 1 in (distance(other.hex, unit.hex), distance(other.hex, to))
            for other in state.units.values()):
         return "No train can leave or reach a city with an enemy army next to it."
-    return "The railway line there does not run over friendly land all the way."
+    if to not in movement.friendly_land_around(state, unit):
+        return "The railway line there does not run over friendly land all the way."
+    return "That is too far to go by rail in one month."
 
 
 def _cities_taken(state: GameState, country: str, held: dict[str, str]) -> list[Event]:

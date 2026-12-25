@@ -658,8 +658,34 @@ def test_a_refusal_has_a_reason_and_an_acceptance_none():
     assert reason(calm, "territory_promise") == "makes no such bargains while it is at war"
 
 
-def test_a_reason_does_not_name_a_secret_ally():
-    s = tiny_state(["pp"], ["GF"], [], war=[("germany", "austria")], allies=[("france", "austria")])
-    s.secret_alliances = ["austria|france"]
-    why = why_not_accept(s, "france", offer("alliance"))
-    assert why == "does not want to be drawn into your war"
+def test_a_refusal_does_not_give_a_secret_ally_away():
+    def refusal(trust, *, allied, secret):
+        s = tiny_state(["pp"], ["GF"], [], war=[("germany", "austria")],
+                       allies=[("france", "austria")] if allied else [])
+        s.secret_alliances = ["austria|france"] if secret else []
+        s.countries["france"].trust["germany"] = trust
+        assert respond_to_proposal(s, "france", offer("alliance")) == (
+            not allied and trust >= RULES["alliance_trust"])
+        return why_not_accept(s, "france", offer("alliance"))
+
+    low = RULES["alliance_trust"] - 1
+    assert refusal(low, allied=True, secret=True) == refusal(low, allied=False, secret=False)
+    # A neutral that trusts the sender this much would accept, so there is no wording of
+    # its own to match: the one reason a neutral ever gives has to do.
+    assert refusal(100, allied=True, secret=True) == refusal(low, allied=False, secret=False)
+    assert refusal(100, allied=True, secret=False) == "does not want to be drawn into your war"
+
+
+@pytest.mark.parametrize("sender", ["france", "russia", "britain"])
+def test_the_ottoman_empire_refuses_like_any_neutral_in_august_1914(sender):
+    s = new_game(sender, 1)
+    while s.phase == "crisis":
+        apply_action(s, sender, CrisisChoice(crisis.historical_choice(s, sender)))
+        continue_crisis(s, crisis.historical_choice)
+    assert s.secret_alliances == ["germany|ottoman"]
+    neutral = "bulgaria"
+    s.countries["ottoman"].trust[sender] = s.countries[neutral].trust[sender] = 50
+    texts = [apply_action(s, sender, Propose(to, "alliance", {}))[0].text.replace(
+        s.countries[to].in_text(True), "X") for to in ("ottoman", neutral)]
+    assert texts[0] == texts[1]
+

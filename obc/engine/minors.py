@@ -73,7 +73,8 @@ def _outrage(state: GameState, country: str) -> Event:
         state.countries["usa"].change_trust(invader, -rules["belgium_usa_standing"])
     where = "the United States" if "britain" in invaders else "Britain and the United States"
     return Event("outrage", state.turn, ["*"],
-                 f"The invasion of neutral {nation.name} has caused outrage in {where}.",
+                 f"The invasion of {nation.in_text()}, a neutral country, has caused outrage "
+                 f"in {where}.",
                  {"country": country, "invaders": invaders})
 
 

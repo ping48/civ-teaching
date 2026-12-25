@@ -4,7 +4,7 @@ import pytest
 
 from obc.engine import content
 from obc.engine.content import ContentError, build_start_state, load_json, load_rules
-from obc.engine.diplomacy import declare_war
+from obc.engine.diplomacy import declare_war, start_war
 from obc.engine.minors import month_end_minors
 
 CENTRAL = ["germany", "austria"]
@@ -156,3 +156,11 @@ def test_a_joining_minor_ends_an_alliance_with_an_enemy_of_its_partners():
     assert "germany" in s.countries["greece"].at_war_with
     assert "germany" not in s.countries["greece"].allies
     assert "greece" not in s.countries["germany"].allies
+
+
+def test_an_invaded_neutral_is_named_as_in_any_sentence():
+    s = game("1914-08")
+    start_war(s, "germany", "belgium")
+    s.countries["belgium"].name = "Belgian Empire"
+    [event] = [e for e in month_end_minors(s) if e.kind == "outrage"]
+    assert event.text.startswith("The invasion of the Belgian Empire, a neutral country, has")

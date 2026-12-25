@@ -19,6 +19,7 @@ from obc.engine import crisis, diplomacy, homefront, research
 from obc.engine.actions import (Action, AnswerDecision, Attack, DeclareWar, Entrench,
                                 IllegalAction, Move, Propose, SetResearch, apply_action)
 from obc.engine.content import load_json, load_rules
+from obc.engine.fog import is_secret_alliance
 from obc.engine.hexgrid import distance, neighbors
 from obc.engine.state import GameState
 from obc.engine.turn import TURN_ORDER
@@ -269,7 +270,11 @@ def why_not_accept(state: GameState, country: str, proposal: dict) -> str | None
             return None if trust >= rules["call_trust"] else distrust
         case "alliance":
             other = state.countries[sender]
-            if other.at_war_with & (nation.allies | {country}):
+            friends_attacked = other.at_war_with & (nation.allies | {country})
+            if friends_attacked:
+                # A secret alliance must not show, so it answers like a neutral with none.
+                if all(is_secret_alliance(state, country, friend) for friend in friends_attacked):
+                    return distrust
                 return "does not want to be drawn into your war"
             if other.at_war_with & nation.at_war_with:
                 trust += rules["common_enemy_trust"]

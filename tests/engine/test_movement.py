@@ -7,9 +7,10 @@ from obc.engine import crisis, turn
 from obc.engine.actions import (CrisisChoice, Entrench, IllegalAction, Move, apply_action,
                                 parse_action)
 from obc.engine.fog import visible_hexes
-from obc.engine.hexgrid import distance, find_path, offset_to_axial as at
+from obc.engine.diplomacy import start_war
+from obc.engine.hexgrid import distance, find_path, neighbors, offset_to_axial as at
 from obc.engine.movement import full_moves, move_cost, reachable, refresh_supply, reset_moves
-from tests.helpers import refused, tiny_state
+from tests.helpers import refused, tiny_state, war_start
 
 WAR = [("germany", "france")]
 
@@ -459,3 +460,27 @@ def test_a_computer_power_is_refused_as_before():
     s = behind_the_lines()
     s.countries["germany"].controller = "bot"
     refused(s, "germany", Move("g1", at(3, 0)))
+
+
+def test_the_ottoman_empire_has_its_article_in_news_of_cities():
+    s = war_start("ottoman", 1)
+    start_war(s, "ottoman", "russia")
+    start_war(s, "germany", "russia")
+    army = next(u for u in s.units.values() if u.owner == "ottoman")
+    for unit in [u for u in s.units.values() if u is not army]:
+        del s.units[unit.id]
+
+    def takes(owner, city):
+        army.owner = owner
+        place = s.cities[city].hex
+        army.hex = next(h for h in neighbors(place) if s.tiles[h].terrain != ".")
+        s.tiles[army.hex].controller = owner
+        army.moves_left, army.has_moved = 2, False
+        return [e.text for e in apply_action(s, owner, Move(army.id, place))]
+
+    assert takes("ottoman", "kars") == ["The Ottoman Empire has taken Kars."]
+    city = next(c for c in s.cities.values() if c.owner == "ottoman" and not c.capital)
+    city.controller = s.tiles[city.hex].controller = "russia"
+    assert takes("germany", city.id) == [
+        f"Germany has won back {city.name} for the Ottoman Empire.",
+        f"{city.name} is back in the hands of the Ottoman Empire."]

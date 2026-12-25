@@ -380,9 +380,11 @@ def why_not_end_ceasefire(state: GameState, country: str, target: str) -> str | 
 def end_ceasefire(state: GameState, country: str, target: str) -> list[Event]:
     """Give notice. The fighting resumes when the notice has run out."""
     state.ceasefire_notices[pair_key(country, target)] = state.turn
+    state.ceasefire_notices_by[pair_key(country, target)] = country
     return [_public(state, "ceasefire_ending",
                     f"{state.countries[country].in_text(True)} has given notice that its "
-                    f"ceasefire with {state.countries[target].in_text()} will end.", country=country, target=target)]
+                    f"ceasefire with {state.countries[target].in_text()} will end.",
+                    country=country, target=target)]
 
 
 def month_end_diplomacy(state: GameState) -> list[Event]:
@@ -415,7 +417,10 @@ def month_end_diplomacy(state: GameState) -> list[Event]:
         a, b = pair.split("|")
         if b not in state.countries[a].ceasefires:
             del state.ceasefire_notices[pair]
+            state.ceasefire_notices_by.pop(pair, None)
         elif state.turn >= given + rules["ceasefire_notice_months"]:
+            if state.ceasefire_notices_by.get(pair) == b:
+                a, b = b, a  # the one who gave notice first: it is the one going to war
             start_war(state, a, b)
             events.append(_public(
                 state, "war_resumed",
@@ -528,6 +533,7 @@ def is_agreed_ceasefire(state: GameState, a: str, b: str) -> bool:
 def _forget_ceasefire(state: GameState, a: str, b: str) -> None:
     state.ceasefire_causes.pop(pair_key(a, b), None)
     state.ceasefire_notices.pop(pair_key(a, b), None)
+    state.ceasefire_notices_by.pop(pair_key(a, b), None)
 
 
 def _public(state: GameState, kind: str, text: str, **data) -> Event:

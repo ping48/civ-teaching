@@ -13,6 +13,11 @@ export function warsLeft({ countries }) {
     .join(", and ");
 }
 
+/** What a player who kept the peace of 1914 reads of the real war. The figures of each
+ *  country begin and end with its own part in it, not with the war. */
+export const REAL_WAR_CAME = "It did come, in the first days of August 1914, and it lasted until "
+  + "November 1918. The figures below for the real country cover its whole part in that war.";
+
 /** playAgain(): go back to the start screen. */
 export function endingPage(view, playAgain) {
   const { verdict, you, events, date } = view;
@@ -53,7 +58,6 @@ function peaceOf1914(view) {
     element("section", { className: "real-war" },
       element("h2", {}, "In the real war"),
       // Why it came is for the real-history texts to say.
-      element("p", {}, "It did come, in the first days of August 1914, and it lasted until "
-        + "November 1918. The figures below for the real country cover its whole part in that war.")),
+      element("p", {}, REAL_WAR_CAME)),
   ];
 }

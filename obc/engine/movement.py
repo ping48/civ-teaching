@@ -92,15 +92,21 @@ def routes(state: GameState, unit: Unit,
 
 def rail_destinations(state: GameState, unit: Unit, seen: set[Hex] | None = None) -> list[Hex]:
     """The cities the unit can go to by rail: from one city of its country to another, over
-    land held by friends, with no enemy army next to either. seen as in move_cost."""
+    no more than rail_range hexes of land held by friends, with no enemy army next to
+    either. seen as in move_cost."""
     enemy_zone = _enemy_zone(state, unit.owner, seen)
     own = {c.hex for c in state.cities.values() if c.controller == unit.owner}
     if not is_fresh(unit) or unit.hex not in own or unit.hex in enemy_zone:
         return []
-    line = _connected_land(state, state.side(unit.owner), {unit.hex})
+    line = friendly_land_around(state, unit, load_rules()["movement"]["rail_range"])
     return sorted(place for place in own & line - enemy_zone - {unit.hex}
-                  if distance(unit.hex, place) <= load_rules()["movement"]["rail_range"]
-                  and not _army_in_the_way(state, place, seen))
+                  if not _army_in_the_way(state, place, seen))
+
+
+def friendly_land_around(state: GameState, unit: Unit, steps: int | None = None) -> set[Hex]:
+    """The land held by the unit's friends that a line over such land reaches from where the
+    unit is: all of it, or as much as lies within this many hexes along the line."""
+    return _connected_land(state, state.side(unit.owner), {unit.hex}, steps)
 
 
 def walk(state: GameState, unit: Unit, path: list[Hex]) -> tuple[list[Hex], int]:
@@ -161,16 +167,21 @@ def _supplied_hexes(state: GameState, country: str) -> set[Hex]:
     return _connected_land(state, state.side(country), _supply_sources(state, country))
 
 
-def _connected_land(state: GameState, side: set[str], start: set[Hex]) -> set[Hex]:
-    """All land the side holds that can be reached over its land from the starting hexes."""
+def _connected_land(state: GameState, side: set[str], start: set[Hex],
+                    steps: int | None = None) -> set[Hex]:
+    """The land the side holds that can be reached over its land from the starting hexes,
+    in any number of steps or in no more than these."""
     found = {place for place in start if state.tiles[place].controller in side}
-    frontier = list(found)
-    while frontier:
-        for place in neighbors(frontier.pop()):
+    ring = list(found)
+    while ring and steps != 0:
+        next_ring = []
+        for place in (n for here in ring for n in neighbors(here)):
             tile = state.tiles.get(place)
             if place not in found and tile is not None and tile.controller in side:
                 found.add(place)
-                frontier.append(place)
+                next_ring.append(place)
+        ring = next_ring
+        steps = None if steps is None else steps - 1
     return found
 
 

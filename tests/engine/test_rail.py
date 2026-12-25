@@ -105,3 +105,12 @@ def test_petrograd_is_two_or_three_months_from_warsaw():
 
 def test_the_order_is_read_from_json():
     assert parse_action({"type": "rail", "unit_id": "g", "to": [4, 0]}) == Rail("g", (4, 0))
+
+
+def test_the_range_is_measured_along_the_line_and_not_as_the_crow_flies():
+    # Two cities 4 hexes apart with foreign land between them, and friendly land round it.
+    s = tiny_state(["ppppp", "ppppp", "ppppp"], ["GFFFG", "GFFFG", "GGGGG"],
+                   [("g", "germany", 0, 0)], cities=[("a", 0, 0), ("b", 4, 0)])
+    assert distance(at(0, 0), at(4, 0)) <= RANGE < 8
+    assert rail_destinations(s, s.units["g"]) == []
+    assert "far" in refused(s, "germany", Rail("g", at(4, 0)))

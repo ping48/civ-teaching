@@ -139,6 +139,7 @@ class GameState:
     us_war_since: int | None = None  # turn the United States and Germany went to war
     proposals_made: int = 0  # numbers the proposals
     ceasefire_notices: dict[str, int] = field(default_factory=dict)  # "a|b" -> turn notice was given
+    ceasefire_notices_by: dict[str, str] = field(default_factory=dict)  # "a|b" -> who gave it
     # "a|b" -> whose revolution stopped the war, or None if the two agreed to stop
     ceasefire_causes: dict[str, str | None] = field(default_factory=dict)
     # "country|enemy|ally" -> month ends in a row the ally has fought on during the ceasefire
