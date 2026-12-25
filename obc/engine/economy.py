@@ -215,6 +215,12 @@ def raise_unit(state: GameState, country: str, kind: str, place: Hex) -> Unit:
 
 
 def _feed(state: GameState, country: str, food_made: int) -> None:
+    nation = state.countries[country]
+    nation.food = in_range(nation.food + food_change(state, country, food_made))
+
+
+def food_change(state: GameState, country: str, food_made: int) -> int:
+    """How the country's food changes in a month in which its cities make food_made."""
     rules = load_rules()["economy"]
     nation = state.countries[country]
     armies = (sum(u.strength for u in state.units.values() if u.owner == country)
@@ -228,7 +234,7 @@ def _feed(state: GameState, country: str, food_made: int) -> None:
               + food_made)
     if change < 0:
         change = min(change + rules["rationing_saves"][nation.policies["rationing"]], 0)
-    nation.food = in_range(nation.food + change)
+    return change
 
 
 def _raise_manpower(state: GameState, country: str) -> None:

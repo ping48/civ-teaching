@@ -1,0 +1,396 @@
+import pytest
+
+from obc.bots.bot import crisis_choice, respond_to_proposal, take_bot_turn
+from obc.engine import crisis, diplomacy
+from obc.engine.actions import (AnswerDecision, BreakAlliance, CrisisChoice, DeclareWar, Propose,
+                                apply_action, parse_action)
+from obc.engine.content import load_json, load_rules
+from obc.engine.diplomacy import start_war
+from obc.engine.hexgrid import distance
+from obc.engine.hexgrid import offset_to_axial as at
+from obc.engine.homefront import decisions
+from obc.engine.state import GameState
+from obc.engine.turn import continue_crisis, end_turn, new_game
+from tests.helpers import refused, tiny_state, war_start
+
+RULES = load_rules()["bots"]
+POWERS = ["germany", "austria", "ottoman", "france", "britain", "russia", "italy"]
+
+
+@pytest.fixture(autouse=True)
+def bots_answer():
+    diplomacy.set_responder(respond_to_proposal)
+    yield
+    diplomacy.set_responder(None)
+
+
+def august_1914(seed=1):
+    """The real war as it began, every great power run by the computer."""
+    state = new_game("france", seed)
+    for country in POWERS:
+        state.countries[country].controller = "bot"
+    while state.phase == "crisis":
+        continue_crisis(state, crisis_choice)
+    return state
+
+
+def play_all(state, until="1918-12"):
+    while state.phase == "war" and state.date < until:
+        end_turn(state, take_bot_turn)
+    return state
+
+
+def armies(state, country):
+    return [u for u in state.units.values() if u.owner == country]
+
+
+def battles(state, country):
+    return [e for e in state.events if e.kind == "battle" and e.data["attacker"] == country]
+
+
+def assert_valid(state):
+    assert GameState.from_dict(state.to_dict()) == state
+    places = [u.hex for u in state.units.values()]
+    assert len(set(places)) == len(places)
+    for nation in state.countries.values():
+        assert nation.manpower >= 0 and nation.munitions >= 0
+        assert not nation.at_war_with & nation.allies
+
+
+# The turn
+
+
+def test_bot_follows_script_when_it_applies():
+    s = august_1914()
+    paris = s.cities["paris"].hex
+    before = {u.id: distance(u.hex, paris) for u in armies(s, "germany")}
+    take_bot_turn(s, "germany")
+    assert any(distance(s.units[uid].hex, paris) < far for uid, far in before.items()
+               if uid in s.units)
+
+
+def test_bot_answers_decisions_as_history_did():
+    s = august_1914()
+    s.date = "1915-01"
+    s.pending_decisions = [{"id": "germany_bread_cards", "country": "germany"}]
+    take_bot_turn(s, "germany")
+    options = decisions()["germany_bread_cards"]["options"]
+    assert s.countries["germany"].decisions["germany_bread_cards"] == next(
+        o["id"] for o in options if o.get("historical"))
+
+
+def test_bot_stops_attacking_when_morale_collapses():
+    s = august_1914()
+    twin = GameState.from_dict(s.to_dict())
+    s.countries["germany"].army_morale = RULES["attack_morale"] - 1
+    for state in (s, twin):
+        for _ in range(3):
+            take_bot_turn(state, "germany")
+            for unit in state.units.values():
+                unit.moves_left, unit.has_moved, unit.has_attacked = 2, False, False
+    assert battles(twin, "germany") and not battles(s, "germany")
+
+
+def test_bot_defends_threatened_capital():
+    s = august_1914()
+    paris = s.cities["paris"].hex
+    invader = s.units["germany_1"]
+    invader.hex = next(h for h, t in s.tiles.items()
+                       if distance(h, paris) == RULES["capital_radius"] and t.owner == "france"
+                       and all(u.hex != h for u in s.units.values()))
+    before = {u.id: distance(u.hex, paris) for u in armies(s, "france")}
+    take_bot_turn(s, "france")
+    closer = [uid for uid, far in before.items()
+              if uid in s.units and distance(s.units[uid].hex, paris) < far]
+    assert len(closer) >= RULES["capital_guards"]
+
+
+def test_bot_storms_a_city_only_when_it_is_clearly_stronger():
+    def beside_the_city(attackers):
+        s = tiny_state(["ppppp"] * 3, ["GGFFF"] * 3,
+                       [("f", "france", 2, 1), *attackers], cities=[("reims", 2, 1)],
+                       war=[("germany", "france")])
+        s.date = "1914-01"  # nothing scripted
+        take_bot_turn(s, "germany")
+        return battles(s, "germany")
+    assert not beside_the_city([("a", "germany", 1, 1)])
+    assert beside_the_city([("a", "germany", 1, 1), ("b", "germany", 2, 0)])
+
+
+def test_idle_armies_in_the_line_dig_in():
+    s = tiny_state(["pppp"], ["GGFF"], [("g", "germany", 1, 0), ("f", "france", 2, 0)],
+                   war=[("germany", "france")])
+    s.date = "1914-01"
+    take_bot_turn(s, "germany")
+    assert s.units["g"].entrench == 1
+
+
+def test_neutral_britain_joins_when_belgium_is_invaded_later():
+    s = war_start("france", 1)
+    s.date = "1915-06"
+    s.countries["britain"].controller = "bot"
+    take_bot_turn(s, "britain")
+    assert not s.countries["britain"].at_war_with
+    start_war(s, "germany", "belgium")
+    s.crisis["british_pressure"] = RULES["british_pressure"]
+    take_bot_turn(s, "britain")
+    assert "germany" in s.countries["britain"].at_war_with
+
+
+def test_bot_turn_never_raises_on_wrecked_state():
+    start = august_1914().to_dict()
+    for country in POWERS:
+        for date in ("1914-08", "1915-05", "1916-06", "1917-12", "1918-03", "1918-10"):
+            for wreck in WRECKS:
+                s = GameState.from_dict(start)
+                s.date = date
+                wreck(s, country)
+                take_bot_turn(s, country)
+                assert_valid(s)
+
+
+def half_the_army(s, country):
+    for unit in armies(s, country)[::2]:
+        del s.units[unit.id]
+
+
+def nothing_left(s, country):
+    for unit in armies(s, country):
+        del s.units[unit.id]
+    nation = s.countries[country]
+    nation.manpower = nation.munitions = nation.food = nation.will = nation.army_morale = 0
+
+
+def targets_taken(s, country):
+    for city in s.cities.values():
+        if city.owner != country:
+            city.controller = s.tiles[city.hex].controller = country
+
+
+def country_taken(s, country):
+    enemy = "russia" if country in ("germany", "austria", "ottoman") else "germany"
+    if enemy not in s.countries[country].at_war_with:
+        start_war(s, country, enemy)
+    for tile in s.tiles.values():
+        if tile.owner == country:
+            tile.controller = enemy
+    for city in s.cities.values():
+        if city.owner == country:
+            city.controller = enemy
+
+
+def wars_over(s, country):
+    for enemy in list(s.countries[country].at_war_with):
+        s.stop_fighting(country, enemy)
+
+
+def revolution(s, country):
+    wars_over(s, country)
+    s.countries[country].government = "successor"
+    s.countries[country].allies.clear()
+
+
+WRECKS = [half_the_army, nothing_left, targets_taken, country_taken, wars_over, revolution]
+
+
+def test_a_whole_war_of_seven_bots_runs_to_the_end_and_repeats_itself():
+    s = play_all(august_1914())
+    assert s.phase == "ended"
+    assert_valid(s)
+    assert play_all(august_1914()).to_dict() == s.to_dict()
+
+
+def test_the_war_widens_on_the_real_dates():
+    s = play_all(august_1914(), "1915-06")
+    declared = {(e.data["country"], e.data["target"]): e.turn for e in s.events
+                if e.kind == "war_declared"}
+    assert declared["ottoman", "russia"] == 3  # October 1914
+    assert "ottoman" in s.countries["britain"].at_war_with
+    assert declared["italy", "austria"] == 10  # May 1915
+    assert s.countries["italy"].allies == {"france", "britain"}
+    assert "germany" not in s.countries["italy"].at_war_with
+    assert s.countries["britain"].policies["blockade"] == "on"
+    assert s.countries["germany"].policies["submarines"] == "restricted"
+
+
+# Offers
+
+
+def two_sides(will):
+    s = tiny_state(["pp"], ["GF"], [], cities=[("berlin", 0, 0), ("paris", 1, 0)],
+                   war=[("germany", "france")])
+    s.cities["paris"].capital = True
+    s.countries["france"].will = will
+    return s
+
+
+def offer(kind, sender="germany", **terms):
+    return {"id": "p1", "kind": kind, "from": sender, "to": "france", "terms": terms, "turn": 1}
+
+
+def test_bot_refuses_peace_when_strong_accepts_when_exhausted():
+    for kind in ("ceasefire", "peace"):
+        assert not respond_to_proposal(two_sides(80), "france", offer(kind))
+        assert respond_to_proposal(two_sides(RULES["peace_will"] - 1), "france", offer(kind))
+
+
+def test_a_weary_bot_accepts_only_if_its_government_can_bear_it():
+    s = two_sides(RULES["weary_will"] - 1)
+    assert respond_to_proposal(s, "france", offer("ceasefire"))
+    s.countries["france"].dead_military = 5_000_000
+    assert not respond_to_proposal(s, "france", offer("ceasefire"))
+
+
+def test_an_exhausted_bot_stops_whatever_peace_will_cost_it():
+    s = two_sides(RULES["peace_will"] - 1)
+    s.countries["france"].dead_military = 5_000_000
+    assert respond_to_proposal(s, "france", offer("ceasefire"))
+
+
+def test_bot_never_gives_up_its_capital():
+    s = two_sides(0)
+    assert not respond_to_proposal(s, "france", offer("peace", gain=["paris"]))
+
+
+def test_bot_turns_a_ceasefire_into_peace_if_it_can_afford_to():
+    s = two_sides(80)
+    s.stop_fighting("germany", "france")
+    assert respond_to_proposal(s, "france", offer("peace"))
+    s.countries["france"].dead_military = 5_000_000
+    assert not respond_to_proposal(s, "france", offer("peace"))
+
+
+def test_alliances_and_promises_depend_on_trust():
+    s = tiny_state(["pp"], ["GF"], [])
+    trust = s.countries["france"].trust
+    trust["germany"] = RULES["alliance_trust"]
+    assert respond_to_proposal(s, "france", offer("alliance"))
+    trust["germany"] -= 1
+    assert not respond_to_proposal(s, "france", offer("alliance"))
+    start_war(s, "germany", "russia")
+    start_war(s, "france", "russia")
+    assert respond_to_proposal(s, "france", offer("alliance"))  # they share an enemy
+    promise = offer("territory_promise", cede=["berlin"])
+    trust["germany"] = 100
+    assert not respond_to_proposal(s, "france", promise)  # it is at war already
+    s.countries["france"].at_war_with.clear()
+    assert respond_to_proposal(s, "france", promise)
+    trust["germany"] = RULES["promise_trust"] - 1
+    assert not respond_to_proposal(s, "france", promise)
+
+
+def test_a_bot_with_one_ceasefire_offers_it_to_the_whole_coalition():
+    s = august_1914()
+    germany = s.countries["germany"]
+    for country in ("germany", "france", "britain", "russia", "austria"):
+        s.countries[country].will = RULES["peace_will"] - 1
+    apply_action(s, "france", Propose("germany", "ceasefire", {}))
+    assert "france" in germany.ceasefires
+    take_bot_turn(s, "germany")
+    assert {"france", "britain", "russia"} <= germany.ceasefires
+    take_bot_turn(s, "austria")  # its ally has stopped
+    assert not s.countries["austria"].at_war_with & {"france", "britain", "russia"}
+
+
+def test_help_that_was_promised_comes():
+    s = tiny_state(["pppppppp"] * 2, ["FFFFFBGG"] * 2, [("f", "france", 1, 0)],
+                   cities=[("lille", 5, 0)],
+                   war=[("germany", "france"), ("germany", "britain")],
+                   allies=[("france", "britain")])
+    s.date = "1914-01"
+    s.countries["france"].trust["britain"] = RULES["help_trust"]
+    apply_action(s, "britain", Propose("france", "help_request", {"front_city": "lille"}))
+    take_bot_turn(s, "france")
+    assert distance(s.units["f"].hex, at(5, 0)) < distance(at(1, 0), at(5, 0))
+
+
+def test_an_alliance_can_be_left_without_a_war():
+    s = war_start("italy", 1)
+    refused(s, "italy", BreakAlliance("france"))
+    apply_action(s, "italy", parse_action({"type": "break_alliance", "ally": "germany"}))
+    assert s.countries["italy"].allies == {"austria"}
+    assert not s.countries["italy"].at_war_with
+
+
+# The July Crisis
+
+
+def play_crisis(player, choices):
+    """The player takes these options, by step, and the historical one elsewhere."""
+    state = new_game(player, 1)
+    steps = load_json("crisis.json")["steps"]
+    while state.phase == "crisis":
+        step = steps[state.crisis["step"]]["id"]
+        option = choices.get(step) or crisis.historical_choice(state, player)
+        apply_action(state, player, CrisisChoice(option))
+        continue_crisis(state, crisis_choice)
+    return state
+
+
+def chosen(state, country):
+    return [e.data["option"] for e in state.events
+            if e.kind == "crisis_move" and e.data["country"] == country]
+
+
+def test_without_restraint_the_crisis_goes_as_it_did():
+    assert play_crisis("france", {}).to_dict() == _historical_crisis("france").to_dict()
+
+
+def _historical_crisis(player):
+    state = new_game(player, 1)
+    while state.phase == "crisis":
+        apply_action(state, player, CrisisChoice(crisis.historical_choice(state, player)))
+        continue_crisis(state, crisis.historical_choice)
+    return state
+
+
+def test_bot_stands_down_in_crisis_only_if_others_did():
+    s = play_crisis("russia", {"mobilization": "stay_at_peace_strength"})
+    assert chosen(s, "germany")[-1] == "hold_back"
+    s = play_crisis("russia", {"mobilization": "partial_mobilization"})
+    assert chosen(s, "germany")[-1] == "through_belgium"
+    s = play_crisis("germany", {"ultimatum": "ask_for_time"})
+    assert chosen(s, "russia")[2:] == ["stay_at_peace_strength", "fight"]
+
+
+def test_a_promise_made_in_secret_reassures_no_one():
+    s = play_crisis("germany", {"blank_cheque": "advise_patience"})
+    assert chosen(s, "russia")[1] == "prepare"
+
+
+@pytest.mark.parametrize("player, one_step", [
+    ("germany", {"blank_cheque": "advise_patience"}), ("germany", {"ultimatum": "ask_for_time"}),
+    ("germany", {"mobilization": "halt_in_belgrade"}), ("germany", {"declarations": "hold_back"}),
+    ("russia", {"blank_cheque": "keep_out"}), ("russia", {"ultimatum": "advise_serbia_yield"}),
+    ("russia", {"mobilization": "stay_at_peace_strength"}),
+    ("russia", {"declarations": "stand_down"}),
+    ("austria", {"blank_cheque": "await_inquiry"}), ("austria", {"ultimatum": "firm_demands"}),
+    ("austria", {"mobilization": "mobilize_and_talk"}),
+    ("austria", {"declarations": "avoid_russia"}),
+    ("france", {"mobilization": "restrain_russia", "declarations": "stay_neutral"}),
+    ("britain", {"declarations": "stay_neutral"})])
+def test_a_single_act_of_restraint_does_not_prevent_the_war(player, one_step):
+    assert play_crisis(player, one_step).phase == "war"
+
+
+@pytest.mark.parametrize("player, restraint, also_stands_down", [
+    ("germany", {"mobilization": "halt_in_belgrade", "declarations": "hold_back"}, "russia"),
+    ("russia", {"mobilization": "stay_at_peace_strength", "declarations": "defend_only"},
+     "germany"),
+    ("austria", {"mobilization": "settle"}, "germany")])
+def test_general_peace_is_within_reach_and_takes_two_powers(player, restraint, also_stands_down):
+    s = play_crisis(player, restraint)
+    assert s.ending == "peace_1914"
+    last = load_json("crisis.json")["steps"][-1]["options"][also_stands_down]
+    assert next(o for o in last if o["id"] == chosen(s, also_stands_down)[-1])["restraint"]
+
+
+def test_germany_starts_no_war_once_the_balkan_quarrel_is_settled():
+    s = play_crisis("austria", {"mobilization": "settle"})
+    assert chosen(s, "germany")[-1] == "hold_back"
+    assert chosen(s, "russia")[2] == "general_mobilization"
+
+
+def test_a_feint_does_not_talk_france_and_britain_out_of_the_war():
+    s = play_crisis("germany", {"mobilization": "halt_in_belgrade"})
+    assert s.countries["germany"].at_war_with >= {"france", "britain", "russia"}

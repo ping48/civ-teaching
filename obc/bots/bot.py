@@ -1,0 +1,253 @@
+"""The turn of a computer-run great power, its answers to offers, and its choices in
+the July Crisis.
+
+It does what its nation really did (script.py), as far as that fits, and departs from
+it by the simple rules below. It acts only through apply_action. An action that is
+not allowed is left out; any other error is a fault in the program and is not hidden.
+Every number is in rules.json -> bots.
+"""
+
+from obc.bots.script import (armies_of, can_attack, can_bear_peace, commitment_for, facing_enemy,
+                             fill_gaps, gaps, intent_to_actions, intents_for, march, ready_to_stop,
+                             planned_research, standing_intent, ways_to)
+from obc.engine import crisis, diplomacy, homefront, research
+from obc.engine.actions import (Action, AnswerDecision, Attack, DeclareWar, Entrench,
+                                IllegalAction, Move, Propose, SetResearch, apply_action)
+from obc.engine.content import load_json, load_rules
+from obc.engine.hexgrid import distance, neighbors
+from obc.engine.state import GameState
+
+
+def take_bot_turn(state: GameState, country: str) -> None:
+    """Everything a government does in one month of the war."""
+    _answer_decisions(state, country)
+    _seek_peace(state, country)
+    _stand_by_belgium(state, country)
+    # First of all, or the script would march the guards away.
+    _guard_capital(state, country)
+    fit_to_attack = (state.countries[country].army_morale
+                     >= load_rules()["bots"]["attack_morale"])
+    for intent in intents_for(country, state.date):
+        if fit_to_attack or intent["kind"] != "offensive":
+            _follow(state, country, intent)
+    _run_the_economy(state, country)
+    if fit_to_attack:
+        _storm_cities(state, country)
+    _help_friends(state, country)
+    _apply_all(state, country, fill_gaps(state, country, gaps(state, country)))
+    _dig_in(state, country)
+
+
+def _apply(state: GameState, country: str, action: Action) -> bool:
+    try:
+        apply_action(state, country, action)
+    except IllegalAction:
+        return False
+    return True
+
+
+def _apply_all(state: GameState, country: str, actions: list[Action]) -> bool:
+    """Whether any of them could be carried out."""
+    return any([_apply(state, country, action) for action in actions])
+
+
+def _follow(state: GameState, country: str, intent: dict) -> None:
+    """Carry out one intent. Armies that were in each other's way try again."""
+    passes = load_rules()["bots"]["passes"] if intent["kind"] in ("offensive", "transfer") else 1
+    for _ in range(passes):
+        if not _apply_all(state, country, intent_to_actions(state, country, intent)):
+            return
+
+
+def _answer_decisions(state: GameState, country: str) -> None:
+    for pending in list(state.pending_decisions):
+        if pending["country"] == country:
+            options = homefront.decisions()[pending["id"]]["options"]
+            choice = next(option["id"] for option in options if option.get("historical"))
+            _apply(state, country, AnswerDecision(pending["id"], choice))
+
+
+def _run_the_economy(state: GameState, country: str) -> None:
+    """Keep to the standing orders for the cities, and never leave the researchers idle."""
+    orders = standing_intent(country, state.date, "queue")
+    if orders:
+        _follow(state, country, orders)
+    if state.countries[country].research_current is None:
+        available = [tech for tech in research.available_techs(state, country)
+                     if research.technologies()[tech]["earliest"] <= state.date]
+        planned = [t for t in planned_research(country, state.date) if t in available]
+        for tech in (planned or available)[:1]:
+            _apply(state, country, SetResearch(tech))
+
+
+# Departures from the script
+
+
+def _guard_capital(state: GameState, country: str) -> None:
+    """With an enemy army near the capital, the nearest armies turn back to it."""
+    rules = load_rules()["bots"]
+    enemies = state.countries[country].at_war_with
+    capital = next((c for c in state.cities.values() if c.owner == country and c.capital), None)
+    if capital is None or not any(
+            u.owner in enemies and distance(u.hex, capital.hex) <= rules["capital_radius"]
+            for u in state.units.values()):
+        return
+    field = ways_to(state, country, [capital.hex])
+    near = sorted((u for u in armies_of(state, country) if u.hex in field),
+                  key=lambda u: (field[u.hex], u.id))
+    for unit in near[:rules["capital_guards"]]:
+        step = march(state, unit, field)
+        # One that cannot get nearer stays where it is.
+        _apply(state, country, Move(unit.id, step) if step else Entrench(unit.id))
+
+
+def _storm_cities(state: GameState, country: str) -> None:
+    """Take a neighbouring enemy city that is empty or clearly outnumbered."""
+    rules = load_rules()["bots"]
+    for unit in armies_of(state, country):
+        if unit.id not in state.units or not can_attack(unit):
+            continue
+        enemies = state.countries[country].at_war_with
+        armies = {u.hex: u for u in state.units.values()}
+        for place in neighbors(unit.hex):
+            tile = state.tiles.get(place)
+            if tile is None or tile.city is None:
+                continue
+            defender = armies.get(place)
+            if defender is None and tile.controller in enemies:
+                _apply(state, country, Move(unit.id, place))
+                break
+            if defender is None or defender.owner not in enemies:
+                continue
+            strength = sum(armies[n].strength for n in neighbors(place) if n in armies
+                           and defender.owner in state.countries[armies[n].owner].at_war_with)
+            commitment = commitment_for(state, country, rules["storm_commitment"])
+            if commitment and strength >= rules["storm_ratio"] * defender.strength:
+                _apply(state, country, Attack(unit.id, place, commitment))
+                break
+
+
+def _help_friends(state: GameState, country: str) -> None:
+    """Send free armies where help has been promised, this month or the last."""
+    for event in state.events:
+        if (event.kind == "proposal_accepted" and event.data["offer"] == "help_request"
+                and event.turn >= state.turn - 1 and event.visible_to[1] == country):
+            _follow(state, country, {"kind": "defend", **event.data["terms"]})
+
+
+def _dig_in(state: GameState, country: str) -> None:
+    for unit in armies_of(state, country):
+        if facing_enemy(state, unit):
+            _apply(state, country, Entrench(unit.id))
+
+
+def _stand_by_belgium(state: GameState, country: str) -> None:
+    """Britain, if it is still neutral, joins once Belgium has been invaded."""
+    outrage = state.crisis.get("british_pressure", 0)
+    if (country == "britain" and not state.countries[country].has_fought
+            and outrage >= load_rules()["bots"]["british_pressure"]):
+        for invader in sorted(state.countries["belgium"].at_war_with):
+            _apply(state, country, DeclareWar(invader))
+
+
+# War and peace
+
+
+def _seek_peace(state: GameState, country: str) -> None:
+    """Coalitions stop together: a government that has a ceasefire with one enemy
+    offers it to that enemy's friends too, one whose ally has stopped asks for the
+    same if it is weary, and an exhausted one asks every enemy from time to time.
+    Once no ally fights on, a ceasefire is turned into peace."""
+    nation = state.countries[country]
+    allies = [state.countries[a] for a in sorted(nation.allies)]
+    stopped = {e for e in nation.ceasefires if diplomacy.is_agreed_ceasefire(state, country, e)}
+    exhausted = (nation.will < load_rules()["bots"]["peace_feeler_will"]
+                 and state.turn % load_rules()["bots"]["peace_feeler_every"] == 0)
+    for enemy in sorted(nation.at_war_with):
+        friends_of_enemy = state.side(enemy)
+        ally_stopped = any(enemy in ally.ceasefires for ally in allies)
+        if (exhausted or stopped & friends_of_enemy
+                or ally_stopped and ready_to_stop(state, country, enemy, {})):
+            _apply(state, country, Propose(enemy, "ceasefire", {}))
+    for enemy in sorted(stopped):
+        if (not any(enemy in ally.at_war_with for ally in allies)
+                and can_bear_peace(state, country, {})):
+            _apply(state, country, Propose(enemy, "peace", {}))
+
+
+def respond_to_proposal(state: GameState, country: str, proposal: dict) -> bool:
+    """Whether the government accepts an offer or a call to arms. Terms are written
+    as the other side sees them: what it gains, this country gives up."""
+    rules, nation = load_rules()["bots"], state.countries[country]
+    sender, terms = proposal["from"], proposal["terms"]
+    trust = nation.trust[sender]
+    match proposal["kind"]:
+        case "alliance_call":
+            return trust >= rules["call_trust"]
+        case "alliance":
+            other = state.countries[sender]
+            if other.at_war_with & (nation.allies | {country}):
+                return False
+            if other.at_war_with & nation.at_war_with:
+                trust += rules["common_enemy_trust"]
+            return trust >= rules["alliance_trust"]
+        case "ceasefire":
+            return ready_to_stop(state, country, sender, {})
+        case "peace":
+            given_up = terms.get("gain", [])
+            seen = {"cede": given_up, "gain": terms.get("cede", [])}
+            if any(state.cities[c].capital for c in given_up):
+                return False
+            if sender in nation.at_war_with:
+                return ready_to_stop(state, country, sender, seen)
+            # The fighting has stopped already; what counts is what peace costs at home.
+            return nation.will < rules["peace_will"] or can_bear_peace(state, country, seen)
+        case "territory_promise":
+            return trust >= rules["promise_trust"] and not nation.at_war_with
+        case "help_request":
+            return trust >= rules["help_trust"] and sender in state.side(country)
+    raise ValueError(f"unknown offer {proposal['kind']}")
+
+
+# The July Crisis
+
+
+def crisis_choice(state: GameState, country: str) -> str:
+    """What the real government did, unless every power that threatens this one was
+    seen to hold back in the step before.
+
+    Only the powers that could begin the general war have anyone to stand down from.
+    What the others really did was to answer an attack, so that a show of restraint
+    cannot talk them out of defending themselves.
+    """
+    threats = load_rules()["bots"]["crisis_threats"].get(country, [])
+    holds_back = bool(threats) and all(_held_back(state, country, other) for other in threats)
+    if country == "germany" and _balkan_quarrel_settled(state):
+        holds_back = True  # its war grew out of that quarrel
+    if holds_back:
+        step = load_json("crisis.json")["steps"][state.crisis["step"]]
+        for option in step["options"][country]:
+            if option.get("restraint"):
+                return option["id"]
+    return crisis.historical_choice(state, country)
+
+
+def _held_back(state: GameState, viewer: str, other: str) -> bool:
+    """Whether the viewer has heard that the other chose restraint in the last step."""
+    number = state.crisis["step"] - 1
+    if number < 0:
+        return False
+    step = load_json("crisis.json")["steps"][number]
+    restraint = {o["id"] for o in step["options"][other] if o.get("restraint")}
+    return any(event.kind == "crisis_move" and event.data["step"] == step["id"]
+               and event.data["country"] == other and event.data["option"] in restraint
+               and ("*" in event.visible_to or viewer in event.visible_to)
+               for event in state.events)
+
+
+def _balkan_quarrel_settled(state: GameState) -> bool:
+    """In the last step: Austria-Hungary has made its peace with Serbia, and no one
+    has declared war on Serbia."""
+    last = state.crisis["step"] == len(load_json("crisis.json")["steps"]) - 1
+    return (last and _held_back(state, "germany", "austria")
+            and all(target != "serbia" for _, target in state.crisis["declared"]))

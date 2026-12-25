@@ -59,6 +59,11 @@ class DeclareWar:
 
 
 @dataclass
+class BreakAlliance:
+    ally: str
+
+
+@dataclass
 class Propose:
     to: str
     kind: str  # "alliance" | "ceasefire" | "peace" | "territory_promise" | "help_request"
@@ -87,14 +92,14 @@ class Stop:
 
 
 Action = (Move | Entrench | Attack | SetQueue | SetResearch | SetPolicy | AnswerDecision
-          | DeclareWar | Propose | Respond | EndCeasefire | CrisisChoice | Stop)
+          | DeclareWar | BreakAlliance | Propose | Respond | EndCeasefire | CrisisChoice | Stop)
 
 
 def parse_action(d: dict) -> Action:
     """An action from its JSON form,
     {"type": "move" | "entrench" | "attack" | "set_queue" | "set_research"
      | "set_policy" | "answer_decision" | "declare_war" | "propose" | "respond"
-     | "end_ceasefire" | "crisis_choice" | "stop", ...}."""
+     | "break_alliance" | "end_ceasefire" | "crisis_choice" | "stop", ...}."""
     match d:
         case {"type": "move", "unit_id": str(unit_id), "to": [int(q), int(r)]}:
             return Move(unit_id, (q, r))
@@ -115,6 +120,8 @@ def parse_action(d: dict) -> Action:
             return AnswerDecision(decision_id, option_id)
         case {"type": "declare_war", "target": str(target)}:
             return DeclareWar(target)
+        case {"type": "break_alliance", "ally": str(ally)}:
+            return BreakAlliance(ally)
         case {"type": "propose", "to": str(to), "kind": str(kind), "terms": dict(terms)}:
             return Propose(to, kind, terms)
         case {"type": "respond", "proposal_id": str(proposal_id), "accept": bool(accept)}:
@@ -155,6 +162,9 @@ def apply_action(state: GameState, country: str, action: Action) -> list[Event]:
         case DeclareWar():
             _check(diplomacy.why_not_declare(state, country, action.target))
             events = diplomacy.declare_war(state, country, action.target)
+        case BreakAlliance():
+            _check(diplomacy.why_not_break_alliance(state, country, action.ally))
+            events = diplomacy.break_alliance(state, country, action.ally)
         case Propose():
             _check(diplomacy.why_not_propose(state, country, action.to, action.kind, action.terms))
             events = diplomacy.propose(state, country, action.to, action.kind, action.terms)

@@ -109,6 +109,12 @@ def declare_war(state: GameState, attacker: str, target: str, *,
     return events
 
 
+def why_not_break_alliance(state: GameState, country: str, ally: str) -> str | None:
+    if ally not in state.countries[country].allies:
+        return "You have no alliance with that country."
+    return None
+
+
 def break_alliance(state: GameState, country: str, ally: str) -> list[Event]:
     """End an alliance in bad faith: the one who breaks it loses stability at
     home and the trust of every other government."""
@@ -369,7 +375,7 @@ def make_peace(state: GameState, a: str, b: str, terms: dict) -> list[Event]:
     revolution stopped the war: the government that fell has paid for that.
     """
     by_revolution = (b in state.countries[a].ceasefires
-                     and _pair(a, b) not in state.agreed_ceasefires)
+                     and not is_agreed_ceasefire(state, a, b))
     events = [event for side, _, ally in _deserted_allies(state, a, b)
               if not (by_revolution and state.countries[side].government == "successor")
               for event in break_alliance(state, side, ally)]
@@ -432,6 +438,11 @@ def _deserted_allies(state: GameState, a: str, b: str) -> list[tuple[str, str, s
     return [(side, enemy, ally) for side, enemy in ((a, b), (b, a))
             for ally in sorted(state.countries[side].allies)
             if enemy in state.countries[ally].at_war_with]
+
+
+def is_agreed_ceasefire(state: GameState, a: str, b: str) -> bool:
+    """Whether the two agreed to stop, rather than a revolution stopping them."""
+    return b in state.countries[a].ceasefires and _pair(a, b) in state.agreed_ceasefires
 
 
 def _forget_ceasefire(state: GameState, a: str, b: str) -> None:

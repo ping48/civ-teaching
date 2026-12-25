@@ -16,7 +16,7 @@ dev = ["pytest", "httpx"]
 include = ["obc*"]
 
 [tool.setuptools.package-data]
-obc = ["data/*", "web/**/*"]
+obc = ["data/**/*", "web/**/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
