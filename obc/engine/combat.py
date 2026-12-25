@@ -25,7 +25,7 @@ def offensive_modifier(country: Country) -> float:
     """How far the country's finished research takes away the defender's gain
     from being dug in: 0.0 is none of it, as in 1914."""
     technologies = _technologies()
-    total = sum(technologies.get(done, {}).get("offensive_modifier", 0.0)
+    total = sum(technologies.get(done, {}).get("effects", {}).get("offensive_modifier", 0.0)
                 for done in country.research_done)
     return float(min(total, load_rules()["combat"]["max_offensive_modifier"]))
 

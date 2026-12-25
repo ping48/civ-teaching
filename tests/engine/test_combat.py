@@ -29,7 +29,7 @@ def fight(s, commitment="assault"):
 def research(monkeypatch, state, country, modifier):
     """Give the country one finished technology worth this much on the attack."""
     monkeypatch.setattr(combat, "_technologies",
-                        lambda: {"new_tactics": {"offensive_modifier": modifier}})
+                        lambda: {"new_tactics": {"effects": {"offensive_modifier": modifier}}})
     state.countries[country].research_done.add("new_tactics")
 
 
