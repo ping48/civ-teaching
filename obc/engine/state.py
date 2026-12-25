@@ -42,6 +42,7 @@ class Unit:
     moves_left: int
     supplied: bool
     has_attacked: bool
+    has_moved: bool = False  # this turn; moves_left cannot say, with a rail depot's extra move
 
 
 @dataclass

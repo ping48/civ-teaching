@@ -94,7 +94,8 @@ def _entries(file: str, key: str, fields: dict[str, type]) -> Any:
 def _build_countries(player: str, start: dict) -> dict[str, Country]:
     entries = _entries("countries.json", "countries", {
         "name": str, "playable": bool, "allies": list, "manpower": int, "munitions": int,
-        "food": int, "army_morale": int, "will": int, "stability": int})
+        "food": int, "army_morale": int, "will": int, "stability": int,
+        "manpower_growth": int, "farm_base": int})
     _require(player in entries and entries[player]["playable"], f"{player} is not playable")
     for cid, entry in entries.items():
         for ally in entry["allies"]:

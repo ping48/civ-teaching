@@ -49,7 +49,7 @@ def routes(state: GameState, unit: Unit) -> dict[Hex, tuple[int, list[Hex]]]:
     the way (the destination last), keeping as many moves as possible."""
     if unit.moves_left <= 0:
         return {}
-    fresh = unit.moves_left == full_moves(unit)
+    fresh = not unit.has_moved and unit.moves_left >= full_moves(unit)
     enemy_zone = _enemy_zone(state, unit.owner)
     best = {unit.hex: (unit.moves_left, [])}
     frontier = [(-unit.moves_left, unit.hex)]
@@ -82,6 +82,7 @@ def move_unit(state: GameState, unit: Unit, path: list[Hex], moves_left: int) ->
     unit.hex = path[-1]
     unit.moves_left = moves_left
     unit.entrench = 0
+    unit.has_moved = True
 
 
 def entrench_unit(unit: Unit) -> None:
@@ -90,11 +91,15 @@ def entrench_unit(unit: Unit) -> None:
 
 
 def reset_moves(state: GameState, country: str) -> None:
-    """Give the country's units a new turn: full moves and an attack."""
+    """Give the country's units a new turn: full moves and an attack, and more
+    moves to those starting at a rail depot."""
+    depots = {c.hex for c in state.cities.values() if "rail_depot" in c.buildings}
+    bonus = load_rules()["economy"]["rail_depot_moves"]
     for unit in state.units.values():
         if unit.owner == country:
-            unit.moves_left = full_moves(unit)
+            unit.moves_left = full_moves(unit) + (bonus if unit.hex in depots else 0)
             unit.has_attacked = False
+            unit.has_moved = False
 
 
 def refresh_supply(state: GameState) -> None:

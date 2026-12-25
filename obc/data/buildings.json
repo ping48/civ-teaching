@@ -1,0 +1,9 @@
+{
+  "review": "unreviewed",
+  "sources": ["Game rule: simplified city improvements"],
+  "buildings": {
+    "factory": {"name": "Factory"},
+    "fortress": {"name": "Fortress"},
+    "rail_depot": {"name": "Rail depot"}
+  }
+}

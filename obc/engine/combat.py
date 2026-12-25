@@ -2,7 +2,8 @@
 
 resolve_attack changes the state and assumes the attack has been checked; the
 checks that answer a player are in actions.py. Every number is in
-rules.json -> combat.
+rules.json -> combat, except those of the researched unit kinds, which are in
+rules.json -> economy.
 """
 
 from dataclasses import dataclass
@@ -30,6 +31,13 @@ def offensive_modifier(country: Country) -> float:
     return float(min(total, load_rules()["combat"]["max_offensive_modifier"]))
 
 
+def unlocked_units(country: Country) -> set[str]:
+    """The unit kinds the country's finished research lets it raise."""
+    technologies = _technologies()
+    return {unlocked for done in country.research_done
+            if (unlocked := technologies.get(done, {}).get("effects", {}).get("unlock_unit"))}
+
+
 def _technologies() -> dict[str, dict]:
     """Technologies by id; none until research.json is written."""
     if not (DATA_DIR / "research.json").exists():
@@ -47,8 +55,12 @@ def resolve_attack(state: GameState, attacker: Unit, defender: Unit,
     committed = rules["commitment"][commitment]
     country = state.countries[attacker.owner]
     has_shells = country.munitions > 0
-    ratio = (_attack_power(country, attacker, committed["attack"], has_shells)
-             / _defence_power(state, defender, offensive_modifier(country)))
+    overcomes = offensive_modifier(country)  # how much of the defender's digging in
+    if attacker.kind == "tank_corps":
+        overcomes += (1 - overcomes) * load_rules()["economy"]["tank_entrenchment_ignored"]
+    strength = attacker.strength + _artillery_support(state, attacker)
+    ratio = (_attack_power(country, attacker, strength, committed["attack"], has_shells)
+             / _defence_power(state, defender, overcomes))
     country.munitions = max(country.munitions - committed["munitions"], 0)
 
     # Both losses grow with the size of the armies and the weight of the attack;
@@ -125,9 +137,19 @@ def battle_event(state: GameState, attacker: Unit, defender: Unit, target: Hex,
     )
 
 
-def _attack_power(country: Country, unit: Unit, commitment: float, has_shells: bool) -> float:
+def _artillery_support(state: GameState, attacker: Unit) -> float:
+    """Strength lent to an attack by friendly heavy artillery next to the attacker."""
+    friends = state.side(attacker.owner)
+    guns = sum(u.strength for u in state.units.values()
+               if u.kind == "heavy_artillery" and u.owner in friends
+               and distance(u.hex, attacker.hex) == 1)
+    return guns * load_rules()["economy"]["artillery_support"]
+
+
+def _attack_power(country: Country, unit: Unit, strength: float, commitment: float,
+                  has_shells: bool) -> float:
     rules = load_rules()["combat"]
-    return (unit.strength * commitment
+    return (strength * commitment
             * _spirit(country.army_morale, rules["morale_floor"])
             * _spirit(country.readiness, rules["readiness_floor"])
             * _experience(unit)

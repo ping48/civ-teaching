@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 
-from obc.engine import combat, movement
+from obc.engine import combat, economy, movement
 from obc.engine.content import NEUTRAL, SEA, load_rules
 from obc.engine.hexgrid import Hex, distance
 from obc.engine.state import Event, GameState, Unit
@@ -30,11 +30,17 @@ class Attack:
     commitment: str  # "probe" | "assault" | "all_out"
 
 
-Action = Move | Entrench | Attack
+@dataclass
+class SetQueue:
+    city_id: str
+    items: list[str]  # unit kinds, buildings, "munitions" or "food"
+
+
+Action = Move | Entrench | Attack | SetQueue
 
 
 def parse_action(d: dict) -> Action:
-    """An action from its JSON form, {"type": "move" | "entrench" | "attack", ...}."""
+    """An action from its JSON form, {"type": "move" | "entrench" | "attack" | "set_queue", ...}."""
     match d:
         case {"type": "move", "unit_id": str(unit_id), "to": [int(q), int(r)]}:
             return Move(unit_id, (q, r))
@@ -43,6 +49,9 @@ def parse_action(d: dict) -> Action:
         case {"type": "attack", "unit_id": str(unit_id), "target": [int(q), int(r)],
               "commitment": str(commitment)}:
             return Attack(unit_id, (q, r), commitment)
+        case {"type": "set_queue", "city_id": str(city_id), "items": list(items)} if all(
+                isinstance(item, str) for item in items):
+            return SetQueue(city_id, items)
     raise IllegalAction("That order was not understood.")
 
 
@@ -59,6 +68,8 @@ def apply_action(state: GameState, country: str, action: Action) -> list[Event]:
             _entrench(state, country, action)
         case Attack():
             events.append(_attack(state, country, action))
+        case SetQueue():
+            _set_queue(state, country, action)
         case _:
             raise IllegalAction("That order was not understood.")
     state.events.extend(events)
@@ -102,7 +113,7 @@ def _entrench(state: GameState, country: str, action: Entrench) -> None:
     unit = _own_unit(state, country, action.unit_id)
     if unit.entrench >= load_rules()["movement"]["max_entrench"]:
         raise IllegalAction("That army is already fully dug in.")
-    if unit.moves_left < movement.full_moves(unit):
+    if unit.has_moved or unit.moves_left < movement.full_moves(unit):
         raise IllegalAction("An army needs all its moves to dig in.")
     movement.entrench_unit(unit)
 
@@ -120,5 +131,23 @@ def _attack(state: GameState, country: str, action: Attack) -> Event:
     defender = movement.unit_at(state, action.target)
     if defender is None or defender.owner not in state.countries[country].at_war_with:
         raise IllegalAction("There is no enemy army there to attack.")
+    _man_fortress(state, defender)
     result = combat.resolve_attack(state, unit, defender, action.commitment)
     return combat.battle_event(state, unit, defender, action.target, action.commitment, result)
+
+
+def _man_fortress(state: GameState, unit: Unit) -> None:
+    """An army attacked in a fortress city is at least as dug in as the walls allow."""
+    city = state.tiles[unit.hex].city
+    if city is not None and "fortress" in state.cities[city].buildings:
+        unit.entrench = max(unit.entrench, load_rules()["economy"]["fortress_entrench"])
+
+
+def _set_queue(state: GameState, country: str, action: SetQueue) -> None:
+    city = state.cities.get(action.city_id)
+    if city is None or city.controller != country:
+        raise IllegalAction("You have no such city.")
+    reason = economy.why_not_queue(state, city, action.items)
+    if reason:
+        raise IllegalAction(reason)
+    city.queue = list(action.items)
