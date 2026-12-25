@@ -136,6 +136,29 @@ def test_a_guard_that_arrives_with_a_move_left_goes_no_farther():
     assert s.units[guard.id].hex == paris
 
 
+def test_a_city_the_script_defends_keeps_its_garrison(monkeypatch):
+    """Or the garrison of Warsaw goes to fill a gap beside it and leaves it open."""
+    s = tiny_state(["pppppppp"] * 3, ["GGGFFFFF"] * 3,
+                   [("f", "france", 4, 1), ("far", "france", 7, 1)],
+                   cities=[("reims", 4, 1), ("paris", 6, 1)], war=[("germany", "france")])
+    orders = [{"kind": "offensive", "toward": "paris", "commitment": "assault", "share": 1},
+              {"kind": "defend", "front_city": "reims"}]
+    monkeypatch.setattr("obc.bots.bot.intents_for", lambda country, date: orders)
+    s.date = "1914-01"
+    take_bot_turn(s, "france")
+    assert s.units["f"].hex == at(4, 1)
+    assert s.units["far"].hex != at(7, 1)  # only the garrison is tied down
+
+
+def test_a_border_city_the_script_defends_is_held_before_its_war_begins():
+    """The army at Kars waits for the Ottoman Empire, and does not sail to Poland."""
+    s = august_1914()
+    [garrison] = [u for u in armies(s, "russia") if u.hex == s.cities["kars"].hex]
+    assert "ottoman" not in s.countries["russia"].at_war_with
+    take_bot_turn(s, "russia")
+    assert garrison.hex == s.cities["kars"].hex
+
+
 def test_an_army_that_cannot_enter_one_empty_city_takes_the_next():
     s = tiny_state(["ppp"] * 3, ["GFF"] * 3, [("g", "germany", 1, 1)],
                    war=[("germany", "france")])
@@ -150,6 +173,15 @@ def test_an_army_that_cannot_enter_one_empty_city_takes_the_next():
     s.date = "1914-01"
     take_bot_turn(s, "germany")
     assert s.units["g"].hex == second
+
+
+def test_a_worn_out_army_can_still_walk_into_an_empty_city():
+    s = tiny_state(["ppp"], ["GGF"], [("g", "germany", 1, 0)], cities=[("warsaw", 2, 0)],
+                   war=[("germany", "france")])
+    s.units["g"].strength = RULES["attack_strength"] - 1
+    s.date = "1914-01"
+    take_bot_turn(s, "germany")
+    assert s.units["g"].hex == at(2, 0)
 
 
 def test_bot_storms_a_city_only_when_it_is_clearly_stronger():
@@ -327,6 +359,25 @@ def test_bot_turns_a_ceasefire_into_peace_if_it_can_afford_to():
     s.stop_fighting("germany", "france")
     assert respond_to_proposal(s, "france", offer("peace"))
     s.countries["france"].dead_military = 5_000_000
+    assert not respond_to_proposal(s, "france", offer("peace"))
+
+
+def test_a_bot_accepts_the_ceasefire_its_own_script_asks_for():
+    """However strong Germany is in December 1917, it wants its war in the east to end."""
+    s = august_1914()
+    asked = offer("ceasefire", sender="russia") | {"to": "germany"}
+    s.date = "1917-11"
+    assert not respond_to_proposal(s, "germany", asked)
+    s.date = "1917-12"
+    assert respond_to_proposal(s, "germany", asked)
+    assert not respond_to_proposal(s, "germany", asked | {"from": "france"})
+
+
+def test_an_exhausted_bot_does_not_sign_a_treaty_that_would_topple_it():
+    """The guns are silent already: there is nothing to gain by paying the price now."""
+    s = two_sides(RULES["peace_will"] - 1)
+    s.countries["france"].dead_military = 5_000_000
+    s.stop_fighting("germany", "france")
     assert not respond_to_proposal(s, "france", offer("peace"))
 
 

@@ -5,10 +5,11 @@ month from August 1914 to November 1918. An intent has a "kind" and:
 
     offensive     toward (city), commitment, share: this share of the country's
                   armies, the nearest first, go for the city and attack what is
-                  in their way; with "otherwise" (cities), for the first of these in
+                  in their way (but from a city with an enemy beside it they only
+                  attack that enemy); with "otherwise" (cities), for the first of these in
                   enemy hands if the city itself is not
-    defend        front_city: free armies fill the gaps in the line near the city and
-                  stand in reserve behind it
+    defend        front_city: an army in the city stays there all month; free armies man
+                  it, fill the gaps in the line near it and stand in reserve behind it
     transfer      from_city, to_city, units: the nearest armies march from one to the
                   other; also how a retreat is written
     policy        name, value
@@ -68,6 +69,12 @@ def peace_is_scripted(state: GameState, country: str, enemy: str) -> bool:
     return any(intent["kind"] == "propose" and intent["offer"] == "peace"
                and intent["to"] == enemy
                for month, intents in months.items() if month >= state.date for intent in intents)
+
+
+def is_asked_for(country: str, date: str, by: str, offer: str) -> bool:
+    """Whether the country's script makes the other this very offer this month."""
+    return any(intent["kind"] == "propose" and (intent["to"], intent["offer"]) == (by, offer)
+               for intent in intents_for(country, date))
 
 
 def intent_to_actions(state: GameState, country: str, intent: dict,
@@ -196,8 +203,9 @@ def _offensive(state: GameState, country: str, intent: dict,
             step = _make_room(state, unit, near, taken)  # and rest
             blocked = None
         else:
-            step = march(state, unit, field, taken)
-            blocked = _in_the_way(state, unit, field, step)
+            at_the_gates = _besiegers(state, unit)
+            step = None if at_the_gates else march(state, unit, field, taken)
+            blocked = _in_the_way(state, unit, field, step) or at_the_gates
         commitment = commitment_for(state, country, intent["commitment"])
         if blocked and commitment and can_attack(unit):
             actions.append(Attack(unit.id, blocked, commitment))
@@ -205,6 +213,17 @@ def _offensive(state: GameState, country: str, intent: dict,
             actions.append(Move(unit.id, step))
             taken.add(step)
     return actions
+
+
+def _besiegers(state: GameState, unit: Unit) -> Hex | None:
+    """Where the weakest enemy army beside the unit stands, if the unit is all that
+    keeps it out of a city."""
+    if state.tiles[unit.hex].city is None:
+        return None
+    enemies = state.countries[unit.owner].at_war_with
+    near = [(u.strength, u.hex) for u in state.units.values()
+            if u.owner in enemies and distance(u.hex, unit.hex) == 1]
+    return min(near)[1] if near else None
 
 
 def _make_room(state: GameState, unit: Unit, others: list[Unit],
@@ -244,6 +263,24 @@ def facing_enemy(state: GameState, unit: Unit) -> bool:
 def _on_the_line(state: GameState, place: Hex, enemies: set[str]) -> bool:
     return any(step in state.tiles and state.tiles[step].controller in enemies
                for step in neighbors(place))
+
+
+def has_front(state: GameState, country: str, city_id: str) -> bool:
+    """Whether an enemy holds land near the city."""
+    enemies, radius = state.countries[country].at_war_with, load_rules()["bots"]["front_radius"]
+    return any(tile.controller in enemies and distance(place, state.cities[city_id].hex) <= radius
+               for place, tile in state.tiles.items())
+
+
+def garrisons(state: GameState, country: str, intents: list[dict]) -> set[str]:
+    """The country's armies in the cities it is to defend, where there is a front or the
+    city stands on a border: the army at Kars waits there for its war."""
+    foreign = set(state.countries) - state.side(country)
+    named = {state.cities[i["front_city"]].hex: i["front_city"] for i in intents
+             if i["kind"] == "defend"}
+    return {u.id for u in armies_of(state, country)
+            if u.hex in named and (has_front(state, country, named[u.hex])
+                                   or _on_the_line(state, u.hex, foreign))}
 
 
 def gaps(state: GameState, country: str, near: Hex | None = None) -> list[Hex]:
@@ -315,13 +352,16 @@ def fill_gaps(state: GameState, country: str, places: list[Hex],
 
 def _defend(state: GameState, country: str, city_id: str,
             busy: Collection[str]) -> list[Action]:
-    """Fill the gaps near the city, and keep a few armies in reserve behind the line."""
+    """Man the city, fill the gaps near it, and keep a few armies in reserve behind the
+    line."""
+    if not has_front(state, country, city_id):
+        return []
     rules, city = load_rules()["bots"], state.cities[city_id].hex
-    enemies = state.countries[country].at_war_with
-    if not any(tile.controller in enemies and distance(place, city) <= rules["front_radius"]
-               for place, tile in state.tiles.items()):
-        return []  # no enemy land near: there is no front here
-    actions = fill_gaps(state, country, gaps(state, country, city), busy)
+    places = gaps(state, country, city)
+    if (state.cities[city_id].controller in state.side(country) and city not in places
+            and all(u.hex != city for u in state.units.values())):
+        places.insert(0, city)
+    actions = fill_gaps(state, country, places, busy)
     busy = {action.unit_id for action in actions} | set(busy)
     free = [u for u in armies_of(state, country) if u.id not in busy and not u.has_moved
             and u.moves_left >= full_moves(u) and not facing_enemy(state, u)]

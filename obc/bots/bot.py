@@ -10,8 +10,9 @@ Every number is in rules.json -> bots.
 from collections.abc import Collection
 
 from obc.bots.script import (armies_of, can_attack, can_bear_peace, commitment_for, facing_enemy,
-                             fill_gaps, gaps, intent_to_actions, intents_for, march, peace_is_scripted,
-                             planned_research, ready_to_stop, standing_intent, ways_to)
+                             fill_gaps, gaps, garrisons, intent_to_actions, intents_for,
+                             is_asked_for, march, peace_is_scripted, planned_research, ready_to_stop,
+                             standing_intent, ways_to)
 from obc.engine import crisis, diplomacy, homefront, research
 from obc.engine.actions import (Action, AnswerDecision, Attack, DeclareWar, Entrench,
                                 IllegalAction, Move, Propose, SetResearch, apply_action)
@@ -27,10 +28,11 @@ def take_bot_turn(state: GameState, country: str) -> None:
     _follow_up_human_ceasefires(state, country)
     _stand_by_belgium(state, country)
     # First of all, or the script would march the guards away.
-    guards = _guard_capital(state, country)
+    intents = intents_for(country, state.date)
+    guards = _guard_capital(state, country) | garrisons(state, country, intents)
     fit_to_attack = (state.countries[country].army_morale
                      >= load_rules()["bots"]["attack_morale"])
-    for intent in intents_for(country, state.date):
+    for intent in intents:
         if fit_to_attack or intent["kind"] != "offensive":
             _follow(state, country, intent, guards)
     _run_the_economy(state, country)
@@ -121,7 +123,7 @@ def _storm_cities(state: GameState, country: str, guards: Collection[str]) -> No
     """Take a neighbouring enemy city that is empty or clearly outnumbered."""
     rules = load_rules()["bots"]
     for unit in armies_of(state, country):
-        if unit.id in guards or unit.id not in state.units or not can_attack(unit):
+        if unit.id in guards or unit.id not in state.units or unit.moves_left < 1:
             continue
         enemies = state.countries[country].at_war_with
         armies = {u.hex: u for u in state.units.values()}
@@ -133,7 +135,7 @@ def _storm_cities(state: GameState, country: str, guards: Collection[str]) -> No
             if defender is None and tile.controller in enemies:
                 if _apply(state, country, Move(unit.id, place)):
                     break
-            if defender is None or defender.owner not in enemies:
+            if defender is None or defender.owner not in enemies or not can_attack(unit):
                 continue
             strength = sum(armies[n].strength for n in neighbors(place) if n in armies
                            and defender.owner in state.countries[armies[n].owner].at_war_with)
@@ -256,7 +258,9 @@ def respond_to_proposal(state: GameState, country: str, proposal: dict) -> bool:
                 trust += rules["common_enemy_trust"]
             return trust >= rules["alliance_trust"]
         case "ceasefire":
-            return ready_to_stop(state, country, sender, {})
+            # What its own script asks for it takes; the small countries have no script.
+            return (nation.playable and is_asked_for(country, state.date, sender, "ceasefire")
+                    or ready_to_stop(state, country, sender, {}))
         case "peace":
             given_up = terms.get("gain", [])
             seen = {"cede": given_up, "gain": terms.get("cede", [])}
@@ -265,7 +269,7 @@ def respond_to_proposal(state: GameState, country: str, proposal: dict) -> bool:
             if sender in nation.at_war_with:
                 return ready_to_stop(state, country, sender, seen)
             # The fighting has stopped already; what counts is what peace costs at home.
-            return nation.will < rules["peace_will"] or can_bear_peace(state, country, seen)
+            return can_bear_peace(state, country, seen)
         case "territory_promise":
             return trust >= rules["promise_trust"] and not nation.at_war_with
         case "help_request":

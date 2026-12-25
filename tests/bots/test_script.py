@@ -111,6 +111,28 @@ def test_an_offensive_marches_on_the_city():
     assert action == Move("g", at(3, 0))
 
 
+def test_an_empty_city_that_is_to_be_defended_is_manned():
+    s = tiny_state(["pppppppp"], ["GGFFFFFF"], [("f", "france", 7, 0), ("g", "germany", 0, 0),
+                                                 ("line", "france", 2, 0)],
+                   cities=[("reims", 4, 0)], war=[("germany", "france")])
+    [action] = intent_to_actions(s, "france", {"kind": "defend", "front_city": "reims"})
+    assert action == Move("f", at(5, 0))
+    s.units["f"].hex = at(5, 0)
+    [action] = intent_to_actions(s, "france", {"kind": "defend", "front_city": "reims"})
+    assert action == Move("f", at(4, 0))
+
+
+def test_an_army_does_not_march_out_of_a_city_with_an_enemy_at_the_gates():
+    """Or the enemy walks into Königsberg while its garrison is off to Warsaw."""
+    s = tiny_state(["pppppp"] * 2, ["GGGGFF"] * 2,
+                   [("g", "germany", 1, 0), ("f", "france", 0, 0)],
+                   cities=[("metz", 1, 0), ("paris", 5, 0)], war=[("germany", "france")])
+    [action] = intent_to_actions(s, "germany", go_for("paris"))
+    assert action == Attack("g", at(0, 0), "assault")  # what it can do from the city
+    s.units["f"].hex = at(5, 0)
+    assert intent_to_actions(s, "germany", go_for("paris"))
+
+
 def test_an_offensive_does_not_set_out_for_a_place_out_of_reach():
     """Or a British army would leave France to walk to Baghdad through Germany."""
     long = "p" * (RULES["offensive_reach"] + 2)
