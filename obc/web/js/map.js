@@ -117,8 +117,14 @@ export function createMap(canvas, { onSelectUnit, onHexClick, onHover = () => {}
   }
 
   /** Bring a hex to the middle, at the usual zoom. */
-  function centreOn([q, r]) {
-    Object.assign(camera, hexToPixel(q, r, 1), { size: DEFAULT_SIZE });
+  function centreOn(hex) {
+    camera.size = DEFAULT_SIZE;
+    lookAt(hex);
+  }
+
+  /** Bring a hex to the middle. */
+  function lookAt([q, r]) {
+    Object.assign(camera, hexToPixel(q, r, 1));
     redraw();
   }
 
@@ -470,7 +476,7 @@ export function createMap(canvas, { onSelectUnit, onHexClick, onHover = () => {}
 
   new ResizeObserver(fitCanvas).observe(canvas);
 
-  return { render, setHighlights, centreOn };
+  return { render, setHighlights, centreOn, lookAt };
 }
 
 /** Whether an army is the player's and still has moves this month. */

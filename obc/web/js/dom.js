@@ -29,3 +29,30 @@ export function monthName(date) {
   const [year, month] = date.split("-");
   return `${MONTHS[month - 1]} ${year}`;
 }
+
+/** A button that first asks, in its own place on the page, whether it is meant. */
+export function confirmButton(label, question, yes, onYes, properties = {}) {
+  const holder = element("div", { className: "confirm" });
+  const ask = button(label, () => {
+    const go = button(yes, onYes);
+    holder.replaceChildren(element("p", {}, question), element("div", { className: "buttons" },
+      go, button("No, go back", () => {
+        holder.replaceChildren(ask);
+        ask.focus({ focusVisible: false });
+      })));
+    go.scrollIntoView({ block: "nearest" });
+  }, properties);
+  holder.append(ask);
+  return holder;
+}
+
+/** "A", "A and B", "A, B and C" */
+export function listed(words) {
+  return words.length < 2 ? words.join("")
+    : `${words.slice(0, -1).join(", ")} and ${words.at(-1)}`;
+}
+
+/** "1 city", "3 cities" */
+export function counted(count, one, many = `${one}s`) {
+  return `${count} ${count === 1 ? one : many}`;
+}

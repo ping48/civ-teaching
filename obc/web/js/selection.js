@@ -13,20 +13,20 @@ const STRONGER = 1.25;
  * picked: {unit, target, lookedAt, busy, enemies}: the selected army, the hex it may
  * attack, the hex looked at if no army is selected, whether an order is under way, and
  * how many enemies are in reach.
- * orders: {attack(commitment), cancelAttack(), entrench(), deselect()}.
+ * orders: {attack(commitment), cancelAttack(), entrench(), deselect(), openCity(id)}.
  */
 export function describeSelection(view, picked, orders) {
   const { unit, target, lookedAt } = picked;
   if (unit && target) return commitmentChooser(view, picked, orders);
   if (unit) return ownArmy(view, picked, orders);
-  if (lookedAt) return place(view, lookedAt);
+  if (lookedAt) return place(view, lookedAt, orders);
   return [element("h2", {}, "Map"), element("p", { className: "hint" },
     "Drag to move the map and scroll to zoom."
     + (view.phase === "war" ? " Click one of your armies to give it orders; a pale dot marks "
       + "those that can still act this month." : ""))];
 }
 
-function ownArmy(view, { unit, busy, enemies }, { entrench, deselect }) {
+function ownArmy(view, { unit, busy, enemies }, { entrench, deselect, openCity }) {
   const able = canAct(unit, view);
   let hint = "This army has no moves left this month.";
   if (able) {
@@ -42,18 +42,25 @@ function ownArmy(view, { unit, busy, enemies }, { entrench, deselect }) {
     element("p", { className: "hint" }, hint),
     element("div", { className: "buttons" },
       button("Dig in (E)", entrench, { disabled: !able || busy }),
-      button("Deselect (Esc)", deselect)),
+      button("Deselect (Esc)", deselect), cityButton(view, unit.hex, openCity)),
   ];
 }
 
-function place(view, hex) {
+function place(view, hex, { openCity }) {
   const unit = unitAt(view, hex);
   return [
     element("h2", {}, placeName(view, hex)),
     element("p", {}, holderOf(view, hex)),
     ...(unit ? [element("h3", {}, `${UNIT_KINDS[unit.kind]} of ${view.countries[unit.owner].name}`),
       facts(armyFacts(unit))] : []),
+    cityButton(view, hex, openCity),
   ];
+}
+
+function cityButton(view, hex, openCity) {
+  const city = view.cities[tileAt(view, hex).city];
+  return city?.controller === view.country
+    ? button(`Orders for ${city.name}`, () => openCity(city.id)) : "";
 }
 
 /** How hard to attack, with an honest word on the cost. */

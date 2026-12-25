@@ -8,6 +8,7 @@ import { distance } from "./hex.js";
 import { COUNTRY_COLOURS, canAct, createMap } from "./map.js";
 import { describeArmy, holderOf, homeOf, placeName, sameHex, unitAt } from "./places.js";
 import { describeSelection } from "./selection.js";
+import { createPanels } from "./panels.js";
 import { openStart } from "./start.js";
 
 const FIGURES = [
@@ -33,6 +34,7 @@ const map = createMap(byId("map"), {
   onHover: showTooltip,
 });
 let destinations = new Set(); // where the selected army can go, as "q,r"
+const panels = createPanels({ giveOrder, nextArmy, endTurn });
 
 // ---- Opening a game. Its id is in the address, so reloading the page resumes it.
 
@@ -56,6 +58,7 @@ async function openFromAddress() {
     const opened = await api.getView(id);
     if (gameId !== id) return; // the player has gone elsewhere meanwhile
     byId("game").hidden = false;
+    panels.reset();
     pick({});
     show(opened);
     map.centreOn(homeOf(view));
@@ -68,33 +71,31 @@ async function openFromAddress() {
 
 // ---- Orders
 
-/** Send an order, and show what came of it. */
-async function order(send) {
+/** Send an order, and show what came of it. report(text, isError) is told of it in words. */
+async function order(send, report = notify) {
   if (underWay || !view) return;
   const id = gameId;
   const mine = {};
   underWay = mine;
   target = null;
   clearNotice();
-  showEndTurn();
-  showSelection();
+  showDrawer();
   try {
     const { events, view: changed } = await send(id);
     if (underWay !== mine) return;
     const sameMonth = view.phase === "war" && changed.turn === view.turn;
-    show(changed, events.length);
-    // After an order in the field, the report belongs next to the map.
-    if (sameMonth && events.length) notify(events.map((event) => event.text).join(" "));
+    show(changed);
+    if (!sameMonth && view.phase === "war") panels.open("month");
+    else if (sameMonth && events.length) report(events.map(({ text }) => text).join(" "), false);
   } catch (error) {
     if (underWay !== mine) return;
-    notify(error.message, true);
+    report(error.message, true);
     // 409: this page is behind the game, which was played on somewhere else.
     if (error.status === 409) await catchUp(id);
   } finally {
     if (underWay === mine) {
       underWay = null;
-      showEndTurn();
-      showSelection();
+      showDrawer();
     }
   }
 }
@@ -108,8 +109,8 @@ async function catchUp(id) {
   }
 }
 
-function giveOrder(action) {
-  return order((id) => api.act(id, action));
+function giveOrder(action, report) {
+  return order((id) => api.act(id, action), report);
 }
 
 function endTurn() {
@@ -145,12 +146,23 @@ function selectUnit(id) {
   if (!underWay) pick({ unit: id });
 }
 
+/** Select an army that can still act: the one after the selected one, and round again. */
+function nextArmy() {
+  const able = Object.values(view.units).filter((unit) => canAct(unit, view));
+  const next = able[(able.findIndex((unit) => unit.id === unitId) + 1) % able.length];
+  if (!next || underWay) return;
+  map.lookAt(next.hex);
+  pick({ unit: next.id });
+}
+
 /** Select an army, or look at a hex, or neither. */
 function pick({ unit = null, hex = null }) {
   unitId = unit;
   lookedAt = hex;
   target = null;
-  if (view) showPicked();
+  if (!view) return;
+  panels.open("map");
+  showPicked();
 }
 
 /** The enemies that the selected army could attack now. */
@@ -183,14 +195,12 @@ async function showPicked() {
 
 // ---- Showing the view
 
-/** Show a new view, whose last newEvents events have only just happened. */
-function show(newView, newEvents = 0) {
+function show(newView) {
   view = newView;
   map.render(view);
   showTopBar();
   showOverlay();
-  showEvents(newEvents);
-  showEndTurn();
+  showDrawer();
   showPicked();
 }
 
@@ -201,26 +211,6 @@ function showTopBar() {
   byId("figures").replaceChildren(...FIGURES.map(([key, label, meaning]) =>
     element("div", { title: meaning },
       element("dt", {}, label), element("dd", {}, view.you[key]))));
-}
-
-function showEvents(newEvents) {
-  const firstNew = view.events.length - newEvents;
-  const items = view.events.map((event, i) =>
-    element("li", { className: i >= firstNew ? "new" : "" }, event.text));
-  const list = byId("events");
-  list.replaceChildren(...(items.length ? items
-    : [element("li", { className: "hint" }, "Nothing to report yet.")]));
-  list.scrollTop = 0;
-  if (newEvents) {
-    list.scrollTop = items[firstNew].getBoundingClientRect().top - list.getBoundingClientRect().top;
-  }
-}
-
-function showEndTurn() {
-  const endButton = byId("end-turn");
-  endButton.hidden = view.phase !== "war";
-  endButton.disabled = Boolean(underWay);
-  endButton.textContent = underWay ? "Please wait" : `End ${monthName(view.date)} (Enter)`;
 }
 
 /** The crisis or the ending, plainly for now: Task 21 gives them screens of their own. */
@@ -256,13 +246,18 @@ function ending({ summary, measures }) {
   ];
 }
 
+function showDrawer() {
+  panels.render(view, Boolean(underWay));
+  showSelection();
+}
+
 /** Describe in the drawer what is picked. */
 function showSelection() {
   const picked = { unit: view.units[unitId], target, lookedAt, busy: Boolean(underWay),
     enemies: attackable().length };
   byId("selection").replaceChildren(...describeSelection(view, picked,
-    { attack, cancelAttack, entrench, deselect: () => pick({}) }));
-  byId("feed").hidden = Boolean(target); // so that all three commitments fit on a small screen
+    { attack, cancelAttack, entrench, deselect: () => pick({}), openCity: panels.openCity }));
+  byId("drawer").classList.toggle("deciding", Boolean(target));
 }
 
 function cancelAttack() {
@@ -303,7 +298,7 @@ function clearNotice() {
 
 // ---- Keys and buttons
 
-byId("end-turn").addEventListener("click", endTurn);
+byId("end-turn").addEventListener("click", panels.askToEnd);
 
 document.addEventListener("keydown", (event) => {
   if (!view || event.ctrlKey || event.altKey || event.metaKey) return;
@@ -314,10 +309,12 @@ document.addEventListener("keydown", (event) => {
   }
   if (event.key === "Escape") {
     if (target) cancelAttack();
-    else pick({});
-  } else if (event.key.toLowerCase() === "e") {
+    else if (!panels.stopAsking()) pick({});
+  } else if (event.key.toLowerCase() === "e" && !event.target.closest("select")) {
     entrench();
-  } else if (event.key === "Enter" && !target && !event.target.closest("button, a")) {
-    endTurn();
+  } else if (event.key === "Enter" && view.phase === "war" && !target
+    && !event.target.closest("button, a, input, select")) {
+    event.preventDefault(); // or it would also press the button that now asks
+    panels.askToEnd();
   }
 });
