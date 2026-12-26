@@ -1,0 +1,154 @@
+"""The whole game, for each of the seven countries, through the HTTP API alone.
+
+The player's seat is run by the computer power that would otherwise hold it: it draws
+up its orders on a copy of the saved game, and the orders are then sent as a browser
+would send them. The copy is a bot's, which sees every army; the server holds the player
+to what the player can see, so it may turn some of the orders down. It has to say why.
+"""
+
+import copy
+import re
+from collections import Counter
+from dataclasses import asdict
+from unittest.mock import patch
+
+import pytest
+from fastapi.testclient import TestClient
+
+from obc.bots.bot import crisis_choice, respond_to_proposal, take_bot_turn
+from obc.engine import realwar
+from obc.engine.actions import Action, apply_action, parse_action
+from obc.engine.state import GameState
+from obc.server.app import create_app
+from obc.server.store import Store
+from tests.helpers import POWERS, assert_valid
+
+VIEW_KEYS = {
+    "country", "you", "countries", "tiles", "cities", "units", "visible", "phase", "date", "turn",
+    "events", "letters", "letters_received", "people", "realwar", "decisions", "proposals",
+    "research", "policy_options", "attack_shells", "measured_in", "can_stop"}
+FEWEST_LETTERS = 12
+MOST_REFUSED = 0.1  # of all orders; beyond that this is no longer the government's own game
+
+
+@pytest.mark.slow
+@pytest.mark.parametrize("country", POWERS)
+def test_a_whole_game_through_the_api(country, tmp_path):
+    game = Player(Store(str(tmp_path / "saves.db")), country, seed=1)
+    while game.view["phase"] == "crisis":
+        choice = crisis_choice(game.saved(), country)
+        assert game.order({"type": "crisis_choice", "option_id": choice})
+
+    months, letters = [], []
+    while game.view["phase"] == "war":
+        months.append(game.view["date"])
+        assert_tells_the_real_month(game.view)
+        game.play_month()
+        letters += game.view["letters"]
+
+    view = game.view
+    print(f"\n{country}: {view['date']}, {game.accepted} orders carried out, "
+          f"refused: {dict(game.refused)}, {len(letters)} letters")
+    assert view["phase"] == "ended"
+    assert months == realwar.months()[:len(months)]  # none left out
+    assert view["realwar"]["general"]["summary"] and view["realwar"]["yours"]["summary"]
+    assert [m["key"] for m in view["verdict"]["measures"]] == ["dead", "hunger", "territory",
+                                                               "government"]
+    assert view["verdict"]["summary"]
+    assert letters == view["letters_received"]
+    assert len(view["people"]) == 2
+    assert len(letters) >= FEWEST_LETTERS or not any(p["alive"] for p in view["people"])
+    assert game.accepted > len(months)  # the seat was played, not only watched
+    assert game.refused.total() <= MOST_REFUSED * (game.accepted + game.refused.total())
+    assert game.get() == view  # what was sent last is what was saved
+    assert_valid(game.saved())
+
+
+class Player:
+    """Someone at a browser. Every answer of the server is checked."""
+
+    def __init__(self, store: Store, country: str, seed: int):
+        self.store, self.country = store, country
+        self.client = TestClient(create_app(store))
+        created = self.client.post("/api/games", json={"player": country, "seed": seed})
+        assert created.status_code == 200, created.text
+        self.id = created.json()["id"]
+        self.accepted, self.refused = 0, Counter()
+        self.view = self.get()
+
+    def saved(self) -> GameState:
+        return self.store.load(self.id)
+
+    def get(self) -> dict:
+        response = self.client.get(f"/api/games/{self.id}")
+        assert response.status_code == 200, response.text
+        return checked_view(response.json())
+
+    def play_month(self) -> None:
+        for offer in [p for p in self.view["proposals"] if p["to"] == self.country]:
+            accept = respond_to_proposal(self.saved(), self.country, offer)
+            self.order({"type": "respond", "proposal_id": offer["id"], "accept": accept})
+        for order in orders_of_the_bot(self.saved(), self.country):
+            self.order(order)
+        assert self.view["decisions"] == []
+        ended = self.client.post(f"/api/games/{self.id}/end-turn", json={"turn": self.view["turn"]})
+        assert ended.status_code == 200, ended.text
+        self._take(ended.json())
+
+    def order(self, action: dict) -> bool:
+        """Whether the order was carried out. A refusal must be one a player can read."""
+        response = self.client.post(f"/api/games/{self.id}/actions", json=action)
+        body = response.json()
+        if response.status_code == 400:
+            assert body.keys() == {"error"}, action
+            assert re.fullmatch(r"[A-Z].* .*\.", body["error"]), body
+            self.refused[f"{action['type']}: {body['error']}"] += 1
+            return False
+        assert response.status_code == 200, (action, response.text)
+        self._take(body)
+        self.accepted += 1
+        return True
+
+    def _take(self, body: dict) -> None:
+        assert body.keys() == {"events", "view"}
+        for event in body["events"]:
+            assert event.keys() == {"kind", "turn", "text", "data"} and event["text"]
+        self.view = checked_view(body["view"])
+
+
+def checked_view(view: dict) -> dict:
+    only_now = {"crisis": {"crisis"}, "war": set(), "ended": {"verdict"}}[view["phase"]]
+    assert view.keys() == VIEW_KEYS | only_now
+    return view
+
+
+def assert_tells_the_real_month(view: dict) -> None:
+    panel = view["realwar"]
+    assert panel["label"] == realwar.in_words(view["date"])
+    for part in (panel["general"], panel["yours"]):
+        assert part["summary"] and part["why"], view["date"]
+
+
+def orders_of_the_bot(state: GameState, country: str) -> list[dict]:
+    """What the computer would do this month in the player's place, in the API's form.
+    The state is left as it is."""
+    draft = copy.deepcopy(state)
+    draft.countries[country].controller = "bot"
+    orders = []
+
+    def noted(on: GameState, by: str, action: Action):
+        events = apply_action(on, by, action)
+        if by == country:
+            orders.append(as_json(action))
+        return events
+
+    with patch("obc.bots.bot.apply_action", noted):
+        take_bot_turn(draft, country)
+    return orders
+
+
+def as_json(action: Action) -> dict:
+    kind = re.sub(r"(?<!^)(?=[A-Z])", "_", type(action).__name__).lower()
+    order = {"type": kind, **asdict(action)}
+    assert parse_action(order) == action
+    return order
