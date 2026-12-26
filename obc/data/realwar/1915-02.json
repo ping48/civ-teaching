@@ -36,6 +36,13 @@
   },
   "atrocity_notes": [
     {
+      "told_in": "ottoman",
+      "countries": [
+        "ottoman"
+      ],
+      "text": "At the end of February the Ottoman army began to disarm its Armenian soldiers and to put them in labour units. Many of them were later killed."
+    },
+    {
       "told_in": "germany",
       "countries": [
         "germany",

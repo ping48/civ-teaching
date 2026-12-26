@@ -47,8 +47,8 @@ test("a notice is a form and not a letter", () => {
 
 test("a letter may point to what really happened, and most do not", () => {
   const text = letterPaper(letter({ see_realwar: "1914-08" })).textContent;
-  assert.match(text, /What was really happening then:\s+See "In the real war", August 1914/);
-  assert.ok(!letterPaper(letter()).textContent.includes("really happening"));
+  assert.match(text, /What had really happened:\s+See "In the real war", August 1914/);
+  assert.ok(!letterPaper(letter()).textContent.includes("In the real war"));
 });
 
 test("a letter that points to its own month says so", () => {

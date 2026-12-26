@@ -140,6 +140,10 @@ def _because(past: list[tuple[str, dict]], key: str) -> str:
     return f", because {reason}." if reason else "."
 
 
+def _when(date: str) -> str:
+    return "when the war began" if date < FIRST_MONTH else f"at the end of {in_words(date)}"
+
+
 def _since(past: list[tuple[str, dict]], is_so: Callable[[dict], bool]) -> str | None:
     """The month since which this has been true of the facts, or None if it always was."""
     since = None
@@ -168,7 +172,7 @@ def _wars(state: GameState, country: str, past: list[tuple[str, dict]]) -> list[
             texts.append(f"In your game {name} is still neutral. In reality {entered}{reason}")
         elif really_in and not nation.belligerent:
             texts.append(f"In your game {name} has stopped fighting. In reality it was still in "
-                         f"the war at the end of {in_words(date)}"
+                         f"the war {_when(date)}"
                          f"{_because(past, f'fighting:{cid}')}")
         elif really_in and all(_same_side(cid, enemy) for enemy in nation.at_war_with):
             enemies = " and ".join(in_text(state.countries[c].name)
@@ -177,7 +181,7 @@ def _wars(state: GameState, country: str, past: list[tuple[str, dict]]) -> list[
                          f"the same side{reason}")
         elif not really_in and nation.belligerent:
             real = (f"it had left the war by the end of {in_words(since)}" if since
-                    else f"it was still neutral at the end of {in_words(date)}")
+                    else f"it was still neutral {_when(date)}")
             verb = "is still fighting" if since else "is already in the war"
             texts.append(f"In your game {name} {verb}. In reality {real}{reason}")
     return texts
@@ -203,7 +207,7 @@ def _governments(state: GameState, country: str, past: list[tuple[str, dict]]) -
                          f"fell in {in_words(since)}{reason}")
         elif fell and not really_fell:
             texts.append(f"In your game a revolution has overthrown the government of {name}. In "
-                         f"reality it was still in power at the end of {in_words(date)}{reason}")
+                         f"reality it was still in power {_when(date)}{reason}")
     return texts
 
 
@@ -222,7 +226,7 @@ def _cities(state: GameState, country: str, past: list[tuple[str, dict]]) -> lis
         real = in_text(state.countries[holder].name)
         since = _since(past, lambda f: f["controllers"][cid] == holder)
         really = (f"it had been in the hands of {real} since {in_words(since)}" if since
-                  else f"{real} still held it at the end of {in_words(date)}")
+                  else f"{real} still held it {_when(date)}")
         texts.append(f"In your game {city.name} is in the hands of "
                      f"{in_text(state.countries[city.controller].name)}. In reality {really}"
                      f"{_because(past, f'city:{cid}')}")

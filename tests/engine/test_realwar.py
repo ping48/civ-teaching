@@ -300,6 +300,15 @@ def test_a_game_is_compared_with_the_month_that_is_over():
         assert any("Ottoman Empire is still neutral" in t for t in realwar.divergences(state, "italy"))
 
 
+def test_the_first_month_is_compared_with_the_beginning_of_the_war():
+    state = as_it_was("1914-08")
+    ottoman = state.countries["ottoman"]
+    ottoman.belligerent = ottoman.has_fought = True
+    ottoman.at_war_with = {"russia"}
+    [text] = realwar.divergences(state, "ottoman")
+    assert "In reality it was still neutral when the war began, because " in text
+
+
 def test_a_peace_of_1914_is_not_compared_with_the_war():
     state = as_it_was("1914-08")
     state.phase, state.ending = "ended", "peace_1914"

@@ -37,7 +37,8 @@ export function letterPaper(letter) {
     element("div", { className: "words" }, ...text.split("\n\n").map((part) =>
       element("p", {}, part))),
     month ? element("p", { className: "real-context" },
-      `What was really happening ${month === letter.date ? "this month" : "then"}: `,
+      month === letter.date ? "What was really happening this month: "
+        : "What had really happened: ",
       realWarButton(`See "In the real war", ${monthName(month)}`, month)) : "",
     element("footer", {},
       element("p", {}, COMPOSITE),
