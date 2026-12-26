@@ -134,7 +134,7 @@ def letters_received(state: GameState) -> list[dict]:
                 **{key: person[key] for key in ("name", "role", "age", "from")},
                 "turn": sent["turn"], "date": sent["date"], "place": sent["place"],
                 "text": source["text"].format(**_fillings(person, sent)),
-                "composite": True, "quotation": source.get("quotation"),
+                "quotation": source.get("quotation"),
                 "reader_note": source.get("reader_note"),
                 # A game saved before the pointer was stored has only what the record says.
                 "see_realwar": sent.get("see_realwar", source.get("see_realwar")),

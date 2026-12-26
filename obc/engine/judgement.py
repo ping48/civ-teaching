@@ -94,7 +94,7 @@ def _how_it_fought(state: GameState, country: str) -> str | None:
     else:
         others = f"the countries fighting beside you lost {_about(beside.total())}"
         if its_dead:
-            others += f", {name} the most with {_about(its_dead)}"
+            others += f", {name} the most with {_about(its_dead).removesuffix(' men')}"
     return f"{text} In that time {others}; your own country lost {own}."
 
 

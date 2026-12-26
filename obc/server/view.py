@@ -158,7 +158,7 @@ def _people(state: GameState) -> list[dict]:
     """The people the player's country follows. Whether one is dead is known here only
     since the notice came: until then the state has him living too."""
     return [{key: person[key] for key in ("id", "role", "name", "age", "from", "occupation",
-                                          "bio", "composite")}
+                                          "bio")}
             | {"alive": record["alive"],
                "unit": record["unit"] if record["unit"] in state.units else None,
                "cut_off": letters.is_cut_off(state, person)}

@@ -275,7 +275,7 @@ def test_attack_with_heavy_loss_selects_a_matching_letter(monkeypatch):
     assert "unit_attacked_heavy_loss" in tags
     # The battle helper's target is the hex (0, 0), not where the army stands.
     assert letter["place"].endswith(f"near {nearest_city(state, (0, 0)).name}")
-    assert "{" not in letter["text"] and letter["composite"] is True
+    assert "{" not in letter["text"]
 
 
 @pytest.mark.parametrize("fought, expected, excluded", [

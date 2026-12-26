@@ -299,7 +299,7 @@ def test_how_the_country_fought_beside_several():
     assert text == (
         "Your armies made no attack in the 2 months your country was at war. In that time the "
         "countries fighting beside you lost about 1.4 million men, the Ottoman Empire the most "
-        "with about 1.0 million men; your own country lost no men.")
+        "with about 1.0 million; your own country lost no men.")
 
 
 def test_how_a_country_fought_alone():

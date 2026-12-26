@@ -83,9 +83,9 @@ table.
 
 | File | What it holds |
 | --- | --- |
-| `realwar/1914-08.json` to `1918-11.json` | "In the real war", month by month: the general account, one for each country, atrocities, and how things stood |
+| `realwar/1914-08.json` to `1918-11.json` | "In the real war" for each of the 52 months: the general account, one for each country, atrocities, and how things stood |
 | `realwar/prologue.json`, `realwar/ending.json` | The same for the July Crisis and for the end of the war |
-| `letters/<country>.json` | The letters, and when each may be sent |
+| `letters/<country>.json` | The 785 letters, diary pages and postcards, and when each may be sent |
 | `people.json` | The 14 people followed. They are invented composites, and labelled so in the game |
 | `crisis.json` | The July Crisis: the steps, the choices and what they do |
 | `decisions.json` | The decisions governments face during the war |
@@ -114,8 +114,9 @@ claims about the war, or put the claims of the data files into words. Read them 
 
 | File | What the player reads from it |
 | --- | --- |
-| `obc/engine/judgement.py` | The verdict at the end: its labels, the levels of hunger, and the sentences that compare the game with the real war |
+| `obc/engine/judgement.py` | The verdict at the end: its labels, the levels of hunger, the sentences that compare the game with the real war, and the one on how the country fought beside others |
 | `obc/engine/realwar.py` | The sentences on how this game differs from the real war ("In your game ... In reality ...") |
+| `obc/engine/letters.py` | The news that a letter or an official notice has come, and where a letter was written ("at the front near ...") |
 | `obc/engine/news.py`, `combat.py`, `actions.py` | News of fighting, battles and cities taken; why an order is refused |
 | `obc/engine/naval.py`, `minors.py` | The blockade, submarines, the American entry; the small countries and the invasion of Belgium |
 | `obc/engine/diplomacy.py`, `crisis.py`, `turn.py` | Declarations of war, alliances, offers, peace and the armistice |
@@ -143,12 +144,18 @@ hard to escape. We played each country three times (seeds 1 to 3) in each of the
 - Choosing restraint at every step in July 1914 prevented the war every time for Germany,
   Austria-Hungary and Russia. That was meant to be very hard.
 
-- The player's allies pay for it, and the player is not told. With a passive Britain, France lost
-  1.8 to 2.2 million men instead of 1.0 to 1.4 million.
+Two more things we found in the same games:
+
+- The player's allies pay for it. With a passive Britain, France lost 1.8 to 2.2 million men instead
+  of 1.0 to 1.4 million. The ending now says so in one plain sentence: in how many months the
+  player's armies attacked, and how many men the countries fighting beside them lost. It does not
+  change the ranking.
 - A passive Britain never sets the blockade, and Germany still goes hungry by 1917 or early 1918.
-  The blockade does make it worse: with it, hunger came about a year earlier and killed 440,000 to
-  660,000 people, against 150,000 to 330,000 without. But students should not take from the game
-  that Germany would have starved in any case.
+  With a Britain that follows its script, blockade included, hunger came about a year earlier and
+  killed 440,000 to 660,000 people, against 150,000 to 330,000. The blockade is not the only
+  difference between these two sets of games: the scripted Britain also fights. So this does not
+  measure what the blockade alone does, and students should not take from the game that Germany
+  would have starved in any case.
 
 A teacher should not let students conclude that the real governments had only to sit still.
 
@@ -158,9 +165,18 @@ A teacher should not let students conclude that the real governments had only to
   across the Turkish straits, and Egypt is closed, so that there is no Suez front.
 - Serbia is never overrun, as it really was in 1915. The small countries only dig in.
 - 1918 is uneven. In some games Germany is still fighting in November, or Austria-Hungary survives.
-- A Britain run by the computer can spend the whole war queued behind the French armies, without one
-  man lost. It did so in all three games in which Germany got no orders, and in one of
-  France's.
+- A Britain run by the computer can spend the whole war without one man lost. It did so in all three
+  games in which Germany got no orders, and in one of France's. The likely cause is that its armies
+  stand queued behind the French ones. That is not proven: we looked closely at two of these four
+  games.
+- A soldier whose army is driven back with heavy losses every month can be silent for 6 to 10 months:
+  there are not enough letters for that. In a country that stays neutral to the end, the letters run
+  out during 1916 to 1918, and then none come for 10 months or more.
+- If the Ottoman Empire enters the war only in December 1915 or later, a diary page from Damascus
+  still tells of the deportations of 1915. In that game they happened while the empire was neutral.
+  The real government used the war as its cover.
+- Rape is not named anywhere in the game. The texts say that women and girls were carried off, taken
+  by force or sold. This is a deliberate limit for the age group, and the owner may change it.
 - "Men lost" counts some who would really have been wounded or captured.
 - Some judgements are ours and open to dispute, such as how far each country is taken to be the
   aggressor in 1914 and how its hunger is graded.
@@ -182,10 +198,31 @@ A teacher should not let students conclude that the real governments had only to
   `.superpowers/sdd/2026-12-24-over-by-christmas-poc`, a working folder that is not in the
   repository).
 - Should the restraint of one power in July 1914 be enough to prevent the war?
+- With which figure for German hunger deaths should the ending compare the game? It uses 530,000, the
+  middle of the range from 300,000 to 763,000. The highest figure is disputed, and a study of 1928
+  gives 424,000.
 
-Decided on 25 December 2026: the followed person in Damascus is to have diary pages for 1915 and 1916
-that record the deportation of the Armenians, and the violence. As these pages are invented and their
-subject is not, a historian should read them (`letters/ottoman.json`) with special care.
+**The diary pages from Damascus.** On 25 December 2026 the owner decided that the family in Damascus
+should tell of the deportation of the Armenians in 1915 and 1916, and of the violence. The pages are
+in `letters/ottoman.json`: four diary pages of Salma's for 1915 and 1916, one for a war that begins
+late, a letter in which she says almost nothing, and one page of the soldier Yusuf's. An AI reviewer
+has checked them twice against the documents they cite. Like all the history here, no human who knows
+the subject has read them. The people and scenes in them are invented and the events are not, so they
+need special care.
+
+A historian of the genocide in Syria should settle:
+
+- how helping the deported was forbidden and punished in Damascus, and from when
+- whether convoys still crossed the city early in 1916
+- whether destitute survivors from Harput reached Damascus, and not the Euphrates
+- when and how the news of the killings on the Khabur came to the city
+- whether girls were sold there openly: the page rests on one anonymous report of the time
+- whether the balance between helpers, buyers and bystanders is fair
+- whether what the Bryce documents tell at second hand holds against the testimony of survivors and
+  Ottoman records, for they were published by a government at war
+
+An Armenian reader should also be asked whether the survivors in these pages are people, or only
+victims.
 
 ## For developers: skipping months
 

@@ -823,7 +823,7 @@ def test_letters_come_with_the_month_and_stay_to_be_read(client, store):
     assert received and view["letters_received"] == received
     names = {p["name"] for p in view["people"]}
     for one in received:
-        assert one["name"] in names and one["composite"] is True and one["text"]
+        assert one["name"] in names and one["text"]
         assert one["place"] and one["date"] and "{" not in one["text"]
 
 
