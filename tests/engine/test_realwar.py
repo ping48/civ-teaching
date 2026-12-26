@@ -85,7 +85,7 @@ def test_facts_reference_real_ids(name):
         assert set(facts[key]) <= set(COUNTRIES) and len(set(facts[key])) == len(facts[key])
     assert set(facts["controllers"]) == set(PROLOGUE["facts"]["controllers"]) <= set(CITIES)
     assert len(facts["controllers"]) >= 25
-    assert set(facts["controllers"].values()) <= set(COUNTRIES)
+    assert set(facts["controllers"].values()) <= {*COUNTRIES, None}
     assert facts["us_at_war"] == ("usa" in facts["belligerents"])
     for key, reason in FILES[name]["because"].items():
         kind, about = key.split(":")
@@ -102,7 +102,7 @@ def test_a_change_in_the_facts_comes_with_its_reason():
 
     for before, after in zip(WITH_FACTS, WITH_FACTS[1:]):
         was, now = standing(FILES[before]["facts"]), standing(FILES[after]["facts"])
-        changed = {key for key in now if now[key] != was[key]}
+        changed = {key for key in now if now[key] not in (was[key], None)}
         assert changed <= set(FILES[after]["because"]), after
 
 

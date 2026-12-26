@@ -1,0 +1,185 @@
+{
+  "date": "1918-06",
+  "general": {
+    "summary": "On 15 June Austria-Hungary attacked across the river Piave in Italy with its last strength and was beaten back within ten days. American troops fought their first larger battles near the Marne. In the trenches and the cities on both sides many people fell ill with a new kind of influenza.",
+    "why": "The Austro-Hungarian army was half starved: by one account soldiers weighed only 55 kilograms on average, and many hoped above all to capture food. The river rose and carried away the bridges behind the attackers. After this failure the army could only wait for the end. The influenza was later called the 'Spanish flu', only because newspapers in neutral Spain could write about it freely while the countries at war kept it secret. The first wave was mild for most people, but it weakened the German army just when it needed every man."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "A German attack near Compiègne was stopped after a few days. Hundreds of thousands of German soldiers fell ill.",
+      "why": "The Allies had learned where the attack would come and were prepared. In parliament the foreign minister said that the war could not be ended by weapons alone, and the generals forced him out for it."
+    },
+    "austria": {
+      "summary": "Austria-Hungary lost the battle of the Piave and more than 110,000 men, killed, wounded or captured.",
+      "why": "Two generals had wanted to lead the main attack, and the emperor let both do it, so neither was strong enough. In June the flour ration was cut once more, and there were new strikes and unrest in Vienna."
+    },
+    "ottoman": {
+      "summary": "On 4 June the Ottoman Empire made peace with the new states of Armenia, Georgia and Azerbaijan. Its army then moved on towards Baku.",
+      "why": "The treaty left Armenia only a small, crowded piece of land. In Palestine the army was starving, and more soldiers had deserted than were left at the front."
+    },
+    "france": {
+      "summary": "France held the Germans on the Marne and on the river Matz, now with American help.",
+      "why": "The arrival of the Americans changed the mood: they were young, healthy and well fed, and there seemed to be no end to them."
+    },
+    "britain": {
+      "summary": "Britain rebuilt its army after the losses of the spring.",
+      "why": "It sent boys of eighteen to France and brought troops back from Palestine and Italy. Factories replaced the lost guns within weeks."
+    },
+    "russia": {
+      "summary": "The Bolsheviks sent armed groups into the villages to take grain. British troops landed at Murmansk in the north.",
+      "why": "People in Petrograd and Moscow were starving and leaving for the countryside. The Allies said that they wanted to protect their stores from the Germans, but they soon took sides in the civil war."
+    },
+    "italy": {
+      "summary": "Italy held the Piave against the last great attack of Austria-Hungary.",
+      "why": "It knew the exact hour of the attack and opened fire first. The victory restored the confidence that had been lost at Caporetto, but Diaz refused to attack at once, because he did not want to risk another disaster."
+    }
+  },
+  "atrocity_notes": [],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "italy",
+      "serbia",
+      "belgium",
+      "bulgaria",
+      "greece",
+      "usa"
+    ],
+    "truces": [],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "germany",
+      "lodz": "germany",
+      "brest_litovsk": "germany",
+      "vilna": "germany",
+      "riga": "germany",
+      "lemberg": "austria",
+      "przemysl": "austria",
+      "czernowitz": "austria",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "austria",
+      "nish": "bulgaria",
+      "uskub": "bulgaria",
+      "bucharest": "germany",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "ottoman",
+      "trebizond": "ottoman",
+      "kars": "ottoman",
+      "batum": "ottoman",
+      "baghdad": "britain",
+      "basra": "britain",
+      "jerusalem": "britain",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [
+      "russia"
+    ],
+    "us_at_war": true
+  },
+  "because": {
+    "city:venice": "Italy beat back the last Austro-Hungarian attack across the Piave in June 1918",
+    "city:paris": "French and American troops stopped the Germans on the river Marne"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1918'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1918",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Second Battle of the Piave River'",
+      "url": "https://en.wikipedia.org/wiki/Second_Battle_of_the_Piave_River",
+      "seen": "page read",
+      "for": "the flood, the bridges, the hour of the attack"
+    },
+    {
+      "title": "Wikipedia, 'Battle of Vittorio Veneto'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Vittorio_Veneto",
+      "seen": "page read",
+      "for": "11,643 killed, 80,852 wounded and 25,547 captured in June"
+    },
+    {
+      "title": "Manfried Rauchensteiner, 'The First World War and the End of the Habsburg Monarchy' (austria-forum.org)",
+      "url": "https://austria-forum.org/web-books/en/firstworldwar01en2014isds/000975",
+      "seen": "search summary only",
+      "for": "undernourished soldiers, 55 kg on average; the flour ration of June; over 118,000 losses"
+    },
+    {
+      "title": "Wikipedia, 'Richard von Kühlmann'",
+      "url": "https://en.wikipedia.org/wiki/Richard_von_Kühlmann",
+      "seen": "page read",
+      "for": "the foreign minister's fall (June and July 1918)"
+    },
+    {
+      "title": "Wikipedia, 'Battle of Belleau Wood'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Belleau_Wood",
+      "seen": "page read",
+      "for": "the American troops"
+    },
+    {
+      "title": "Wikipedia, 'German spring offensive'",
+      "url": "https://en.wikipedia.org/wiki/German_spring_offensive",
+      "seen": "page read",
+      "for": "the last attacks"
+    },
+    {
+      "title": "Wikipedia, 'Spanish flu'",
+      "url": "https://en.wikipedia.org/wiki/Spanish_flu",
+      "seen": "page read",
+      "for": "the first wave; how it got its name"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Spanische Grippe'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/alltagsleben/spanische-grippe",
+      "seen": "page read",
+      "for": "the spread at the front"
+    },
+    {
+      "title": "Wikipedia, 'Caucasus campaign'",
+      "url": "https://en.wikipedia.org/wiki/Caucasus_campaign",
+      "seen": "page read",
+      "for": "the Treaty of Batum, 4 June"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1918'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1918",
+      "seen": "page read",
+      "for": "12, 14 to 25 and 28 June"
+    }
+  ]
+}

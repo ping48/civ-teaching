@@ -1,0 +1,215 @@
+{
+  "date": "1918-10",
+  "general": {
+    "summary": "Germany asked President Wilson for an armistice on 4 October. The Ottoman Empire signed one on 30 October, and Austria-Hungary broke apart as Czechs, South Slavs and Hungarians set up their own states. A second, much deadlier wave of influenza was sweeping round the world.",
+    "why": "Wilson took almost four weeks to answer, and he demanded more each time: that Germany leave all occupied land, stop its submarines and be ruled by people who answered to parliament. The Allies had learned that the peoples of Austria-Hungary would not fight for it any longer, and they now supported their wish for states of their own. The influenza killed mostly young adults, often within days. In the whole world it killed at least 17 million and perhaps 50 million people or more, more than the fighting had. Soldiers and refugees on ships and trains carried it everywhere."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "Prince Max of Baden became chancellor with a government based on parliament, and Ludendorff was dismissed on 26 October. On 10 October a German submarine sank the Irish mail boat Leinster, and more than 560 people were killed.",
+      "why": "The reforms came too late to win back trust. When the admirals secretly planned one last great battle against the British fleet, the sailors in Wilhelmshaven refused to sail, because they did not want to die for nothing days before the peace. On 20 October Germany stopped its submarine war."
+    },
+    "austria": {
+      "summary": "Emperor Karl promised on 16 October to turn Austria into a union of national states. By the end of the month Prague, Zagreb, Budapest and Cracow had cut their ties with Vienna.",
+      "why": "The offer came years too late and did not include Hungary. On 24 October Italy attacked; at first the army still resisted, and then the Hungarian and Slav units went home."
+    },
+    "ottoman": {
+      "summary": "British and Arab troops took Damascus on 1 October and Aleppo on 26 October. The government of Talaat and Enver resigned, and on 30 October the empire signed an armistice at Mudros.",
+      "why": "The army in Syria had been destroyed, and Bulgaria's surrender left the capital without defence. Talaat, Enver and Cemal fled on a German ship a few days later. As they advanced through Syria the British freed between 100,000 and 150,000 Armenians who had been made to work for the army."
+    },
+    "france": {
+      "summary": "French and British troops freed Lille on 17 October.",
+      "why": "The people of the city had lived under occupation for four years, and most of them were badly undernourished. The Germans were retreating everywhere, destroying railways, mines and bridges on the way."
+    },
+    "britain": {
+      "summary": "The British army freed the north of France and moved into Belgium. In Britain influenza killed thousands every week.",
+      "why": "Doctors had no cure, and schools and cinemas were closed in many places. The army still lost very many men in these weeks of victory, because the Germans fought hard with machine guns as they retreated."
+    },
+    "russia": {
+      "summary": "In Russia hunger, typhus and influenza killed great numbers of people while the civil war went on.",
+      "why": "Lenin's government watched Germany closely, because it believed that a German revolution was about to begin and would save its own."
+    },
+    "italy": {
+      "summary": "Italy attacked across the Piave on 24 October, the anniversary of Caporetto. The battle is called Vittorio Veneto.",
+      "why": "The government wanted a victory before the war ended. British and French divisions helped. After some days of hard fighting on Monte Grappa the enemy's army fell apart."
+    }
+  },
+  "atrocity_notes": [
+    {
+      "told_in": "germany",
+      "countries": [
+        "germany",
+        "britain"
+      ],
+      "text": "On 10 October a German submarine sank the mail boat Leinster in the Irish Sea; more than 560 people were killed."
+    },
+    {
+      "told_in": "ottoman",
+      "countries": [
+        "ottoman"
+      ],
+      "text": "As they advanced through Palestine and Syria the British freed between 100,000 and 150,000 Armenian survivors who had been made to work for the Ottoman army. Many had lost their families, and many children had been taken into other homes."
+    }
+  ],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "italy",
+      "serbia",
+      "belgium",
+      "bulgaria",
+      "greece",
+      "usa"
+    ],
+    "truces": [
+      "ottoman",
+      "bulgaria"
+    ],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "france",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "germany",
+      "lodz": "germany",
+      "brest_litovsk": "germany",
+      "vilna": "germany",
+      "riga": "germany",
+      "lemberg": "austria",
+      "przemysl": "austria",
+      "czernowitz": "austria",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "austria",
+      "nish": "serbia",
+      "uskub": "serbia",
+      "bucharest": "germany",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "ottoman",
+      "trebizond": "ottoman",
+      "kars": "ottoman",
+      "batum": "ottoman",
+      "baghdad": "britain",
+      "basra": "britain",
+      "jerusalem": "britain",
+      "damascus": "britain",
+      "aleppo": "britain",
+      "salonika": "greece"
+    },
+    "governments_fallen": [
+      "ottoman",
+      "russia"
+    ],
+    "us_at_war": true
+  },
+  "because": {
+    "government:ottoman": "the armies in Syria had been destroyed, and the leaders who had taken the empire into the war resigned and fled",
+    "city:damascus": "British and Arab forces took it after the Ottoman armies in Palestine had been destroyed",
+    "city:aleppo": "British and Arab forces followed the beaten Ottoman army north",
+    "city:lille": "the German army had to retreat from northern France after the Hindenburg Line had been broken",
+    "city:nish": "the Serbian army marched back into its country after Bulgaria had given up",
+    "city:trieste": "Italy's last attack began only on 24 October"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1918'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1918",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Waffenstillstand 1918'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/waffenstillstand-1918",
+      "seen": "page read",
+      "for": "the exchange of notes with Wilson"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1918'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1918",
+      "seen": "page read",
+      "for": "1 to 30 October"
+    },
+    {
+      "title": "Wikipedia, 'Dissolution of Austria-Hungary'",
+      "url": "https://en.wikipedia.org/wiki/Dissolution_of_Austria-Hungary",
+      "seen": "page read",
+      "for": "16 October; the new states"
+    },
+    {
+      "title": "Wikipedia, 'Armistice of Mudros'",
+      "url": "https://en.wikipedia.org/wiki/Armistice_of_Mudros",
+      "seen": "page read",
+      "for": "30 October; the resignation of Talaat's cabinet"
+    },
+    {
+      "title": "Wikipedia, 'Battle of Megiddo (1918)'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Megiddo_(1918)",
+      "seen": "page read",
+      "for": "Damascus on 1 October and the advance to Aleppo"
+    },
+    {
+      "title": "Wikipedia, 'Armenian genocide'",
+      "url": "https://en.wikipedia.org/wiki/Armenian_genocide",
+      "seen": "page read",
+      "for": "100,000 to 150,000 Armenians freed by the British advance of 1917 and 1918"
+    },
+    {
+      "title": "Wikipedia, 'RMS Leinster'",
+      "url": "https://en.wikipedia.org/wiki/RMS_Leinster",
+      "seen": "page read",
+      "for": "564 dead"
+    },
+    {
+      "title": "Wikipedia, 'German Revolution of 1918–1919'",
+      "url": "https://en.wikipedia.org/wiki/German_Revolution_of_1918–1919",
+      "seen": "page read",
+      "for": "the sailors' refusal"
+    },
+    {
+      "title": "Wikipedia, 'Battle of Vittorio Veneto'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Vittorio_Veneto",
+      "seen": "page read",
+      "for": "24 October"
+    },
+    {
+      "title": "Wikipedia, 'Spanish flu'",
+      "url": "https://en.wikipedia.org/wiki/Spanish_flu",
+      "seen": "page read",
+      "for": "estimates of the dead from 17 to 50 million, possibly 100 million"
+    },
+    {
+      "title": "Wikipedia, 'German occupation of north-east France during World War I'",
+      "url": "https://en.wikipedia.org/wiki/German_occupation_of_north-east_France_during_World_War_I",
+      "seen": "page read",
+      "for": "Lille freed; the health of the people"
+    }
+  ]
+}

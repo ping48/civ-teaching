@@ -1,0 +1,161 @@
+{
+  "date": "1918-07",
+  "general": {
+    "summary": "The last German attack in the west, on both sides of Reims, failed within three days. On 18 July French and American troops struck back with several hundred tanks and drove the Germans from the Marne. In Russia the Bolsheviks killed the former Tsar, his wife and their five children on the night of 16 July.",
+    "why": "The French knew the place and the hour of the German attack from prisoners and had almost emptied their front trenches, so the German shells fell on empty ground. Then the Allies attacked the side of the long German bulge. From this day on they decided where the fighting took place, and the German army only defended. It had shrunk by almost a million men in half a year, while more and more American soldiers were landing in France. The Tsar's family was killed because anti-Bolshevik troops were getting close to the city where they were held, and the Bolsheviks did not want them to be freed."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "Germany's last attack failed, and its army had to retreat from the Marne.",
+      "why": "Its soldiers were exhausted, hungry and often ill with influenza. Many had believed that this attack would bring peace, and when it did not, they lost hope."
+    },
+    "austria": {
+      "summary": "Conrad von Hötzendorf, who had led the army for most of the war, was dismissed.",
+      "why": "He was blamed for the defeat on the Piave. Soldiers were deserting in great numbers, and armed bands of them lived in the woods of Croatia and Bosnia."
+    },
+    "ottoman": {
+      "summary": "Sultan Mehmed V died on 3 July, and his brother Mehmed VI followed him. The army marched on towards Baku.",
+      "why": "The new sultan disliked the war party of Enver and Talaat, but he had little power. In Palestine the soldiers received too little bread and had hardly any trucks or aircraft."
+    },
+    "france": {
+      "summary": "France stopped the Germans at Reims and attacked on the Marne on 18 July.",
+      "why": "It used many small, fast tanks that came out of the woods without a long bombardment before. Foch was made a marshal of France."
+    },
+    "britain": {
+      "summary": "British divisions helped on the Marne, and Australian and American troops tried out new methods in a small attack at Hamel.",
+      "why": "Tanks, guns, aircraft and infantry followed one plan and protected each other. The success at Hamel became the model for a much larger attack."
+    },
+    "russia": {
+      "summary": "The former Tsar and his family were killed in Yekaterinburg. In Moscow the Bolsheviks put down a rising of their last allies in the government.",
+      "why": "The civil war was now fought in the south, on the Volga and in Siberia. The Bolsheviks ruled as the only party and used more and more terror."
+    },
+    "italy": {
+      "summary": "Italy won back some ground at the mouth of the Piave.",
+      "why": "Foch asked for a large Italian attack, but Diaz wanted more tanks, guns and men first. He knew that his country could not bear another defeat."
+    }
+  },
+  "atrocity_notes": [],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "italy",
+      "serbia",
+      "belgium",
+      "bulgaria",
+      "greece",
+      "usa"
+    ],
+    "truces": [],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "germany",
+      "lodz": "germany",
+      "brest_litovsk": "germany",
+      "vilna": "germany",
+      "riga": "germany",
+      "lemberg": "austria",
+      "przemysl": "austria",
+      "czernowitz": "austria",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "austria",
+      "nish": "bulgaria",
+      "uskub": "bulgaria",
+      "bucharest": "germany",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "ottoman",
+      "trebizond": "ottoman",
+      "kars": "ottoman",
+      "batum": "ottoman",
+      "baghdad": "britain",
+      "basra": "britain",
+      "jerusalem": "britain",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [
+      "russia"
+    ],
+    "us_at_war": true
+  },
+  "because": {
+    "city:reims": "the French knew of the last German attack beforehand and stopped it there in July 1918",
+    "city:paris": "the Allied counter-attack on the Marne drove the Germans back in July 1918"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1918'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1918",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Second Battle of the Marne'",
+      "url": "https://en.wikipedia.org/wiki/Second_Battle_of_the_Marne",
+      "seen": "page read",
+      "for": "the knowledge of the attack; the tanks; 18 July"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Amiens 1918'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/die-schlacht-bei-amiens-1918",
+      "seen": "page read",
+      "for": "18 July; the state of the German army"
+    },
+    {
+      "title": "Wikipedia, 'German spring offensive'",
+      "url": "https://en.wikipedia.org/wiki/German_spring_offensive",
+      "seen": "page read",
+      "for": "the fall in German strength from 5.1 to 4.2 million in six months"
+    },
+    {
+      "title": "Wikipedia, 'Murder of the Romanov family'",
+      "url": "https://en.wikipedia.org/wiki/Murder_of_the_Romanov_family",
+      "seen": "page read",
+      "for": "the night of 16 to 17 July and the reasons"
+    },
+    {
+      "title": "Wikipedia, 'Spanish flu'",
+      "url": "https://en.wikipedia.org/wiki/Spanish_flu",
+      "seen": "page read",
+      "for": "the illness in the armies"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1918'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1918",
+      "seen": "page read",
+      "for": "15 July: the fall of Conrad; 6 July: the rising in Moscow"
+    }
+  ]
+}

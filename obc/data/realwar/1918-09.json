@@ -1,0 +1,191 @@
+{
+  "date": "1918-09",
+  "general": {
+    "summary": "The war was decided in this month. In Macedonia French, Serbian, Greek and British troops broke the Bulgarian front, and Bulgaria signed an armistice on 29 September; in Palestine the British destroyed the Ottoman armies at Megiddo; and in the west the Allies broke into the Hindenburg Line.",
+    "why": "On 29 September Ludendorff told the German government that it had to ask for an armistice at once, because the front could break at any hour. The collapse of Bulgaria had cut the road to the Ottoman Empire and opened the way to Austria-Hungary, and there were no reserves to close the gap. Ludendorff also wanted politicians from parliament to form a new government and to be the ones who asked for peace. In that way the army's leaders hoped to escape the blame for the defeat. Later they claimed that the army had been 'stabbed in the back' by politicians and revolutionaries, which was not true but did great harm to the German republic."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "Germany's army was attacked on a wide front, from Flanders to the Argonne, and its command demanded an armistice.",
+      "why": "Until then the people had been told that things were going well. The news came as a complete shock, even to the members of parliament."
+    },
+    "austria": {
+      "summary": "On 14 September Austria-Hungary publicly asked all countries for peace talks. The Allies refused.",
+      "why": "Vienna had acted against Germany's advice. President Wilson answered that the United States had already said what it wanted. With Bulgaria gone, the empire's southern border lay open."
+    },
+    "ottoman": {
+      "summary": "British, Indian, Australian, French and Arab forces destroyed the Ottoman armies in Palestine from 19 September. Four days earlier Ottoman and Azerbaijani troops had taken Baku, and there between 10,000 and 30,000 Armenians were killed.",
+      "why": "In March Bolshevik and Armenian units had killed thousands of Muslims in Baku, and the killing in September was partly revenge. The regular Ottoman troops were kept out of the city for two days while armed bands plundered and killed. In Palestine the British cavalry got behind the front so quickly that whole armies were cut off."
+    },
+    "france": {
+      "summary": "The French general Franchet d'Espèrey led the attack that knocked Bulgaria out of the war. In France French and American troops attacked between the Meuse and the Argonne.",
+      "why": "Serbian soldiers led the way over the mountains and marched home. The Americans had little experience, and the attack in the Argonne forest was slow and costly."
+    },
+    "britain": {
+      "summary": "British and imperial troops broke through the Hindenburg Line at the end of the month.",
+      "why": "They crossed a deep canal under fire with the help of fog, boats and a bombardment planned from captured maps. General Allenby won his victory in Palestine by hiding thousands of horsemen in the orange groves near the coast."
+    },
+    "russia": {
+      "summary": "Russia was in the middle of its civil war.",
+      "why": "The Red Army under Trotsky took back cities on the Volga. Trotsky used many former officers of the Tsar and had their families watched so that they would not change sides."
+    },
+    "italy": {
+      "summary": "The Allies and Italy's own government pressed General Diaz to attack.",
+      "why": "The government was afraid that the war would end before Italy had won back what it had lost, and that it would then have little to say at the peace talks. Italian troops were also fighting in France and in Macedonia."
+    }
+  },
+  "atrocity_notes": [
+    {
+      "told_in": "ottoman",
+      "countries": [
+        "ottoman",
+        "russia"
+      ],
+      "text": "After Ottoman and Azerbaijani troops had taken Baku on 15 September, between 10,000 and 30,000 Armenians were killed there. In March Bolshevik and Armenian units had killed thousands of Azerbaijanis and other Muslims in the city."
+    }
+  ],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "italy",
+      "serbia",
+      "belgium",
+      "bulgaria",
+      "greece",
+      "usa"
+    ],
+    "truces": [
+      "bulgaria"
+    ],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "germany",
+      "lodz": "germany",
+      "brest_litovsk": "germany",
+      "vilna": "germany",
+      "riga": "germany",
+      "lemberg": "austria",
+      "przemysl": "austria",
+      "czernowitz": "austria",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "austria",
+      "nish": "bulgaria",
+      "uskub": "serbia",
+      "bucharest": "germany",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "ottoman",
+      "trebizond": "ottoman",
+      "kars": "ottoman",
+      "batum": "ottoman",
+      "baghdad": "britain",
+      "basra": "britain",
+      "jerusalem": "britain",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [
+      "russia"
+    ],
+    "us_at_war": true
+  },
+  "because": {
+    "war:bulgaria": "Germany could promise it Macedonia, and the Central Powers had seemed to be winning",
+    "city:uskub": "French cavalry reached it after the Bulgarian front in Macedonia had broken",
+    "city:jerusalem": "the British had held it since December 1917 and now conquered the rest of Palestine"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1918'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1918",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Vardar offensive'",
+      "url": "https://en.wikipedia.org/wiki/Vardar_offensive",
+      "seen": "page read",
+      "for": "the breakthrough and the armistice of 29 September"
+    },
+    {
+      "title": "Wikipedia, 'Battle of Megiddo (1918)'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Megiddo_(1918)",
+      "seen": "page read",
+      "for": "the destruction of the Ottoman armies"
+    },
+    {
+      "title": "Wikipedia, 'September Days'",
+      "url": "https://en.wikipedia.org/wiki/September_Days",
+      "seen": "page read",
+      "for": "10,000 to 30,000 Armenians killed; the first two or three days"
+    },
+    {
+      "title": "Wikipedia, 'March Days'",
+      "url": "https://en.wikipedia.org/wiki/March_Days",
+      "seen": "page read",
+      "for": "the killings of March 1918, of which very different numbers are given"
+    },
+    {
+      "title": "Wikipedia, 'Battle of Baku'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Baku",
+      "seen": "page read",
+      "for": "the capture of the city"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Waffenstillstand 1918'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/waffenstillstand-1918",
+      "seen": "page read",
+      "for": "29 September; the army shifting the responsibility"
+    },
+    {
+      "title": "Wikipedia, 'Hundred Days Offensive'",
+      "url": "https://en.wikipedia.org/wiki/Hundred_Days_Offensive",
+      "seen": "page read",
+      "for": "the Hindenburg Line"
+    },
+    {
+      "title": "Wikipedia, 'Meuse–Argonne offensive'",
+      "url": "https://en.wikipedia.org/wiki/Meuse–Argonne_offensive",
+      "seen": "page read",
+      "for": "the American part"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1918'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1918",
+      "seen": "page read",
+      "for": "14 and 29 September"
+    }
+  ]
+}

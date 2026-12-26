@@ -1,0 +1,233 @@
+{
+  "date": "1918-11",
+  "general": {
+    "summary": "The war ended. Austria-Hungary signed an armistice with Italy on 3 November, revolution broke out in Germany and the Kaiser gave up his throne on 9 November, and on 11 November at eleven o'clock in the morning the guns fell silent in the west. Between nine and eleven million soldiers had died in the war, and millions of civilians with them.",
+    "why": "Germany signed because its army was beaten, its allies had given up, its people were hungry and its soldiers and workers no longer obeyed. The terms were hard: it had to leave all occupied land within two weeks, give up its fleet and many of its guns, and let Allied troops occupy the land west of the Rhine. The blockade went on until 1919, so people in Germany were still hungry after the fighting had stopped. The armistice was signed soon after five in the morning, but it began only at eleven, and more than 2,700 men died on that last day. For many people in eastern Europe and the Middle East the fighting did not end, because civil wars, revolutions and border wars went on for years."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "Sailors rose in Kiel, and within days councils of workers and soldiers took over the big cities. On 9 November a republic was declared in Berlin, and the Kaiser fled to the Netherlands.",
+      "why": "After four years people wanted peace, bread and a say in how they were ruled. The Social Democrat Friedrich Ebert led the new government. Civilians signed the armistice, not generals, and the enemies of the republic later used this against it. Two million German soldiers were dead."
+    },
+    "austria": {
+      "summary": "The armistice with Italy was signed on 3 November and began on the 4th. Emperor Karl gave up his part in the government on 11 November, and the next day German Austria became a republic.",
+      "why": "The empire no longer had an army or most of its lands. In the confusion about the hour when the fighting was to stop, more than 300,000 of its soldiers were taken prisoner by the Italians. In Vienna people were starving, and grain and coal from the other parts of the old empire no longer came."
+    },
+    "ottoman": {
+      "summary": "Allied warships anchored off Constantinople on 13 November. British troops occupied Mosul.",
+      "why": "The empire had lost perhaps 500,000 soldiers or more, most of them through disease, and far more civilians. Most of its Armenians were dead or driven out. In 1919 and 1920 Ottoman courts tried some of the men responsible for the killings and sentenced Talaat, Enver and Cemal to death, but they had fled and were never handed over."
+    },
+    "france": {
+      "summary": "France celebrated. Its troops entered Metz and Strasbourg, which had been German since 1871.",
+      "why": "About 1.4 million of its soldiers were dead, and hundreds of thousands were disabled for life. In the north and east whole towns and villages lay in ruins."
+    },
+    "britain": {
+      "summary": "Crowds filled the streets of London on 11 November. Canadian troops had reached Mons that morning, where the British army had fought its first battle in 1914.",
+      "why": "People were happy above all that the killing had stopped. About 750,000 men from the United Kingdom had died and some 200,000 from the empire, among them many from India, Canada, Australia and New Zealand."
+    },
+    "russia": {
+      "summary": "The Bolsheviks declared the peace of Brest-Litovsk to be dead. German troops began to leave Ukraine, and new states fought about their borders.",
+      "why": "Russia took no part in the armistice or the peace talks. Its civil war lasted until about 1921 and cost several million lives, most of them through hunger and disease."
+    },
+    "italy": {
+      "summary": "Italian troops entered Trento and Trieste on 3 November, and the war in Italy ended the next day.",
+      "why": "Italy had reached its main goals. But about 650,000 of its soldiers were dead, prices had risen many times, and people had been promised more than any government could give them."
+    }
+  },
+  "atrocity_notes": [
+    {
+      "told_in": "general",
+      "countries": [
+        "germany",
+        "britain"
+      ],
+      "text": "The Allies kept up the blockade of Germany after the armistice until the summer of 1919. Food was allowed in only from the spring. One estimate, which is disputed, says that 100,000 more civilians died because of it."
+    }
+  ],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "italy",
+      "serbia",
+      "belgium",
+      "bulgaria",
+      "romania",
+      "greece",
+      "usa"
+    ],
+    "truces": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "italy",
+      "serbia",
+      "belgium",
+      "bulgaria",
+      "romania",
+      "greece",
+      "usa"
+    ],
+    "controllers": {
+      "brussels": "belgium",
+      "antwerp": "belgium",
+      "ypres": "belgium",
+      "lille": "france",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "france",
+      "strasbourg": "france",
+      "warsaw": null,
+      "lodz": null,
+      "brest_litovsk": "germany",
+      "vilna": "germany",
+      "riga": "germany",
+      "lemberg": null,
+      "przemysl": null,
+      "czernowitz": "romania",
+      "cracow": null,
+      "konigsberg": "germany",
+      "belgrade": "serbia",
+      "nish": "serbia",
+      "uskub": "serbia",
+      "bucharest": "romania",
+      "trieste": "italy",
+      "trent": "italy",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "ottoman",
+      "trebizond": "ottoman",
+      "kars": "ottoman",
+      "batum": "ottoman",
+      "baghdad": "britain",
+      "basra": "britain",
+      "jerusalem": "britain",
+      "damascus": "britain",
+      "aleppo": "britain",
+      "salonika": "greece"
+    },
+    "governments_fallen": [
+      "germany",
+      "austria",
+      "ottoman",
+      "russia"
+    ],
+    "us_at_war": true
+  },
+  "because": {
+    "war:romania": "the Central Powers were collapsing, and it joined the Allies again on 10 November 1918",
+    "government:germany": "its army was beaten, its people were hungry, and sailors, soldiers and workers no longer obeyed",
+    "government:austria": "its peoples had set up states of their own, and its army had fallen apart",
+    "city:belgrade": "the Serbian army marched home after Bulgaria and Austria-Hungary had given up",
+    "city:brussels": "the armistice required Germany to leave Belgium",
+    "city:antwerp": "the armistice required Germany to leave Belgium",
+    "city:metz": "the armistice required Germany to give up Alsace and Lorraine",
+    "city:strasbourg": "the armistice required Germany to give up Alsace and Lorraine",
+    "city:trieste": "the Austro-Hungarian army had fallen apart, and Italian troops landed there on 3 November",
+    "city:trent": "the Austro-Hungarian army had fallen apart, and Italian troops marched in on 3 November",
+    "city:bucharest": "the armistice required the German army to leave Romania",
+    "city:czernowitz": "Romanian troops marched in when the empire fell apart"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1918'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1918",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Waffenstillstand 1918'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/waffenstillstand-1918",
+      "seen": "page read",
+      "for": "the terms and the signing"
+    },
+    {
+      "title": "Wikipedia, 'Armistice of 11 November 1918'",
+      "url": "https://en.wikipedia.org/wiki/Armistice_of_11_November_1918",
+      "seen": "page read",
+      "for": "the terms; 2,738 dead on the last day"
+    },
+    {
+      "title": "Wikipedia, 'German Revolution of 1918–1919'",
+      "url": "https://en.wikipedia.org/wiki/German_Revolution_of_1918–1919",
+      "seen": "page read",
+      "for": "Kiel, 9 November"
+    },
+    {
+      "title": "Wikipedia, 'Armistice of Villa Giusti'",
+      "url": "https://en.wikipedia.org/wiki/Armistice_of_Villa_Giusti",
+      "seen": "page read",
+      "for": "3 and 4 November"
+    },
+    {
+      "title": "Wikipedia, 'Dissolution of Austria-Hungary'",
+      "url": "https://en.wikipedia.org/wiki/Dissolution_of_Austria-Hungary",
+      "seen": "page read",
+      "for": "Karl's declaration"
+    },
+    {
+      "title": "Wikipedia, 'Armistice of Mudros'",
+      "url": "https://en.wikipedia.org/wiki/Armistice_of_Mudros",
+      "seen": "page read",
+      "for": "the occupation of the Straits and Constantinople"
+    },
+    {
+      "title": "Wikipedia, 'Armenian genocide'",
+      "url": "https://en.wikipedia.org/wiki/Armenian_genocide",
+      "seen": "page read",
+      "for": "the trials of 1919 and 1920; the flight of the leaders"
+    },
+    {
+      "title": "Wikipedia, 'World War I casualties'",
+      "url": "https://en.wikipedia.org/wiki/World_War_I_casualties",
+      "seen": "page read",
+      "for": "nine to eleven million soldiers; the losses of each country"
+    },
+    {
+      "title": "Wikipedia, 'Treaty of Versailles'",
+      "url": "https://en.wikipedia.org/wiki/Treaty_of_Versailles",
+      "seen": "page read",
+      "for": "the disputed 100,000 deaths of the blockade after the armistice"
+    },
+    {
+      "title": "Wikipedia, 'Blockade of Germany (1914–1919)'",
+      "url": "https://en.wikipedia.org/wiki/Blockade_of_Germany_(1914–1919)",
+      "seen": "page read",
+      "for": "food from the spring of 1919"
+    },
+    {
+      "title": "Wikipedia, 'Russian Civil War'",
+      "url": "https://en.wikipedia.org/wiki/Russian_Civil_War",
+      "seen": "page read",
+      "for": "its length and its dead"
+    },
+    {
+      "title": "Wikipedia, 'Bukovina'",
+      "url": "https://en.wikipedia.org/wiki/Bukovina",
+      "seen": "page read",
+      "for": "Romanian troops in November 1918"
+    }
+  ]
+}

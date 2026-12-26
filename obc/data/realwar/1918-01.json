@@ -1,0 +1,183 @@
+{
+  "date": "1918-01",
+  "general": {
+    "summary": "On 8 January President Wilson set out Fourteen Points for a fair peace. In Austria-Hungary and in Germany hundreds of thousands of workers went on strike for bread and peace. At Brest-Litovsk the talks between Russia and the Central Powers dragged on.",
+    "why": "Wilson wanted open treaties, free seas, fewer weapons, the return of occupied lands, a chance of self-rule for the peoples of Austria-Hungary and a league of nations to keep the peace. He also wanted to show Russians and Germans that peace without conquest was possible, just when the Bolsheviks were calling the Allies greedy. The strikers in Vienna and Berlin had heard about the talks at Brest-Litovsk and saw that their own generals were asking for land instead of making peace quickly. The governments ended the strikes with promises, arrests and soldiers. But they had seen how close revolution was."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "From 28 January about a million workers in Berlin and other cities went on strike for a few days.",
+      "why": "They wanted peace without conquests, more food and a fair voting law. The army put factories under military control and sent many strikers to the front, where they carried their anger with them."
+    },
+    "austria": {
+      "summary": "After the flour ration was cut in the middle of January, strikes spread from Wiener Neustadt to Vienna, Budapest and other cities.",
+      "why": "Food was the first reason and peace the second. The Socialist leaders talked the workers into going back when the government promised to do its best at Brest-Litovsk, but nothing really improved."
+    },
+    "ottoman": {
+      "summary": "At sea the former German cruisers, now under the Ottoman flag, left the Dardanelles on 20 January. The Breslau was sunk by mines and the Goeben badly damaged.",
+      "why": "These two ships had helped to bring the empire into the war in 1914. On land its army got ready to win back the east, which the Russians were leaving."
+    },
+    "france": {
+      "summary": "France waited for the German attack. Clemenceau's government had well-known politicians arrested who were said to want a compromise peace.",
+      "why": "He thought that nothing was more dangerous than doubt at home. Bread was now rationed in Paris."
+    },
+    "britain": {
+      "summary": "Lloyd George stated Britain's war aims in a speech to trade unionists on 5 January. Sugar was rationed.",
+      "why": "The unions wanted to know why the war was going on after the Bolsheviks had published the secret treaties. He said that Britain did not want to destroy Germany, but that Belgium had to be free and the land taken by force given back."
+    },
+    "russia": {
+      "summary": "Lenin's government closed the newly elected national assembly by force after a single day.",
+      "why": "The Bolsheviks did not have a majority in it. At Brest-Litovsk Leon Trotsky drew the talks out, because he hoped that the strikes in Berlin and Vienna would turn into revolutions."
+    },
+    "italy": {
+      "summary": "Italy rebuilt its army behind the river Piave.",
+      "why": "General Diaz gave the soldiers better food, more leave and clearer reasons to fight, above all the defence of their homes. Britain and France sent coal, guns and food."
+    }
+  },
+  "atrocity_notes": [],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "russia",
+      "italy",
+      "serbia",
+      "belgium",
+      "bulgaria",
+      "romania",
+      "greece",
+      "usa"
+    ],
+    "truces": [
+      "russia",
+      "romania"
+    ],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "germany",
+      "lodz": "germany",
+      "brest_litovsk": "germany",
+      "vilna": "germany",
+      "riga": "germany",
+      "lemberg": "austria",
+      "przemysl": "austria",
+      "czernowitz": "austria",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "austria",
+      "nish": "bulgaria",
+      "uskub": "bulgaria",
+      "bucharest": "germany",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "russia",
+      "trebizond": "russia",
+      "kars": "russia",
+      "batum": "russia",
+      "baghdad": "britain",
+      "basra": "britain",
+      "jerusalem": "britain",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [
+      "russia"
+    ],
+    "us_at_war": true
+  },
+  "because": {
+    "city:warsaw": "German troops still occupied Poland, and the peace talks with Russia were partly about its future"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1918'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1918",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Fourteen Points'",
+      "url": "https://en.wikipedia.org/wiki/Fourteen_Points",
+      "seen": "page read",
+      "for": "their content and purpose"
+    },
+    {
+      "title": "US Department of State, Office of the Historian, 'Wilson's Fourteen Points, 1918'",
+      "url": "https://history.state.gov/milestones/1914-1920/fourteen-points",
+      "seen": "page read",
+      "for": "the points"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Januarstreik 1918'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/innenpolitik/januarstreik-1918",
+      "seen": "page read",
+      "for": "about a million strikers; the army's answer"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Friede von Brest-Litowsk 1918'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/friede-von-brest-litowsk-1918",
+      "seen": "page read",
+      "for": "the talks"
+    },
+    {
+      "title": "Wikipedia, 'Treaty of Brest-Litovsk'",
+      "url": "https://en.wikipedia.org/wiki/Treaty_of_Brest-Litovsk",
+      "seen": "page read",
+      "for": "Trotsky's delay"
+    },
+    {
+      "title": "Wikipedia, '1917 Russian Constituent Assembly election'",
+      "url": "https://en.wikipedia.org/wiki/1917_Russian_Constituent_Assembly_election",
+      "seen": "page read",
+      "for": "the assembly and its end"
+    },
+    {
+      "title": "Wikipedia, 'Austro-Hungarian strike of January 1918'",
+      "url": "https://en.wikipedia.org/wiki/Austro-Hungarian_strike_of_January_1918",
+      "seen": "page read",
+      "for": "the cut in the flour ration and the strikes"
+    },
+    {
+      "title": "Wikipedia, 'Black Sea raid'",
+      "url": "https://en.wikipedia.org/wiki/Black_Sea_raid",
+      "seen": "page read",
+      "for": "the two German ships"
+    },
+    {
+      "title": "Wikipedia, 'Battle of Imbros (1918)'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Imbros_(1918)",
+      "seen": "page read",
+      "for": "20 January"
+    }
+  ]
+}

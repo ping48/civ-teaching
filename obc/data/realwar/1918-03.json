@@ -1,0 +1,194 @@
+{
+  "date": "1918-03",
+  "general": {
+    "summary": "On 3 March Russia signed the Peace of Brest-Litovsk and left the war. It gave up Poland, the Baltic lands, Finland and Ukraine, and with them about a third of its people. On 21 March Germany began a huge attack in France and advanced up to 60 kilometres in two weeks, further than anyone had got in the west since 1914.",
+    "why": "Lenin called it a shameful peace, but he needed time to save his government. For Germany it was a victory that opened the way to the west: with troops from the east it had for a few months more divisions there than the Allies. Ludendorff wanted to win before the Americans arrived in large numbers. Specially trained storm troops, a short and very heavy bombardment and fog helped the Germans to break the British front. The Allies were so shocked that they agreed to put all their armies under one man, the French general Ferdinand Foch. The treaty of Brest-Litovsk also showed the Allied countries what kind of peace Germany would make if it won."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "Germany signed the peace with Russia and attacked in the west on 21 March with 71 divisions. From 23 March a gun with a range of over 100 kilometres shelled Paris.",
+      "why": "The attack won land but no decision. The best soldiers were lost first, supplies could not keep up, and hungry men stopped to eat what they found in British stores. The gun could hit nothing smaller than a city: on 29 March, Good Friday, a shell fell on the church of Saint-Gervais and killed 91 people."
+    },
+    "austria": {
+      "summary": "Austro-Hungarian troops occupied the south of Ukraine and took grain there.",
+      "why": "The people in Vienna were still hungry, because there were too few trains and the Ukrainian peasants hid their grain. Peasants who resisted were punished severely."
+    },
+    "ottoman": {
+      "summary": "By the treaty with Russia the Ottoman Empire was to get Kars, Ardahan and Batum, which it had lost in 1878. Its troops took back Erzurum on 12 March.",
+      "why": "Enver Pasha dreamed of an empire reaching to the Caspian Sea. The Armenians and Georgians of the Caucasus had not been asked, and refugees who had survived 1915 now had to flee again."
+    },
+    "france": {
+      "summary": "French divisions hurried north to close the gap between the British and French armies. In Paris shells fell from a gun that no one could see.",
+      "why": "Pétain was ready to protect Paris first. Clemenceau and the British insisted that the two armies must not be separated, and they agreed on 26 March that Foch should direct both."
+    },
+    "britain": {
+      "summary": "The British front near the Somme broke on 21 March. In two weeks Britain lost about 178,000 men, killed, wounded or captured.",
+      "why": "It had taken over a long piece of front from the French shortly before, and it was short of men; Lloyd George had held troops back in Britain because he feared that Haig would waste them. Dense fog hid the attackers."
+    },
+    "russia": {
+      "summary": "Russia left the war. By the treaty it lost about a third of its people, half of its industry and most of its coal mines.",
+      "why": "Lenin believed that revolution in Germany would soon make the treaty worthless. Many Russians, even some of his partners in government, called it treason. The Allies landed small forces in the north, and the civil war grew."
+    },
+    "italy": {
+      "summary": "Italy sent some of its own troops to France and expected an Austro-Hungarian attack.",
+      "why": "With Russia out of the war, Austria-Hungary could bring almost its whole army to the Italian front."
+    }
+  },
+  "atrocity_notes": [
+    {
+      "told_in": "general",
+      "countries": [
+        "germany",
+        "france"
+      ],
+      "text": "From 23 March to August a German long-range gun shelled Paris and killed about 250 people. On Good Friday one shell hit the church of Saint-Gervais and killed 91."
+    },
+    {
+      "told_in": "ottoman",
+      "countries": [
+        "ottoman"
+      ],
+      "text": "In the east of the empire and in the Caucasus Ottoman troops killed Armenians, and Armenian units killed Muslims. Several hundred thousand people were in flight."
+    }
+  ],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "italy",
+      "serbia",
+      "belgium",
+      "bulgaria",
+      "romania",
+      "greece",
+      "usa"
+    ],
+    "truces": [
+      "romania"
+    ],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "germany",
+      "lodz": "germany",
+      "brest_litovsk": "germany",
+      "vilna": "germany",
+      "riga": "germany",
+      "lemberg": "austria",
+      "przemysl": "austria",
+      "czernowitz": "austria",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "austria",
+      "nish": "bulgaria",
+      "uskub": "bulgaria",
+      "bucharest": "germany",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "ottoman",
+      "trebizond": "ottoman",
+      "kars": "russia",
+      "batum": "russia",
+      "baghdad": "britain",
+      "basra": "britain",
+      "jerusalem": "britain",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [
+      "russia"
+    ],
+    "us_at_war": true
+  },
+  "because": {
+    "war:russia": "Lenin's government needed peace at any price to stay in power, and the German army was marching on Petrograd",
+    "city:erzurum": "the Russian army had gone home, and the small Armenian units there could not hold it",
+    "city:paris": "the German attack of March 1918 was aimed at the British army and stopped far from the city",
+    "city:brest_litovsk": "Russia had given up all claim to it in the peace treaty signed there"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1918'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1918",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Treaty of Brest-Litovsk'",
+      "url": "https://en.wikipedia.org/wiki/Treaty_of_Brest-Litovsk",
+      "seen": "page read",
+      "for": "34 per cent of the people, 54 per cent of the industrial land, 89 per cent of the coalfields, by its figures; Kars, Ardahan and Batum"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1918'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1918",
+      "seen": "page read",
+      "for": "3 March: 25 per cent of the people by its figures; 21 and 26 March"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Friede von Brest-Litowsk 1918'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/friede-von-brest-litowsk-1918",
+      "seen": "page read",
+      "for": "almost a third of the people and more than half of industry"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Frühjahrsoffensive 1918'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/fruehjahrsoffensive-1918",
+      "seen": "page read",
+      "for": "71 divisions; the advance; the lack of supplies"
+    },
+    {
+      "title": "Wikipedia, 'German spring offensive'",
+      "url": "https://en.wikipedia.org/wiki/German_spring_offensive",
+      "seen": "page read",
+      "for": "the aims, the storm troops, the losses"
+    },
+    {
+      "title": "Wikipedia, 'Paris Gun'",
+      "url": "https://en.wikipedia.org/wiki/Paris_Gun",
+      "seen": "page read",
+      "for": "250 killed in all; 91 in the church on 29 March"
+    },
+    {
+      "title": "Wikipedia, 'Caucasus campaign'",
+      "url": "https://en.wikipedia.org/wiki/Caucasus_campaign",
+      "seen": "page read",
+      "for": "the Ottoman advance"
+    },
+    {
+      "title": "Wikipedia, 'Operation Michael'",
+      "url": "https://en.wikipedia.org/wiki/Operation_Michael",
+      "seen": "page read",
+      "for": "177,739 British losses; about 239,000 German and 77,000 French"
+    }
+  ]
+}

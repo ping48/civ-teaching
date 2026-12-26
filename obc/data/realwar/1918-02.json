@@ -1,0 +1,180 @@
+{
+  "date": "1918-02",
+  "general": {
+    "summary": "The talks at Brest-Litovsk broke down on 10 February, and on the 18th the German army marched on into Russia. It met almost no resistance and advanced hundreds of kilometres in a few days. Ukraine had already made its own peace with the Central Powers.",
+    "why": "Trotsky had announced that Russia would neither fight nor sign: 'no war, no peace'. The German generals simply took this as the end of the armistice. They wanted a wide belt of states under German control and, above all, grain. The treaty with Ukraine was called the 'Bread Peace', because Vienna and Berlin hoped that it would feed their people; in the end they got much less than they had hoped for. Lenin argued that the revolution would be lost if it did not accept peace, however hard the terms were, and after bitter arguments he got his way."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "Germany advanced from the Baltic to Ukraine and took Minsk and other cities.",
+      "why": "The advance looked like a triumph. But it tied down about a million soldiers in the east who would soon be missing in the west."
+    },
+    "austria": {
+      "summary": "Sailors of the Austro-Hungarian fleet mutinied at Cattaro on the Adriatic at the beginning of the month. The mutiny was put down and four of them were shot.",
+      "why": "The sailors asked for better food, equal treatment and peace. The government hoped for grain from Ukraine, because the stores in Vienna were empty."
+    },
+    "ottoman": {
+      "summary": "The Ottoman army marched east and took back Erzincan and, on 24 February, Trebizond.",
+      "why": "The Russian army had gone home, and only small Armenian and Georgian units stood in the way. In towns that changed hands both Armenians and Muslims were killed in acts of revenge."
+    },
+    "france": {
+      "summary": "France went on building lines of defence and trained with the first American divisions.",
+      "why": "Pétain and Foch argued about how to meet the German attack. Everyone knew that it would come in the spring, but not where."
+    },
+    "britain": {
+      "summary": "A new law gave the vote to nearly all men over 21 and to most women over 30. Meat and butter were rationed in London.",
+      "why": "It seemed impossible to refuse the vote to men who had fought and to women who had worked for the war. Women got it only from the age of 30, so that they would not outnumber the men."
+    },
+    "russia": {
+      "summary": "The Bolshevik government called for the defence of the revolution, but its few units could not stop the Germans.",
+      "why": "The old army had dissolved, and the new Red Army was only beginning. The government prepared to move from Petrograd to Moscow, further away from the front."
+    },
+    "italy": {
+      "summary": "Italy's allies kept several British and French divisions behind the Piave.",
+      "why": "They feared another Caporetto. Italy also began to work with Czechs and South Slavs who had left Austria-Hungary, although it wanted land where South Slavs lived."
+    }
+  },
+  "atrocity_notes": [
+    {
+      "told_in": "ottoman",
+      "countries": [
+        "ottoman",
+        "russia"
+      ],
+      "text": "As the Ottoman army moved back into eastern Anatolia, Armenian units and civilians killed Muslims, and Ottoman troops and Kurdish bands killed Armenians. The numbers are disputed."
+    }
+  ],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "russia",
+      "italy",
+      "serbia",
+      "belgium",
+      "bulgaria",
+      "romania",
+      "greece",
+      "usa"
+    ],
+    "truces": [
+      "romania"
+    ],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "germany",
+      "lodz": "germany",
+      "brest_litovsk": "germany",
+      "vilna": "germany",
+      "riga": "germany",
+      "lemberg": "austria",
+      "przemysl": "austria",
+      "czernowitz": "austria",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "austria",
+      "nish": "bulgaria",
+      "uskub": "bulgaria",
+      "bucharest": "germany",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "russia",
+      "trebizond": "ottoman",
+      "kars": "russia",
+      "batum": "russia",
+      "baghdad": "britain",
+      "basra": "britain",
+      "jerusalem": "britain",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [
+      "russia"
+    ],
+    "us_at_war": true
+  },
+  "because": {
+    "city:trebizond": "the Russian army had gone home after the revolution, and Ottoman troops marched back in",
+    "city:riga": "the German army still held it and was marching on into Russia"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1918'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1918",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Treaty of Brest-Litovsk'",
+      "url": "https://en.wikipedia.org/wiki/Treaty_of_Brest-Litovsk",
+      "seen": "page read",
+      "for": "the end of the talks; 'no war, no peace'"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Friede von Brest-Litowsk 1918'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/friede-von-brest-litowsk-1918",
+      "seen": "page read",
+      "for": "the 'Bread Peace' of 9 February; the German advance"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1918'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1918",
+      "seen": "page read",
+      "for": "1, 9, 10, 18 and 26 February"
+    },
+    {
+      "title": "Wikipedia, 'Caucasus campaign'",
+      "url": "https://en.wikipedia.org/wiki/Caucasus_campaign",
+      "seen": "page read",
+      "for": "the Ottoman advance after the Russian withdrawal"
+    },
+    {
+      "title": "Wikipedia, 'German spring offensive'",
+      "url": "https://en.wikipedia.org/wiki/German_spring_offensive",
+      "seen": "page read",
+      "for": "the forces left in the east"
+    },
+    {
+      "title": "Wikipedia, 'Representation of the People Act 1918'",
+      "url": "https://en.wikipedia.org/wiki/Representation_of_the_People_Act_1918",
+      "seen": "page read",
+      "for": "votes for men over 21 and women over 30"
+    },
+    {
+      "title": "Wikipedia, 'Cattaro mutiny'",
+      "url": "https://en.wikipedia.org/wiki/Cattaro_mutiny",
+      "seen": "page read",
+      "for": "the mutiny; four sailors shot"
+    }
+  ]
+}

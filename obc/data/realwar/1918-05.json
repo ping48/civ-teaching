@@ -1,0 +1,188 @@
+{
+  "date": "1918-05",
+  "general": {
+    "summary": "On 27 May the Germans attacked on the Aisne and in four days reached the river Marne, where they had last stood in 1914. Romania signed a peace treaty with the Central Powers on 7 May. In the Caucasus the Armenians stopped the Ottoman army at Sardarabad and declared their independence.",
+    "why": "The attack on the Aisne was meant to draw French troops away from Flanders, but it went so well that Ludendorff pushed on towards Paris. This gave him a long, thin bulge in the front that was hard to supply and easy to attack from the side. Romania had been cut off when Russia stopped fighting; it had to give up land and let Germany use its oil for 90 years. For the Armenians the battle near Yerevan was a matter of life and death: most of those who had survived the genocide were living there as refugees."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "Germany won a great victory on the Aisne and came within about 60 to 70 kilometres of Paris.",
+      "why": "It had used more than 5,000 guns against a weakly held front. But every success cost men that Germany no longer had, and the bread ration at home was cut to 150 grams a day."
+    },
+    "austria": {
+      "summary": "In several garrisons soldiers who had come back from Russian prison camps mutinied when they were to be sent to the front again.",
+      "why": "They had seen the revolution in Russia and had had enough of the war. The army shot some of the leaders. At home the shortage of food was growing worse from month to month."
+    },
+    "ottoman": {
+      "summary": "The Ottoman army pushed into the Caucasus and was beaten by the Armenians at Sardarabad between 21 and 29 May.",
+      "why": "Its leaders wanted the railways and the oil of Baku. Germany wanted the same oil and sent its own troops to Georgia, so that the two allies nearly fought each other. The refugees around Yerevan suffered terribly from hunger and typhus."
+    },
+    "france": {
+      "summary": "The French front on the Aisne broke on 27 May. Hundreds of thousands of people left Paris.",
+      "why": "The general there had put too many men into the first line, against Pétain's orders. American divisions were hurried to the Marne to help."
+    },
+    "britain": {
+      "summary": "Tired British divisions had been sent to a quiet part of the front on the Aisne to rest, and were struck there by the attack of 27 May.",
+      "why": "No one had expected an attack at that place. In parliament Lloyd George had to defend himself against a general who said that he had misled the country about the army's strength."
+    },
+    "russia": {
+      "summary": "Czech and Slovak soldiers who were crossing Russia by train rose against the Bolsheviks and took cities along the Trans-Siberian railway.",
+      "why": "They were former prisoners of war who wanted to go to France and fight against Austria-Hungary. The Bolsheviks tried to take away their weapons. Their rising turned the unrest in Russia into a full civil war."
+    },
+    "italy": {
+      "summary": "Italy made ready for the expected attack on the Piave, about whose date and place it learned from deserters.",
+      "why": "Many soldiers of the Czech, South Slav and other peoples of the empire were changing sides. The Italian army now also had a unit of Czechs and Slovaks."
+    }
+  },
+  "atrocity_notes": [
+    {
+      "told_in": "general",
+      "countries": [
+        "ottoman"
+      ],
+      "text": "During the Ottoman advance in the Caucasus many Armenian villagers were killed; by one estimate nearly 100,000 Armenians died there at the hands of the Turkish army in 1918 and the years after. Refugees died in great numbers of hunger and typhus around Yerevan."
+    }
+  ],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "italy",
+      "serbia",
+      "belgium",
+      "bulgaria",
+      "greece",
+      "usa"
+    ],
+    "truces": [],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "germany",
+      "lodz": "germany",
+      "brest_litovsk": "germany",
+      "vilna": "germany",
+      "riga": "germany",
+      "lemberg": "austria",
+      "przemysl": "austria",
+      "czernowitz": "austria",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "austria",
+      "nish": "bulgaria",
+      "uskub": "bulgaria",
+      "bucharest": "germany",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "ottoman",
+      "trebizond": "ottoman",
+      "kars": "ottoman",
+      "batum": "ottoman",
+      "baghdad": "britain",
+      "basra": "britain",
+      "jerusalem": "britain",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [
+      "russia"
+    ],
+    "us_at_war": true
+  },
+  "because": {
+    "war:romania": "Russia's collapse had left it surrounded, and it had to sign a hard peace",
+    "city:reims": "the city held out although the Germans went past it on both sides in May 1918",
+    "city:bucharest": "Romania's government had to accept the German occupation in the peace of May 1918"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1918'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1918",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Frühjahrsoffensive 1918'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/fruehjahrsoffensive-1918",
+      "seen": "page read",
+      "for": "27 to 30 May; 5,200 guns against 1,400"
+    },
+    {
+      "title": "Wikipedia, 'Third Battle of the Aisne'",
+      "url": "https://en.wikipedia.org/wiki/Third_Battle_of_the_Aisne",
+      "seen": "page read",
+      "for": "the front lines too full; the British divisions resting there"
+    },
+    {
+      "title": "Wikipedia, 'Treaty of Bucharest (1918)'",
+      "url": "https://en.wikipedia.org/wiki/Treaty_of_Bucharest_(1918)",
+      "seen": "page read",
+      "for": "the terms: the oil leased for 90 years (another page says 99)"
+    },
+    {
+      "title": "Wikipedia, 'Battle of Sardarabad'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Sardarabad",
+      "seen": "page read",
+      "for": "the battle and its meaning"
+    },
+    {
+      "title": "Wikipedia, 'Armenian genocide'",
+      "url": "https://en.wikipedia.org/wiki/Armenian_genocide",
+      "seen": "page read",
+      "for": "nearly 100,000 Armenians killed in the Caucasus by the Turkish army"
+    },
+    {
+      "title": "Wikipedia, 'Caucasus campaign'",
+      "url": "https://en.wikipedia.org/wiki/Caucasus_campaign",
+      "seen": "page read",
+      "for": "the quarrel between Germany and the Ottoman Empire"
+    },
+    {
+      "title": "Wikipedia, 'Second Battle of the Piave River'",
+      "url": "https://en.wikipedia.org/wiki/Second_Battle_of_the_Piave_River",
+      "seen": "page read",
+      "for": "the Italian knowledge of the attack"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1918'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1918",
+      "seen": "page read",
+      "for": "7, 16, 25 and 27 May"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "the clash at Chelyabinsk on 14 May; Sardarabad"
+    }
+  ]
+}

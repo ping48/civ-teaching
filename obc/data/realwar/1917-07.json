@@ -22,7 +22,7 @@
       "why": "Pétain told his allies only a part of what had happened. He wanted to wait for tanks and Americans before he tried another large attack."
     },
     "britain": {
-      "summary": "On 31 July the British attacked near Ypres in heavy rain. On 7 July German aeroplanes had again bombed London and killed more than 50 people.",
+      "summary": "On 31 July the British attacked near Ypres in heavy rain. On 7 July German aeroplanes had again bombed London and killed about 50 people.",
       "why": "Haig wanted to reach the Belgian coast, where German submarines had their bases, and he thought that Germany was near its end. Lloyd George doubted this but did not forbid the attack."
     },
     "russia": {
@@ -41,7 +41,7 @@
         "germany",
         "britain"
       ],
-      "text": "On 12 July the German army used mustard gas for the first time, near Ypres. On 7 July German aeroplanes bombed London and killed more than 50 people."
+      "text": "On 12 July the German army used mustard gas for the first time, near Ypres. On 7 July German aeroplanes bombed London and killed about 50 people."
     }
   ],
   "facts": {
@@ -173,7 +173,7 @@
       "title": "Wikipedia, 'German bombing of Britain, 1914–1918'",
       "url": "https://en.wikipedia.org/wiki/German_bombing_of_Britain,_1914–1918",
       "seen": "page read",
-      "for": "the raid of 7 July"
+      "for": "the raid of 7 July: 57 dead; the LeMO chronicle has 47"
     },
     {
       "title": "Wikipedia, 'Battle of Passchendaele'",

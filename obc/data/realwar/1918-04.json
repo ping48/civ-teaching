@@ -1,0 +1,194 @@
+{
+  "date": "1918-04",
+  "general": {
+    "summary": "Germany attacked again on 9 April, this time in Flanders, and took back in days the ground near Ypres that the British had won in 1917. The Channel ports were in danger, but the front held. In Finland, which had left Russia, a civil war was decided with German help.",
+    "why": "Ludendorff changed his targets again and again, and each attack ran out of strength when the soldiers were tired and their guns were left behind. On 11 April Haig told his men that they were fighting 'with our backs to the wall'. American soldiers were now crossing the sea in growing numbers. In Finland the 'Whites', supported by Germany, beat the 'Reds', who wanted a workers' government. About 38,000 people died in that war and after it, many of them prisoners who were shot or who starved in camps."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "Germany won ground in Flanders but did not reach the coast.",
+      "why": "Its army had lost over 300,000 men in five weeks and could not replace them. Some units stopped fighting to plunder food and wine."
+    },
+    "austria": {
+      "summary": "The French prime minister published Emperor Karl's secret letter of 1917, and the foreign minister, Czernin, had to resign.",
+      "why": "Germany was furious that Karl had been ready to give Alsace and Lorraine to France. To make up for it, he had to tie his empire to Germany even more closely, and a separate peace became impossible."
+    },
+    "ottoman": {
+      "summary": "The Ottoman army took Batum on 14 April and Kars on 25 April. In Palestine its front held east of the Jordan.",
+      "why": "The government sent its best troops to the Caucasus, where it hoped for land and oil, and not to Palestine, where the real danger was. The German generals complained about this in vain."
+    },
+    "france": {
+      "summary": "Foch was made commander of all the Allied armies in France. French troops took over part of the front in Flanders.",
+      "why": "Until now each army had fought its own war. One commander could move reserves to where they were needed most."
+    },
+    "britain": {
+      "summary": "The British army fought to hold the Channel ports. The age limit for military service was raised to 50, and a law made it possible to call up men in Ireland.",
+      "why": "Trade unions, bishops and all the national parties in Ireland protested, and a general strike followed. The law was never used there, but it drove many Irish people to the party that wanted full independence, Sinn Féin."
+    },
+    "russia": {
+      "summary": "German troops occupied Ukraine and the Crimea. In Ukraine they put a general in charge in place of the elected government.",
+      "why": "The Germans wanted grain and order. Peasants fought back when soldiers took their crops and gave the land back to the big landowners."
+    },
+    "italy": {
+      "summary": "In Rome representatives of the Czechs, Poles, South Slavs and Romanians of Austria-Hungary met and demanded their freedom.",
+      "why": "Italy supported them in order to weaken its enemy. Leaflets were thrown from aeroplanes to tell Austro-Hungarian soldiers about it."
+    }
+  },
+  "atrocity_notes": [
+    {
+      "told_in": "russia",
+      "countries": [
+        "russia",
+        "germany"
+      ],
+      "text": "In the civil war in Finland, which had just become independent of Russia, about 38,000 people died. Thousands were executed by one side or the other, and about 12,500 'Red' prisoners died of hunger and disease in camps."
+    },
+    {
+      "told_in": "ottoman",
+      "countries": [
+        "ottoman"
+      ],
+      "text": "Ottoman troops moved into Armenian lands in the Caucasus. Many Armenian villagers were killed or fled."
+    }
+  ],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "italy",
+      "serbia",
+      "belgium",
+      "bulgaria",
+      "romania",
+      "greece",
+      "usa"
+    ],
+    "truces": [
+      "romania"
+    ],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "germany",
+      "lodz": "germany",
+      "brest_litovsk": "germany",
+      "vilna": "germany",
+      "riga": "germany",
+      "lemberg": "austria",
+      "przemysl": "austria",
+      "czernowitz": "austria",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "austria",
+      "nish": "bulgaria",
+      "uskub": "bulgaria",
+      "bucharest": "germany",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "ottoman",
+      "trebizond": "ottoman",
+      "kars": "ottoman",
+      "batum": "ottoman",
+      "baghdad": "britain",
+      "basra": "britain",
+      "jerusalem": "britain",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [
+      "russia"
+    ],
+    "us_at_war": true
+  },
+  "because": {
+    "city:kars": "the Russian army that had defended it had dissolved after the revolution",
+    "city:batum": "Russia had given it up in the peace treaty, and Ottoman troops marched in",
+    "city:calais": "the British and French stopped the German attack in Flanders in April 1918",
+    "city:ypres": "the British gave up the ground won in 1917 but held the city itself"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1918'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1918",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Frühjahrsoffensive 1918'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/fruehjahrsoffensive-1918",
+      "seen": "page read",
+      "for": "the attack of 9 April"
+    },
+    {
+      "title": "Wikipedia, 'German spring offensive'",
+      "url": "https://en.wikipedia.org/wiki/German_spring_offensive",
+      "seen": "page read",
+      "for": "the losses; the changes of target"
+    },
+    {
+      "title": "Wikipedia, 'Finnish Civil War'",
+      "url": "https://en.wikipedia.org/wiki/Finnish_Civil_War",
+      "seen": "page read",
+      "for": "about 38,000 dead; 12,500 dead in the camps"
+    },
+    {
+      "title": "Wikipedia, 'Sixtus Affair'",
+      "url": "https://en.wikipedia.org/wiki/Sixtus_Affair",
+      "seen": "page read",
+      "for": "the publication of the letter"
+    },
+    {
+      "title": "Wikipedia, 'Ottokar Czernin'",
+      "url": "https://en.wikipedia.org/wiki/Ottokar_Czernin",
+      "seen": "page read",
+      "for": "his resignation"
+    },
+    {
+      "title": "Wikipedia, 'Conscription Crisis of 1918'",
+      "url": "https://en.wikipedia.org/wiki/Conscription_Crisis_of_1918",
+      "seen": "page read",
+      "for": "Ireland"
+    },
+    {
+      "title": "Wikipedia, 'Caucasus campaign'",
+      "url": "https://en.wikipedia.org/wiki/Caucasus_campaign",
+      "seen": "page read",
+      "for": "Batum and Kars"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1918'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1918",
+      "seen": "page read",
+      "for": "8, 13 and 14 April"
+    }
+  ]
+}

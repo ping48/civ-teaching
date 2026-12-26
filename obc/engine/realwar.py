@@ -9,7 +9,8 @@ obc/data/realwar holds one file for every month of the war, named after it, with
     facts                 how things stood at the end of the month: "belligerents",
                           "truces" (countries whose fighting had been stopped by an
                           armistice, fully or in part), "controllers" (city -> who
-                          held it), "governments_fallen" and "us_at_war"
+                          held it, or null for a state that is not in the game),
+                          "governments_fallen" and "us_at_war"
     because               why something stood as it did: "war:<country>" (why it had come
                           in, or left, or was still neutral), "fighting:<country>" (why it
                           fought on), "government:<country>" and "city:<city>". A reason
@@ -208,12 +209,11 @@ def _governments(state: GameState, country: str, past: list[tuple[str, dict]]) -
 
 def _cities(state: GameState, country: str, past: list[tuple[str, dict]]) -> list[str]:
     """Cities held by the other side than in reality; which of the allies on a side holds
-    a city matters less, and is left out."""
+    a city matters less, and is left out, and so is a city that a new state held."""
     date, entry = past[-1]
     entries = {c["id"]: c for c in load_json("cities.json")["cities"]}
     different = [cid for cid, holder in entry["facts"]["controllers"].items()
-                 if state.cities[cid].controller != holder
-                 and not _same_side(state.cities[cid].controller, holder)]
+                 if holder and not _same_side(state.cities[cid].controller, holder)]
     different.sort(key=lambda c: (country not in (entries[c]["owner"], state.cities[c].controller),
                                   not entries[c]["capital"]))
     texts = []
