@@ -182,8 +182,10 @@ A teacher should not let students conclude that the real governments had only to
   `.superpowers/sdd/2026-12-24-over-by-christmas-poc`, a working folder that is not in the
   repository).
 - Should the restraint of one power in July 1914 be enough to prevent the war?
-- Should one diary page from Damascus in 1915 or 1916 register the deportation of the Armenians? At
-  present only "In the real war" tells of it.
+
+Decided on 25 December 2026: the followed person in Damascus is to have diary pages for 1915 and 1916
+that record the deportation of the Armenians, and the violence. As these pages are invented and their
+subject is not, a historian should read them (`letters/ottoman.json`) with special care.
 
 ## For developers: skipping months
 
