@@ -110,7 +110,18 @@
     "us_at_war": false
   },
   "because": {
-    "city:brussels": "Belgium's army was far too small to stop the German armies and withdrew to Antwerp"
+    "city:brussels": "Belgium's army was far too small to stop the German armies and withdrew to Antwerp",
+    "city:antwerp": "the Belgian army had withdrawn behind its ring of forts",
+    "city:metz": "the French attack in Lorraine was beaten back",
+    "city:strasbourg": "the French attack in Alsace was beaten back",
+    "city:belgrade": "the Serbian army had thrown the invaders back at the battle of Cer",
+    "city:nish": "the Serbian army had thrown the invaders back at the battle of Cer",
+    "city:uskub": "the Serbian army had thrown the invaders back at the battle of Cer",
+    "city:lodz": "the German army was fighting in East Prussia and not yet in Poland",
+    "city:warsaw": "the German army was fighting in East Prussia and not yet in Poland",
+    "city:brest_litovsk": "the front in the east was still far away from it",
+    "city:vilna": "the front in the east was still far away from it",
+    "city:riga": "the front in the east was still far away from it"
   },
   "review": "unreviewed",
   "sources": [

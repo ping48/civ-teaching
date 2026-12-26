@@ -61,7 +61,7 @@
     "controllers": {
       "brussels": "germany",
       "antwerp": "germany",
-      "ypres": "belgium",
+      "ypres": "britain",
       "lille": "germany",
       "reims": "france",
       "verdun": "france",
@@ -106,6 +106,7 @@
   "because": {
     "war:romania": "the Allies had promised it Transylvania, and Brusilov's victories made Austria-Hungary look close to collapse",
     "fighting:romania": "part of its army and its government held out in the north-east, beside the Russians",
+    "city:bucharest": "the German and Austro-Hungarian armies had not yet crossed the mountains",
     "government:germany": "Hindenburg and Ludendorff were popular, and the police and the army kept strikes and protests down"
   },
   "review": "unreviewed",

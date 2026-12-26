@@ -59,7 +59,7 @@
     "controllers": {
       "brussels": "germany",
       "antwerp": "germany",
-      "ypres": "belgium",
+      "ypres": "britain",
       "lille": "germany",
       "reims": "france",
       "verdun": "france",
@@ -104,7 +104,17 @@
   "because": {
     "city:basra": "British and Indian troops landed there to protect the oil fields of nearby Persia",
     "city:czernowitz": "the Russians had won back the upper hand in Galicia",
-    "city:cracow": "the Russian armies were at the end of their strength when they came near it"
+    "city:cracow": "the Russian armies were at the end of their strength when they came near it",
+    "city:batum": "the Ottoman army did not get that far in the Caucasus",
+    "city:kars": "the war in the Caucasus had only just begun, and neither army had got far",
+    "city:erzurum": "the first Russian attack towards it was stopped in November 1914",
+    "city:trebizond": "the Russian army in the Caucasus had not got that far",
+    "city:baghdad": "the British had only reached the south of Mesopotamia",
+    "city:jerusalem": "there was no fighting in Palestine yet",
+    "city:damascus": "the front was still far away from it",
+    "city:aleppo": "the front was still far away from it",
+    "city:constantinople": "the Allies had not yet attacked the straits",
+    "city:gallipoli": "the Allies had not yet attacked the straits"
   },
   "review": "unreviewed",
   "sources": [

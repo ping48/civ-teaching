@@ -58,7 +58,7 @@
     "controllers": {
       "brussels": "germany",
       "antwerp": "germany",
-      "ypres": "belgium",
+      "ypres": "britain",
       "lille": "germany",
       "reims": "france",
       "verdun": "france",
@@ -104,6 +104,7 @@
     "war:ottoman": "a group around the war minister, Enver Pasha, wanted to win back land from Russia with German help and sent the fleet to attack Russian ports",
     "city:antwerp": "heavy German guns destroyed its forts",
     "city:lille": "the French had few troops there when the front moved north",
+    "city:batum": "the Ottoman attack of October came only from the sea",
     "city:ypres": "British, French and Belgian troops held on there to protect the Channel ports",
     "city:calais": "the German attack was stopped at Ypres and on the flooded land by the river Yser",
     "city:czernowitz": "the Russians had moved troops north to defend Poland",

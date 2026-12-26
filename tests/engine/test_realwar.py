@@ -106,6 +106,14 @@ def test_a_change_in_the_facts_comes_with_its_reason():
         assert changed <= set(FILES[after]["because"]), after
 
 
+def test_there_is_always_a_reason_why_a_city_was_held():
+    given = set()
+    for name in WITH_FACTS:
+        given |= set(FILES[name]["because"])
+        held = {f"city:{c}" for c, holder in FILES[name]["facts"]["controllers"].items() if holder}
+        assert held <= given, name
+
+
 def test_facts_agree_with_scripts():
     """A country whose script joins the war in a month is in it from that month on."""
     for country in POWERS:
