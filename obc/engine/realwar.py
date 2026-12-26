@@ -4,7 +4,9 @@ obc/data/realwar holds one file for every month of the war, named after it, with
 
     general, by_country   a "summary" and a "why" each: the world, and each great power
     atrocity_notes        [{"countries", "text"}]: every atrocity of the month, shown to
-                          every reader. "countries": who did it, and where it was done
+                          every reader. "countries": who did it, and where it was done.
+                          "genocide": true on one that tells of a part of the genocide of
+                          the Armenians and the other Christians of the Ottoman Empire
     facts                 how things stood at the end of the month: "belligerents",
                           "truces" (countries whose fighting had been stopped by an
                           armistice, fully or in part), "controllers" (city -> who

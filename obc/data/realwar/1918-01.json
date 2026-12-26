@@ -22,7 +22,7 @@
       "why": "He thought that nothing was more dangerous than doubt at home."
     },
     "britain": {
-      "summary": "Lloyd George stated what Britain was fighting for in a speech to trade unionists on 5 January. Sugar was rationed.",
+      "summary": "Lloyd George stated what Britain was fighting for in a speech to trade unionists, the leaders of workers' associations, on 5 January. Sugar was rationed.",
       "why": "The unions wanted to know why the war was going on after the Bolsheviks had published the secret treaties. He said that Britain did not want to destroy Germany, but that Belgium had to be free and the land taken by force given back."
     },
     "russia": {
@@ -111,7 +111,8 @@
     "us_at_war": true
   },
   "because": {
-    "city:warsaw": "German troops still occupied Poland, and the peace talks with Russia were partly about its future"
+    "city:warsaw": "German troops still occupied Poland, and the peace talks with Russia were partly about its future",
+    "government:austria": "the strikers had gone back to work, and the army still obeyed"
   },
   "review": "unreviewed",
   "sources": [

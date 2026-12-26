@@ -37,10 +37,10 @@
   "atrocity_notes": [
     {
       "countries": [
-        "ottoman",
-        "russia"
+        "ottoman"
       ],
-      "text": "As the Ottoman army moved back into eastern Anatolia, Armenian units and civilians killed Muslims, and Ottoman troops and Kurdish bands killed Armenians. The numbers are disputed."
+      "genocide": true,
+      "text": "As the Ottoman army moved back into eastern Anatolia, Armenian units and civilians killed Muslims, and Ottoman troops and Kurdish bands killed Armenians who had survived the genocide or come back after it. The numbers are disputed."
     }
   ],
   "facts": {

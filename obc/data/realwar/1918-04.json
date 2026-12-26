@@ -46,7 +46,8 @@
       "countries": [
         "ottoman"
       ],
-      "text": "Ottoman troops moved into Armenian lands in the Caucasus, killed many Armenian villagers and put others to flight."
+      "genocide": true,
+      "text": "Ottoman troops moved into Armenian lands in the Caucasus, killed many Armenian villagers and put others to flight. Some historians see the killing of Armenians in 1918 as a continuation of the genocide."
     }
   ],
   "facts": {
@@ -181,6 +182,12 @@
       "url": "https://en.wikipedia.org/wiki/Caucasus_campaign",
       "seen": "passages read",
       "for": "Batum and Kars"
+    },
+    {
+      "title": "Aschot Hayruni, on the massacre of the Armenians of Baku in 1918 (Kiel University Publishing, 2024), abstract",
+      "url": "https://macau.uni-kiel.de/receive/macau_mods_00004096?lang=en",
+      "seen": "passages read",
+      "for": "the view that the Ottoman government meant to continue the genocide until the end of the war (abstract only)"
     }
   ]
 }

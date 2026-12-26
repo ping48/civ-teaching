@@ -14,7 +14,7 @@
       "why": "He wanted peace before his empire broke apart. The talks failed: Italy demanded land that Karl would not give, and he had not told his German ally what he was doing."
     },
     "ottoman": {
-      "summary": "The Ottoman army lost Baghdad on 11 March, but beat back a British attack at Gaza on 26 March. Early in the month its army drove the whole population of Gaza out of the city, and it deported the 30,000 Greeks of the town of Ayvalık on the Aegean coast.",
+      "summary": "The Ottoman army lost Baghdad on 11 March, but beat back a British attack at Gaza on 26 March. It drove the whole population of Gaza out of the city, and on an order of 14 March it deported the Greeks of the town of Ayvalık on the Aegean coast.",
       "why": "Baghdad had been one of the most famous cities of the empire, and its loss was a heavy blow. The army said that Gaza lay too close to the front and that the Greeks of the coast could not be trusted; the German general Liman von Sanders gave the order at Ayvalık. Tens of thousands of people, Muslims, Christians and Jews, lost their homes in this way."
     },
     "france": {
@@ -46,7 +46,8 @@
         "ottoman",
         "germany"
       ],
-      "text": "On the order of the German general Liman von Sanders Ottoman troops deported the Greek population of Ayvalık, a town of about 30,000 people, to the interior of Anatolia. Many died of hunger, exhaustion and attacks. How many Ottoman Greeks died before the end of the war is not agreed."
+      "genocide": true,
+      "text": "On 14 March, on the demand of the German general Liman von Sanders, the order was given to deport the Greeks of Ayvalık, a town of about 30,000 people. In the weeks until May Ottoman soldiers drove them into the interior of Anatolia and shot some of the sick; others died of hunger and exhaustion or in attacks by armed bands. Estimates of the deported run from about 12,000 to 23,000. Many scholars count this as part of a genocide of the Ottoman Greeks."
     },
     {
       "countries": [
@@ -123,7 +124,8 @@
     "government:russia": "bread was short, the war had cost millions of men, and in the end the soldiers in Petrograd refused to fire on the crowds",
     "fighting:russia": "the new government had promised its allies to go on fighting",
     "city:baghdad": "the British had built up a much larger army there since their defeat at Kut",
-    "city:jerusalem": "the Ottoman army stopped the British at Gaza"
+    "city:jerusalem": "the Ottoman army stopped the British at Gaza",
+    "war:usa": "President Wilson asked Congress to declare war only on 2 April"
   },
   "review": "unreviewed",
   "sources": [
@@ -198,6 +200,12 @@
       "url": "https://en.wikipedia.org/wiki/Greek_genocide",
       "seen": "passages read",
       "for": "Ayvalık, March 1917"
+    },
+    {
+      "title": "Wikipedia, 'Evacuation of Ayvalik'",
+      "url": "https://en.wikipedia.org/wiki/Evacuation_of_Ayvalik",
+      "seen": "passages read",
+      "for": "the order of 14 March 1917, the evacuation until May; 12,000 to 23,000 deported"
     }
   ]
 }

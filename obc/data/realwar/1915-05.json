@@ -39,7 +39,8 @@
       "countries": [
         "ottoman"
       ],
-      "text": "At the end of May the Ottoman government made the deportation of the Armenians law. Its gendarmes, soldiers and the 'Special Organization' killed most of the men near their homes and forced women, children and old people to walk towards the Syrian desert; on the way escorts and armed bands killed many of them, and others died of hunger, thirst and disease. In the whole genocide most historians count between 600,000 and 1.5 million Armenian dead."
+      "genocide": true,
+      "text": "At the end of May the Ottoman government made the deportation of the Armenians law. Its gendarmes, soldiers and the 'Special Organization' killed most of the men near their homes and forced women, children and old people to walk towards the Syrian desert. On the way escorts and armed bands killed many of them, and others died of hunger, thirst and disease. In the whole genocide most historians count between 600,000 and 1.5 million Armenian dead."
     },
     {
       "countries": [
@@ -125,7 +126,8 @@
     "fighting:italy": "it had promised its allies to fight on and had not yet won the land it wanted",
     "city:trieste": "Austro-Hungarian troops held the high ground along the river Isonzo in front of it",
     "city:trent": "the border there ran through mountains that were easy to defend",
-    "city:venice": "Austria-Hungary was busy with Russia and stayed on the defensive against Italy"
+    "city:venice": "Austria-Hungary was busy with Russia and stayed on the defensive against Italy",
+    "city:riga": "the Germans had marched into Courland but had not reached the city"
   },
   "review": "unreviewed",
   "sources": [

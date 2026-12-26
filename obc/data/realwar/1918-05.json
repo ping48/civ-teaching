@@ -39,6 +39,7 @@
       "countries": [
         "ottoman"
       ],
+      "genocide": true,
       "text": "During its advance in the Caucasus the Ottoman army killed many Armenian villagers, and refugees from the genocide of 1915 and 1916 died in great numbers of hunger and typhus around Yerevan. There is no agreed figure for 1918 alone."
     }
   ],
@@ -107,7 +108,8 @@
   "because": {
     "war:romania": "Russia's collapse had left it surrounded, and it had to sign a hard peace",
     "city:reims": "the city held out although the Germans went past it on both sides in May 1918",
-    "city:bucharest": "Romania's government had to accept the German occupation in the peace of May 1918"
+    "city:bucharest": "Romania's government had to accept the German occupation in the peace of May 1918",
+    "city:paris": "the Germans were stopped on the river Marne, about 60 kilometres away"
   },
   "review": "unreviewed",
   "sources": [

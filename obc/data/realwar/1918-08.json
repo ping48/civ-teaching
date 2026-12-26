@@ -105,7 +105,8 @@
     "us_at_war": true
   },
   "because": {
-    "city:lille": "the Allies attacked further south and had not yet reached it"
+    "city:lille": "the Allies attacked further south and had not yet reached it",
+    "fighting:germany": "its generals no longer hoped to win, but they wanted to hold out for better terms"
   },
   "review": "unreviewed",
   "sources": [

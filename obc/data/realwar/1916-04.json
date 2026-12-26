@@ -53,7 +53,14 @@
       "countries": [
         "britain"
       ],
-      "text": "In the Easter Rising in Dublin 485 people were killed, about 260 of them civilians, many by British artillery fire."
+      "text": "In the Easter Rising in Dublin 485 people were killed, about 260 of them civilians, many by British artillery fire. In May the British army shot 15 leaders of the rising after secret trials."
+    },
+    {
+      "countries": [
+        "ottoman"
+      ],
+      "genocide": true,
+      "text": "The Armenian genocide went on: at Ras al-Ayn armed bands, helped by Ottoman soldiers, murdered deported Armenians through the month. About 200,000 were still alive in the camps along the Euphrates, which the government now meant to empty."
     }
   ],
   "facts": {
@@ -198,6 +205,12 @@
       "url": "https://www.history-pas-de-calais.com/first-world-war/they-came-from-across-the-globe/french/",
       "seen": "passages read",
       "for": "civilians of occupied France forced into labour battalions; the date of April 1916 is from a search summary only"
+    },
+    {
+      "title": "Armenian National Institute, 'Chronology of the Armenian Genocide'",
+      "url": "https://www.armenian-genocide.org/1916-1.html",
+      "seen": "page read",
+      "for": "soldiers sent to Ras al-Ayn on 15 April"
     }
   ]
 }

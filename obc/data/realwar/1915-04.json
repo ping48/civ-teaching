@@ -1,7 +1,7 @@
 {
   "date": "1915-04",
   "general": {
-    "summary": "On 22 April the German army released chlorine at Ypres, the first use of deadly gas on a large scale. On the night of 24 April the Ottoman government arrested the leaders of the Armenian community in Constantinople, most of whom it later had killed; this is remembered as the beginning of the Armenian genocide, the planned destruction of a people, in which most historians count between 600,000 and 1.5 million dead. On 25 April British, French, Australian, New Zealand and Indian troops landed at Gallipoli.",
+    "summary": "On 22 April the German army released chlorine at Ypres, the first use of deadly gas on a large scale, and on 25 April British, French, Australian, New Zealand and Indian troops landed at Gallipoli. On the night of 24 April the Ottoman government arrested the leaders of the Armenian community in Constantinople, most of whom it later had killed. This is remembered as the beginning of the Armenian genocide, the planned destruction of a people, in which most historians count between 600,000 and 1.5 million dead.",
     "why": "The Ottoman Empire was ruled by the Committee of Union and Progress, a political party that allowed no other; the decisions were taken by its leaders, above all Talaat Pasha, the minister of the interior, and Enver Pasha. They wanted an empire dominated by Muslim Turks and saw the Christian peoples, and most of all the Armenians, as a danger. They accused all Armenians of helping Russia, although only a small number did, and the war gave them the chance to act without other powers stepping in. Germany used gas because its generals hoped to break the deadlock of the trenches; an agreement of 1899 forbade shells filled with poison gas, and Germany argued that this did not cover gas from cylinders. The Allies landed at Gallipoli to open the sea route to Russia and to force the Ottoman Empire out of the war."
   },
   "by_country": {
@@ -39,6 +39,7 @@
       "countries": [
         "ottoman"
       ],
+      "genocide": true,
       "text": "From 24 April the Ottoman government arrested hundreds of Armenian leaders in Constantinople and other cities and had most of them killed. In the province of Van its soldiers and irregular bands killed tens of thousands of villagers. This was the beginning of the Armenian genocide, in which most historians count between 600,000 and 1.5 million dead, commonly about a million or more."
     },
     {
@@ -109,7 +110,8 @@
   },
   "because": {
     "city:gallipoli": "Ottoman troops held the hills above the beaches where the Allies had landed",
-    "city:ypres": "British, Canadian, French and Belgian troops held the city against the gas attacks of April and May 1915"
+    "city:ypres": "British, Canadian, French and Belgian troops held the city against the gas attacks of April and May 1915",
+    "war:italy": "it had only just promised the Allies, in a secret treaty, to enter the war within a month"
   },
   "review": "unreviewed",
   "sources": [

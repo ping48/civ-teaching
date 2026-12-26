@@ -2,7 +2,7 @@
   "date": "1917-11",
   "general": {
     "summary": "On 7 November the Bolsheviks under Lenin seized power in Petrograd. They promised peace, land and bread, and at once asked all the countries at war for an armistice. The battle of Passchendaele ended, and on 20 November the British attacked at Cambrai with nearly 400 tanks.",
-    "why": "The Provisional Government had put off the two things that most people wanted, peace and land, and hardly anyone was ready to defend it any more. The Bolsheviks were a small party, but they had the support of many workers and soldiers in the big cities; by the old Russian calendar it was still October, hence the name October Revolution. Historians dispute whether it was a popular rising or the seizure of power by a small party. On 2 November the British government, in a letter of its foreign secretary Arthur Balfour, promised to support 'a national home for the Jewish people' in Palestine; it added that 'the civil and religious rights of existing non-Jewish communities' must not be harmed, but it did not name the Arabs, who were the great majority there, or speak of their political rights, and this difference is at the heart of the later dispute."
+    "why": "The Provisional Government had put off the two things that most people wanted, peace and land, and hardly anyone was ready to defend it any more. The Bolsheviks were a small party, but many workers and soldiers in the big cities supported them; historians dispute whether it was a popular rising or a seizure of power. By the old Russian calendar it was still October, hence the name October Revolution. On 2 November the British government, in a letter of its foreign secretary Arthur Balfour, promised to support 'a national home for the Jewish people' in Palestine. It added that 'the civil and religious rights of existing non-Jewish communities' must not be harmed. It did not name the Arabs, the great majority there, or speak of their political rights, and this is at the heart of the later dispute."
   },
   "by_country": {
     "germany": {
@@ -119,7 +119,10 @@
   "because": {
     "city:venice": "the Italians, helped by British and French troops, stopped the enemy at the river Piave",
     "city:lille": "the attacks near Ypres and at Cambrai did not break the German front",
-    "government:russia": "the first revolution had overthrown the Tsar in March, and in November the Bolsheviks took power from the government that had followed him"
+    "government:russia": "the first revolution had overthrown the Tsar in March, and in November the Bolsheviks took power from the government that had followed him",
+    "fighting:russia": "the Bolsheviks had asked for an armistice, but none had been signed yet",
+    "city:jerusalem": "Ottoman troops still held the hills around it",
+    "government:france": "Georges Clemenceau led it firmly, and most of parliament supported him"
   },
   "review": "unreviewed",
   "sources": [

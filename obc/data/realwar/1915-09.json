@@ -39,13 +39,15 @@
       "countries": [
         "ottoman"
       ],
+      "genocide": true,
       "text": "The Ottoman government went on with the genocide: its gendarmes and soldiers now deported the Armenians of the west of the empire too, and a law let the state take their property. By the autumn hundreds of thousands of Armenians were dead."
     },
     {
       "countries": [
         "ottoman"
       ],
-      "text": "Ottoman troops and Kurdish tribes drove the Assyrian Christians out of the mountains of Hakkari. Thousands were killed or died on the flight to Persia; estimates differ."
+      "genocide": true,
+      "text": "Ottoman troops and Kurdish tribes drove the Assyrian Christians out of the mountains of Hakkari. Thousands were killed or died on the flight to Persia; estimates differ. It belongs to the same genocide of the Christian peoples."
     },
     {
       "countries": [
@@ -59,6 +61,13 @@
         "britain"
       ],
       "text": "On the nights around 8 September German Zeppelins bombed London and killed dozens of people."
+    },
+    {
+      "countries": [
+        "germany",
+        "russia"
+      ],
+      "text": "In the conquered north-east of the Russian Empire, which it called Ober Ost, the German army ruled directly. It made people work for it and hand over food."
     }
   ],
   "facts": {
@@ -123,7 +132,8 @@
     "city:vilna": "a last German attack pushed the Russian army back there before the front came to rest",
     "city:riga": "the Russians stopped the Germans on the river Dvina, in front of the city",
     "city:lille": "the Allied attacks in Artois and at Loos did not break the German front",
-    "government:russia": "the army and the police still obeyed the Tsar, although strikes had begun again"
+    "government:russia": "the army and the police still obeyed the Tsar, although strikes had begun again",
+    "war:bulgaria": "it was calling up its army but had not yet attacked Serbia"
   },
   "review": "unreviewed",
   "sources": [

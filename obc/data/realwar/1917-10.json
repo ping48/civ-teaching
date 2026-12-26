@@ -116,7 +116,8 @@
   },
   "because": {
     "city:trieste": "the Italian army was driven far back after Caporetto",
-    "city:venice": "the Italian army was still retreating towards the river Piave, east of the city"
+    "city:venice": "the Italian army was still retreating towards the river Piave, east of the city",
+    "government:italy": "the parties drew together behind a new prime minister, Vittorio Orlando, after the defeat at Caporetto"
   },
   "review": "unreviewed",
   "sources": [

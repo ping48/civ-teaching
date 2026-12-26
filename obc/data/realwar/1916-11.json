@@ -15,7 +15,7 @@
     },
     "ottoman": {
       "summary": "Medina held out against the Arab rebels. In Syria and Mount Lebanon the famine went on; by 1918 it had killed about 100,000 to 200,000 of the 400,000 people of Mount Lebanon.",
-      "why": "The rebels had few guns and could not storm a defended city. Historians disagree about the causes of the famine: Britain and France blockaded the coast and let no food through, the Ottoman army took grain for itself, Cemal Pasha let little of it into Mount Lebanon, and some merchants and officials grew rich by selling food at huge prices."
+      "why": "The rebels had few guns and could not storm a defended city. Britain and France blockaded the coast and let no food through, and the Ottoman army took grain for itself. Cemal Pasha let little of it into Mount Lebanon, and some merchants and officials grew rich by selling food at huge prices. Historians disagree about how much each of these causes of the famine counted."
     },
     "france": {
       "summary": "France ended its attacks on the Somme. French and Serbian troops took Monastir in the south of Serbia.",
@@ -106,7 +106,9 @@
   },
   "because": {
     "city:warsaw": "Germany and Austria-Hungary had occupied Poland and set up a kingdom there under their own control",
-    "government:austria": "the new emperor, Karl, still had the army and the officials behind him"
+    "government:austria": "the new emperor, Karl, still had the army and the officials behind him",
+    "government:russia": "the police and the soldiers in Petrograd still obeyed, although even parliament attacked the government",
+    "city:bucharest": "the German armies were still on their way to it"
   },
   "review": "unreviewed",
   "sources": [

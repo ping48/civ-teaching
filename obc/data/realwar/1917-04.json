@@ -114,8 +114,9 @@
   },
   "because": {
     "war:usa": "German submarines were sinking its ships without warning, and Germany had secretly offered Mexico an alliance in case of war with it",
-    "city:reims": "the French had held it since September 1914",
-    "city:metz": "the French offensive of April 1917 failed far to the west of it"
+    "city:reims": "the French lines outside the city held",
+    "city:metz": "the front in Lorraine had hardly moved since 1914",
+    "fighting:usa": "it had promised to help the Allies until Germany was beaten, and was building up a large army"
   },
   "review": "unreviewed",
   "sources": [

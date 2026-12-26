@@ -1,6 +1,7 @@
 """The texts on what really happened, and the comparison of a game with them."""
 
 import json
+import re
 
 import pytest
 
@@ -59,7 +60,7 @@ def test_text_lengths_and_review_fields(date):
         assert 1 <= sentences(text["summary"]) <= 2, (country, text["summary"])
         assert 1 <= sentences(text["why"]) <= 5, (country, text["why"])
     for note in entry["atrocity_notes"]:
-        assert set(note) == {"countries", "text"} and note["text"].endswith(".")
+        assert set(note) - {"genocide"} == {"countries", "text"} and note["text"].endswith(".")
         assert note["countries"] and set(note["countries"]) <= set(COUNTRIES)
 
 
@@ -162,13 +163,69 @@ def test_every_atrocity_of_the_month_reaches_every_reader(date):
         assert realwar.realwar_for(date, country)["atrocity_notes"] == texts
 
 
-def test_the_genocide_is_named_and_its_authors_and_its_scale_are_given():
-    for date in ("1915-04", "1915-05", "1915-08", "1916-07"):
+def test_the_genocide_is_named_in_every_month_that_tells_of_it():
+    """A note that tells of the killing or deportation of Armenians, Assyrians or Ottoman
+    Greeks as a part of it says so in the data, and no such note may be left unmarked."""
+    of_it = re.compile("Armenian|Assyrian|Greeks|Greek communities")
+    marked = set()
+    for date in MONTHS:
+        notes = FILES[date]["atrocity_notes"]
+        for note in notes:
+            if "ottoman" in note["countries"] and of_it.search(note["text"]):
+                assert note.get("genocide") is True, (date, note["text"])
+        texts = [note["text"] for note in notes if note.get("genocide")]
+        if texts:
+            marked.add(date)
+            open_texts = [*texts, FILES[date]["general"]["summary"],
+                          FILES[date]["by_country"]["ottoman"]["summary"]]
+            assert any("genocide" in text for text in open_texts), date
+    # In May and June 1916 the camps were emptied towards Deir ez-Zor; the killing is told
+    # in the months around them.
+    height = {date for date in MONTHS if "1915-02" <= date <= "1916-09"}
+    assert marked >= height - {"1916-05", "1916-06"}
+    assert marked >= {"1916-12", "1917-01", "1917-03", "1918-02", "1918-03", "1918-04",
+                      "1918-05", "1918-07", "1918-09", "1918-10", "1918-11"}
+
+
+def test_the_scale_of_the_genocide_is_given_in_the_open():
+    for date in ("1915-04", "1915-05", "1915-06", "1915-07", "1915-08", "1916-07", "1918-11"):
         notes = " ".join(note["text"] for note in FILES[date]["atrocity_notes"])
-        entry = FILES[date]
-        open_text = entry["general"]["summary"] + entry["by_country"]["ottoman"]["summary"]
-        assert "genocide" in open_text, date
-        assert "Ottoman" in open_text and "600,000 and 1.5 million" in open_text + notes, date
+        assert "600,000 and 1.5 million" in notes and "Ottoman" in notes, date
+    assert "genocide" in ENDING["war"]["general"]["summary"]
+
+
+def test_no_sentence_is_too_long_for_a_reader_of_fifteen():
+    def texts(entry):
+        if isinstance(entry, str):
+            yield entry
+        elif isinstance(entry, dict):
+            for key, value in entry.items():
+                if key not in ("sources", "facts"):
+                    yield from texts(value)
+        elif isinstance(entry, list):
+            for value in entry:
+                yield from texts(value)
+
+    for name, file in FILES.items():
+        for text in texts(file):
+            for sentence in re.split(r"(?<=[.?!]) (?=[A-Z'])", text):
+                assert len(sentence.split()) <= 40, (name, sentence)
+
+
+def test_what_had_not_changed_until_the_last_weeks_is_not_explained_by_old_reasons():
+    """At the end of October 1918 Austria-Hungary had asked for an armistice."""
+    given = FILES["1918-10"]["because"]
+    for country in ("germany", "austria"):
+        assert {f"fighting:{country}", f"government:{country}"} <= set(given)
+
+
+def test_whoever_was_in_the_war_has_a_reason_for_fighting_on():
+    given = set()
+    for name in WITH_FACTS:
+        given |= set(FILES[name]["because"])
+        facts = FILES[name]["facts"]
+        fighting = set(facts["belligerents"]) - set(facts["truces"])
+        assert {f"fighting:{country}" for country in fighting} <= given, name
 
 
 def test_whom_an_atrocity_concerns_is_said_in_the_data():

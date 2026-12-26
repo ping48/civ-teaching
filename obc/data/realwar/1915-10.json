@@ -55,7 +55,8 @@
       "countries": [
         "ottoman"
       ],
-      "text": "Ottoman troops killed or drove out the Armenians of Urfa, who had resisted deportation. The authorities left about 150,000 deported people without food or shelter between Adana and Aleppo, by the reports of the time."
+      "genocide": true,
+      "text": "The Armenian genocide went on: Ottoman troops killed or drove out the Armenians of Urfa, who had resisted deportation. The authorities left about 150,000 deported people without food or shelter between Adana and Aleppo, by the reports of the time."
     }
   ],
   "facts": {
@@ -121,7 +122,9 @@
     "war:bulgaria": "Germany could promise it Macedonia, which belonged to Serbia, and the Central Powers seemed to be winning",
     "city:belgrade": "Germany, Austria-Hungary and Bulgaria attacked Serbia from two sides with many more men and guns",
     "city:uskub": "Bulgaria attacked Serbia from the east and cut the railway to the south",
-    "city:salonika": "Greece was neutral; its prime minister had invited the British and French troops there, and its king had not"
+    "city:salonika": "Greece was neutral; its prime minister had invited the British and French troops there, and its king had not",
+    "fighting:bulgaria": "it wanted to keep the land it had taken in Macedonia, and it needed Germany for that",
+    "city:nish": "the Bulgarian army had not yet broken through to it"
   },
   "review": "unreviewed",
   "sources": [

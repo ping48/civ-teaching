@@ -1,7 +1,7 @@
 {
   "date": "1914-08",
   "general": {
-    "summary": "Within a week the quarrel over Serbia became a war between most of the great powers: Germany declared war on Russia and France, Britain declared war on Germany, and on 23 August Japan did so too. German armies marched through neutral Belgium into northern France, and in the east they surrounded a Russian army at Tannenberg. On the way German soldiers killed thousands of unarmed civilians in Belgium and northern France and burned towns, among them Leuven and, in Russian Poland, Kalisz.",
+    "summary": "Within a week the quarrel over Serbia became a war between most of the great powers: Germany declared war on Russia and France, and Britain on Germany; Japan followed on 23 August. German armies marched through neutral Belgium into northern France, and in the east they surrounded a Russian army at Tannenberg. On the way German soldiers killed thousands of unarmed civilians in Belgium and northern France and burned towns, among them Leuven and, in Russian Poland, Kalisz.",
     "why": "Germany expected to fight France and Russia at once, so its plan was to beat France in about six weeks, before Russia was ready. The quickest way led round the French forts and through Belgium, although the great powers, Prussia among them, had promised in 1839 to respect that country's neutrality. The attack on Belgium brought Britain in: it settled an argument in the British cabinet, though many ministers also feared a Germany that ruled the whole continent. Russia attacked earlier than Germany had expected, to help France. In what follows, Germany, Austria-Hungary and those who later joined them are called the Central Powers, and France, Russia, Britain and their partners the Allies."
   },
   "by_country": {
@@ -126,7 +126,19 @@
     "city:warsaw": "the German army was fighting in East Prussia and not yet in Poland",
     "city:brest_litovsk": "the front in the east was still far away from it",
     "city:vilna": "the front in the east was still far away from it",
-    "city:riga": "the front in the east was still far away from it"
+    "city:riga": "the front in the east was still far away from it",
+    "city:calais": "the German armies marched towards Paris and not to the coast",
+    "city:lille": "the German armies marched past it towards Paris",
+    "city:nancy": "French troops were holding the hills east of the city",
+    "city:paris": "the German armies had not yet reached it",
+    "city:reims": "the German armies had not yet reached it",
+    "city:verdun": "the Germans had not taken its ring of forts",
+    "city:ypres": "the German armies marched south towards Paris and passed it by",
+    "city:konigsberg": "the German army had just defeated the Russians at Tannenberg",
+    "city:lemberg": "the Russians were close to it but had not yet reached it",
+    "city:cracow": "the Russians had not yet got that far",
+    "city:przemysl": "the Russians had not yet got that far",
+    "city:czernowitz": "the Russians had not yet got that far"
   },
   "review": "unreviewed",
   "sources": [

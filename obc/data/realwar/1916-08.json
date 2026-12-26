@@ -14,7 +14,7 @@
       "why": "It now had to fight on three fronts and had almost no troops in Transylvania. The whole eastern front came under German control in all but name."
     },
     "ottoman": {
-      "summary": "An Ottoman attack towards the Suez Canal was beaten at Romani in the Sinai desert, while troops were sent to help Germany and Austria-Hungary in Galicia and Romania. In the desert around Deir ez-Zor its officials and armed bands went on murdering the deported Armenians.",
+      "summary": "An Ottoman attack towards the Suez Canal was beaten at Romani in the Sinai desert, while troops were sent to help Germany and Austria-Hungary in Galicia and Romania. In the desert around Deir ez-Zor gendarmes and armed bands were murdering the deported Armenians, about 200,000 people by the end of the year.",
       "why": "The government wanted to show its allies that it was a useful partner. It did so while its own front in the east was falling apart."
     },
     "france": {
@@ -39,7 +39,8 @@
       "countries": [
         "ottoman"
       ],
-      "text": "Around Deir ez-Zor armed bands under Ottoman officials went on murdering the deported Armenians through the month."
+      "genocide": true,
+      "text": "The Armenian genocide went on: through the whole month gendarmes and armed bands under the governor of Deir ez-Zor led the deported Armenians out of the camps in groups and murdered them along the river Khabur. By the end of the year they had killed about 200,000 people there; a report of the middle of August already gave this number, so the exact dates are not certain."
     }
   ],
   "facts": {
@@ -180,7 +181,7 @@
       "title": "Armenian National Institute, 'Chronology of the Armenian Genocide'",
       "url": "https://www.armenian-genocide.org/1916-2.html",
       "seen": "page read",
-      "for": "the killings of August"
+      "for": "the killings of August; a report of 14 August 1916"
     }
   ]
 }

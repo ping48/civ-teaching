@@ -52,7 +52,16 @@
       "countries": [
         "ottoman"
       ],
-      "text": "In the east of the empire and in the Caucasus Ottoman troops killed Armenians, and Armenian units killed Muslims. Several hundred thousand people were in flight."
+      "genocide": true,
+      "text": "In the east of the empire and in the Caucasus Ottoman troops killed Armenians, and Armenian units killed Muslims. Several hundred thousand people were in flight. Some historians see the killing of Armenians in 1918 as a continuation of the genocide."
+    },
+    {
+      "countries": [
+        "germany",
+        "austria",
+        "russia"
+      ],
+      "text": "German and Austro-Hungarian troops occupied Ukraine and took grain there. They punished peasants who resisted."
     }
   ],
   "facts": {
@@ -124,7 +133,9 @@
     "war:russia": "Lenin's government needed peace at any price to stay in power, and the German army was marching on Petrograd",
     "city:erzurum": "the Russian army had gone home, and the small Armenian units there could not hold it",
     "city:paris": "the German attack of March 1918 was aimed at the British army and stopped far from the city",
-    "city:brest_litovsk": "Russia had given up all claim to it in the peace treaty signed there"
+    "city:brest_litovsk": "Russia had given up all claim to it in the peace treaty signed there",
+    "city:kars": "the Ottoman army had not yet reached it, although Russia had given it up in the peace treaty",
+    "city:batum": "the Ottoman army had not yet reached it, although Russia had given it up in the peace treaty"
   },
   "review": "unreviewed",
   "sources": [
@@ -193,6 +204,12 @@
       "url": "https://en.wikipedia.org/wiki/March_Days",
       "seen": "passages read",
       "for": "about 3,000 by most independent historians, 12,000 by Azerbaijani officials"
+    },
+    {
+      "title": "Aschot Hayruni, on the massacre of the Armenians of Baku in 1918 (Kiel University Publishing, 2024), abstract",
+      "url": "https://macau.uni-kiel.de/receive/macau_mods_00004096?lang=en",
+      "seen": "passages read",
+      "for": "the view that the Ottoman government meant to continue the genocide until the end of the war (abstract only)"
     }
   ]
 }

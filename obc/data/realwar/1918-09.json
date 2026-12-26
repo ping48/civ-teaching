@@ -1,7 +1,7 @@
 {
   "date": "1918-09",
   "general": {
-    "summary": "In this month the Central Powers began to collapse: Allied troops broke the Bulgarian front in Macedonia, and Bulgaria signed an armistice on 29 September; the British destroyed the Ottoman armies in Palestine; and in the west the Allies broke into the Hindenburg Line. On 29 September Germany's army leaders told their government that the war was lost and that it had to ask for an armistice at once. In Baku on the Caspian Sea Azerbaijani irregulars and the Ottoman-led Army of Islam killed between 10,000 and 30,000 Armenians.",
+    "summary": "The Central Powers began to collapse: Bulgaria signed an armistice on 29 September, the British destroyed the Ottoman armies in Palestine, and in the west the Allies broke into the Hindenburg Line. On 29 September Germany's army leaders told their government that the war was lost and that it had to ask for an armistice at once. In Baku on the Caspian Sea Azerbaijani irregulars and the Ottoman-led Army of Islam killed between 10,000 and 30,000 Armenians.",
     "why": "The army leaders feared that the front could break at any hour. The collapse of Bulgaria had cut the road to the Ottoman Empire and opened the way to Austria-Hungary, and there were no reserves to close the gap. Ludendorff also wanted politicians from parliament to form a new government and to be the ones who asked for peace. In that way the army's leaders hoped to escape the blame for the defeat. Later they claimed that the army had been undefeated and 'stabbed in the back' by politicians and revolutionaries; this was false, for they themselves had asked for the armistice. The claim did great harm to the German republic."
   },
   "by_country": {
@@ -39,7 +39,8 @@
       "countries": [
         "ottoman"
       ],
-      "text": "After the capture of Baku on 15 September Azerbaijani irregulars and soldiers of the Ottoman-led Army of Islam killed between 10,000 and 30,000 Armenians in the city. An Armenian commission counted 8,988 dead. In March Bolshevik and Armenian forces had killed thousands of Azerbaijanis and other Muslims there."
+      "genocide": true,
+      "text": "After the capture of Baku on 15 September Azerbaijani irregulars and soldiers of the Ottoman-led Army of Islam killed between 10,000 and 30,000 Armenians in the city. An Armenian commission counted 8,988 dead. Some historians see the killing of Armenians in 1918 as a continuation of the genocide. In March Bolshevik and Armenian forces had killed thousands of Azerbaijanis and other Muslims there."
     },
     {
       "countries": [
@@ -115,7 +116,10 @@
   "because": {
     "war:bulgaria": "Germany could promise it Macedonia, and the Central Powers had seemed to be winning",
     "city:uskub": "French cavalry reached it after the Bulgarian front in Macedonia had broken",
-    "city:jerusalem": "the British had held it since December 1917 and now conquered the rest of Palestine"
+    "city:jerusalem": "the British had held it since December 1917 and now conquered the rest of Palestine",
+    "fighting:germany": "its army leaders asked for an armistice only in the last days of the month",
+    "city:damascus": "British and Arab troops reached it only on 1 October",
+    "city:aleppo": "the British and Arab troops had not yet got so far north"
   },
   "review": "unreviewed",
   "sources": [
@@ -208,6 +212,12 @@
       "url": "https://en.wikipedia.org/wiki/Spanish_flu",
       "seen": "passages read",
       "for": "the second wave from the second half of August 1918"
+    },
+    {
+      "title": "Aschot Hayruni, on the massacre of the Armenians of Baku in 1918 (Kiel University Publishing, 2024), abstract",
+      "url": "https://macau.uni-kiel.de/receive/macau_mods_00004096?lang=en",
+      "seen": "passages read",
+      "for": "the view that the Ottoman government meant to continue the genocide until the end of the war (abstract only)"
     }
   ]
 }

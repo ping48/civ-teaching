@@ -39,7 +39,8 @@
       "countries": [
         "ottoman"
       ],
-      "text": "The murder of the deported Armenians in the region of Deir ez-Zor by armed bands under Ottoman officials went on into the autumn. Of the hundreds of thousands who had reached the desert, few were left alive."
+      "genocide": true,
+      "text": "The murder of the deported Armenians around Deir ez-Zor by armed bands under Ottoman officials went on into the autumn. It was the last great wave of the genocide: of the hundreds of thousands who had reached the desert, few were left alive."
     }
   ],
   "facts": {
@@ -103,7 +104,8 @@
     "us_at_war": false
   },
   "because": {
-    "city:gallipoli": "the Allies had left the peninsula in January 1916 and did not try again"
+    "city:gallipoli": "the Allies had left the peninsula in January 1916 and did not try again",
+    "fighting:serbia": "its army was fighting beside the Allies on the front north of Salonika"
   },
   "review": "unreviewed",
   "sources": [

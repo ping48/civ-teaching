@@ -116,7 +116,9 @@
   "because": {
     "city:lodz": "the Germans attacked again in November, and the Russians, short of shells, drew back towards Warsaw",
     "city:belgrade": "the Serbian army counter-attacked at the river Kolubara and drove the exhausted invaders out",
-    "city:cracow": "Austria-Hungary stopped the Russians at Limanowa in December 1914"
+    "city:cracow": "Austria-Hungary stopped the Russians at Limanowa in December 1914",
+    "city:nish": "the Serbian army had driven the invaders out of the whole country",
+    "city:uskub": "the Serbian army had driven the invaders out of the whole country"
   },
   "review": "unreviewed",
   "sources": [

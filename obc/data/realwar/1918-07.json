@@ -26,7 +26,7 @@
       "why": "Tanks, guns, aircraft and infantry followed one plan and protected each other. The success at Hamel became the model for a much larger attack."
     },
     "russia": {
-      "summary": "The former Tsar and his family were killed in Yekaterinburg. In Moscow the Bolsheviks put down a rising of their last allies in the government.",
+      "summary": "Bolshevik guards shot the former Tsar and his family in Yekaterinburg. In Moscow the Bolsheviks put down a rising of their last allies in the government.",
       "why": "The civil war was now fought in the south, on the Volga and in Siberia. The Bolsheviks ruled as the only party and used more and more terror."
     },
     "italy": {
@@ -39,7 +39,8 @@
       "countries": [
         "ottoman"
       ],
-      "text": "In July the Ottoman army marched on Urmia in Persia. From 18 July tens of thousands of Assyrians and Armenians fled south towards the British at Hamadan; Ottoman troops and Kurdish bands attacked them on the way, killed thousands and carried off women, and others died of exhaustion. Earlier in the year Christian militias in Urmia had killed Muslims."
+      "genocide": true,
+      "text": "In July the Ottoman army marched on Urmia in Persia, and from 18 July tens of thousands of Assyrians and Armenians fled south towards the British at Hamadan. Ottoman troops and Kurdish bands attacked them on the way, killed thousands and carried off women, and others died of exhaustion. Many historians count this as part of the genocide of the Assyrians. Earlier in the year Christian militias in Urmia had killed Muslims."
     },
     {
       "countries": [

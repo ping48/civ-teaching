@@ -46,7 +46,8 @@
       "countries": [
         "ottoman"
       ],
-      "text": "As they advanced through Palestine and Syria the British freed between 100,000 and 150,000 Armenian survivors of the genocide, whom the Ottoman army had made to work for it. The Ottoman state had killed the families of many of them, and many children had been taken into other homes."
+      "genocide": true,
+      "text": "As they advanced through Palestine and Syria the British freed between 100,000 and 150,000 Armenian survivors of the genocide, whom the Ottoman army had made to work for it. The Ottoman state had killed the families of many of them, and other families had taken many of the children into their homes."
     }
   ],
   "facts": {
@@ -121,7 +122,13 @@
     "city:aleppo": "British and Arab forces followed the beaten Ottoman army north",
     "city:lille": "the German army had to retreat from northern France after the Hindenburg Line had been broken",
     "city:nish": "the Serbian army marched back into its country after Bulgaria had given up",
-    "city:trieste": "Italy's last attack began only on 24 October"
+    "city:trieste": "Italy's last attack began only on 24 October",
+    "fighting:germany": "it had asked for an armistice, but the Allies had not yet told it their terms",
+    "government:germany": "a new government based on parliament had just been formed, and the revolution broke out only in November",
+    "fighting:austria": "it had asked for an armistice, but it signed one only on 3 November",
+    "government:austria": "Emperor Karl still had a government in Vienna, although the peoples of the empire were already setting up their own states",
+    "fighting:belgium": "its army was advancing with the Allies to free the country",
+    "city:trent": "Italy's last attack began only on 24 October"
   },
   "review": "unreviewed",
   "sources": [

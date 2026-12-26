@@ -1,7 +1,7 @@
 {
   "date": "1916-07",
   "general": {
-    "summary": "On 1 July the British and French attacked on the river Somme in northern France; on that one day the British army had 57,470 casualties, men killed, wounded or missing, and 19,240 of them were dead. In the Syrian desert the Ottoman government had its officials and armed bands kill the Armenians who were still alive in the camps around Deir ez-Zor, about 200,000 people by the autumn. This was the last great wave of the Armenian genocide.",
+    "summary": "On 1 July the British and French attacked on the river Somme in northern France; on that one day the British army had 57,470 casualties, men killed, wounded or missing, and 19,240 of them were dead. In the Syrian desert the Ottoman government had the camps around Deir ez-Zor emptied, and gendarmes and armed bands began to murder the Armenians who were still alive there. It was the last great wave of the Armenian genocide, and by the end of the year it had killed about 200,000 people.",
     "why": "The British had fired for a week and believed that the German trenches were destroyed. But many shells did not explode, few were of the right kind to reach deep shelters, and the barbed wire was often uncut. The Germans came up from their shelters and shot down the attackers, many of whom had been told to walk forward in lines. Further south the French and some British units had more guns for each metre of front and reached their goals. The battle went on, because the generals wanted to wear the German army down and to help Verdun, and in that it partly succeeded; historians still disagree about whether it was worth the price."
   },
   "by_country": {
@@ -14,7 +14,7 @@
       "why": "German officers took over the command of more and more of its front. Its army needed the help, but many Austro-Hungarian officers felt humiliated."
     },
     "ottoman": {
-      "summary": "At Deir ez-Zor the new governor, Salih Zeki, had the Armenians in the camps taken out in groups, and armed bands murdered them there and along the river Khabur, about 200,000 people by the autumn, many of them children. With them the genocide had killed most of the empire's Armenians: historians count between 600,000 and 1.5 million dead, commonly about a million or more.",
+      "summary": "At Deir ez-Zor the new governor, Salih Zeki, had the Armenians in the camps led out in groups, and from the end of July gendarmes and armed bands murdered them along the river Khabur, women and children too. With them the genocide killed most of the empire's Armenians: historians count between 600,000 and 1.5 million dead, commonly about a million or more.",
       "why": "The government in Constantinople gave the order to clear the camps. An earlier governor, Ali Suad, had tried to feed and house people, and the government had moved him away. The Turkish state rejects the word genocide and says that the deportations were a wartime measure; most historians of the subject and more than thirty governments use it. Further north-east the Russians took the town of Erzincan."
     },
     "france": {
@@ -26,8 +26,8 @@
       "why": "Whole streets and villages lost their young men at once. In a small attack at Fromelles on 19 July more than 5,500 Australians were killed, wounded or captured within a day. The commander, Sir Douglas Haig, had hoped to break through, and he went on attacking for more than four months."
     },
     "russia": {
-      "summary": "Russia went on attacking in Galicia. In Central Asia an order to call up Muslim men for work behind the front led to a great revolt, which the army put down by killing whole communities.",
-      "why": "The people there had been free from army service and had lost much land to Russian settlers. The rebels killed several thousand settlers, and the army answered by killing whole communities; people fled over the mountains to China. Most estimates of the dead run from about 100,000 to 270,000, and some are higher."
+      "summary": "Russia went on attacking in Galicia. In Central Asia an order to call up Muslim men for work behind the front led to a great revolt: the rebels killed more than 2,000 settlers, and the army answered by killing whole communities.",
+      "why": "The people there had been free from army service and had lost much land to Russian settlers. The new order set off the revolt. Hundreds of thousands of people fled over the mountains to China. Most estimates of the dead run from about 100,000 to 270,000, and some are higher."
     },
     "italy": {
       "summary": "Italy moved troops and guns from the mountains back to the Isonzo in secret.",
@@ -39,19 +39,21 @@
       "countries": [
         "ottoman"
       ],
-      "text": "In the summer of 1916 the Ottoman government had the Armenians still alive in the camps around Deir ez-Zor killed. Armed bands under its officials murdered about 200,000 people there and along the river Khabur by the autumn. In the whole genocide most historians count between 600,000 and 1.5 million dead."
+      "genocide": true,
+      "text": "In July the Ottoman governor of Deir ez-Zor, Salih Zeki, began to have the camps emptied. From the end of the month gendarmes and armed bands under his orders murdered the Armenians along the river Khabur. By the end of the year they had killed about 200,000 people. In the whole genocide most historians count between 600,000 and 1.5 million dead."
     },
     {
       "countries": [
         "ottoman"
       ],
-      "text": "In the same years Ottoman troops, militias and Kurdish tribes killed Assyrian, Syriac and Chaldean Christians. Their own delegation counted about 250,000 dead after the war, a figure that cannot be checked."
+      "genocide": true,
+      "text": "In the same years Ottoman troops, militias and Kurdish tribes killed Assyrian, Syriac and Chaldean Christians. Their own delegation counted about 250,000 dead after the war, a figure that cannot be checked. Many historians count this as genocide too."
     },
     {
       "countries": [
         "russia"
       ],
-      "text": "The Russian army put down a revolt in Central Asia by killing whole communities. Most estimates of the dead, with those who died while fleeing to China, run from about 100,000 to 270,000, and some are higher; most were Kyrgyz and Kazakhs."
+      "text": "In Central Asia people rose against an order to call up Muslim men for work behind the front. The rebels killed more than 2,000 Russian settlers, and the Russian army answered by killing whole communities. Most estimates of the dead, with those who died while fleeing to China, run from about 100,000 to 270,000, and some are higher; most were Kyrgyz and Kazakhs."
     }
   ],
   "facts": {
@@ -166,7 +168,7 @@
       "title": "Armenian National Institute, 'Chronology of the Armenian Genocide'",
       "url": "https://www.armenian-genocide.org/1916-2.html",
       "seen": "page read",
-      "for": "Salih Zeki; reports of 200,000 killed by the middle of August; the fall of Erzincan"
+      "for": "Salih Zeki; reports of 200,000 killed by the middle of August; the fall of Erzincan; a report of 14 August 1916 that 200,000 had been killed on the Khabur"
     },
     {
       "title": "Wikipedia, 'Deir ez-Zor camps'",
@@ -178,7 +180,7 @@
       "title": "Wikipedia, 'Central Asian revolt of 1916'",
       "url": "https://en.wikipedia.org/wiki/Central_Asian_revolt_of_1916",
       "seen": "passages read",
-      "for": "the causes; estimates of 100,000 to 500,000 dead; the estimates: Sokol about 270,000, Kyrgyz sources 100,000 to 270,000, others up to 500,000"
+      "for": "the causes; estimates of 100,000 to 500,000 dead; the estimates: Sokol about 270,000, Kyrgyz sources 100,000 to 270,000, others up to 500,000; 2,325 Russian civilians dead and 1,384 missing"
     },
     {
       "title": "Wikipedia, 'Brusilov offensive'",
@@ -197,6 +199,12 @@
       "url": "https://en.wikipedia.org/wiki/Battle_of_Fromelles",
       "seen": "passages read",
       "for": "19 and 20 July; 5,533 Australian casualties"
+    },
+    {
+      "title": "Armenian Genocide Museum-Institute, on Salih Zeki",
+      "url": "https://genocide-museum.am/eng/28_April_20.php",
+      "seen": "passages read",
+      "for": "appointed on 26 April 1916; about 192,750 killed; his sentence of 1920"
     }
   ]
 }

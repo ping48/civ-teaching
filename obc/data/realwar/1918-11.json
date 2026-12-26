@@ -1,8 +1,8 @@
 {
   "date": "1918-11",
   "general": {
-    "summary": "The war ended. Austria-Hungary signed an armistice with Italy on 3 November, revolution broke out in Germany and the Kaiser gave up his throne on 9 November, and on 11 November at eleven o'clock in the morning the guns fell silent in the west. Between nine and eleven million soldiers had died in the war, and millions of civilians with them.",
-    "why": "Germany signed because its army was beaten, its allies had given up, its people were hungry and its soldiers and workers no longer obeyed. The terms were hard: it had to leave all occupied land within two weeks, give up its fleet and many of its guns, and let Allied troops occupy the land west of the Rhine. Britain and its allies kept up the blockade until 1919, so people in Germany were still hungry after the fighting had stopped. The armistice was signed soon after five in the morning, but it began only at eleven, and more than 2,700 men died on that last day. For many people in eastern Europe and the Middle East the fighting did not end, because civil wars, revolutions and border wars went on for years."
+    "summary": "The war ended: Austria-Hungary signed an armistice on 3 November, revolution broke out in Germany, and the Kaiser gave up his throne on 9 November. On 11 November at eleven o'clock in the morning the guns fell silent in the west. Between nine and eleven million soldiers had died in the war, and millions of civilians with them.",
+    "why": "Germany signed because its army was beaten, its allies had given up, its people were hungry and its soldiers and workers no longer obeyed. The terms were hard: it had to leave Belgium, France and Alsace-Lorraine within about two weeks, give up its fleet and many of its guns, and let Allied troops occupy the land west of the Rhine. Britain and its allies kept up the blockade until 1919, so people in Germany were still hungry after the fighting had stopped. The armistice was signed soon after five in the morning, but it began only at eleven, and more than 2,700 men died on that last day. For many people in eastern Europe and the Middle East the fighting did not end, because civil wars, revolutions and border wars went on for years."
   },
   "by_country": {
     "germany": {
@@ -47,7 +47,8 @@
       "countries": [
         "ottoman"
       ],
-      "text": "During the war the Ottoman government had killed most of its Armenian subjects: most historians count between 600,000 and 1.5 million dead. Its troops and bands also killed Assyrians, about 250,000 by their own count, which is uncertain, and it deported and killed Ottoman Greeks; how many died before the end of the war is not agreed."
+      "genocide": true,
+      "text": "During the war the Ottoman government had killed most of its Armenian subjects in the genocide: most historians count between 600,000 and 1.5 million dead. Its troops and bands also killed Assyrians, about 250,000 by their own count, which is uncertain, and it deported and killed Ottoman Greeks; how many died before the end of the war is not agreed."
     },
     {
       "countries": [
@@ -155,7 +156,9 @@
     "city:trieste": "the Austro-Hungarian army had fallen apart, and Italian troops landed there on 3 November",
     "city:trent": "the Austro-Hungarian army had fallen apart, and Italian troops marched in on 3 November",
     "city:bucharest": "the armistice required the German army to leave Romania",
-    "city:czernowitz": "Romanian troops marched in when the empire fell apart"
+    "city:czernowitz": "Romanian troops marched in when the empire fell apart",
+    "city:constantinople": "Allied warships lay in front of it after the armistice, but it was still the Ottoman capital",
+    "city:gallipoli": "the armistice let the Allies occupy the forts of the straits but did not take the land from the empire"
   },
   "review": "unreviewed",
   "sources": [

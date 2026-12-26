@@ -15,7 +15,7 @@
     },
     "ottoman": {
       "summary": "An Ottoman force crossed the desert, attacked the Suez Canal in Egypt and was beaten back. At the end of the month the government had the army take the weapons away from its Armenian soldiers and put them into labour units; later, soldiers and gendarmes murdered most of these men.",
-      "why": "The government blamed the Armenian soldiers for the defeat at Sarikamish. Historians reject the charge: Enver Pasha's own plan had caused the disaster, and he himself had praised the Armenian soldiers a few weeks before. They see it as a pretext. Without weapons the men could not defend themselves or their families, and this became one of the first steps of the Armenian genocide, the destruction of the Armenian people that the government began in the spring."
+      "why": "The government blamed the Armenian soldiers for the defeat at Sarikamish. Historians reject the charge: Enver Pasha's own plan had caused the disaster, and he himself had praised the Armenian soldiers a few weeks before. They see it as a pretext. Without weapons the men could not defend themselves or their families, and the government began the destruction of the Armenian people in the spring."
     },
     "france": {
       "summary": "France began a new large attack in Champagne on 16 February, which cost it tens of thousands of men and moved the front by a few kilometres at most.",
@@ -39,7 +39,8 @@
       "countries": [
         "ottoman"
       ],
-      "text": "At the end of February the Ottoman government had its Armenian soldiers disarmed and put into labour units. It said that they had betrayed the army at Sarikamish, which historians reject as a pretext. In the following months Ottoman soldiers and gendarmes killed most of them."
+      "genocide": true,
+      "text": "At the end of February the Ottoman government had its Armenian soldiers disarmed and put into labour units. It said that they had betrayed the army at Sarikamish, which historians reject as a pretext. In the following months Ottoman soldiers and gendarmes killed most of them. This was one of the first steps of the Armenian genocide."
     },
     {
       "countries": [
@@ -52,7 +53,8 @@
       "countries": [
         "ottoman"
       ],
-      "text": "From January to May 1915 Ottoman troops and Kurdish bands who had marched into north-western Persia killed Armenian and Assyrian Christians in the villages around Urmia and Salmas. Thousands died, many of them of hunger and disease; estimates differ."
+      "genocide": true,
+      "text": "From January to May 1915 Ottoman troops and Kurdish bands who had marched into north-western Persia killed Armenian and Assyrian Christians in the villages around Urmia and Salmas. Thousands died, many of them of hunger and disease; estimates differ. The killing of the Assyrians in these years, too, is counted as genocide by many historians."
     }
   ],
   "facts": {

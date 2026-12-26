@@ -1,7 +1,7 @@
 {
   "date": "1915-08",
   "general": {
-    "summary": "The Ottoman government was destroying the Armenian people: its gendarmes, soldiers and armed bands had shot most of the men, and they were driving the women, children and old people south towards the Syrian desert, killing many on the way. By the reports of the time more than a hundred thousand survivors reached Aleppo this month; this was the Armenian genocide, in which most historians count between 600,000 and 1.5 million dead. In the war German troops entered Warsaw on 5 August and the Russians lost all of Poland, while at Gallipoli a new British landing at Suvla Bay failed.",
+    "summary": "In the Armenian genocide the Ottoman government's gendarmes, soldiers and armed bands had shot most of the Armenian men, and they were driving the women, children and old people towards the Syrian desert and killing many on the way. By the reports of the time more than a hundred thousand survivors reached Aleppo this month; most historians count between 600,000 and 1.5 million dead in the whole genocide. In the war German troops entered Warsaw on 5 August and the Russians lost all of Poland, while at Gallipoli a new British landing at Suvla Bay failed.",
     "why": "The leaders of the ruling party, the Committee of Union and Progress, wanted to rid the empire of the Armenians, and most historians conclude that they meant them to die, by killing or by hunger and disease. That is why they call it genocide. The government had prepared almost no food, water or shelter for the people it drove away. Its soldiers and Kurdish tribes killed Assyrian and other Christians as well. The Turkish state accepts that many Armenians died but says that they were moved for military reasons in wartime, and it rejects the word. Most historians of the subject and more than thirty governments use it, and survivors, foreign witnesses and Ottoman documents record what was done."
   },
   "by_country": {
@@ -14,8 +14,8 @@
       "why": "Germany and Austria-Hungary could not agree about who should rule Poland. They divided the occupied country between them and took food and workers from it."
     },
     "ottoman": {
-      "summary": "Ottoman gendarmes and bands killed deported Armenians on the roads, and those who survived came to Aleppo, where typhus spread among them; in Beirut Cemal Pasha had eleven Arab politicians and writers hanged. The authorities sent convoys of Armenians on into the desert, to camps along the Euphrates as far as Deir ez-Zor, and south by Hama and Homs to Damascus and the Hauran, where very many died of hunger and disease.",
-      "why": "The orders came from Talaat Pasha's Ministry of the Interior. In Syria the governor, Cemal Pasha, let some Armenians work and live, but he did not stop the deportations. People in Aleppo and Damascus saw the convoys. Some of them, Arabs, Armenians, Turks and foreigners, hid people, fed them or took in orphans, and others bought or took away children and women. Many of those children lost their names and grew up without knowing who their parents had been."
+      "summary": "Soldiers and gendarmes drove convoys of Armenians on from Aleppo, to camps along the Euphrates as far as Deir ez-Zor, and south to Damascus and the Hauran, where very many died of hunger and disease. On the way gendarmes, bands and others carried off women, girls and children or bought and sold them, and many of the children never learned again who their parents had been.",
+      "why": "The orders came from Talaat Pasha's Ministry of the Interior. In Syria the governor, Cemal Pasha, let some Armenians work and live, but he did not stop the deportations. The government said that the Armenians had risen against it, and many people believed this. Everyone in Aleppo and Damascus could see the convoys. Some people, Arabs, Armenians, Turks and foreigners, hid the deported, fed them or took in orphans."
     },
     "france": {
       "summary": "France made ready for its autumn attack, and parliament passed a law about who should work in factories and who should fight.",
@@ -39,7 +39,22 @@
       "countries": [
         "ottoman"
       ],
-      "text": "Ottoman gendarmes, soldiers and bands killed most of the Armenian men and drove the women, children and old people south. By the reports of the time more than a hundred thousand reached Aleppo in August; from there the authorities sent them on along the Euphrates towards Deir ez-Zor and south to Damascus and the Hauran, without enough food, water or shelter. In the whole genocide most historians count between 600,000 and 1.5 million dead, commonly about a million or more."
+      "genocide": true,
+      "text": "Ottoman gendarmes, soldiers and bands killed most of the Armenian men and drove the women, children and old people south. By the reports of the time more than a hundred thousand reached Aleppo in August. From there the authorities sent them on along the Euphrates towards Deir ez-Zor and south to Damascus and the Hauran, without enough food, water or shelter. In the whole genocide most historians count between 600,000 and 1.5 million dead, commonly about a million or more."
+    },
+    {
+      "countries": [
+        "ottoman"
+      ],
+      "genocide": true,
+      "text": "Gendarmes, armed bands and people along the roads carried off Armenian women, girls and children, or bought and sold them. The government had many children given to Muslim families. They lost their language, their faith and often their names, and no one knows exactly how many there were."
+    },
+    {
+      "countries": [
+        "ottoman"
+      ],
+      "genocide": true,
+      "text": "Ottoman troops and Kurdish tribes went on killing Assyrian and other Christians, in Hakkari and in the province of Diyarbekir. The Assyrians call it Sayfo, 'the sword', and many historians count it as genocide."
     },
     {
       "countries": [
@@ -116,7 +131,9 @@
   "because": {
     "city:warsaw": "the Russian army, short of guns and shells, gave up Poland so as not to be surrounded",
     "city:brest_litovsk": "the Russians burned and left the fortress during their great retreat",
-    "city:gallipoli": "Ottoman troops had also stopped the new Allied landing at Suvla Bay in August 1915"
+    "city:gallipoli": "Ottoman troops had also stopped the new Allied landing at Suvla Bay in August 1915",
+    "city:vilna": "the Russian front to the west of it had not yet given way",
+    "city:riga": "the Germans had come close to it but had not crossed the river Dvina"
   },
   "review": "unreviewed",
   "sources": [
@@ -148,7 +165,7 @@
       "title": "Wikipedia, 'Armenian genocide'",
       "url": "https://en.wikipedia.org/wiki/Armenian_genocide",
       "seen": "passages read",
-      "for": "Aleppo, the camps, Cemal Pasha's district, helpers, the Turkish state's position, 36 countries that recognize the genocide"
+      "for": "Aleppo, the camps, Cemal Pasha's district, helpers, the Turkish state's position, 36 countries that recognize the genocide; women and children carried off, sold or given to Muslim families; the death penalty for hiding Armenians"
     },
     {
       "title": "Armenian National Institute, 'Chronology of the Armenian Genocide'",

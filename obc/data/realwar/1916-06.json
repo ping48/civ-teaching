@@ -47,7 +47,7 @@
         "france",
         "germany"
       ],
-      "text": "On 22 June French aircraft bombed Karlsruhe in Germany and killed 120 people. Many were children at a circus; the airmen had meant to hit the railway station and had old maps."
+      "text": "On 22 June French aircraft bombed Karlsruhe in Germany and killed 120 people. Many were children at a circus; the airmen had meant to hit the railway station and had old maps. In the whole war Allied bombs killed about 740 civilians in Germany, by one count."
     }
   ],
   "facts": {
@@ -110,7 +110,8 @@
     "us_at_war": false
   },
   "because": {
-    "city:czernowitz": "the Austro-Hungarian army there collapsed under Brusilov's attack in June 1916"
+    "city:czernowitz": "the Austro-Hungarian army there collapsed under Brusilov's attack in June 1916",
+    "city:trent": "the front in the mountains hardly moved, and Italy attacked mostly on the river Isonzo"
   },
   "review": "unreviewed",
   "sources": [
@@ -185,6 +186,12 @@
       "url": "https://web1.karlsruhe.de/db/stadtchronik/detail.php?id=813",
       "seen": "passages read",
       "for": "120 dead and 169 injured; the children; the old maps"
+    },
+    {
+      "title": "Open University (OpenLearn), course page on air raids of the First World War",
+      "url": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=27349&section=1.4",
+      "seen": "search summary only",
+      "for": "740 civilians killed in Germany by Allied bombs"
     }
   ]
 }

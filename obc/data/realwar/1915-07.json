@@ -1,7 +1,7 @@
 {
   "date": "1915-07",
   "general": {
-    "summary": "Ottoman gendarmes, soldiers and bands were killing or driving out the Armenians in nearly every province: they usually shot the men first and then marched the women, children and old people towards Syria. Germany and Austria-Hungary attacked the Russian front in Poland from the north and the south at once. The Russians began to retreat out of the whole country, and their army burned villages and drove hundreds of thousands of people from their homes, many of them Jews.",
+    "summary": "The Armenian genocide was at its height: in nearly every province Ottoman gendarmes, soldiers and bands shot the men and marched the women, children and old people towards Syria, and they robbed and killed many on the way. Germany and Austria-Hungary attacked the Russian front in Poland from the north and the south at once. The Russians began to retreat out of the whole country, and their army burned villages and drove hundreds of thousands of people from their homes, many of them Jews.",
     "why": "The Russian front in Poland stuck out to the west like a bag, and the Central Powers wanted to close the bag behind the armies in it. The Russian command preferred to give up land and save its soldiers. It ordered villages, bridges and crops to be destroyed so that the enemy would find nothing, and it forced many people to leave. In the Ottoman Empire the war hid what was being done, and the state sold the houses and belongings of the Armenians, or gave them to others. Muslim refugees, who had themselves been driven out of the Balkans or had fled from the Russians, were settled in many of the empty villages."
   },
   "by_country": {
@@ -14,8 +14,8 @@
       "why": "On both fronts it was now better at defending than at attacking. Its losses since 1914 had been so great that many units consisted of new recruits and older men."
     },
     "ottoman": {
-      "summary": "In Trebizond, Sivas, Harput, Diyarbekir, Bitlis and Mush officials, soldiers and armed bands killed or deported whole Armenian communities. When the Russian army withdrew from Van at the end of the month, the Armenians of the region fled with it, and tens of thousands of them died on the way or soon afterwards.",
-      "why": "The Special Organization, gendarmes and bands did most of the killing; soldiers murdered the Armenians in the army's labour units. On the road the escorts and bands robbed and killed the women and children, and many children were taken into Muslim families or sold. The German ambassador protested in writing, but the government did not answer, and Germany did not press its ally. At Musa Dagh near the coast about 4,000 Armenians refused to go and held out on a mountain for 53 days, until French ships rescued them in September."
+      "summary": "In Trebizond, Sivas, Harput, Diyarbekir, Bitlis and Mush officials, soldiers and armed bands killed or deported whole Armenian communities, on the orders of the ruling party, the Committee of Union and Progress. They carried off women and girls or sold them, and officials gave Armenian children to Muslim families.",
+      "why": "The Special Organization, gendarmes and bands did most of the killing; soldiers murdered the Armenians in the army's labour units. The government wanted the children it spared to forget that they were Armenians. The German ambassador protested in writing, but the government did not answer, and Germany did not press its ally. At Musa Dagh near the coast about 4,000 Armenians refused to go and held out on a mountain for 53 days, until French ships rescued them in September."
     },
     "france": {
       "summary": "France prepared a great attack for the autumn. In July the Allies agreed to attack in France and Italy in order to help Russia.",
@@ -39,13 +39,29 @@
       "countries": [
         "ottoman"
       ],
-      "text": "In nearly every Ottoman province gendarmes, soldiers, the Special Organization and armed bands deported and killed the Armenians. They usually shot the men first; on the roads to Syria they robbed and killed women and children, and left the others without food and water."
+      "genocide": true,
+      "text": "In nearly every Ottoman province gendarmes, soldiers, the Special Organization and armed bands deported and killed the Armenians; this was the height of the genocide. They usually led the men away first and shot them. On the roads to Syria they robbed and killed women and children, and left the others without food and water. The leaders of the ruling party, the Committee of Union and Progress, had ordered it. In the whole genocide most historians count between 600,000 and 1.5 million dead."
     },
     {
       "countries": [
         "russia"
       ],
       "text": "As it retreated, the Russian army burned villages and crops and drove hundreds of thousands of people from their homes, among them very many Jews, whom its soldiers often robbed, beat and killed. By 1917 there were about five to six million refugees in the Russian Empire."
+    },
+    {
+      "countries": [
+        "ottoman"
+      ],
+      "genocide": true,
+      "text": "Gendarmes, armed bands and others carried off Armenian women and girls, forced them into marriage or service, or sold them. In July the government gave orders to share out Armenian orphans among Muslim homes, where many lost their language, their faith and their names."
+    },
+    {
+      "countries": [
+        "ottoman",
+        "russia"
+      ],
+      "genocide": true,
+      "text": "When the Russian army withdrew from Van at the end of July, the Armenians of the region fled with it. Tens of thousands of them died on the way or soon afterwards."
     }
   ],
   "facts": {
@@ -107,7 +123,8 @@
     "us_at_war": false
   },
   "because": {
-    "city:warsaw": "the Russian army was still holding the river Vistula, although it was close to being surrounded"
+    "city:warsaw": "the Russian army was still holding the river Vistula, although it was close to being surrounded",
+    "city:brest_litovsk": "the Russian army had not yet retreated that far"
   },
   "review": "unreviewed",
   "sources": [
@@ -133,7 +150,7 @@
       "title": "Wikipedia, 'Armenian genocide'",
       "url": "https://en.wikipedia.org/wiki/Armenian_genocide",
       "seen": "passages read",
-      "for": "the deportations, the theft of property, the settling of Muslim refugees, the attitude of Germany"
+      "for": "the deportations, the theft of property, the settling of Muslim refugees, the attitude of Germany; women and children carried off, sold or given to Muslim families; the death penalty for hiding Armenians"
     },
     {
       "title": "United States Holocaust Memorial Museum, 'The Armenian Genocide (1915-16): Overview'",

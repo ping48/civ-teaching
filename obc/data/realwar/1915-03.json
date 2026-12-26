@@ -15,7 +15,7 @@
     },
     "ottoman": {
       "summary": "The Ottoman army and its German advisers stopped the Allied fleet at the Dardanelles on 18 March, and in the town of Zeitun Ottoman soldiers killed Armenians and began to drive the others from their homes. In Syria, Lebanon and Palestine huge swarms of locusts ate the harvest, and a famine began that killed hundreds of thousands of people by 1918.",
-      "why": "The victory gave the government new confidence. Historians disagree about how much each cause of the famine counted: the blockade of the coast by Britain and France, the seizing of grain for the army, the orders of the governor, Cemal Pasha, who let little grain into Mount Lebanon, the locusts, or merchants who held grain back to sell it dearly."
+      "why": "The victory gave the government new confidence. Britain and France blockaded the coast, the army seized grain, and the locusts ate what grew. The governor, Cemal Pasha, let little grain into Mount Lebanon, and some merchants held it back to sell it dearly. Historians disagree about how much each of these causes of the famine counted."
     },
     "france": {
       "summary": "France ended its attack in Champagne on 17 March after heavy losses.",
@@ -39,7 +39,8 @@
       "countries": [
         "ottoman"
       ],
-      "text": "In the town of Zeitun and elsewhere Ottoman soldiers arrested and killed Armenians and began to drive the others from their homes."
+      "genocide": true,
+      "text": "In the town of Zeitun and elsewhere Ottoman soldiers arrested and killed Armenians and began to drive the others from their homes. It was one of the first acts of the Armenian genocide."
     },
     {
       "countries": [

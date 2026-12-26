@@ -1,7 +1,7 @@
 {
   "date": "1915-11",
   "general": {
-    "summary": "Serbia was conquered. Its army, its old king and very many civilians fled on foot across the snow-covered mountains of Albania, and in the following weeks tens of thousands of them died of cold, hunger and disease or were killed by Albanian bands and enemy fire. In Mesopotamia, the land of today's Iraq, Ottoman troops stopped a British advance on Baghdad at Ctesiphon.",
+    "summary": "Serbia was conquered, and its army, its old king and very many civilians fled on foot across the snow-covered mountains of Albania. In the following weeks tens of thousands of them died of cold, hunger and disease or were killed by Albanian bands and enemy fire. In Mesopotamia, the land of today's Iraq, Ottoman troops stopped a British advance on Baghdad at Ctesiphon.",
     "why": "The Serbian army would not surrender, and the only way out led over the mountains. It was winter, there was hardly any food, and Albanian bands, whose people had suffered under the Serbian army in the Balkan Wars, attacked the columns. The British had gone up the river Tigris with too few men, boats and doctors, because easy successes had made them careless. The Ottoman army there was now stronger than they thought. Germany and its allies had now won in the Balkans, but on the main fronts no decision was in sight."
   },
   "by_country": {
@@ -53,7 +53,8 @@
       "countries": [
         "ottoman"
       ],
-      "text": "The Ottoman authorities drove the Armenians in the camps around Aleppo on towards the desert, to Ras al-Ayn and along the Euphrates to Deir ez-Zor. Very many died of hunger and typhus or were killed by the escorts."
+      "genocide": true,
+      "text": "The Armenian genocide went on in Syria: the Ottoman authorities drove the people in the camps around Aleppo on towards the desert, to Ras al-Ayn and along the Euphrates to Deir ez-Zor. Very many died of hunger and typhus or were killed by the escorts."
     }
   ],
   "facts": {

@@ -39,7 +39,16 @@
       "countries": [
         "ottoman"
       ],
-      "text": "When the Russians entered Erzurum they found only a handful of Armenians alive in the province, which the Ottoman authorities had emptied in 1915. In the camps of Syria tens of thousands of deported Armenians died of hunger and typhus in the winter."
+      "genocide": true,
+      "text": "When the Russians entered Erzurum they found only a handful of Armenians alive in the province, which the Ottoman authorities had emptied in the genocide of 1915. In the camps of Syria tens of thousands of deported Armenians died of hunger and typhus in the winter."
+    },
+    {
+      "countries": [
+        "britain",
+        "france",
+        "germany"
+      ],
+      "text": "In the African colonies the armies of Britain, France and Germany used great numbers of African carriers, many of them forced to serve. Very many of them died of hunger, exhaustion and disease."
     }
   ],
   "facts": {
@@ -160,6 +169,18 @@
       "url": "https://en.wikipedia.org/wiki/Grigori_Rasputin",
       "seen": "passages read",
       "for": "his influence"
+    },
+    {
+      "title": "Wikipedia, 'East African campaign (World War I)'",
+      "url": "https://en.wikipedia.org/wiki/East_African_campaign_(World_War_I)",
+      "seen": "passages read",
+      "for": "forced carriers, and how many died"
+    },
+    {
+      "title": "National Army Museum, 'East Africa Campaign'",
+      "url": "https://www.nam.ac.uk/explore/east-africa-campaign",
+      "seen": "passages read",
+      "for": "around 100,000 carriers and camp followers dead on both sides; hunger among civilians"
     }
   ]
 }

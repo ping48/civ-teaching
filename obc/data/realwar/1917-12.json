@@ -26,8 +26,8 @@
       "why": "He went on foot to show respect for a city that is holy to Jews, Christians and Muslims. The submarines had not starved Britain, thanks to convoys and to more fields under the plough, but supplies were uneven."
     },
     "russia": {
-      "summary": "Russia stopped fighting. The Bolsheviks set up a secret police, the Cheka, and Finland declared its independence.",
-      "why": "The government wanted to break all resistance, and the Cheka soon arrested and shot people without trial. Generals and politicians who opposed the Bolsheviks gathered in the south, and a civil war began."
+      "summary": "Russia stopped fighting. The Bolsheviks set up a secret police, the Cheka, which soon arrested and shot people without trial, and Finland declared its independence.",
+      "why": "The government wanted to break all resistance. Generals and politicians who opposed the Bolsheviks gathered in the south, and a civil war began."
     },
     "italy": {
       "summary": "Italy held the Piave and Monte Grappa against further attacks. British and French divisions now held part of its front.",
@@ -42,6 +42,12 @@
         "italy"
       ],
       "text": "Hundreds of thousands of Italian soldiers had been captured at Caporetto. Tens of thousands of Italian prisoners died in camps in Austria-Hungary and Germany, mostly of hunger and disease; one estimate is about 100,000 in the whole war, and others are lower. The camps had little food, and the Italian government held back parcels because it saw the prisoners as deserters."
+    },
+    {
+      "countries": [
+        "russia"
+      ],
+      "text": "In December the Bolsheviks set up a secret police, the Cheka. In the following months it arrested people and shot some of them without trial."
     }
   ],
   "facts": {
