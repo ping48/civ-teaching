@@ -376,7 +376,9 @@ def _choose(state: GameState, person: dict, tags: set[str]) -> dict | None:
     silent = state.turn - record["inbox"][-1]["turn"]
     if silent >= rules["longest_silence"]:
         return best
-    if silent >= rules["usual_silence"] and set(best["when"]) - _SITUATIONS:
+    # In a slaughter that goes on month after month he writes seldom, and so to the end.
+    goes_on = "heavy_loss" in tags & set(record["tags"])
+    if silent >= rules["usual_silence"] and not goes_on and set(best["when"]) - _SITUATIONS:
         return best
     return best if set(best["when"]) - set(record["tags"]) - _NO_NEWS else None
 

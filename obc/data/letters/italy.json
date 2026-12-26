@@ -43,7 +43,7 @@
    "id": "salvatore_greco_heavy2",
    "person": "salvatore_greco",
    "earliest": "1914-10",
-   "latest": "1917-03",
+   "latest": "1917-06",
    "when": [
     "unit_attacked_heavy_loss",
     "unit_attacked",
@@ -60,7 +60,7 @@
    "id": "salvatore_greco_heavy3",
    "person": "salvatore_greco",
    "earliest": "1916-08",
-   "latest": "1918-01",
+   "latest": "1918-11",
    "when": [
     "unit_attacked_heavy_loss",
     "unit_attacked"
@@ -1579,7 +1579,7 @@
    "id": "salvatore_greco_heavy7",
    "person": "salvatore_greco",
    "earliest": "1914-10",
-   "latest": "1917-12",
+   "latest": "1918-11",
    "when": [
     "unit_attacked_heavy_loss",
     "unit_attacked"
@@ -1628,7 +1628,7 @@
    "id": "salvatore_greco_held2",
    "person": "salvatore_greco",
    "earliest": "1915-06",
-   "latest": "1917-10",
+   "latest": "1918-06",
    "when": [
     "unit_defended_heavy_loss",
     "unit_defended"
@@ -1676,7 +1676,7 @@
    "id": "salvatore_greco_card1",
    "person": "salvatore_greco",
    "earliest": "1914-08",
-   "latest": "1916-06",
+   "latest": "1918-11",
    "when": [
     "heavy_loss"
    ],
@@ -1747,6 +1747,36 @@
    "review": "unreviewed",
    "sources": [
     "Withdrawals of the Italian army later in the war, in a game in which discipline holds"
+   ]
+  },
+  {
+   "id": "salvatore_greco_card4",
+   "person": "salvatore_greco",
+   "earliest": "1916-06",
+   "latest": "1918-11",
+   "when": [
+    "heavy_loss"
+   ],
+   "form": "postcard",
+   "text": "Dear Signorina Maestra, I am alive. I have looked for a word for the rest, and we did not have it in class.\n\nSalvatore",
+   "review": "unreviewed",
+   "sources": [
+    "Free postcards for Italian soldiers (cartolina in franchigia), often with a few set words"
+   ]
+  },
+  {
+   "id": "salvatore_greco_card5",
+   "person": "salvatore_greco",
+   "earliest": "1917-03",
+   "latest": "1918-11",
+   "when": [
+    "heavy_loss"
+   ],
+   "form": "postcard",
+   "text": "Tell Mamma: alive. Only that.\n\nSalvatore",
+   "review": "unreviewed",
+   "sources": [
+    "Free postcards for Italian soldiers (cartolina in franchigia), often with a few set words"
    ]
   }
  ]

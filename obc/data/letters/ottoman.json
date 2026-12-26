@@ -43,7 +43,7 @@
    "id": "yusuf_nahhas_heavy2",
    "person": "yusuf_nahhas",
    "earliest": "1914-12",
-   "latest": "1917-01",
+   "latest": "1917-06",
    "when": [
     "unit_attacked_heavy_loss",
     "unit_attacked"
@@ -59,7 +59,7 @@
    "id": "yusuf_nahhas_heavy3",
    "person": "yusuf_nahhas",
    "earliest": "1916-10",
-   "latest": "1918-02",
+   "latest": "1918-11",
    "when": [
     "unit_attacked_heavy_loss",
     "unit_attacked"
@@ -1476,7 +1476,7 @@
    "id": "yusuf_nahhas_heavy7",
    "person": "yusuf_nahhas",
    "earliest": "1914-10",
-   "latest": "1917-12",
+   "latest": "1918-11",
    "when": [
     "unit_attacked_heavy_loss",
     "unit_attacked"
@@ -1525,7 +1525,7 @@
    "id": "yusuf_nahhas_held2",
    "person": "yusuf_nahhas",
    "earliest": "1915-06",
-   "latest": "1917-10",
+   "latest": "1918-06",
    "when": [
     "unit_defended_heavy_loss",
     "unit_defended"
@@ -1573,7 +1573,7 @@
    "id": "yusuf_nahhas_card1",
    "person": "yusuf_nahhas",
    "earliest": "1914-08",
-   "latest": "1916-06",
+   "latest": "1918-11",
    "when": [
     "heavy_loss"
    ],
@@ -1644,6 +1644,36 @@
    "review": "unreviewed",
    "sources": [
     "Widows and allowances in Damascus; composite"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_card4",
+   "person": "yusuf_nahhas",
+   "earliest": "1916-06",
+   "latest": "1918-11",
+   "when": [
+    "heavy_loss"
+   ],
+   "form": "postcard",
+   "text": "Peace be upon you. I am among the living. I do not know how to say more in so small a space.\n\nYusuf",
+   "review": "unreviewed",
+   "sources": [
+    "Short cards, sometimes in another man's hand"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_card5",
+   "person": "yusuf_nahhas",
+   "earliest": "1917-03",
+   "latest": "1918-11",
+   "when": [
+    "heavy_loss"
+   ],
+   "form": "postcard",
+   "text": "Yusuf is well. Tell the boy.",
+   "review": "unreviewed",
+   "sources": [
+    "Short cards, sometimes in another man's hand"
    ]
   }
  ]

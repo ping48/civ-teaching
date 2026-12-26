@@ -43,7 +43,7 @@
    "id": "stanislaw_wojcik_heavy2",
    "person": "stanislaw_wojcik",
    "earliest": "1914-10",
-   "latest": "1916-10",
+   "latest": "1917-06",
    "when": [
     "unit_attacked_heavy_loss",
     "unit_attacked"
@@ -59,7 +59,7 @@
    "id": "stanislaw_wojcik_heavy3",
    "person": "stanislaw_wojcik",
    "earliest": "1916-06",
-   "latest": "1917-11",
+   "latest": "1918-11",
    "when": [
     "unit_attacked_heavy_loss",
     "unit_attacked"
@@ -498,7 +498,7 @@
    "latest": "1916-10",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "safe_after_loss": true,
    "text": "Dear Helena,\n\nYou ask about leave. Leave is a thing for officers, and for those who have a cousin in the office. My cousin is a glazier.\n\nSo I do it in my head. I get out at the Warsaw station in Petrograd. I do not take the tram, because of the cost. I walk. I have asked someone here from your part of the town to tell me all of the streets, and I know them now. I am always just at your corner when somebody shouts for me.\n\nGo down to the corner some evening, will you, and look.\n\nYour Stanisław",
    "review": "unreviewed",
    "sources": [
@@ -1165,7 +1165,7 @@
    "latest": "1918-08",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "safe_after_loss": true,
    "text": "Dear Helena,\n\nSomeone here has a guitar and only two strings. It is quite enough. We have come to be very modest people.\n\nI have been whittling clothes pegs. I have made some sixty of them, and I give them away to the women in the villages. They ask what I want for them. I say, hang something out. It does me good to see washing on a line, shirts with their arms in the air, and none of them in uniform.\n\nYour Stanisław",
    "review": "unreviewed",
    "sources": [
@@ -1524,7 +1524,7 @@
    "id": "stanislaw_wojcik_heavy7",
    "person": "stanislaw_wojcik",
    "earliest": "1914-10",
-   "latest": "1917-12",
+   "latest": "1918-11",
    "when": [
     "unit_attacked_heavy_loss",
     "unit_attacked"
@@ -1573,7 +1573,7 @@
    "id": "stanislaw_wojcik_held2",
    "person": "stanislaw_wojcik",
    "earliest": "1915-06",
-   "latest": "1917-10",
+   "latest": "1918-06",
    "when": [
     "unit_defended_heavy_loss",
     "unit_defended"
@@ -1621,7 +1621,7 @@
    "id": "stanislaw_wojcik_card1",
    "person": "stanislaw_wojcik",
    "earliest": "1914-08",
-   "latest": "1916-06",
+   "latest": "1918-11",
    "when": [
     "heavy_loss"
    ],
@@ -1692,6 +1692,52 @@
    "review": "unreviewed",
    "sources": [
     "Women who were engaged and not married to fallen soldiers had no claim to a pension and no official standing; general knowledge"
+   ]
+  },
+  {
+   "id": "stanislaw_wojcik_card4",
+   "person": "stanislaw_wojcik",
+   "earliest": "1916-06",
+   "latest": "1918-11",
+   "when": [
+    "heavy_loss"
+   ],
+   "form": "postcard",
+   "text": "Dear Helena, I am whole. I have no wood and no words. When I have either I will write.\n\nStanisław",
+   "review": "unreviewed",
+   "sources": [
+    "Short open cards from the Russian army, which passed the censor sooner than letters"
+   ]
+  },
+  {
+   "id": "stanislaw_wojcik_card5",
+   "person": "stanislaw_wojcik",
+   "earliest": "1917-03",
+   "latest": "1918-11",
+   "when": [
+    "heavy_loss"
+   ],
+   "form": "postcard",
+   "text": "I am living. S.",
+   "review": "unreviewed",
+   "sources": [
+    "Short open cards from the Russian army, which passed the censor sooner than letters"
+   ]
+  },
+  {
+   "id": "stanislaw_wojcik_heavy8",
+   "person": "stanislaw_wojcik",
+   "earliest": "1916-09",
+   "latest": "1918-11",
+   "when": [
+    "unit_attacked_heavy_loss",
+    "unit_attacked"
+   ],
+   "form": "letter",
+   "text": "Dear Helena,\n\nWe have attacked again and I am not hurt.\n\nGalim showed me his list this evening. He has been keeping it since the beginning, a line for each man, the day that he came and the day that he went. He wanted to know if he should start a new book or write smaller.\n\nI told him to write smaller. Then I thought about it and I went back and said, no, take a new one.\n\nYour Stanisław",
+   "review": "unreviewed",
+   "sources": [
+    "Letters after costly attacks late in the war, Russian army"
    ]
   }
  ]

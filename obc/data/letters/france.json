@@ -43,7 +43,7 @@
    "id": "emile_vidal_heavy2",
    "person": "emile_vidal",
    "earliest": "1914-10",
-   "latest": "1916-08",
+   "latest": "1917-06",
    "when": [
     "unit_attacked_heavy_loss",
     "unit_attacked"
@@ -59,7 +59,7 @@
    "id": "emile_vidal_heavy3",
    "person": "emile_vidal",
    "earliest": "1916-04",
-   "latest": "1917-08",
+   "latest": "1918-11",
    "when": [
     "unit_attacked_heavy_loss",
     "unit_attacked"
@@ -522,7 +522,7 @@
    "latest": "1918-01",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "safe_after_loss": true,
    "text": "My dear Louise,\n\nSo you are a head of team. Twenty women! I had to read it to Roques twice, because I was proud, and then I walked about a little, because I was something else as well.\n\nYou earn more than I ever did. You mend the lock yourself and you argue with the landlord. And I sit in a ditch and get my soup brought to me. When I come home you will have to show me where I go.\n\nI am not joking altogether.\n\nÉmile",
    "review": "unreviewed",
    "sources": [
@@ -1180,7 +1180,7 @@
    "latest": "1917-12",
    "when": [],
    "form": "diary",
-   "safe_after_loss": false,
+   "safe_after_loss": true,
    "text": "Thirty-three today. Roques gave me an egg cup, although there are no eggs, and Mazières a poem of four lines with six mistakes in it. I did not correct it.\n\nI looked through my wallet and I found a list from the last week of July 1914. \"Order ink. Speak to Peyre's mother about the spectacles. Roof!\" I never did get to the roof.\n\nIt has been raining in there on the third bench by the window for all these years. I ought to have moved that bench.",
    "review": "unreviewed",
    "sources": [
@@ -1194,7 +1194,7 @@
    "latest": "1918-08",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "safe_after_loss": true,
    "text": "My dear Louise,\n\nI saw a class of children today, on a road, with a nun, and I stopped to let them pass. They looked at us as one looks at bullocks. We must have a smell. One of them held his nose, and the nun slapped his hand away and went red.\n\nHe was quite right. I should have done it too.\n\nI thought about it afterwards. I shall need a bath before I need anything else.\n\nÉmile",
    "review": "unreviewed",
    "sources": [
@@ -1563,7 +1563,7 @@
    "id": "emile_vidal_heavy7",
    "person": "emile_vidal",
    "earliest": "1914-10",
-   "latest": "1917-12",
+   "latest": "1918-11",
    "when": [
     "unit_attacked_heavy_loss",
     "unit_attacked"
@@ -1612,7 +1612,7 @@
    "id": "emile_vidal_held2",
    "person": "emile_vidal",
    "earliest": "1915-06",
-   "latest": "1917-10",
+   "latest": "1918-06",
    "when": [
     "unit_defended_heavy_loss",
     "unit_defended"
@@ -1660,7 +1660,7 @@
    "id": "emile_vidal_card1",
    "person": "emile_vidal",
    "earliest": "1914-08",
-   "latest": "1916-06",
+   "latest": "1918-11",
    "when": [
     "heavy_loss"
    ],
@@ -1715,6 +1715,36 @@
    "review": "unreviewed",
    "sources": [
     "Composite for a game in which Toulouse is held by the enemy, which did not happen in the real war; modelled on soldiers from the occupied north, who had no post from home"
+   ]
+  },
+  {
+   "id": "emile_vidal_card4",
+   "person": "emile_vidal",
+   "earliest": "1916-06",
+   "latest": "1918-11",
+   "when": [
+    "heavy_loss"
+   ],
+   "form": "postcard",
+   "text": "My dear Louise, it is over for this time and I still have everything. I have read your last letter again, instead of writing one.\n\nÉmile",
+   "review": "unreviewed",
+   "sources": [
+    "French field cards (carte de franchise militaire), free of postage"
+   ]
+  },
+  {
+   "id": "emile_vidal_card5",
+   "person": "emile_vidal",
+   "earliest": "1917-03",
+   "latest": "1918-11",
+   "when": [
+    "heavy_loss"
+   ],
+   "form": "postcard",
+   "text": "Alive. Tired. Yours.\n\nÉmile",
+   "review": "unreviewed",
+   "sources": [
+    "French field cards (carte de franchise militaire), free of postage"
    ]
   }
  ]

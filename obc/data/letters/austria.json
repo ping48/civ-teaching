@@ -43,7 +43,7 @@
    "id": "vaclav_beran_heavy2",
    "person": "vaclav_beran",
    "earliest": "1914-10",
-   "latest": "1916-11",
+   "latest": "1917-06",
    "when": [
     "unit_attacked_heavy_loss",
     "unit_attacked"
@@ -59,7 +59,7 @@
    "id": "vaclav_beran_heavy3",
    "person": "vaclav_beran",
    "earliest": "1916-06",
-   "latest": "1917-11",
+   "latest": "1918-11",
    "when": [
     "unit_attacked_heavy_loss",
     "unit_attacked"
@@ -1429,7 +1429,7 @@
    "id": "vaclav_beran_heavy7",
    "person": "vaclav_beran",
    "earliest": "1914-10",
-   "latest": "1917-12",
+   "latest": "1918-11",
    "when": [
     "unit_attacked_heavy_loss",
     "unit_attacked"
@@ -1478,7 +1478,7 @@
    "id": "vaclav_beran_held2",
    "person": "vaclav_beran",
    "earliest": "1915-06",
-   "latest": "1917-10",
+   "latest": "1918-06",
    "when": [
     "unit_defended_heavy_loss",
     "unit_defended"
@@ -1526,7 +1526,7 @@
    "id": "vaclav_beran_card1",
    "person": "vaclav_beran",
    "earliest": "1914-08",
-   "latest": "1916-08",
+   "latest": "1918-11",
    "when": [
     "heavy_loss"
    ],
@@ -1616,6 +1616,36 @@
    "review": "unreviewed",
    "sources": [
     "Withdrawals of the Austro-Hungarian army later in the war, in a game in which discipline holds"
+   ]
+  },
+  {
+   "id": "vaclav_beran_card4",
+   "person": "vaclav_beran",
+   "earliest": "1916-06",
+   "latest": "1918-11",
+   "when": [
+    "heavy_loss"
+   ],
+   "form": "postcard",
+   "text": "Dear Father, I have come out of it. Ivan too. We have been given a day to sleep and we are lying here awake.\n\nVáclav",
+   "review": "unreviewed",
+   "sources": [
+    "Free field postcards of the Austro-Hungarian army"
+   ]
+  },
+  {
+   "id": "vaclav_beran_card5",
+   "person": "vaclav_beran",
+   "earliest": "1917-03",
+   "latest": "1918-11",
+   "when": [
+    "heavy_loss"
+   ],
+   "form": "postcard",
+   "text": "Father, I am here. That is all the news.\n\nV.",
+   "review": "unreviewed",
+   "sources": [
+    "Free field postcards of the Austro-Hungarian army"
    ]
   }
  ]

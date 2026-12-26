@@ -43,7 +43,7 @@
    "id": "paul_hentschel_heavy2",
    "person": "paul_hentschel",
    "earliest": "1914-10",
-   "latest": "1916-09",
+   "latest": "1917-06",
    "when": [
     "unit_attacked_heavy_loss",
     "unit_attacked"
@@ -59,7 +59,7 @@
    "id": "paul_hentschel_heavy3",
    "person": "paul_hentschel",
    "earliest": "1916-06",
-   "latest": "1917-11",
+   "latest": "1918-11",
    "when": [
     "unit_attacked_heavy_loss",
     "unit_attacked"
@@ -1406,7 +1406,7 @@
    "id": "paul_hentschel_heavy7",
    "person": "paul_hentschel",
    "earliest": "1914-10",
-   "latest": "1917-12",
+   "latest": "1918-11",
    "when": [
     "unit_attacked_heavy_loss",
     "unit_attacked"
@@ -1455,7 +1455,7 @@
    "id": "paul_hentschel_held2",
    "person": "paul_hentschel",
    "earliest": "1915-06",
-   "latest": "1917-10",
+   "latest": "1918-06",
    "when": [
     "unit_defended_heavy_loss",
     "unit_defended"
@@ -1503,7 +1503,7 @@
    "id": "paul_hentschel_card1",
    "person": "paul_hentschel",
    "earliest": "1914-08",
-   "latest": "1916-03",
+   "latest": "1918-11",
    "when": [
     "heavy_loss"
    ],
@@ -1602,6 +1602,36 @@
    "review": "unreviewed",
    "sources": [
     "Working-class life in Dresden in the last months of the war; composite"
+   ]
+  },
+  {
+   "id": "paul_hentschel_card4",
+   "person": "paul_hentschel",
+   "earliest": "1916-06",
+   "latest": "1918-11",
+   "when": [
+    "heavy_loss"
+   ],
+   "form": "postcard",
+   "text": "Dear Mother, I am through it once more. I cannot find anything to say about it. I am eating, I am sleeping. Is Fritz well?\n\nPaul",
+   "review": "unreviewed",
+   "sources": [
+    "The short field postcard as a \"sign of life\" (Lebenszeichen) after heavy fighting"
+   ]
+  },
+  {
+   "id": "paul_hentschel_card5",
+   "person": "paul_hentschel",
+   "earliest": "1917-03",
+   "latest": "1918-11",
+   "when": [
+    "heavy_loss"
+   ],
+   "form": "postcard",
+   "text": "Am alive. P.",
+   "review": "unreviewed",
+   "sources": [
+    "The short field postcard as a \"sign of life\" (Lebenszeichen) after heavy fighting"
    ]
   }
  ]

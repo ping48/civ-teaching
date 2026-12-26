@@ -43,7 +43,7 @@
    "id": "tom_kearney_heavy2",
    "person": "tom_kearney",
    "earliest": "1915-02",
-   "latest": "1916-11",
+   "latest": "1917-06",
    "when": [
     "unit_attacked_heavy_loss",
     "unit_attacked"
@@ -59,7 +59,7 @@
    "id": "tom_kearney_heavy3",
    "person": "tom_kearney",
    "earliest": "1916-07",
-   "latest": "1917-11",
+   "latest": "1918-11",
    "when": [
     "unit_attacked_heavy_loss",
     "unit_attacked"
@@ -1436,7 +1436,7 @@
    "id": "tom_kearney_heavy7",
    "person": "tom_kearney",
    "earliest": "1914-10",
-   "latest": "1917-12",
+   "latest": "1918-11",
    "when": [
     "unit_attacked_heavy_loss",
     "unit_attacked"
@@ -1485,7 +1485,7 @@
    "id": "tom_kearney_held2",
    "person": "tom_kearney",
    "earliest": "1915-06",
-   "latest": "1917-10",
+   "latest": "1918-06",
    "when": [
     "unit_defended_heavy_loss",
     "unit_defended"
@@ -1533,7 +1533,7 @@
    "id": "tom_kearney_card1",
    "person": "tom_kearney",
    "earliest": "1914-08",
-   "latest": "1916-06",
+   "latest": "1918-11",
    "when": [
     "heavy_loss"
    ],
@@ -1610,6 +1610,36 @@
    "review": "unreviewed",
    "sources": [
     "A nurse in Britain who has lost her brother; composite"
+   ]
+  },
+  {
+   "id": "tom_kearney_card4",
+   "person": "tom_kearney",
+   "earliest": "1916-06",
+   "latest": "1918-11",
+   "when": [
+    "heavy_loss"
+   ],
+   "form": "postcard",
+   "text": "Nora, I am all right. If anybody has told you different it was some other Kearney, God help him.\n\nTom",
+   "review": "unreviewed",
+   "sources": [
+    "Plain cards sent home in place of a letter after heavy fighting"
+   ]
+  },
+  {
+   "id": "tom_kearney_card5",
+   "person": "tom_kearney",
+   "earliest": "1917-03",
+   "latest": "1918-11",
+   "when": [
+    "heavy_loss"
+   ],
+   "form": "postcard",
+   "text": "Still here. Do not be sending anything. T.",
+   "review": "unreviewed",
+   "sources": [
+    "Plain cards sent home in place of a letter after heavy fighting"
    ]
   }
  ]
