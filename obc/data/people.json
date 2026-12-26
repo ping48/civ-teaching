@@ -5,13 +5,13 @@
       "country": "germany",
       "role": "soldier",
       "name": "Paul Hentschel",
-      "age": 22,
+      "age": 24,
       "from": "Dresden",
       "home_city": "dresden",
       "occupation": "tram conductor",
       "starts_with": "germany_4",
       "composite": true,
-      "bio": "Paul punches tickets on the Dresden trams and can tell you every stop on the line with his eyes shut. He did his two years of army service before the war and was called back in the first week. He writes to his mother, Martha, and leaves out what would worry her.",
+      "bio": "Paul punches tickets on the Dresden trams and can tell you every stop on the line with his eyes shut. He finished his two years of army service in 1912 and was called back in the first week of the war. He writes to his mother, Martha, and leaves out what would worry her.",
       "review": "unreviewed",
       "sources": [
         "Composite. German reservists were recalled to their regiments in the first days of August 1914; Dresden was the capital of Saxony and home of Saxon regiments. General knowledge, to be checked"
@@ -27,10 +27,10 @@
       "home_city": "dresden",
       "occupation": "washerwoman",
       "composite": true,
-      "bio": "Martha is a widow who takes in washing in a back-court flat in Dresden. Paul is her elder son. Her younger boy, Fritz, is thirteen when the war begins. She left school at twelve and keeps a household book in which she writes down prices, and later other things.",
+      "bio": "Martha is a widow who takes in washing in a back-court flat in Dresden. Paul is her elder son. Her younger boy, Fritz, is thirteen when the war begins and has just won a free place at a secondary school, the only one from their street. Martha left school at twelve and keeps a household book in which she writes down prices, and later other things.",
       "review": "unreviewed",
       "sources": [
-        "Composite. Working-class households in German cities: Belinda Davis, Home Fires Burning (2000), general approach only; to be checked"
+        "Composite. Working-class households in German cities: Belinda Davis, Home Fires Burning (2000), general approach only. Secondary schools charged fees but had some free places; to be checked"
       ]
     },
     {
@@ -44,10 +44,10 @@
       "occupation": "cooper in a brewery",
       "starts_with": "austria_5",
       "composite": true,
-      "bio": "Václav is a Czech and makes barrels in a Prague brewery. The army he is called into gives its orders in German and speaks a dozen languages in the ranks. He writes to his father, Antonín, and turns things into jokes when he can.",
+      "bio": "Václav is a Czech and makes barrels in a Prague brewery. Because of his trade the army does not send him to the Prague regiment but to a works company, where craftsmen from all over the empire are thrown together. The orders are in German and a dozen languages are spoken. He writes to his father, Antonín, and turns things into jokes when he can.",
       "review": "unreviewed",
       "sources": [
-        "Composite. Czechs were one of about a dozen nationalities in the Austro-Hungarian army, which gave its commands in German. General knowledge, to be checked"
+        "Composite. The Austro-Hungarian army gave its commands in German and drew on about a dozen nationalities. Prague's own infantry regiment was almost wholly Czech, so Václav is put in a mixed works company; to be checked"
       ]
     },
     {
@@ -176,7 +176,7 @@
       "occupation": "joiner",
       "starts_with": "russia_4",
       "composite": true,
-      "bio": "Stanisław is a Pole from Warsaw, which in 1914 belongs to the Russian Empire. So he serves the Tsar, while other Poles are called up on the opposite side. He makes furniture. He is engaged to Helena and has begun a table for her.",
+      "bio": "Stanisław is a Pole from Warsaw, which in 1914 belongs to the Russian Empire. So he serves the Tsar, while other Poles are called up on the opposite side. He makes furniture. He met Helena when she was home in Warsaw for the winter, and they are engaged. He has begun a table for her.",
       "review": "unreviewed",
       "sources": [
         "Composite. More than two million Poles served in the three armies of the empires that ruled them (P. Latawski, British Journal for Military History)"
@@ -190,12 +190,12 @@
       "age": 21,
       "from": "Petrograd",
       "home_city": "petrograd",
-      "occupation": "weaver in a cotton mill",
+      "occupation": "weaver in a woollen mill",
       "composite": true,
-      "bio": "Helena is Polish too, but she came to the Russian capital at fourteen to work in a cotton mill. She shares a rented room with other girls from the looms. She has a quick tongue and has been fined for it. She is engaged to Stanisław.",
+      "bio": "Helena is Polish and comes from Warsaw, but at fourteen she went to the Russian capital to work in a woollen mill. In the winter of 1913 she was home to nurse her mother, met Stanisław, and was engaged to him at Easter before she went back to her loom. She shares a rented room with other girls from the mill and has been fined for talking. (The city was called St Petersburg until September 1914, and then Petrograd.)",
       "review": "unreviewed",
       "sources": [
-        "Composite. Women textile workers in the Vyborg district of the Russian capital; 1914-1918-online and B. Engel, \"Subsistence riots in Russia during World War I\""
+        "Composite. Women textile workers in the Vyborg district of the Russian capital: 1914-1918-online; B. Engel, \"Subsistence riots in Russia during World War I\". That such mills wove army greatcoat cloth is likely but was not confirmed"
       ]
     },
     {
@@ -209,10 +209,10 @@
       "occupation": "fisherman",
       "starts_with": "italy_1",
       "composite": true,
-      "bio": "Salvatore fishes for tuna and sardines out of Palermo and had never left Sicily. He had three winters of school and is proud that he can write. His mother cannot read, so he sends his letters to his old teacher, Concetta, to be read aloud.",
+      "bio": "Salvatore fishes for tuna and sardines out of Palermo and had never left Sicily. Fishermen normally go to the navy, but his father never had him entered on the seamen's list, so he is in the infantry. He had three winters of school and is proud that he can write. His mother cannot read, so he sends his letters to his old teacher, Concetta, to be read aloud.",
       "review": "unreviewed",
       "sources": [
-        "Composite. Many Italian soldiers had little schooling, and letters were often written or read by someone else (Stiaccini, 1914-1918-online, \"War Letters (Italy)\")"
+        "Composite. Many Italian soldiers had little schooling, and letters were often written or read by someone else (Stiaccini, 1914-1918-online, \"War Letters (Italy)\"). Registered fishermen and seamen normally served in the navy: general knowledge, to be checked"
       ]
     },
     {

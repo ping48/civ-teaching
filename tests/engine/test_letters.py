@@ -36,7 +36,8 @@ def pair(country):
             next(p["id"] for p in own if p["role"] == "home"))
 
 
-def battle(state, unit, enemy, *, loss=30, attacking=True, outcome="held", destroyed=False):
+def battle(state, unit, enemy, *, loss=30, attacking=True, outcome="held", took_hex=False,
+           destroyed=False):
     """A battle of this army in the state's month, already fought."""
     sides = (unit, enemy) if attacking else (enemy, unit)
     losses = (loss, 5) if attacking else (5, loss)
@@ -45,7 +46,7 @@ def battle(state, unit, enemy, *, loss=30, attacking=True, outcome="held", destr
         "attacker": countries[0], "defender": countries[1],
         "attacker_unit": sides[0], "defender_unit": sides[1], "target": [0, 0],
         "commitment": "all_out", "outcome": outcome, "attacker_loss": losses[0],
-        "defender_loss": losses[1], "took_hex": False,
+        "defender_loss": losses[1], "took_hex": took_hex,
         "attacker_destroyed": attacking and destroyed,
         "defender_destroyed": not attacking and destroyed}))
     if destroyed:
@@ -60,6 +61,14 @@ def close(state):
     state.turn += 1
     state.date = _month_after(state.date)
     return events
+
+
+def is_heavy(letter):
+    return any("heavy_loss" in tag for tag in letter["when"])
+
+
+def record_of(pid, letter_id):
+    return next(one for one in letters_of(people()[pid]) if one["id"] == letter_id)
 
 
 def sent(state, pid):
@@ -96,9 +105,16 @@ def test_people_and_letters_content_valid():
             assert set(letter["when"]) <= known, where
             assert MONTH.fullmatch(letter["earliest"]) and MONTH.fullmatch(letter["latest"])
             assert letter["earliest"] <= letter["latest"], where
-            assert 60 <= len(letter["text"].split()) <= 120, where
-            assert letter["form"] in ("letter", "diary"), where
+            assert letter["form"] in ("letter", "diary", "postcard"), where
+            words = len(letter["text"].split())
+            assert words <= 40 if letter["form"] == "postcard" else 60 <= words <= 120, where
             assert letter["review"] in ("unreviewed", "checked") and letter["sources"], where
+            assert not any(source.startswith("As above") for source in letter["sources"]), where
+            if person["role"] == "soldier":
+                assert (type(letter.get("safe_after_loss")) is bool) != is_heavy(letter), where
+            else:
+                assert (type(letter.get("safe_after_death")) is bool) != (
+                    "bereaved" in letter["when"]), where
     assert len(set(ids)) == len(ids)
     for power in POWERS:
         content = load_json(f"letters/{power}.json")
@@ -116,15 +132,57 @@ def test_every_placeholder_is_one_the_engine_fills():
             assert not re.search(r"[{}]", re.sub(r"\{\w+\}", "", text))
 
 
-def test_a_letter_that_speaks_to_the_living_soldier_is_marked_so():
+def test_a_letter_that_speaks_of_the_living_soldier_is_marked_so():
+    """By the way it greets him, or by his name in a letter that is not one of mourning."""
     for power in POWERS:
         soldier, home = (people()[pid] for pid in pair(power))
-        first_name = soldier["name"].split()[0]
+        names = "|".join([soldier["name"].split()[0], "Staszek", "Papa"])
         for letter in letters_of(home):
-            greets = re.match(rf"(My dear|Dear|To my husband|To) ({first_name}|Staszek)\b",
-                              letter["text"])
-            assert not (greets and not letter.get("while_alive")), letter["id"]
-            assert not (letter.get("while_alive") and "bereaved" in letter["when"]), letter["id"]
+            if "bereaved" in letter["when"] or not re.search(rf"\b({names})\b", letter["text"]):
+                continue
+            assert letter["safe_after_death"] is False or letter["id"] in MENTIONED_IN_PASSING, (
+                letter["id"])
+
+
+# These name him, and are as true once he is dead.
+MENTIONED_IN_PASSING = {
+    "antonin_beran_any2", "louise_vidal_mild2", "louise_vidal_severe2", "salma_nahhas_strikes",
+}
+
+
+def test_what_a_letter_requires_exists_and_can_have_come_before_it():
+    for power in POWERS:
+        texts = {one["id"]: one for one in load_json(f"letters/{power}.json")["letters"]}
+        required = set()
+        for letter in texts.values():
+            for other in letter.get("requires", []):
+                required.add(other)
+                assert texts[other]["earliest"] <= letter["earliest"], (letter["id"], other)
+        for letter in texts.values():
+            assert not letter.get("establishes") or letter["id"] in required, letter["id"]
+
+
+def test_nothing_overtakes_a_letter_that_others_build_on():
+    assert next(one for one in letters_of(people()["louise_vidal"])
+                if one["id"] == "louise_vidal_any2")["establishes"]
+    state = at_war("france", "germany")
+    while state.date <= "1915-03":
+        close(state)
+    assert "louise_vidal_any2" in sent(state, "louise_vidal")
+
+
+def test_everyone_at_home_can_mourn_from_the_first_month_on():
+    for power in POWERS:
+        _, home = pair(power)
+        for date in MONTHS[1:]:
+            for situation in (set(), {"peace"}):
+                fitting = [one["id"] for one in letters_of(people()[home])
+                           if "bereaved" in one["when"]
+                           and set(one["when"]) <= {"bereaved", "newly_bereaved"}
+                           and (not situation or one.get("peacetime"))
+                           and one["earliest"] <= date <= one["latest"]
+                           and not one.get("requires")]
+                assert fitting, (home, date, situation)
 
 
 # ---- Who is where
@@ -164,6 +222,7 @@ def test_attack_with_heavy_loss_selects_a_matching_letter(monkeypatch):
     spare_everyone(monkeypatch)
     state = at_war()
     soldier, _ = pair("germany")
+    close(state)
     battle(state, state.people[soldier]["unit"], "france_3")
     close(state)
     (letter,) = [one for one in letters_for_player(state) if one["person"] == soldier]
@@ -175,18 +234,115 @@ def test_attack_with_heavy_loss_selects_a_matching_letter(monkeypatch):
     assert "{" not in letter["text"] and letter["composite"] is True
 
 
-@pytest.mark.parametrize("attacking, outcome, tag", [
-    (True, "held", "unit_attacked"), (False, "held", "unit_defended"),
-    (False, "retreated", "retreating")])
-def test_a_battle_leaves_its_mark_on_the_soldier(monkeypatch, attacking, outcome, tag):
+@pytest.mark.parametrize("fought, expected, excluded", [
+    (dict(attacking=True), {"unit_attacked", "gained_nothing"}, {"took_ground", "heavy_loss"}),
+    (dict(attacking=True, took_hex=True), {"unit_attacked", "took_ground"}, {"gained_nothing"}),
+    (dict(attacking=True, loss=30), {"heavy_loss", "unit_attacked_heavy_loss"}, set()),
+    (dict(attacking=False), {"unit_defended"}, {"unit_attacked", "retreating"}),
+    (dict(attacking=False, loss=30), {"heavy_loss", "unit_defended_heavy_loss"}, set()),
+    (dict(attacking=False, loss=30, outcome="retreated"), {"retreating", "heavy_loss"},
+     {"unit_defended", "unit_defended_heavy_loss"}),
+    (dict(attacking=True), {"against_france"}, {"quiet"})])
+def test_a_battle_leaves_its_mark_on_the_soldier(monkeypatch, fought, expected, excluded):
     spare_everyone(monkeypatch)
     state = at_war()
     soldier, _ = pair("germany")
-    battle(state, state.people[soldier]["unit"], "france_3", loss=3, attacking=attacking,
-           outcome=outcome)
     close(state)
-    assert tag in state.people[soldier]["tags"]
-    assert "unit_attacked_heavy_loss" not in state.people[soldier]["tags"]
+    battle(state, state.people[soldier]["unit"], "france_3", **{"loss": 3} | fought)
+    close(state)
+    tags = set(state.people[soldier]["tags"])
+    assert expected <= tags and not excluded & tags
+
+
+@pytest.mark.parametrize("power", POWERS)
+def test_the_first_letter_comes_first_and_the_battle_after_it(monkeypatch, power):
+    spare_everyone(monkeypatch)
+    enemy = "france" if power != "france" else "germany"
+    state = at_war(power, enemy)
+    soldier, home = pair(power)
+    battle(state, state.people[soldier]["unit"], f"{enemy}_3")
+    close(state)
+    assert [record_of(pid, sent(state, pid)[0])["when"] for pid in (soldier, home)] == [
+        ["first_month"], ["first_month"]]
+    close(state)
+    assert is_heavy(record_of(soldier, sent(state, soldier)[1]))
+
+
+def test_a_soldier_lost_with_his_army_in_the_first_month_has_still_been_heard_from():
+    state = at_war()
+    soldier, _ = pair("germany")
+    battle(state, state.people[soldier]["unit"], "france_3", destroyed=True)
+    close(state)
+    assert sent(state, soldier) == ["paul_hentschel_first", "notice"]
+
+
+@pytest.mark.parametrize("attacking", [True, False])
+@pytest.mark.parametrize("power", POWERS)
+def test_no_unfitting_letter_comes_out_of_a_war_of_slaughter(monkeypatch, power, attacking):
+    """An army that loses heavily every month, from the first to the last."""
+    spare_everyone(monkeypatch)
+    enemy = "france" if power != "france" else "germany"
+    state = at_war(power, enemy)
+    soldier, _ = pair(power)
+    for _ in MONTHS:
+        battle(state, state.people[soldier]["unit"], f"{enemy}_3", attacking=attacking)
+        close(state)
+    letters_sent = [record_of(soldier, one) for one in sent(state, soldier)]
+    assert all(is_heavy(one) or one["safe_after_loss"] for one in letters_sent)
+    assert len({one["id"] for one in letters_sent}) == len(letters_sent) >= 14
+
+
+def test_no_unsafe_letter_in_the_month_after_a_heavy_loss(monkeypatch):
+    spare_everyone(monkeypatch)
+    for seed in range(8):
+        rng = random.Random(seed)
+        state = at_war(seed=seed)
+        soldier, _ = pair("germany")
+        heavy = []
+        for _ in MONTHS:
+            heavy.append(rng.random() < 0.3)
+            if heavy[-1]:
+                battle(state, state.people[soldier]["unit"], "france_3")
+            close(state)
+        for entry in state.people[soldier]["inbox"]:
+            letter = record_of(soldier, entry["letter"])
+            month = entry["turn"] - 1
+            assert letter["earliest"] <= entry["date"] <= letter["latest"]
+            assert "winter" not in letter["when"] or entry["date"][-2:] in ("12", "01", "02")
+            if heavy[month] or month and heavy[month - 1]:
+                assert is_heavy(letter) or letter["safe_after_loss"], letter["id"]
+
+
+def test_the_letter_with_the_most_tags_is_preferred():
+    state = at_war()
+    person = people()["paul_hentschel"]
+    state.people[person["id"]]["inbox"].append({"letter": "paul_hentschel_first", "turn": -9})
+    state.date = "1916-06"
+    chosen = letters._choose(state, person, {"quiet", "entrenched_long"})
+    assert set(chosen["when"]) == {"quiet", "entrenched_long"}
+
+
+def test_frost_is_for_cold_places(monkeypatch):
+    spare_everyone(monkeypatch)
+    state = at_war("ottoman", "russia")
+    soldier, _ = pair("ottoman")
+    unit = state.units[state.people[soldier]["unit"]]
+    state.date = "1914-12"
+    for city, is_cold in (("basra", False), ("kiev", True)):
+        unit.hex = state.cities[city].hex
+        close(state)
+        assert ("winter" in state.people[soldier]["tags"]) is is_cold
+
+
+def test_the_soldier_hears_that_his_home_has_fallen(monkeypatch):
+    spare_everyone(monkeypatch)
+    state = at_war("russia", "germany")
+    close(state)
+    close(state)
+    state.cities["warsaw"].controller = "germany"
+    for _ in range(3):
+        close(state)
+    assert "stanislaw_wojcik_lost" in sent(state, "stanislaw_wojcik")
 
 
 def test_hunger_strikes_and_rationing_reach_the_person_at_home():
@@ -221,7 +377,7 @@ def _month_tags(kind, role, date, rng):
     if role == "soldier":
         tags = {"quiet": {"quiet", "entrenched_long"}, "rear": set(),
                 "attacked": {"unit_defended", "entrenched_long"},
-                "attacking": {"unit_attacked", "unit_attacked_heavy_loss"},
+                "attacking": {"unit_attacked", "gained_nothing"},
                 "ruined": {"mutiny", "hungry", "unit_defended"}}[kind]
         return tags | ({"winter"} if date[-2:] in ("12", "01", "02") else set())
     return {"attacking": {"casualty_lists_long"}, "attacked": {"casualty_lists_long"},
@@ -279,6 +435,7 @@ def test_destroyed_unit_kills_soldier_once_and_stops_letters():
     battle(state, state.people[soldier]["unit"], "france_3", destroyed=True)
     events = close(state)
     assert [e.kind for e in events if e.data["person"] == soldier] == ["death_notice"]
+    assert not any("bereaved" in record_of(home, one)["when"] for one in sent(state, home))
     assert letters_for_player(state)[-1]["kind"] == "notice"
     assert state.people[soldier]["alive"] is False and state.people[soldier]["unit"] is None
     before = sent(state, soldier)
@@ -289,9 +446,9 @@ def test_destroyed_unit_kills_soldier_once_and_stops_letters():
     for _ in range(30):
         close(state)
     assert sent(state, soldier) == before and before.count("notice") == 1
-    after_death = [one for one in letters_of(people()[home])
-                   if one["id"] in sent(state, home)[sent(state, home).index(answer):]]
-    assert not any(one.get("while_alive") for one in after_death)
+    for one in sent(state, home)[sent(state, home).index(answer):]:
+        letter = record_of(home, one)
+        assert "bereaved" in letter["when"] or letter["safe_after_death"], one
 
 
 def test_losses_can_kill_the_soldier_and_the_same_seed_kills_him_again(monkeypatch):
@@ -354,6 +511,24 @@ def test_a_soldier_whose_country_has_no_army_left_still_does_no_harm():
     assert state.people[soldier]["alive"] and state.people[soldier]["unit"] is None
 
 
+def test_a_threat_the_player_cannot_see_is_not_told(monkeypatch):
+    state = at_war()
+    _, home = pair("germany")
+    dresden = state.cities["dresden"].hex
+    enemy = state.units["france_3"]
+    enemy.hex = min((place for place, tile in state.tiles.items()
+                     if tile.owner == "austria" and tile.terrain != "."),
+                    key=lambda place: letters.distance(place, dresden))
+    close(state)
+    assert letters.distance(enemy.hex, dresden) <= load_rules()["people"]["threat_distance"]
+    monkeypatch.setattr(letters, "visible_hexes", lambda state, country: set())
+    close(state)
+    assert "city_threatened" not in state.people[home]["tags"]
+    monkeypatch.setattr(letters, "visible_hexes", lambda state, country: {enemy.hex})
+    close(state)
+    assert "city_threatened" in state.people[home]["tags"]
+
+
 def test_captured_home_city_silences_home_person_until_retaken():
     state = at_war()
     _, home = pair("germany")
@@ -403,9 +578,31 @@ def test_after_a_revolution_the_home_person_tells_of_it_and_the_soldier_of_the_p
     tags = {one["id"]: set(one["when"]) for pid in (soldier, home)
             for one in letters_of(people()[pid])}
     assert tags[said[home]] == {"revolution", "peace"}
-    assert tags[said[soldier]] == {"peace"}
+    assert tags[said[soldier]] == {"peace", "peace_news"}
+    count = len(sent(state, soldier))
     for _ in range(20):
         close(state)
+    after = [tags[one] for one in sent(state, soldier)[count:]]
+    assert all("peace" in one for one in after)  # he is on his way home, and then silent
+
+
+@pytest.mark.parametrize("power", POWERS)
+def test_a_death_followed_by_peace_is_mourned_in_peace(power):
+    enemy = "france" if power != "france" else "germany"
+    state = at_war(power, enemy)
+    soldier, home = pair(power)
+    close(state)
+    battle(state, state.people[soldier]["unit"], f"{enemy}_3", destroyed=True)
+    close(state)
+    state.stop_fighting(power, enemy)
+    close(state)
+    assert "bereaved" in record_of(home, sent(state, home)[-1])["when"]
+    count = len(sent(state, home))
+    for _ in range(12):
+        close(state)
+    later = [record_of(home, one) for one in sent(state, home)[count:]]
+    assert later and not any("peace_news" in one["when"] for one in later)  # old news by now
+    assert all("bereaved" in one["when"] or one["safe_after_death"] for one in later)
 
 
 def test_a_country_at_peace_gets_no_letters_about_a_war():
