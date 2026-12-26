@@ -5,7 +5,7 @@ Who they are is in people.json, and what they write in letters/<country>.json. A
 says when it may be sent: between two dates, and only in a month of which all its tags
 hold. The tags are worked out here from what the month did to the person. Further marks:
 
-    "safe_after_loss"   of a soldier's: whether it may come in a month in which his army
+    "fits_grave_months" of a soldier's: whether it may come in a month in which his army
                         lost heavily, or in the month after; and of either's, whether it may
                         come in the same month or the next as one that tells of an atrocity
     "safe_after_death"  of a home person's: whether it may come once the soldier is dead
@@ -368,7 +368,7 @@ def _choose(state: GameState, person: dict, tags: set[str]) -> dict | None:
     is_dead = person["role"] == "home" and _soldier_is_dead(state, person)
     is_grave = "heavy_loss" in tags | set(record["tags"]) or any(
         "see_realwar" in letter for letter in _sent_by_pair(state, person, state.turn - 1))
-    came_lightly = any(letter.get("safe_after_loss") is False
+    came_lightly = any(letter.get("fits_grave_months") is False
                        for letter in _sent_by_pair(state, person, state.turn))
     fitting = [letter for letter in letters_of(person)
                if letter["id"] not in of_pair
@@ -378,7 +378,7 @@ def _choose(state: GameState, person: dict, tags: set[str]) -> dict | None:
                and set(letter["when"]) <= tags
                and _suits_situation(person, letter, tags)
                and (not is_dead or letter.get("safe_after_death", True))
-               and (not is_grave or letter.get("safe_after_loss", True))
+               and (not is_grave or letter.get("fits_grave_months", True))
                and not (came_lightly and "see_realwar" in letter)  # it waits for a month
                and (not record["awaits_mourning"] or "bereaved" in letter["when"])]
     # Whoever is at war for the first month introduces himself, whatever else happened.

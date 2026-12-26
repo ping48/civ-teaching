@@ -16,7 +16,7 @@
     "first_month"
    ],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Father,\n\nI am near {near} and in good health. They have not put me with the Prague regiment. They saw \"cooper\" on my paper and sent me to a works company, where they collect tradesmen from everywhere. There are eighty German words of command and I know seventy-six. As for the other four, I look at what my neighbour is doing.\n\nOn my right I have István, a Hungarian, and on my left Ivan, a Ruthenian, and we converse with our hands.\n\nYou said at the station, \"Come back the way you left.\" I am trying to.\n\nPlease tell them at the brewery that the big vat needs a new hoop, the second from the bottom.\n\nVáclav",
    "review": "unreviewed",
    "sources": [
@@ -97,7 +97,7 @@
     "unit_attacked"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Father,\n\nWe have been in an attack, and I have come out of it with a bruise from my own rifle butt.\n\nThey tell you a great deal beforehand about the Emperor. When it starts you think about your laces. Mine were undone. I ran the entire way with small steps, like Mrs Kratochvílová on the ice, and the Ruthenian behind me copied it, for he believed that it was some kind of tactics.\n\nI hope that I did not hit anyone. I shut my eyes a little when I fired. Do not read this one out in the shop.\n\nVáclav",
    "review": "unreviewed",
    "sources": [
@@ -113,7 +113,7 @@
     "unit_attacked"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Father,\n\nWe were sent forward again, and no harm has been done to me. My cap has been shot through, exactly where the Emperor's initials are.\n\nI took it off and put my finger through the hole and showed it to the others, and they laughed, and I laughed too. Later on, when I was by myself, I put my finger through it again. It is about two centimetres from where the parting is.\n\nI tell you only the funny things. You will have noticed that by now. You did the same when Mother was ill.\n\nVáclav",
    "review": "unreviewed",
    "sources": [
@@ -129,7 +129,7 @@
     "unit_attacked"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "We went over because it was easier than not going over. I should not like to have to explain it to anyone at home.\n\nSomebody has scratched into the wall of the dugout, in Czech, \"What have we to do with it?\" Under that in German, \"Quite so.\" Then there is something in Hungarian, I got it translated. It says, \"Whoever is the last to leave, put the lamp out.\"\n\nI had a good look at the wall while they were counting us.",
    "review": "unreviewed",
    "sources": [
@@ -146,7 +146,7 @@
     "against_russia"
    ],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Father,\n\nThis time it was the Russians who were running and we who were sitting still. I had always imagined that I would prefer this.\n\nThey cried \"Hurrah\" and it sounded almost the same as with us. There was someone who called out a word that I understood, it was nearly our word. I am a Slav shooting at Slavs, or so the schoolmaster would put it. At that moment he was a man with a bayonet, and I was a man without a hole in him.\n\nI am quite well. My ears are ringing. Send tobacco.\n\nVáclav",
    "review": "unreviewed",
    "sources": [
@@ -162,7 +162,7 @@
     "unit_defended"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Shells the whole night long, and then they came.\n\nA barrel that is well made does not break when you drop it, it rolls. I made myself round. I put my knees to my chin and my hands about my neck, and thought about staves, how they hold one another up and there is no nail anywhere, it is only the pressure.\n\nBeside me the Ruthenian had made himself round as well. He was humming. When it stopped we could not get ourselves straight again, and had to pull each other's legs out.",
    "review": "unreviewed",
    "sources": [
@@ -178,7 +178,7 @@
     "unit_defended"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Father,\n\nThey were here and they have gone away again. I am whole.\n\nWe are holding out, it says so in the army report too, so it must be true. What we are holding is a ditch, and we are holding it in paper underwear. Yes, paper. It rustles. On night patrol we have to take it off.\n\nIf they knew over there how few we are, they would come over with a broom.\n\nI think that this will be blacked out.\n\nVáclav",
    "review": "unreviewed",
    "sources": [
@@ -194,7 +194,7 @@
     "advancing"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Father,\n\nWe are moving forward and I have seen a very large river, or else it was a lake, we marched past it at night.\n\nNear {near} there was a brewery. The kettles had gone, but there was a cooperage, and in it stood a barrel three quarters done, with the hoop on loose. The man must have run from it in the middle of a blow. I looked at it. He had a good hand. I knocked the hoop down for him.\n\nThe corporal asked what the noise was. I said: allied trade.\n\nVáclav",
    "review": "unreviewed",
    "sources": [
@@ -210,7 +210,7 @@
     "advancing"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "We are winning, it seems. We have been running forward for three days, and behind us come the wagons, empty, to be filled.\n\nIn a cellar we found wine. I tasted it as I was taught, on the tongue and then spat out. The others did not spit it out. The major stood on the steps and shouted, and then someone gave him a jug.\n\nThere was a boy of ten or so in the corner, with a cat in his arms, looking at us. It was his father's cellar. I stood in front of him until they had finished.",
    "review": "unreviewed",
    "sources": [
@@ -226,7 +226,7 @@
     "retreating"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Father,\n\nThere has been a change of position. In plain Czech, we have run for it. It rained for five days, and the road was so soft that it kept my left boot. I went on for a bit with only one, and then I came by another. It is also a left one.\n\nSo if you should hear that your son has two left feet, then for once it is true.\n\nWe passed people who were sitting on their bundles. They thought that we had come to help them. I took off my cap.\n\nI am well, and I shall dry out.\n\nVáclav",
    "review": "unreviewed",
    "sources": [
@@ -243,7 +243,7 @@
     "mutiny"
    ],
    "form": "diary",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "The front has moved, we are told. I was on it at the time. It moved like a tablecloth, with everything that was on it.\n\nAt the crossroads was a lieutenant with a list who wanted to send the Czechs to the left, the Hungarians to the right and the Germans straight ahead. No one would go. We had all been together for too long. We went off along the railway line, all of us, and someone began to sing, and everybody joined in with his own words.\n\nIt was the only time I ever heard that the Empire could sing.",
    "review": "unreviewed",
    "sources": [
@@ -262,7 +262,7 @@
     "quiet"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Father,\n\nNothing to report from near {near}, except that I have become the company cooper. I mend the water barrels. A Tyrolean who saw me do it nodded, once. From a Tyrolean that is a speech.\n\nWe have a system for the post. The Ruthenian brings mine, I read the German orders to the Hungarian, and he cooks. If the monarchy were run in that way it would have no debts.\n\nThe lice speak all of the languages.\n\nVáclav",
    "review": "unreviewed",
    "sources": [
@@ -278,7 +278,7 @@
     "quiet"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Father,\n\nIf you get a green card from me on which it says in nine languages that I am well and that all goes well with me, then do not be frightened. They have had it printed, and we are not allowed to add anything to it, not even a full stop. The Hungarian has sent home seven of them already. He says that it is the first time that he has been well in Romanian.\n\nIt is quiet here. I really am well. I am writing it by hand so that you will see the difference.\n\nVáclav",
    "review": "unreviewed",
    "sources": [
@@ -294,7 +294,7 @@
     "quiet"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Quiet. They have put a sergeant from another regiment over us, who writes things down in a notebook. If three Czechs are standing together, he comes to ask what the joke was.\n\nI explained the joke to him. It took a quarter of an hour. By the end of it he was the one who looked unhappy.\n\nI do not know what I am. When I was a boy I put on my Sunday suit for the Emperor's birthday, and there were sausages. I had nothing against him. I have nothing against anybody. That will be of no use to me, I fear, whichever way it goes.",
    "review": "unreviewed",
    "sources": [
@@ -310,7 +310,7 @@
     "quiet"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Father,\n\nYou write that all is well with you. I know you. When all is well you write to me about the price of soap.\n\nWe have been issued with a leaflet about victory. The Ruthenian has folded a hat out of his.\n\nI have begun to carve a barrel, a small one, as big as my thumb, with twelve staves and real hoops of wire. It does not leak. I tried it with a drop of coffee. If all goes to pieces, then I shall at least have made something that holds.\n\nVáclav",
    "review": "unreviewed",
    "sources": [
@@ -327,7 +327,7 @@
     "entrenched_long"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Father,\n\nWe have lived in this hole for so long that it has got a landlord. The Tyrolean collects one cigarette each week, and for that he keeps the chimney clear.\n\nThere is a picture of the Emperor, slightly mouldy, and beside it a picture of the \"U Beránka\" beer garden out of a calendar. In the evenings they are both looked at, but not for the same length of time.\n\nI know which stone is dripping, and I know when. It drips on the Ruthenian. He refuses to change places. He says that he would miss it.\n\nVáclav",
    "review": "unreviewed",
    "sources": [
@@ -344,7 +344,7 @@
     "entrenched_long"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "How long now? The stake by the entrance has struck root. It is a willow, we put it in as a dead stick, and in the spring it had leaves.\n\nI used to know the names of everyone here. I now say \"you\" and \"you there\". It saves trouble later on.\n\nFather wrote to me about a customer who counts out her coins on the counter with her glove on. I have read it so often that I know her. I know how she closes her purse. I should like to carry her basket to the tram for her. That is as far as my wishes go.",
    "review": "unreviewed",
    "sources": [
@@ -360,7 +360,7 @@
     "winter"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Father,\n\nThe boots have got cardboard soles. I found out when we came through the first stream. Somebody has made a good profit there, and I hope that he has cold feet in his next life.\n\nIt is snowing sideways. On Christmas Eve we had carp, that is to say a sardine, one for every three men. We threw a slipper to see who would be married. We had no slipper, so we threw a boot, and it hit the sergeant. He is married already.\n\nI sang \"Narodil se Kristus Pán\". The Hungarian did not know it. He took off his cap, though.\n\nVáclav",
    "review": "unreviewed",
    "sources": [
@@ -376,7 +376,7 @@
     "winter"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Father,\n\nIt is so cold that the oil in the rifles goes stiff, on both sides, I hope.\n\nWe dig a path each morning, and each night it fills up, and in this way we are all kept from thinking. Yesterday the snow had a crust, and there was a hare on it, sitting up. Forty hungry men and a hare. Nobody fired. It was so clean. Then the cook came out and fired, and missed, and we were all of us glad and furious.\n\nPut on the grey waistcoat, and do not tell me that you are not cold in the shop.\n\nVáclav",
    "review": "unreviewed",
    "sources": [
@@ -392,7 +392,7 @@
     "winter"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Frost. The coats are made of nettles, or so I was told. You can see the moon through them.\n\nWe have cut up the bunks from the lower row and burnt them, and now we sleep two by two in the upper one. The Ruthenian prays in his sleep, and he kicks at the \"Amen\".\n\nI found that I had been looking at my hand for some time, wondering whose it was. It was blue. I hit it on the wall until it hurt. When it hurt I was so glad that I laughed. They thought that I had had a letter.",
    "review": "unreviewed",
    "sources": [
@@ -408,7 +408,7 @@
     "hungry"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Father,\n\nThe field kitchen has gone over to the enemy, or it has got lost, in any case it is not here. So we are living on what is called the iron ration, and it is well named.\n\nThe Hungarian boils grass with paprika. He has a small bag of paprika that he wears on his chest next to his medal of the Virgin. He puts one pinch into anything. We have had boiled belt with paprika.\n\nI walked through your shop last night, in my mind, shelf by shelf, left to right. I stopped at the lentils.\n\nVáclav",
    "review": "unreviewed",
    "sources": [
@@ -424,7 +424,7 @@
     "hungry"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Black coffee, without coffee. Bread, one eighth of a loaf, made with maize, it runs away through your fingers like sand. Dried cabbage. On Sunday there was an eyelid of meat.\n\nThey weighed us. I am fifty-three kilos in my boots. I used to lift a full hectolitre on to the cart on my own, and Mr Hrubý would come out to watch.\n\nSomebody had an onion. He cut it up on the lid of a mess tin, and we stood round him, and nobody took his eyes off the knife.",
    "review": "unreviewed",
    "sources": [
@@ -440,7 +440,7 @@
     "mutiny"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "The order was in German, and all at once nobody understood German any more. It was read out in Czech, and we had grown hard of hearing. In Hungarian, and the same thing.\n\nWe sat there with the rifles between our knees. No one had thought it out. I believe that each one was waiting for his neighbour to stand up, and we have been neighbours for a long time.\n\nThey may shoot every tenth man for this. I counted along the row out of habit, as I count barrels. I am a seven. The Ruthenian is a nine. He moved up closer.",
    "review": "unreviewed",
    "sources": [
@@ -456,7 +456,7 @@
     "transferred"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Father,\n\nWe are off on our travels at the Emperor's expense. The wagon has been \"disinfected\", and we are now all sneezing in ten languages.\n\nI may not tell you where to. But I can say that the plum trees are different, and so are the hats, and that the flies are the same.\n\nWe went slowly past a place where children were running alongside and calling for bread. We were calling for bread too. We looked at each other for a while in astonishment, and then the train went on.\n\nVáclav",
    "review": "unreviewed",
    "sources": [
@@ -470,7 +470,7 @@
    "latest": "1915-06",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Father,\n\nI got the parcel. The jar had broken, so I now have socks in plum jam. I ate the one and wore the other, and I shall not say in what order.\n\nYou are not to carry the sacks yourself. Get Lojza in from next door and pay him in sugar lumps. I know that you will not do it, but I want to have written it.\n\nIt is being said that we shall be home by the time that the new beer is ready. They did not say which beer.\n\nVáclav",
    "review": "unreviewed",
    "sources": [
@@ -484,7 +484,7 @@
    "latest": "1916-01",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Father,\n\nI should introduce you properly. Ivan, the Ruthenian, has got a wooden flute and a goat at home that is called after the Archduchess, which nobody in the office is allowed to know. István, the Hungarian, is a coachman, and he bows to every horse. We found out only last week that his name is the same as Štěpán.\n\nWe three have one razor, one blanket too few and one mirror. In the morning each of us holds it for the next man.\n\nAt home I should have walked past both of them on the street.\n\nVáclav",
    "review": "unreviewed",
    "sources": [
@@ -498,7 +498,7 @@
    "latest": "1916-12",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Father,\n\nI may be getting fourteen days. \"May\" is the most used word in the army.\n\nIf I come, then I should like to stand in the shop. Only stand there, behind the counter, in an apron. A lady comes in, the bell goes, she wants ten decagrams of something. I weigh it out. She says that it is dear, I say it is the times. She goes, and the bell goes.\n\nYou always used to complain that I would not take over the shop.\n\nVáclav",
    "review": "unreviewed",
    "sources": [
@@ -512,7 +512,7 @@
    "latest": "1917-04",
    "when": [],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "The old Emperor is dead. When the news came they made us stand in a square and swear to the new one, each in his own language, all at the same time, and it made a sound like a mill.\n\nI was sorry. It surprised me. He was hanging in the school, in the tavern and in the police station, always with the same whiskers. I have never known a world where he was not on the wall.\n\nIvan crossed himself, and asked, \"And who is going to stop it now?\" As if the old man had been about to.",
    "review": "unreviewed",
    "sources": [
@@ -526,7 +526,7 @@
    "latest": "1918-07",
    "when": [],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Father,\n\nYou ask whether I am still the same. I have thought about it.\n\nI still take my coffee with nothing in it. I still cannot whistle. I can sleep anywhere. I can tell by the sound where it will come down. I no longer say \"tomorrow\". When someone laughs behind me, I turn round. I once hit a man on account of an onion, and afterwards I gave him the onion.\n\nI think that Mother would know me. I should like you to look at me closely when I come, and not say anything for the first few days.\n\nVáclav",
    "review": "unreviewed",
    "sources": [
@@ -540,7 +540,7 @@
    "latest": "1918-11",
    "when": [],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "They all talk now of what will come after. Ivan is going to be a Ukrainian, he says. The Tyrolean is to remain a Tyrolean. I am to be something new, it has not been printed yet.\n\nI asked if we would then have to have passports to visit each other. They laughed, and then they did not laugh.\n\nWe cut the blanket up into three, for foot-cloths. It was thin anyway. I noticed only afterwards that we had all taken care to cut it into exactly equal pieces.",
    "review": "unreviewed",
    "sources": [
@@ -556,7 +556,7 @@
     "neutral"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Father,\n\nI am sitting near {near} and defending the monarchy from boredom. There is no war for us. There is a great deal of saluting.\n\nThey needed a cooper, and I said that I was one. Since then I have been making pickled cabbage tubs for an entire army corps. I have never had so much work in peace time.\n\nAn officer asked me if I was a loyal Czech. I said that I was a cooper. He considered whether that was impudent. I was considering it as well.\n\nKeep my apron on the hook.\n\nVáclav",
    "review": "unreviewed",
    "sources": [
@@ -572,7 +572,7 @@
     "neutral"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Father,\n\nThe others are still at each other's throats, and here we are peeling potatoes. I have never before peeled a potato with so much gratitude.\n\nWe had a fellow through here from the other side of the frontier, with one sleeve pinned up. He was selling pencils. The whole room bought pencils. I have six of them. He sharpened them for us as well, holding the pencil between his teeth.\n\nVáclav",
    "review": "unreviewed",
    "sources": [
@@ -589,7 +589,7 @@
     "peace_news"
    ],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Father,\n\nIt is over. The bugler blew something that nobody recognised, and the sergeant had to look it up in the book. It was \"Cease fire\". He had never had to play it before.\n\nIvan played his flute. The Tyrolean put his rifle down in the grass, stepped back a pace from it and looked at it, as one looks at a dog that has bitten.\n\nI have four fingers' breadth of beard and somebody else's left boot. I am coming home the way that I left, Father, more or less. Put me out an apron.\n\nVáclav",
    "review": "unreviewed",
    "sources": [
@@ -605,7 +605,7 @@
     "peace"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "We said goodbye at the junction. There were four platforms, and we needed all four.\n\nIvan gave me the flute, and I gave him the small barrel. We had two words for it, \"good\" and \"home\", and we used up both of them. Then the trains stood there side by side for another hour and did not leave, and we leaned out of our windows and could not think of anything more.\n\nWhen mine moved off, he held up his third of the blanket. I still had mine on my feet.",
    "review": "unreviewed",
    "sources": [
@@ -1075,7 +1075,7 @@
    "latest": "1915-06",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "peacetime": true,
    "text": "Dear Father,\n\nI have been to Mass, in Latin, thank God, for it is the one language here in which everybody is equally at a loss. The chaplain preached first in German, then in Hungarian, and for the rest of us he made the sign of the cross very slowly.\n\nA Bosnian has shown me how to make coffee properly. You must not stir it, and must not talk. We manage the first of these.\n\nHave you had the stovepipe seen to? I ask because I know the answer.\n\nVáclav",
    "review": "unreviewed",
@@ -1090,7 +1090,7 @@
    "latest": "1915-12",
    "when": [],
    "form": "diary",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "peacetime": true,
    "text": "Pay day. Out of mine I have bought a second-hand mouth organ, from a Slovene, who needed the money for a letter to his bride, that is to say for the man who writes them.\n\nI can play the first half of \"Andulko šafářova\". The Ruthenian dances to it, and when the half is over he remains standing there with one leg in the air, reproachfully.\n\nI shall have to learn the rest of it on his account.",
    "review": "unreviewed",
@@ -1105,7 +1105,7 @@
    "latest": "1916-04",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "peacetime": true,
    "text": "Dear Father,\n\nA photographer was here. We were put in front of a painted sheet, with a balustrade and a lake, and everyone held on to the same good belt, one after another. So if the picture reaches you, then the belt is not mine, and nor is the lake.\n\nI tried to look as I do when I am weighing myself up in your shop mirror. It came out as if I had toothache.\n\nPut it behind the till. You need not show it to everybody. You may show it to Lada.\n\nVáclav",
    "review": "unreviewed",
@@ -1120,7 +1120,7 @@
    "latest": "1916-11",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "peacetime": true,
    "text": "Dear Father,\n\nSomeone here has a chess set made of bread. You can only play with it in dry weather. The black pieces are dyed with coffee grounds, and the knights were gnawed by a mouse, so that they now look like chickens.\n\nI play against a professor from Cracow, a corporal, who thinks for so long that in between I can go on watch and come back.\n\nHe has said to me, \"You play like a man who wants to go home.\" I asked how he could see that. \"You always castle at once.\"\n\nVáclav",
    "review": "unreviewed",
@@ -1135,7 +1135,7 @@
    "latest": "1917-08",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "peacetime": true,
    "text": "Dear Father,\n\nI was detailed to help a farmer, for two days, with his plum brandy. His still leaked. I knelt in front of it with my ear on the copper, and I could hear it hissing, and I was as happy as a child.\n\nHe speaks a language that I had never come across. But when I had stopped the leak, he beat me on the back, and he said a word, and I would bet that it means \"cooper\".\n\nI have brought back a bottle.\n\nVáclav",
    "review": "unreviewed",
@@ -1150,7 +1150,7 @@
    "latest": "1918-03",
    "when": [],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "A man called out \"Václav!\" across the square, and I turned round, and he did not mean me. He meant a boy of eighteen or so, with ears. I looked at him, and he at me. \"I'm Václav as well,\" I said. He saluted.\n\nI wanted to tell him something. As the older one, so to speak. I went through all that I have learned in these years, and there was nothing among it that I could give to him.\n\nI gave him my mouth organ. I only know the half of it in any case.",
    "review": "unreviewed",
    "sources": [
@@ -1164,7 +1164,7 @@
    "latest": "1918-11",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "peacetime": true,
    "text": "Dear Father,\n\nI have your letter with the drawing of how the shop is arranged now. I see that you have moved the vinegar. You have not moved the vinegar in nearly forty years. Is everything all right?\n\nHere we have moved as well, from one side of a barn over to the other. There is more of a draught, but the view is better, there is a pear tree and part of a cow.\n\nTell me truthfully about the vinegar.\n\nVáclav",
    "review": "unreviewed",
@@ -1179,7 +1179,7 @@
    "latest": "1918-11",
    "when": [],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "peacetime": true,
    "text": "I sat for an hour with my back to a warm wall. I did not think about anything. When I noticed that I was not thinking of anything it was over.\n\nThere were bees. A bucket stood there, a decent one, oak, with three hoops, and it had dried out and the staves had come apart, so that one could see daylight through it. One must keep them wet. They only hold if they are in use.\n\nI filled it. It ran out on all sides. I filled it again. By the evening it was holding.",
    "review": "unreviewed",
@@ -1342,7 +1342,7 @@
    "latest": "1918-11",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "peacetime": true,
    "text": "Dear Father,\n\nI am writing on my knee, on someone else's back, who is writing on his, so that there are three of us sitting in a row, like rowers. If the letters wobble then the front man has made a joke.\n\nI am in good health. I have a tooth less, but it was one of the far ones that no customer would see.\n\nSomeone here maintains that there are no good pickled gherkins outside Znojmo. I defended yours.\n\nVáclav",
    "review": "unreviewed",
@@ -1375,7 +1375,7 @@
     "quiet"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "There is an apple tree out in front of the wire, and there were three apples left on it. We had been looking at them for a week.\n\nLast night they drew lots, and a boy from Pilsen won. He took off his boots so as to make no noise. He got as far as the trunk.\n\nHe is lying there with his hand on the bark. The apples are still on the tree. Nobody looks in that direction now, and all the same each of us knows how many there are.",
    "review": "unreviewed",
    "sources": [
@@ -1454,7 +1454,7 @@
     "took_ground"
    ],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Father,\n\nWe have taken their position. It was quicker than anybody had expected, and nobody had told us what to do afterwards.\n\nSo we stood there. The lieutenant looked at his map and turned it the other way up. Then the shells began, theirs, they know exactly where it is, of course, for they dug it themselves. We lay down in it. I had somebody's boots against my head and I never found out whose they were.\n\nI have a cut on my chin and nothing else.\n\nVáclav",
    "review": "unreviewed",
    "sources": [
@@ -1582,7 +1582,7 @@
     "home_lost"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Prague has been taken. They read it out between the ration figures and the password.\n\nI went through the shop in my head to see what they would want. The tobacco. The rum in the cellar. The till sticks, he will have to show them how it opens, and he will be polite about it, as he is with everybody.\n\nI cannot write to him. I have begun a card twice, and there is no address on it that anybody would accept.",
    "review": "unreviewed",
    "sources": [
@@ -1614,7 +1614,7 @@
     "retreating"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "The front has moved, we are told. I was on it at the time.\n\nWe carried what we could. The Ruthenian had the soup kettle on his back, and it rang at every step, so that we always knew where he was in the dark. The lieutenant counted us at a crossroads. Then he counted us again at the next one.\n\nIn a farmhouse window there was a lamp. A woman was standing beside it with her hand over the light until we had gone by.",
    "review": "unreviewed",
    "sources": [

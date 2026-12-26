@@ -16,7 +16,7 @@
     "first_month"
    ],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Helena,\n\nI write from near {near}. I have been given a greatcoat for a man twice my size and I live in it as in a small house.\n\nThe orders are in Russian, the swearing is in every language of the Empire. On my left is Galim, a Tatar from Kazan, who kept the books in a soap works. On my right is Nikifor, a hunter from Siberia, who cannot read and can tell you who has walked past. They call me \"the carpenter\".\n\nI had finished the legs of our table before they called us up. The top is leaning against my uncle's wall. Do not let anybody use the wood.\n\nYour Stanisław",
    "review": "unreviewed",
    "sources": [
@@ -97,7 +97,7 @@
     "unit_attacked"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Helena,\n\nWe had to attack, and that is over now, and I have only a torn sleeve.\n\nBefore it the priest went along with holy water, and I am a Catholic, but I did not step out of the row. It was wet and cold and a kindness.\n\nWhat I noticed was a door. It was standing in the middle of a field, all by itself, in its frame, and the house was gone. It was good oak work. Men were running past it to the left and right, and there was I, opening it and going through.\n\nYour Stanisław",
    "review": "unreviewed",
    "sources": [
@@ -115,7 +115,7 @@
     "against_germany"
    ],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Helena,\n\nWe attacked and we came back, and I am well.\n\nI must tell you what happened, for I have nobody here to tell. We took some prisoners, and one of them looked at my hands and said in our own language, \"You are a joiner.\" He was a Pole, in the other coat. A joiner too. He asked me what I was working on when they called me up. I told him about the table. He said I ought to use ash for the wedges.\n\nThey led him off. We had been shooting at one another since morning.\n\nYour Stanisław",
    "review": "unreviewed",
    "sources": [
@@ -131,7 +131,7 @@
     "unit_attacked"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Another attack, a small one. The papers will not mention it. Four men, one of them only a cook.\n\nI have found that I can do it without being there. I go off somewhere. I plane the table-top. I take off long curls, you must follow the grain, and when I look up again it is over, and I am sitting behind a bank with mud in my mouth.\n\nIt frightens me more than the shells do. One day I shall look up and still be planing.",
    "review": "unreviewed",
    "sources": [
@@ -147,7 +147,7 @@
     "unit_defended"
    ],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Helena,\n\nThey came and we did not let them through. I am in good health, thanks be to God.\n\nWe had been told to be sparing with cartridges, so I put mine in a row before me on a board and counted them as my master used to count screws. \"Every one is money, Staszek.\" I still had three at the end. He would have been pleased with me.\n\nIt was the feast of our parish today. I thought of the cakes. I thought of how you had flour on your nose, and I would not tell you until the evening.\n\nYour Stanisław",
    "review": "unreviewed",
    "sources": [
@@ -163,7 +163,7 @@
     "unit_defended"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Heavy guns all night. The timbers over us were put in by me, spruce, forty centimetres, and I lay and listened to them as a mother listens to a child's cough. One of them cracked, but it held.\n\nThere were fourteen men under that roof. Not one of them knew that I was sweating on account of a knot I had seen in the third beam when I was cutting it, and which I had not mentioned.\n\nThen they came at us, and that was almost simple.\n\nI have put in a new beam.",
    "review": "unreviewed",
    "sources": [
@@ -180,7 +180,7 @@
     "mutiny"
    ],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Helena,\n\nThey came at us and we held, those of us who were still here to do it. On our right there was no one any longer. They had gone home. One cannot see that from the front, thank God.\n\nI am not hurt. My coat has three new holes, but it is so big that they went through where I was not.\n\nYou ask what I believe in now. I believe in the man next to me, up to a point, and in properly seasoned wood. I believe in you, but that is not the same thing, and I had it before.\n\nYour Stanisław",
    "review": "unreviewed",
    "sources": [
@@ -199,7 +199,7 @@
     "advancing"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Helena,\n\nWe are going forward, day after day, and the roads here are lined with trees at equal distances. Nikifor believes that the trees must have been given an order.\n\nIn a house near {near} there was a joiner's workshop. All the planes were hanging in a row, according to size. They were taking things, the others, and I was given leave to take what I wanted too.\n\nI sharpened one of them, tried it, and hung it back. I have been sorry ever since. It was a very good plane. I would do the same again.\n\nYour Stanisław",
    "review": "unreviewed",
    "sources": [
@@ -215,7 +215,7 @@
     "advancing"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "We are advancing. The villages are empty, just chimneys. In one of them a dog was still sitting in front of a chimney, on guard.\n\nThe officers have maps out and are cheerful. I have been through a good many places twice by now, once in each direction, and I know that the wells have not become any cleaner for it.\n\nI saw a cradle by the roadside, turned lime, very pretty work. It had been thrown off a cart, and somebody had taken the trouble to set it upright.",
    "review": "unreviewed",
    "sources": [
@@ -231,7 +231,7 @@
     "retreating"
    ],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Helena,\n\nWe are walking, and not in the direction that they had promised us. I may not write more than that.\n\nThere is smoke behind us, for the barns are being burnt so that nothing is left for them. People are on the road with cows and icons and stoves. An old man asked me if he should go or stay. Me, Helena. I did not know what to say to him. I tightened the wheel on his cart.\n\nI have my boots and my rule.\n\nYour Stanisław",
    "review": "unreviewed",
    "sources": [
@@ -248,7 +248,7 @@
     "mutiny"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Back again. This time nobody is walking in step. Some have thrown their rifles in the ditch and some have loaded up a piano. I do not make this up, a piano, on a gun carriage, and one of them sat on it and struck one note at each bump.\n\nThe officer walks by himself at the side, and no one insults him and no one salutes him.\n\nI have still got my rifle. It is not for any reason of state. It is a good walnut stock and I cannot bring myself to leave it in the wet.",
    "review": "unreviewed",
    "sources": [
@@ -267,7 +267,7 @@
     "quiet"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Helena,\n\nIt is quiet near {near} and I am building. The captain has found out that he owns a joiner, so I make doors for dugouts, bunks, a table for the maps, and a small stand for his gramophone. I have three helpers and one bent saw.\n\nIn the evening we drink tea with nothing in it, and Nikifor tells of bears. In every story the bear is cleverer than he is.\n\nI measure everything by hand's breadths. The new bunk is as long as you are.\n\nYour Stanisław",
    "review": "unreviewed",
    "sources": [
@@ -283,7 +283,7 @@
     "quiet"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Helena,\n\nYour letter took five weeks and it was opened, for they have to find somebody who reads Polish, and that is a corporal in the third company from Radom. He told me that he likes your letters. He said, \"She has a good heart, but why is she so angry with the foreman?\"\n\nSo greet him, he will be reading this too. Good day, Corporal.\n\nNothing is happening. It is raining into my soup, and so there is more of it. I am carving you a spoon out of pear wood.\n\nYour Stanisław",
    "review": "unreviewed",
    "sources": [
@@ -299,7 +299,7 @@
     "quiet"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Quiet. On the day of the feast some men from over there came out to the wire with a bottle, and some of ours went out with bread. I went along. One of them showed me a picture of his bees.\n\nAfterwards there was a great deal of trouble about it. The general says that the enemy is an enemy.\n\nI do know that. But now I also know that his bees died in the wet summer and that his wife has sent him the wrong glasses. What am I to do with it?",
    "review": "unreviewed",
    "sources": [
@@ -316,7 +316,7 @@
     "mutiny"
    ],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Helena,\n\nThere is no shooting. There are meetings. Everyone may speak, and everyone does, and at the end there is a vote on whether to go and fetch the wood.\n\nIn the meantime I go and fetch the wood.\n\nI think about a workshop. Two windows, facing north, that is the best light. I would put the bench here and the glue pot there, and you would walk in with the soup and not say that there are shavings in it. Is that too much? I have made it smaller and smaller, and at present it is one window.\n\nYour Stanisław",
    "review": "unreviewed",
    "sources": [
@@ -336,7 +336,7 @@
     "entrenched_long"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Helena,\n\nWe have been in one place so long that the birds know us. I have laid a floor. I have put up a shelf for the icon, a corner for Galim's prayer mat, for myself a nail with a crucifix on it, and one for the bag in which Lejba, the watchmaker from Grodno, keeps his prayer shawl. It is the best furnished hole in the whole of the Empire.\n\nWhen there is an inspection the general bends down, looks in, says \"Hm\", and strikes his head on my lintel.\n\nYour Stanisław",
    "review": "unreviewed",
    "sources": [
@@ -353,7 +353,7 @@
     "entrenched_long"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "The bunk I built is worn hollow where I lie. I have had time to wear out a bunk.\n\nI made a list of everything that I have made in this war. Doors, 41. Bunks, more than I know. Crosses, I have written elsewhere. A chessboard. Crutches, 9 pairs. Not one thing that I should like to show my master.\n\nHe used to say that a joiner leaves the world with more chairs in it. I should like to make a chair. One chair, for somebody who is tired.",
    "review": "unreviewed",
    "sources": [
@@ -369,7 +369,7 @@
     "winter"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Helena,\n\nWe have had Christmas twice, mine first, and theirs thirteen days later. At theirs I sang with them, wherever I could follow, and Nikifor sang the bass, very low, so that you felt it in the bench more than you heard it.\n\nThe frost makes the trees crack like rifles. The first few times we lay down flat.\n\nSomeone has kept the place next to me by the fire free for \"the unexpected guest\". I told them that we do that.\n\nYour Stanisław",
    "review": "unreviewed",
    "sources": [
@@ -385,7 +385,7 @@
     "winter"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Helena,\n\nWe have been given felt boots, and I should like to marry the man who invented them, if you have no objection.\n\nIt is so cold that the axe rings and the wood breaks like glass. It is no weather for making a joint. My fingers have split along the old scars. I rub them with gun grease and sleep with them in my armpits.\n\nYou ask what I need. Nothing that can be sent.\n\nYour Stanisław",
    "review": "unreviewed",
    "sources": [
@@ -401,7 +401,7 @@
     "winter"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "So cold that the sentries are changed every half hour and still we lost one. He was standing upright. He had been relieved, you might say, some time before.\n\nThere is no more talk by the fire. Nikifor has told all his bears. Somebody read aloud from a newspaper, and when he had done he put it on the fire, and it was at least warm.\n\nI tried to remember Helena's face, and what came to me was the sleeve of her blue dress. Only the sleeve. I held on to it.",
    "review": "unreviewed",
    "sources": [
@@ -417,7 +417,7 @@
     "hungry"
    ],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Helena,\n\nThe bread has not come up for some days. They say the wagons are standing somewhere, full, while a gentleman looks for the right stamp.\n\nWe have eaten the horse. I was not going to tell you that. He had a name and I shall not write it down. I had made him a wooden shoe once, for the mud.\n\nBefore that there was only bacon fat, out of a tin, and Galim does not eat that. He gave his share away and entered it in his notebook, who had had how much, to the gram. He says that a debt is a debt.\n\nPray for the wagons.\n\nYour Stanisław",
    "review": "unreviewed",
    "sources": [
@@ -433,7 +433,7 @@
     "hungry"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Lentils, the third week. There are little beetles in them. We used to pick these out. Then we did not pick them out. Today a man said, \"I got more than you,\" and he was proud of it.\n\nThere is bark on the birches only from above the height of a man, because of the horses. And because of us, a little.\n\nI dreamed that Helena's mother cut bread against her chest, the big round loaf, towards herself as she does, and I shouted, \"Mind the knife!\" and woke the entire dugout.",
    "review": "unreviewed",
    "sources": [
@@ -449,7 +449,7 @@
     "mutiny"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Our company was to attack at five. At five we were sitting there. Nobody had arranged it. I do not think that anyone even spoke.\n\nThe captain came with his revolver, and he went along the row and looked at each of us. When he got to me he knew me, I had once made him a door. He said, \"You too, carpenter?\" I said, \"Me too, sir.\"\n\nHe put the revolver back in its case. It took him three tries to do up the button. Then he went out and stood in the rain without his cap.",
    "review": "unreviewed",
    "sources": [
@@ -465,7 +465,7 @@
     "transferred"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Helena,\n\nFor days we have been going by train through a country that does not come to an end. I had not known what \"Empire\" meant. You fall asleep beside a birch wood and wake up beside it.\n\nI am not permitted to say where we were put down. The people here speak differently from anyone I have heard, and they looked at us as if we had been snowed on them.\n\nAt one station an old woman gave each of us an onion. There were three trains in front of ours. She must have had an entire field.\n\nYour Stanisław",
    "review": "unreviewed",
    "sources": [
@@ -479,7 +479,7 @@
    "latest": "1915-06",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Helena,\n\nI have your photograph in the lid of my rule case, where the pencils ought to be. Nikifor asked who the stern lady was. I told him that you are not stern, it was just that the photographer had told you to keep still and you do nothing by halves.\n\nAre you eating? Do they still fine you for talking at the loom? How do they go about fining somebody like you? They must be growing rich.\n\nI am well.\n\nYour Stanisław",
    "review": "unreviewed",
    "sources": [
@@ -493,7 +493,7 @@
    "latest": "1916-01",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Helena,\n\nNikifor cannot read. He receives a letter each month, and it comes from the village clerk, who writes all the letters for the village, and they are all the same: \"We bow to you to the damp earth, and the cow is well.\"\n\nI read it out to him. This time it said that the cow was not well. He went out and stood outside for an hour.\n\nI have begun teaching him his letters. We cut them in wood, big ones, so that he can feel them. He has got as far as K, which is for korova, the cow.\n\nYour Stanisław",
    "review": "unreviewed",
    "sources": [
@@ -507,7 +507,7 @@
    "latest": "1916-10",
    "when": [],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Helena,\n\nYou ask about leave. Leave is a thing for officers, and for those who have a cousin in the office. My cousin is a glazier.\n\nSo I do it in my head. I get out at the Warsaw station in Petrograd. I do not take the tram, because of the cost. I walk. I have asked someone here from your part of the town to tell me all of the streets, and I know them now. I am always just at your corner when somebody shouts for me.\n\nGo down to the corner some evening, will you, and look.\n\nYour Stanisław",
    "review": "unreviewed",
    "sources": [
@@ -521,7 +521,7 @@
    "latest": "1917-06",
    "when": [],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "They ask me more often now, what will your people do? As if I had been keeping it from them. They promise us a country, first one and then another, on printed sheets. Good paper, and we need paper.\n\nMy grandfather used to speak of it only with the shutters closed. I have never seen the thing. I have seen Poles in three different coats, dead.\n\nI should like a country with a workshop in it. If they put that on a sheet, I will read it to the end.",
    "review": "unreviewed",
    "sources": [
@@ -535,7 +535,7 @@
    "latest": "1918-02",
    "when": [],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Helena,\n\nYou are right to ask. We were engaged at Easter, before all this, and we had known each other for one winter. I have now been away for so much longer than I was ever there. You may have made me up by now. I may have made you up too.\n\nSo here are some facts. I snore. I am losing my hair at the front. I have become quiet, not in a sad way, but like a house in which somebody has died.\n\nIf you still want the table, then write, \"I want the table.\"\n\nYour Stanisław",
    "review": "unreviewed",
    "sources": [
@@ -549,7 +549,7 @@
    "latest": "1918-11",
    "when": [],
    "form": "diary",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Nikifor can read. He read the whole of a sign today, \"Do not drink from this well\", and he was so happy about it that he read it aloud to everybody who came, and I believe that he saved some lives.\n\nHe wants to write to his wife himself now. He sat over it for the whole evening, and showed me. It says, \"Cow. I. Come. Home.\"\n\nI told him that there was nothing to correct.",
    "review": "unreviewed",
    "sources": [
@@ -565,7 +565,7 @@
     "neutral"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Helena,\n\nI am near {near} and there is no war, only the army. We have been marched to a place, and then back from it. I believe they wanted to see if it was still there.\n\nI have mended fourteen stools, one altar rail and the colonel's sledge. If this is what serving the Tsar means then I was serving him before, and was paid for it.\n\nThey say that we shall be let go when things have calmed down. The sergeant has been here since he was my age, and his beard is white.\n\nKeep the table wood dry.\n\nYour Stanisław",
    "review": "unreviewed",
    "sources": [
@@ -581,7 +581,7 @@
     "neutral"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Helena,\n\nThe others are still fighting out there and we stand by with grounded arms. Once a week an officer reads to us from the newspaper. There are places in it that my uncle floated timber past.\n\nThere are Poles in it on both sides. One of our lads has a brother in the one army and a brother-in-law in the other. When the losses are read out he puts his fingers in his ears and then he asks us which side it was.\n\nI am making a chair, a real one.\n\nYour Stanisław",
    "review": "unreviewed",
    "sources": [
@@ -598,7 +598,7 @@
     "peace_news"
    ],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Helena,\n\nThey have stopped it. A rider brought the paper, and the clerk read it out, and somebody called, \"Read it again,\" and he had to read it four times over.\n\nNikifor threw his cap up and it stuck in a tree, and he left it there. He says that the tree can keep it.\n\nI looked at my hands. They are both here, ten fingers, one of them a bit crooked. There is a lot that I do not know. I do not know where the frontier will be, or whose coat I shall take off. But I can finish the table.\n\nYour Stanisław",
    "review": "unreviewed",
    "sources": [
@@ -614,7 +614,7 @@
     "peace"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "We are waiting for a train. All of Russia is waiting for a train. They sit on the roofs.\n\nNo more shooting, and I still walk bent. I passed a window and saw a man in it going along like an old crab.\n\nI took out the plane that I had been carrying around with me and looked over the blade, and it has rusted. I sat down behind the station and I ground it on a doorstep, with spit, for two hours or so. A child was watching me. When it shone, she clapped.",
    "review": "unreviewed",
    "sources": [
@@ -1086,7 +1086,7 @@
    "latest": "1915-06",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "peacetime": true,
    "text": "Dear Helena,\n\nWe have been to the bath-house, it is on wheels, in a railway wagon. They steam you, and then they beat you with birch twigs, and then they pour a bucket over you. Nikifor says that this is the only thing in the army which he could not improve on.\n\nI came out of it as pink as a pig in a butcher's window. All the lice were dead for about an hour.\n\nI have still got your ribbon.\n\nYour Stanisław",
    "review": "unreviewed",
@@ -1101,7 +1101,7 @@
    "latest": "1915-12",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "peacetime": true,
    "text": "Dear Helena,\n\nThe lieutenant is to be married by letter, and he has asked me for a frame for the photograph. I made it out of a wine crate, with mitred corners, and on the back one can still read \"Keep upright\".\n\nHe paid me in tobacco, and he showed me her picture. She has a small moustache, and he thinks that she is the most beautiful woman in the province of Tula, and when I had looked at it for a time I thought so too.\n\nYour Stanisław",
    "review": "unreviewed",
@@ -1116,7 +1116,7 @@
    "latest": "1916-04",
    "when": [],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Rain. I sharpened everything in the platoon that could be sharpened. Fourteen axes, the cook's knives, a razor, the doctor's little scissors. It makes a sound that I like, and it settles the others. They came and sat round about me and did not know why.\n\nThe doctor tried the scissors on a hair. He said, \"What a pity.\" I asked him what was a pity. He just shook his head and looked at the door, where they were bringing somebody in.",
    "review": "unreviewed",
    "sources": [
@@ -1130,7 +1130,7 @@
    "latest": "1916-11",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "peacetime": true,
    "text": "Dear Helena,\n\nThere are five of us Poles now in the company, and on Sundays, as there is no priest of ours, we kneel down behind the stables and I read out the Gospel. I do not know why it has to be me. Because I have the book, I think.\n\nThe horses are quiet for it. One of them always breathes out loudly at the end, so that we do not need an Amen.\n\nAfterwards we talk about nothing but cake.\n\nYour Stanisław",
    "review": "unreviewed",
@@ -1145,7 +1145,7 @@
    "latest": "1917-06",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "peacetime": true,
    "text": "Dear Helena,\n\nI have dreamed that the table was finished and that people were sitting at it, and I did not know them. They were old and they had our noses. A child was scratching something in the top with a fork, and I wanted to say, \"Stop that,\" but I let it be.\n\nNikifor maintains that dreams run backwards, and that in Siberia this is well known. So then it would have been us, visiting them.\n\nI have thought about it.\n\nYour Stanisław",
    "review": "unreviewed",
@@ -1160,7 +1160,7 @@
    "latest": "1917-12",
    "when": [],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "I had to make a coffin for an officer, a real one, with a lid. The others go into the ground as they are. The colonel came to look at it and said, \"Good work.\" I had used up the last of the seasoned pine.\n\nAt night I asked myself if I had done it well because of him, or because of the pine. Because of the pine. I hardly knew him.\n\nNikifor helped me to carry it. He said that it was light for its size, and he meant the wood.",
    "review": "unreviewed",
    "sources": [
@@ -1174,7 +1174,7 @@
    "latest": "1918-08",
    "when": [],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Helena,\n\nSomeone here has a guitar and only two strings. It is quite enough. We have come to be very modest people.\n\nI have been whittling clothes pegs. I have made some sixty of them, and I give them away to the women in the villages. They ask what I want for them. I say, hang something out. It does me good to see washing on a line, shirts with their arms in the air, and none of them in uniform.\n\nYour Stanisław",
    "review": "unreviewed",
    "sources": [
@@ -1188,7 +1188,7 @@
    "latest": "1918-11",
    "when": [],
    "form": "diary",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "peacetime": true,
    "text": "I met a man who had been apprenticed in the same street as me, three doors along. We had probably thrown snowballs at each other. We went through the whole of the street, house by house. Who had the green shutters, where the dog was, what the baker shouted in the mornings.\n\nWe could not agree about the lamp-post. He had it on the left.\n\nWe parted very coldly. Then he came running after me, and said, \"On the right. You are right, on the right.\"",
    "review": "unreviewed",
@@ -1352,7 +1352,7 @@
    "latest": "1918-11",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "peacetime": true,
    "text": "Dear Helena,\n\nI have only this small piece of paper, it was round a candle. So I must decide what is important.\n\nI am in good health. I planed a board today, for no reason, and it came off so smooth that people wished to touch it. Nikifor laid his cheek against it.\n\nI believe that this is what I wanted to say to you, and that all the rest of my letters have been going round about it. There is no more room.\n\nYour Stanisław",
    "review": "unreviewed",
@@ -1384,7 +1384,7 @@
     "winter"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Helena,\n\nOn Christmas Eve I broke a bit of ship's biscuit with Nikifor, in place of the wafer, and wished him health. For him it was not Christmas yet, theirs comes thirteen days later. He did not know the custom, but he did it very carefully, with both his hands.\n\nGalim had saved three lumps of sugar. He said that he did not know what the day was for but that he could see it was one.\n\nI have your scarf round my ears. It is so cold that nobody wished to be the first to go to bed.\n\nYour Stanisław",
    "review": "unreviewed",
    "sources": [
@@ -1400,7 +1400,7 @@
     "quiet"
    ],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Helena,\n\nThere is no shooting. There is drill at seven, soup at twelve, and in the evening the roll. I fetch the wood in between.\n\nI think about a workshop. Two windows, facing north, that is the best light. I would put the bench here and the glue pot there, and you would walk in with the soup and not say that there are shavings in it.\n\nIs that too much? I have made it smaller and smaller, and at present it is one window.\n\nYour Stanisław",
    "review": "unreviewed",
    "sources": [
@@ -1419,7 +1419,7 @@
     "unit_defended"
    ],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Helena,\n\nThey came at us and we held. I am not hurt. My coat has three new holes, but it is so big that they went through where I was not.\n\nGalim has entered the day in his list. He has very small handwriting, and he rules a line under each day.\n\nYou ask what I believe in now. I believe in the man next to me, up to a point, and in properly seasoned wood.\n\nYour Stanisław",
    "review": "unreviewed",
    "sources": [
@@ -1438,7 +1438,7 @@
     "retreating"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Back again. We are going in step, more or less. The officer walks at the side with his collar turned up, and every now and then he counts us.\n\nA gun had slid into the ditch, and forty men were pulling on the rope, and we went by. Nobody told us to stop and nobody told us to go on.\n\nI have got a blister and my rifle. It is a good walnut stock, and when it rains I carry it under my coat.",
    "review": "unreviewed",
    "sources": [
@@ -1564,7 +1564,7 @@
     "took_ground"
    ],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Helena,\n\nWe attacked and they went back, and we are standing in what they had built. It is better built than ours. They have used screws.\n\nI am unhurt. Everyone is looking for something to eat, and I went about and felt the joints. In the corner there was one of theirs, sitting with his back to the boards. I took him for a sleeping man, and I spoke quietly.\n\nWe are to stay here until we are told otherwise.\n\nYour Stanisław",
    "review": "unreviewed",
    "sources": [
@@ -1689,7 +1689,7 @@
     "home_lost"
    ],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Helena,\n\nThey have given up {home}. It was read out to us after the soup. The lieutenant looked at me when he read it, and then he looked at his boots.\n\nI asked if there had been fighting in the streets. He did not know. I asked about the bridge. He knew that. The bridge has been blown up, by us.\n\nMy uncle will not have left. He would have had to leave the wood. So now other soldiers are sitting on my table, or they have burnt it, and I am in the wrong army to go and see.\n\nYou are all of the address that I have now.\n\nYour Stanisław",
    "review": "unreviewed",
    "sources": [

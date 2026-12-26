@@ -16,7 +16,7 @@
     "first_month"
    ],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Nora,\n\nWell, I am in it now. We are near {near} and I am grand, so you may stop biting your nails.\n\nYou were right that I only took the King's shilling because no one on the quays would take me back after the Lockout. I said it would be three meals and dry boots. I have had the meals.\n\nHalf of our hut is Dublin and half is from everywhere. There is a lad called Pike from Leeds who has never seen a mountain or eaten an oyster, and he thinks I am a foreigner.\n\nWill you write to Mam that I am eating?\n\nTom",
    "review": "unreviewed",
    "sources": [
@@ -96,7 +96,7 @@
     "unit_attacked"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Nora,\n\nWe had a go at them this week and I have come out of it with a scratch and a wet backside.\n\nThe queer thing is how ordinary the others are about it. Pike ate an apple beforehand, a whole apple with the core. I tried to say a Hail Mary and all that came to me was the list of the ships on the North Wall. So I said that.\n\nI do not think that I hit anybody. I am telling you and nobody else.\n\nThe socks are the right size.\n\nTom",
    "review": "unreviewed",
    "sources": [
@@ -112,7 +112,7 @@
     "unit_attacked"
    ],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Nora,\n\nI am sitting on a real chair, in a real yard, with my boots off, which will tell you that it is over and that I am still attached to my feet.\n\nThey gave us the rum before we went. It tastes like varnish and it is gone out of you in ten yards. After that you are on your own with it.\n\nA fellow from the other side and myself came round the same corner. We both of us stopped. Then we both went back the way we had come. I think about him a good deal. I hope he does not get into trouble for it.\n\nTom",
    "review": "unreviewed",
    "sources": [
@@ -128,7 +128,7 @@
     "unit_attacked"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Went over at first light behind the shells. You walk close up to them, like walking behind a water cart.\n\nThe officer made a fuss of me after, for being the one who was there. I said so to him and he laughed, and then he stopped laughing.\n\nI used to be the fellow who would not take orders. Larkin's man, up on a cart in the Lockout, shouting about bosses. Now I say, \"Get a move on,\" and they do. I must be careful of that.",
    "review": "unreviewed",
    "sources": [
@@ -144,7 +144,7 @@
     "unit_defended"
    ],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Nora,\n\nThey tried to shift us and we would not be shifted. All in one piece here.\n\nYou fire until the wood of the rifle smokes. The sergeant walked up and down behind us saying, \"Steady, take your time,\" like a man teaching us to paint a door. I did not feel anything at all until it stopped, and then my teeth started.\n\nAt night we could hear them out there calling for somebody. It is the same word in every language, more or less. They wanted their mothers.\n\nDo not tell Mam that part.\n\nTom",
    "review": "unreviewed",
    "sources": [
@@ -160,7 +160,7 @@
     "unit_defended"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Shelled from breakfast to dark. You could not hear yourself pray. Then they came over, and we stopped them, and then we sat down in what was left of the trench. It was more a sort of dent.\n\nPike makes tea whatever happens. There was a shell hole where the stove had been. He looked at it, very put out, and went and made it somewhere else. I have seen men get medals for less.\n\nI had mine with earth in it, and it was the best cup that I have ever had in my life. I was crying the whole time and never noticed.",
    "review": "unreviewed",
    "sources": [
@@ -176,7 +176,7 @@
     "unit_defended"
    ],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Nora,\n\nYou will have seen in the papers that they came at us. I am all right, I have a cut over the eye that will make me look interesting.\n\nThere was fog, and then there were just people in it. We were none of us where we ought to be. I gave orders to some Scotsmen and to a cook. The cook was the best of the lot.\n\nI slept fourteen hours after. They tell me that I was giving out the names of quays in my sleep, and that somebody answered \"Aye aye\".\n\nTom",
    "review": "unreviewed",
    "sources": [
@@ -192,7 +192,7 @@
     "advancing"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Nora,\n\nWe are going forward, and the people in the towns come out to look at us. An old one took hold of my hand near {near} and would not let go of it. She said a whole speech. I said, \"Yes, Ma'am,\" and she cried. I do not know if it was for us or on account of us.\n\nI have been on more roads this month than in the whole of my life till now. All I ever saw of the world before was the other end of a crate.\n\nI kept a leaf of a tree I do not know. It is in with this.\n\nTom",
    "review": "unreviewed",
    "sources": [
@@ -208,7 +208,7 @@
     "advancing"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Moving at last, miles of it, and no trench to climb into at night. We do not know how to live above ground. Last evening the lads found a grand dry barn, and by midnight every man of them had gone out and dug himself a hole.\n\nWe passed a churchyard that had been shelled. The dead had got up, so to speak. Nobody made a joke, and we joke about everything.\n\nIn the last village they stood at the windows and watched us, and nobody waved. I wanted to tell them to get down into the cellar.",
    "review": "unreviewed",
    "sources": [
@@ -224,7 +224,7 @@
     "retreating"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Nora,\n\nI have walked so far backwards that I ought to be home by now. We are told that it is all part of a plan. The plan has terrible feet.\n\nLads were asleep on their legs. We tied ourselves to each other with rifle slings so that no one would wander off. I remember a woman at a gate with a bucket of water and one cup, and she must have stood there for hours, dipping it and handing it, and never a word.\n\nI am sound, only for the heels. Keep the fire in.\n\nTom",
    "review": "unreviewed",
    "sources": [
@@ -240,7 +240,7 @@
     "retreating"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Going back. Days of it. We passed a row of our own crosses by the road, and there was no time to stop, and I took my cap off, walking.\n\nThere was a canteen that had to be burnt, and they told us to help ourselves first. So you had a whole army going down the road, beaten, with its arms full of tinned peaches and cigars. I had a cheese.\n\nI carried it for seven miles. I do not even like cheese.",
    "review": "unreviewed",
    "sources": [
@@ -256,7 +256,7 @@
     "quiet"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Nora,\n\nYou ask what a trench is like. Think of the drain that they dug up outside our house, and then live in it, and have the Corporation come round twice a day to see that you have shaved.\n\nIt is quiet. A fellow over there shouts \"Good morning, Tommy,\" and Pike shouts back that his name is Albert. They have been having words about football.\n\nTom",
    "review": "unreviewed",
    "sources": [
@@ -272,7 +272,7 @@
     "quiet"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Nora,\n\nNot a thing doing here near {near}. We carry things. You would think that a docker would be let off, but no. They found out what I was, and now I am the authority on how you lift a box. I have a whole platoon bending at the knees.\n\nThe rats are as big as Mrs Doyle's terrier and better fed. One took the bread out of my pack while I was wearing it.\n\nThey have pushed us a fair bit about the letters, so I will say only that I am well and that the weather is wet, which is no secret from anybody.\n\nTom",
    "review": "unreviewed",
    "sources": [
@@ -288,7 +288,7 @@
     "quiet"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "A quiet week. There was a debate in the dugout as to what we are here for. Pike said, because we were asked. Someone said, for a shilling a day. The lad from Cork said, for the small nations, and then he looked at me and neither of us said anything further.\n\nI took this coat to eat. Then I kept it on for the others who were wearing it. That is as much as I can make out.\n\nIf I walked down our street in it, I do not know now who would shake my hand. I would like somebody to tell me.",
    "review": "unreviewed",
    "sources": [
@@ -304,7 +304,7 @@
     "quiet"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Nora,\n\nIt is very quiet. The young lads complain that it is dull and I tell them to go on complaining.\n\nI have been trying to think what I will do, after. There are two of us talking about a cart. We would buy a horse out of the army, there will be plenty going cheap, and carry for hire. \"Kearney and Pike\", he says, and I say that it sounds like a disease of cattle.\n\nI had never thought further than Saturday before in my life.\n\nTom",
    "review": "unreviewed",
    "sources": [
@@ -321,7 +321,7 @@
     "entrenched_long"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Nora,\n\nWe have been here so long that we have streets. I live at the corner of Grafton Street and Deansgate, and that is a thing you will not manage at home. There is a sign up in the latrine that says \"Mind the step\", and there is no step.\n\nI have built a shelf and a sort of a bed out of wire. When you turn over, the whole street turns over.\n\nThe parapet on the left leans in a bit, and I give it a push with my shoulder every time that I pass.\n\nTom",
    "review": "unreviewed",
    "sources": [
@@ -338,7 +338,7 @@
     "entrenched_long"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "The same place. The same three sandbags to look at. One has a stain on it like a map of Ireland, if you stand well back.\n\nThey fire at us at eight and at four. We fire at them at nine and at five. Nobody has it written down. If a shell comes at ten, we are all offended.\n\nI caught myself today thinking of this ditch as home. \"I will be home in ten minutes,\" I said to Pike. I sat down for a while after I had said it.",
    "review": "unreviewed",
    "sources": [
@@ -354,7 +354,7 @@
     "winter"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Nora,\n\nThey gave us each a brass tin for Christmas from the Princess, with tobacco in it. I am sending mine to Mam to put her buttons in, so that she can say at Mass she has something from the Palace.\n\nThe cold would skin you. We have been given coats made of goat, with the hair on the outside, and in the rain they smell as if the goat had come back for them.\n\nI heard your voice as clear as day last night, telling me to come in and shut the door.\n\nTom",
    "review": "unreviewed",
    "sources": [
@@ -370,7 +370,7 @@
     "winter"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Nora,\n\nYou would be proud of me, I wash my feet every single night and rub whale oil into them, by order. They have an officer to look at them. Nobody ever took such an interest in my feet before.\n\nIt rains, then it freezes, then it rains on top of that. Duckboards go down in the mud and you put new ones on top. There must be a whole pavement of them going down to Australia.\n\nYour mittens are on me now. A fellow offered me ten cigarettes for one of them. Only the one. I did not ask.\n\nTom",
    "review": "unreviewed",
    "sources": [
@@ -386,7 +386,7 @@
     "winter"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "A cold like nothing I have known. The tea has ice on it before it has gone down the length of the trench. A man's moustache snapped. I would not believe it, only I saw it.\n\nWe were let have a fire in a bucket for one hour. Seven of us round it with our hands out, not talking, like the old fellows on the quay round the watchman's brazier. I could smell tar. I swear I could smell the river.\n\nThen the hour was up and it had to be kicked over. They looked at me, because I am a corporal now. So I kicked it over.",
    "review": "unreviewed",
    "sources": [
@@ -402,7 +402,7 @@
     "hungry"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Nora,\n\nIf there is a cake going, now would be the time for it. The rations have not found us this good while. I believe they have been delivered to some other war.\n\nWe boiled a turnip that a horse had looked at. Biscuit you may have heard of. Pike wrote his address on one, stuck a stamp to it and posted it home to Leeds, and I would lay money that it gets there.\n\nI do not mind it so much.\n\nTom",
    "review": "unreviewed",
    "sources": [
@@ -418,7 +418,7 @@
     "hungry"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Bread between five, now it is between eight. I cut it, because they trust me, and the one who cuts has the last pick. That is a rule older than the army. We had it at home.\n\nI remember the soup kitchen in Liberty Hall and the women with their sleeves rolled up, and how nobody looked at anybody. You eat with your eyes down.\n\nOne of the young ones said that he was not hungry and gave his to a sick fellow. He is a dreadful liar. I gave him some of mine and lied as well.",
    "review": "unreviewed",
    "sources": [
@@ -434,7 +434,7 @@
     "mutiny"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "We were told to fall in for the line this morning, and the lads stayed where they were. Sat on their packs. It was the quietest strike that I was ever at.\n\nI know strikes. I know the smell of the thing, and how everyone waits to see who will move first. The colonel spoke to us about shame. A big Lancashire man said, very polite, that we would hold the line, sir, but that we would not go over again.\n\nThey could shoot you for sitting down. I sat down.",
    "review": "unreviewed",
    "sources": [
@@ -450,7 +450,7 @@
     "transferred"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Nora,\n\nWe have been shifted, and it was a long way, and I may not say how or where. I will say that I slept two nights with my head on a rifle and my feet in somebody's back, and that he has asked me to mention it.\n\nIt is a different sort of place here altogether. The dust is another colour. The lads go about picking things up and showing them to each other, a stone, a kind of a beetle.\n\nThey told us that it would be a rest. They always do say that. Your letters will follow, I suppose.\n\nTom",
    "review": "unreviewed",
    "sources": [
@@ -464,7 +464,7 @@
    "latest": "1915-05",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Nora,\n\nIs Mam getting the money? It ought to come on a Monday. She is to spend it on coal and not on candles for me. One candle, if she must.\n\nI had her letter, she got Father Dunne to write it, so it was full of holy thoughts and I could hear her behind him, trying to get a word in about the rent.\n\nI am in the best of health. They have me peeling potatoes, and I do it so badly that I will soon be let off.\n\nTom",
    "review": "unreviewed",
    "sources": [
@@ -478,7 +478,7 @@
    "latest": "1916-01",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Nora,\n\nPike has asked to be remembered to you. He has never met you, but he has read your letters, for we pass them all round, so you may put in more about the matron.\n\nHe is a good skin. He worked in a mill from the time he was twelve, half days, and he can lip-read, for the noise. He tells us what the officers are saying across a field. It is mostly about lunch.\n\nHe was amazed to hear that you are a nurse and I am your brother. He said, \"What went wrong?\"\n\nTom",
    "review": "unreviewed",
    "sources": [
@@ -492,7 +492,7 @@
    "latest": "1916-09",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Nora,\n\nIf I get leave, it will be five days, and I will come through Manchester whatever the pass says, even if I only see you on the platform for ten minutes with a bun.\n\nI had better warn you that I jump. A door bangs and I am under the table. Do not make anything of it. Pike's mother cried when he did it, and he had to comfort her from under there.\n\nTom",
    "review": "unreviewed",
    "sources": [
@@ -506,7 +506,7 @@
    "latest": "1917-06",
    "when": [],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "They had a church parade. The English padre is a decent man, and he said that God was with us. I suppose that there is another one across the way in the same sort of a collar telling them that.\n\nI went to our own fellow after, Father Mulcahy. I told him I could not feel anything any more when I prayed. He said, \"Neither can I, this good while. Say them anyway, Tom, and we will see which of us gets it back first.\"\n\nIt was the first thing that anyone in a collar ever said to me that was of any use.",
    "review": "unreviewed",
    "sources": [
@@ -520,7 +520,7 @@
    "latest": "1918-06",
    "when": [],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Nora,\n\nYou say that my letters are getting short. I have looked into it, and you are right. I sit down to write and I think, no, not that, and not that either, and then I am down at the bottom and I put my name.\n\nSo I will tell you something. There is a mule here who will only walk if you go in front and take no notice of him. If you look round he stops. It has taken half the army to find that out.\n\nTom",
    "review": "unreviewed",
    "sources": [
@@ -534,7 +534,7 @@
    "latest": "1918-11",
    "when": [],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Birthday. I am older than the officer. The new lads call me \"Dad\" behind my back. I found one of them trying out how I walk.\n\nThey ask me what it was like at the start, as you would ask an old one about the Famine. I tell them about the goatskin coats, they like that one.\n\nI looked in a piece of mirror. I have Da's face on me. He was fifty when he had that face.",
    "review": "unreviewed",
    "sources": [
@@ -550,7 +550,7 @@
     "neutral"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Nora,\n\nNo war for us as yet, by the look of it. I am marching up and down near {near} for a shilling a day. Some of the lads are sick with disappointment. I told them that they may be disappointed on my behalf as well, I have not the energy.\n\nThey have us practising how to dig. I showed the officer that if you let the fellow with the shovel take off his coat it goes twice as quick. He wrote it down.\n\nThere is a lot of talk. I have seen a lot of talk.\n\nTom",
    "review": "unreviewed",
    "sources": [
@@ -566,7 +566,7 @@
     "neutral"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Nora,\n\nThey are still at it over there and we are still polishing. I have the shiniest boots in Christendom, and they have never been anywhere.\n\nSome of the men who came over from the fighting are put up in the next town. One of them watched us drilling, all in a line, with the band going. He was a youngish man on two sticks. He did not say anything, he only shook his head slowly, the way you would at children on a wall.\n\nI thought about that all through dinner.\n\nTom",
    "review": "unreviewed",
    "sources": [
@@ -582,7 +582,7 @@
     "neutral"
    ],
    "form": "diary",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Another birthday in barracks. I have learned to cook for ninety and to sleep standing, and I still have all my fingers.\n\nI am not proud of being glad. There was a list of ships in the paper that were sunk, and I knew two of them, I had loaded them. I know what they carried and how it was stowed. I thought of all that good stacking lying on the bottom.\n\nThey ask us every so often would we be ready. We say \"Yes, sir\".",
    "review": "unreviewed",
    "sources": [
@@ -599,7 +599,7 @@
     "peace_news"
    ],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Nora,\n\nIt is over. I am alive. I will write that again because I like the look of it. I am alive.\n\nThere was no cheering to speak of. The guns went on banging right up to the minute and then someone turned them off, and a fellow near me said, \"What do we do now, then?\" and not one of us could tell him.\n\nI lit a match, in the open, at night, and held it up until it burned my fingers. Nobody shot at it.\n\nTell Mam to buy the candles now. The whole box.\n\nTom",
    "review": "unreviewed",
    "sources": [
@@ -615,7 +615,7 @@
     "peace"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Waiting on a ship. They have a card for each man with his trade on it, and the clerk asked me mine, and I said \"docker\" and he said, \"Is that all?\"\n\nIt is enough. I know how to put a heavy thing down so that it does not break.\n\nI do not know what I am going home to. They might not like the coat. I will take it off on the boat, I think, and fold it over my arm, and see who says hello to me.",
    "review": "unreviewed",
    "sources": [
@@ -1102,7 +1102,7 @@
    "latest": "1915-05",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "peacetime": true,
    "text": "Dear Nora,\n\nThey have found out that I can box, and I wish that I had kept it to myself. I have been put up against a blacksmith from Glasgow with arms on him like a crane. I lasted three rounds. He helped me up after and asked was I all right, and he has carried my pack for two days, out of remorse.\n\nIt is a grand system. I may box him again when I am tired.\n\nTom",
    "review": "unreviewed",
@@ -1117,7 +1117,7 @@
    "latest": "1915-11",
    "when": [],
    "form": "diary",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "peacetime": true,
    "text": "Pike has never learned to swim, and there is a canal here. I had him in it, on the end of a rope, like a sack of flour. He went down with his eyes open and came up with them open, and said, \"What do they do it for?\"\n\nBy the evening he had done four strokes. He told everyone. He has it written on the inside of his cap, the date and \"4\".\n\nI was happy today.",
    "review": "unreviewed",
@@ -1132,7 +1132,7 @@
    "latest": "1916-03",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "peacetime": true,
    "text": "Dear Nora,\n\nI had a letter from our Joey, he is walking out with a girl from Ringsend and he wants my good boots for it. The cheek of him. Tell him that they are under Mam's bed, and that the left one lets in water, so he is to walk on the dry side of her.\n\nIt is a queer thing to think of my boots going to a dance without me.\n\nI am well. I am fed.\n\nTom",
    "review": "unreviewed",
@@ -1147,7 +1147,7 @@
    "latest": "1916-11",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "peacetime": true,
    "text": "Dear Nora,\n\nThere was a concert party. A sergeant with a moustache came on in a frock and sang some class of a love song, and the whole barn of us sat there like children at the crib. He had a lovely voice. You forgot the moustache.\n\nWhen he was done he took off the wig and he was as bald as an egg, and we all roared. But for the length of the song he was somebody's girl.\n\nI have been humming it since.\n\nTom",
    "review": "unreviewed",
@@ -1162,7 +1162,7 @@
    "latest": "1917-06",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "peacetime": true,
    "text": "Dear Nora,\n\nThey had me loading horses. They hate it, they plant their feet, and there was an officer there shouting at them in Latin for all the good that it did. I put my coat over the first one's head and talked to him about the price of coal. Up he went like a lamb, and the rest came after him.\n\nYou will be glad to hear that I have found my gift in life.\n\nI got the scapular you sent.\n\nTom",
    "review": "unreviewed",
@@ -1177,7 +1177,7 @@
    "latest": "1917-12",
    "when": [],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "peacetime": true,
    "text": "One of the new ones asked me to teach him to tie a bowline. The rabbit comes up out of the hole, he goes round the tree and back down the hole. Da showed me that when I was five, on the North Wall, with a bit of tarred string.\n\nThis lad did it over and over with his tongue out. He could not get it. Then he had it, and his whole face opened.\n\nI had to walk off. I do not know what is the matter with me. A bit of string.",
    "review": "unreviewed",
@@ -1192,7 +1192,7 @@
    "latest": "1918-08",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Nora,\n\nYou asked what I would like for my birthday and I have been turning it over. I would like an hour with nothing in it. I would like Mam giving out to me for something that I did do. I would like to be late.\n\nFailing those, bootlaces.\n\nPike has taken up the mouth organ. He has the one tune, and it is not all there. I have not told him that I am getting fond of it, for he would only stop.\n\nTom",
    "review": "unreviewed",
    "sources": [
@@ -1206,7 +1206,7 @@
    "latest": "1918-11",
    "when": [],
    "form": "diary",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "We had a hot bath, in vats, in a brewery. Forty men in a vat, all steam and elbows, and for ten minutes nobody had any rank, for you could not tell who was who.\n\nA big quiet lad beside me said, \"I'd clean forgot I'd got knees.\"\n\nThey gave us clean shirts. Mine had another man's name inked in the collar, with a line put through it, and under that another one, with a line through it as well. I did not add mine.",
    "review": "unreviewed",
    "sources": [
@@ -1364,7 +1364,7 @@
    "latest": "1918-11",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "peacetime": true,
    "text": "Dear Nora,\n\nThis is a bit of a letter to keep the place for a better one.\n\nI have no news, and I am told that it is the best kind. I got a parcel meant for some other Kearney, a Protestant by the look of it, and we ate his cake and I wrote to thank his aunt. She has written back. She wants to know am I warm enough. So now I have an aunt in Lisburn.\n\nTom",
    "review": "unreviewed",
@@ -1464,7 +1464,7 @@
     "took_ground"
    ],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Nora,\n\nWe were sent to take a place and we took it, and I am sitting in it. I am not hurt.\n\nIt is no use to anybody that I can see. There was a fellow with us who drove a cab at home, and he walked up and down it from one end to the other and said, \"Is this it?\" He was very civil about it. He seemed to think that there had been some mistake with the address.\n\nThe rations have come up after us, and there is jam.\n\nTom",
    "review": "unreviewed",
    "sources": [
@@ -1595,7 +1595,7 @@
     "home_lost"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "They have landed in Dublin and they have the town. An officer told the Irish lads separately, out of decency, behind the cookhouse.\n\nSome fellows were roaring. One laughed, and he was hit for it. I thought of Mam going down for the milk. She will go down for it whoever is standing on the corner.\n\nI know every shed on those quays. I could tell our people how to get in. I went and said so to the officer. He wrote down my name, and he thanked me.",
    "review": "unreviewed",
    "sources": [

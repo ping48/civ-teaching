@@ -16,7 +16,7 @@
     "first_month"
    ],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Signorina Maestra,\n\nI am near {near} and I am well. Please read this to my mother in a cheerful voice.\n\nThe navy takes the fishermen, but it did not take me. My father never put me down on the seamen's list, on account of the tax, and so they have made a foot soldier of me. They gave me a hat, two blankets and a rifle. The captain is from Turin and I understand half of it. There is a Venetian here, and we talk with our fingers.\n\nEverything here is made of land. Tell my brother Nino to tar the boat.\n\nI kiss your hand. Tell me if the spelling is bad.\n\nSalvatore",
    "review": "unreviewed",
    "sources": [
@@ -97,7 +97,7 @@
     "unit_attacked"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Signorina Maestra,\n\nI have been in an attack and I have a hole in my hat only. Tell my mother that the hat was too big in any case.\n\nI will describe it the way that you taught us, first what you hear, then what you see, then what you feel. You hear nothing, because it is too much. You see the back of the man in front. You feel thirsty.\n\nBefore we started, everyone kissed something, a medal, a ring, a photograph. I had the holy picture of Santa Rosalia.\n\nSalvatore",
    "review": "unreviewed",
    "sources": [
@@ -113,7 +113,7 @@
     "unit_attacked"
    ],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Signorina Maestra,\n\nWe have been forward again, and I have come out of it with a cut on my leg that is healing well. I put salt water on it. The doctor laughed and then he wrote it down.\n\nI am getting better at guessing. I look at the sky and I say, \"Today no,\" or, \"Today yes,\" as my father did for the boat, and the others do not go to sleep until they have asked me. I do not know anything, Signorina. It is only sky. But if I do not say it, then they are afraid.\n\nIs that a lie? You always punished lies.\n\nSalvatore",
    "review": "unreviewed",
    "sources": [
@@ -130,7 +130,7 @@
     "gained_nothing"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "It was a small attack, there and back before breakfast.\n\nI had one of them in front of me. He had both his hands up and in one of them he was holding a piece of bread. I think he had forgotten about it. We stood there. Then he broke it and held out half of it to me. I took it. What should I have done?\n\nI brought him down to the others. The lieutenant asked what I had in my mouth.",
    "review": "unreviewed",
    "sources": [
@@ -146,7 +146,7 @@
     "unit_defended"
    ],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Signorina Maestra,\n\nThey came against us this time, and we stayed where we were, and so did they, a good many of them.\n\nAt sea, if the big wave comes, then you turn the bow towards it. You never show it your side. I told that to the ones to the left and right of me, and the corporal heard it and shouted it on down the line, \"Bow to the wave!\", and I believe that nobody knew what it meant, but they all liked it.\n\nMy shoulder is black from the rifle. Otherwise I am well. I say my prayers. Tell her that.\n\nSalvatore",
    "review": "unreviewed",
    "sources": [
@@ -162,7 +162,7 @@
     "unit_defended"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Shells for two days. When they fall on stone, then the stone goes off as well.\n\nI made myself as small as an anchovy. Next to me the Venetian was reciting his grandmother's recipe for cuttlefish, very loud, with the ink and the onion, and when he came to the end of it he began from the beginning. I know it by heart now. I do not agree with the onion.\n\nWhen they came after that, we got up like old men, holding on to each other. And we stopped them. I could not say how.",
    "review": "unreviewed",
    "sources": [
@@ -178,7 +178,7 @@
     "unit_defended"
    ],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Signorina Maestra,\n\nThey tried, and they did not get past us. I want my mother to know that we did not run. I have heard what is said about us in some newspapers, that we are cowards. The people who write that should come and stand here for one night. They may have my place.\n\nI am thinner and I have a white patch in my beard. The Venetian says that it is salt.\n\nWhen it was over, I went down to the stream to wash, and someone was washing on the other side too.\n\nSalvatore",
    "review": "unreviewed",
    "sources": [
@@ -194,7 +194,7 @@
     "advancing"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Signorina Maestra,\n\nWe are going forward! You will be pleased. I have crossed the frontier. I looked for it, because on your map it was a red line, but there was only a ditch, with frogs in it.\n\nThe people here look at us from behind the shutters. An old man said something, and I did not know whether it was a blessing or the other thing. I answered, \"And the same to you,\" which is right in both cases.\n\nI have picked up a stone for your collection, from near {near}.\n\nSalvatore",
    "review": "unreviewed",
    "sources": [
@@ -210,7 +210,7 @@
     "advancing"
    ],
    "form": "diary",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "We are moving forward, and it goes so quickly that no one trusts it. The Venetian keeps looking behind him.\n\nIn a yard there was a boat. I mean a real one, a small one, made for a lake, turned over and with hens living under it. I put my hand on the keel. I had not touched a boat in all this time. I must have stood there for a while.\n\nA woman came out and thought that I wanted a hen. I tried to explain it to her. In the end she cried, and gave me an egg.",
    "review": "unreviewed",
    "sources": [
@@ -226,7 +226,7 @@
     "retreating"
    ],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Signorina Maestra,\n\nWe have had to go back a bit. You can tell my mother that we have changed the anchorage.\n\nIt was at night and in the rain, and everybody was carrying something. I had the captain's box, and a machine gun, and for some of the way a drummer, who had hurt his foot. He is from Lecce and he weighs no more than a sack of nets.\n\nThere is one thing I did not know, how quiet so many people can be. Thousands of us, and one heard only the water running out of our boots.\n\nI am well. I have coughed, but it has stopped.\n\nSalvatore",
    "review": "unreviewed",
    "sources": [
@@ -243,7 +243,7 @@
     "mutiny"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "On the road for four days. Soldiers, carts, oxen, nuns, a cannon, a bed with somebody in it, all in one stream, and everything pushes from behind.\n\nSome of them have thrown away their rifles and they shout, \"It is over, we are going home!\" They were embracing each other. I should have liked to believe it. But I know currents, and this one was not going home, it was only going.\n\nAt a crossroads there stood an officer who was picking men out of the crowd. I looked straight ahead and held on to the Venetian.",
    "review": "unreviewed",
    "sources": [
@@ -259,7 +259,7 @@
     "quiet"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Signorina Maestra,\n\nIt is quiet near {near}. We are breaking stones all day long, to make a hole to live in. I dreamed that I had a wife and that she was a pickaxe.\n\nThey come to me in the evening to have their letters written. To me! I told them that I have been through only three classes and that you used to say that my commas were like flies. They said that they do not need any commas, only \"I am well\" and \"Kiss the children\".\n\nSalvatore",
    "review": "unreviewed",
    "sources": [
@@ -275,7 +275,7 @@
     "quiet"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Signorina Maestra,\n\nThere is nothing to report. The bread comes at nine and the wine at ten, and at midday it is the turn of the flies.\n\nI mend nets. That is, I mend the wire, but it is the same knot. The engineer lieutenant watched me and asked where I had learned it. I said, \"From the tuna.\" Now he sends me out at night to do it, because I am quick at it, so that was not clever of me.\n\nThe Venetian and I are talking about a boat. He says that ours are the wrong shape. We have been arguing about it for nine days.\n\nSalvatore",
    "review": "unreviewed",
    "sources": [
@@ -291,7 +291,7 @@
     "quiet"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Quiet. They read an order out to us today, about men in another regiment who had not obeyed. They read out what was done to them. The chaplain kept his eyes on his shoes.\n\nThen there was the soup.\n\nI should like to write down what I think, but this book is hers, and one day I shall have to give it back to her. She will correct it with the red pencil. So I will put it like this: I looked at the soup for a long time. She will understand it. She taught us how to read what is not there.",
    "review": "unreviewed",
    "sources": [
@@ -307,7 +307,7 @@
     "quiet"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Signorina Maestra,\n\nAll is quiet here. An officer comes twice a week and gives us a lecture. He says that after the war there will be land for the peasants. I put up my hand and asked, \"And for the fishermen, will there be sea?\" He was quite nice about it. He wrote it down.\n\nI have a wish. I should like to come into your class, sit at the back on one of the small benches, and hear you explain something that does not matter. The rivers of Asia, for example.\n\nIs the map still up?\n\nSalvatore",
    "review": "unreviewed",
    "sources": [
@@ -324,7 +324,7 @@
     "entrenched_long"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Signorina Maestra,\n\nWe have been in the same place for so long that I could be the parish priest. I know who snores and who sins.\n\nI have painted a boat on the wall with soot and red earth, with an eye on the bow, as it should be. Everybody who goes out on watch puts his hand on it. It has got quite black. Yesterday the major came by, a very serious man, and he stood and read out her name to himself, \"Rosalia\", and when he thought that no one was looking he put his hand on it as well.\n\nSalvatore",
    "review": "unreviewed",
    "sources": [
@@ -341,7 +341,7 @@
     "entrenched_long"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "I have been counting the days in fish. If I had been out every day, how many boxes would that be? I got as far as the price and then lost it.\n\nThe sea does not stay the same for one hour. This stays the same. The same stone with a face in it. The Venetian has given it a name and wishes it good night.\n\nA robin has moved in under our roof. She comes in by way of the front trench, like a relief. We have moved the lamp so as not to disturb her. We go in and out bent double, on her account.",
    "review": "unreviewed",
    "sources": [
@@ -357,7 +357,7 @@
     "winter"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Signorina Maestra,\n\nI have seen snow. You told us about it, and I did not believe you, I beg your pardon. It makes no sound at all. I thought that I had gone deaf.\n\nOn the first day we threw it at each other like children, Calabrians and Sicilians, and the Venetian stood by like a landlord. On the second day a man from Agrigento lost two of his toes.\n\nTell my mother that I have my woollen vest on. I do have it on. I have everything on.\n\nWould you write \"warm\" for me on a piece of paper? In your nice writing.\n\nSalvatore",
    "review": "unreviewed",
    "sources": [
@@ -374,7 +374,7 @@
     "in_mountains"
    ],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Signorina Maestra,\n\nIt is winter again and I am an old hand at it. I know now that you must not sit down, and that you have to move your toes and call them by their names.\n\nA whole hut has been buried further up, by the snow, not by the enemy. The snow is not on anybody's side. We dug for a day and a half. I am not going to write what we found, only that we were not in time.\n\nI sang to the others the song that we sing for the oars. It is warmer in time with it.\n\nSalvatore",
    "review": "unreviewed",
    "sources": [
@@ -390,7 +390,7 @@
     "winter"
    ],
    "form": "diary",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Cold. There is a wind here that has a name, like ours have, and the same kind of character.\n\nAt Christmas we got a parcel each, from a committee. In mine there was a card from a little girl, \"Dear Soldier, I am in the second class, I pray for you, do you have a horse?\"\n\nI replied to her. I wrote that I have a horse, that he is called Garibaldi, and that he is well. I worked at the spelling for an hour and asked everybody. It is the best letter that I have written in this war, and not a word of it is true.",
    "review": "unreviewed",
    "sources": [
@@ -406,7 +406,7 @@
     "hungry"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Signorina Maestra,\n\nFor some days now nothing has come up to us to eat, except for air. Do not read this to my mother. She would send me her own dinner by post.\n\nWe have roasted chestnuts out of a mouse's larder. It was fairly full, that was a good mouse. The Venetian wanted to leave some of them in for him, and we had a serious argument about it, and in the end we left him four.\n\nI think of bread with oil. That is all, bread and oil and a bit of salt. I shall never again say to anybody, \"Only that?\"\n\nSalvatore",
    "review": "unreviewed",
    "sources": [
@@ -422,7 +422,7 @@
     "hungry"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "The ration has been made smaller again. They read out to us the reason for it. It was a very long reason and we could not eat it either.\n\nA mule died, and he had scarcely laid himself down before they were at him with knives, and among those with the knives was me. I had been the one who used to scratch him between the ears.\n\nI have written to the Maestra that we eat well. She will notice, because I wrote it with a capital letter, \"Well\". I always do that when I lie, and she once told me so.",
    "review": "unreviewed",
    "sources": [
@@ -438,7 +438,7 @@
     "mutiny"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "We were to go up to the line again. They had given us their word of honour that we should have a month's rest, and we had had nine days.\n\nIt began in the huts, after dark. Somebody fired at the lamp. Then they were all firing, at the roof, at the officers' windows, and shouting \"Home!\", and I shouted it too. I am writing this down because nobody will say afterwards that he did.\n\nIn the morning there were horsemen round the camp. They are reading out names now. The Venetian has divided the tobacco up into two exactly equal parts, his and mine. He does not do that otherwise.",
    "review": "unreviewed",
    "sources": [
@@ -454,7 +454,7 @@
     "transferred"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Signorina Maestra,\n\nThey have moved us, for three days, by train, and I saw the sea! For the time that it takes to say one Hail Mary, between two tunnels. The whole wagon had to get up and stand at the door, by order of me. The boys from the mountains said, \"So that's it?\" I was insulted.\n\nI am not permitted to write where we are. It is a place which you have shown us on the map, and you said that it was green. It is brown, Signorina.\n\nSalvatore",
    "review": "unreviewed",
    "sources": [
@@ -468,7 +468,7 @@
    "latest": "1915-12",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Signorina Maestra,\n\nThey give us postcards for nothing. On the front is the King. I turn him over with respect and write on the back.\n\nHas my mother got the allowance? She has to make her cross at the town hall, and Nino has to go with her, for otherwise the clerk will tell her to come back tomorrow. He always says tomorrow. She must say to him, \"Today I have a son in the war.\" It works, I have been told.\n\nI am eating. I am sleeping. My boots are too small, but I have cut a window in them.\n\nSalvatore",
    "review": "unreviewed",
    "sources": [
@@ -482,7 +482,7 @@
    "latest": "1916-07",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Signorina Maestra,\n\nYou ask about the Venetian. His name is Bepi and he builds boats, and he talks as if he had a hot potato in his mouth. In the beginning I understood \"bread\" and \"damn\". Now we have made up a language that nobody else understands, and the lieutenant believes that it is Greek.\n\nHe has never eaten a sardine properly, with the wild fennel and the raisins. He said, \"Raisins? With fish?\" I did not speak to him until the evening.\n\nIf I should fall ill, he will write to you.\n\nSalvatore",
    "review": "unreviewed",
    "sources": [
@@ -496,7 +496,7 @@
    "latest": "1917-03",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Signorina Maestra,\n\nThere is talk of leave. It is fifteen days, but for us from the islands half of it is spent on trains, and then there is the crossing, and one of the lads arrived, embraced his wife, and had to turn round.\n\nI would come all the same. I would go straight to the harbour, without going home, my mother must forgive me, and put my feet in.\n\nThen I would come to you, with my hat in my hand, and you would look at my hands, front and back, as you used to do.\n\nSalvatore",
    "review": "unreviewed",
    "sources": [
@@ -510,7 +510,7 @@
    "latest": "1917-09",
    "when": [],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "I have been reading what I wrote in the beginning. Such big letters! I was so pleased with every line that came out straight.\n\nI can write quite well now. I have had practice. I have written forty letters to widows, for the captain who cannot do it, and for the captain after him. \"He did not suffer.\" I can write that without lifting my pen.\n\nIt would have been better to have learned it on something else. She wanted us to be able to read contracts, so that they could not cheat us.",
    "review": "unreviewed",
    "sources": [
@@ -524,7 +524,7 @@
    "latest": "1918-04",
    "when": [],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "requires": [
     "salvatore_greco_advance1"
    ],
@@ -544,7 +544,7 @@
    "latest": "1918-11",
    "when": [],
    "form": "diary",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Bepi, the Venetian, has drawn the boat that we are going to build. It is on the back of an order of the day, seven metres, half in his shape and half in mine, so that it looks like a donkey crossed with a swan. We both of us signed it.\n\nI asked him what we should call her. He said, not after a saint, they have had enough to do. We are thinking about it.\n\nWe have agreed that we will not talk of it when there is an uneven number of us, or on Fridays, or if somebody is cleaning a rifle.",
    "review": "unreviewed",
    "sources": [
@@ -560,7 +560,7 @@
     "neutral"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Signorina Maestra,\n\nI am doing my service near {near} and I guard a bridge. No one has tried to steal it.\n\nThe others are at war and we are not. The sergeant says \"not yet\" and rubs his hands together. The cook says \"thank God\" and also rubs his hands. I listen to the cook.\n\nI practise writing every evening, as I promised. This is my seventh letter in ink.\n\nSalvatore",
    "review": "unreviewed",
    "sources": [
@@ -576,7 +576,7 @@
     "neutral"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Signorina Maestra,\n\nThere were trains here full of our own people coming back, those who were working over there in the mines and on the roads, in all those countries that are now shooting at each other. They have sent them home. They sat there on their suitcases with string round them.\n\nOne had a Belgian wife. She had a birdcage, with nothing in it.\n\nI gave them my bread, because we get a lot of it, and I asked what it was like. He said, \"One morning the baker did not greet me any more. That was how it began.\"\n\nSalvatore",
    "review": "unreviewed",
    "sources": [
@@ -592,7 +592,7 @@
     "neutral"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "establishes": true,
    "text": "Dear Signorina Maestra,\n\nStudents came to the barracks with a flag. They threw flowers to us over the wall and shouted that they envied us. We stood there with our brooms.\n\nOne of them made a speech and it was beautiful, I understood nearly all of it. He said that our blood was thirsting. My friend from Trapani asked me quietly whose blood he meant.\n\nI should have liked to ask that gentleman if he could gut a fish. I do not mean it as an insult. Do you know whose blood he meant?\n\nSalvatore",
    "review": "unreviewed",
@@ -609,7 +609,7 @@
     "neutral"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Signorina Maestra,\n\nWe are still not in it, and I have been made a corporal of the bridge. I have been here for so long that I know the trout personally.\n\nA deserter came across the hills, from one side or the other, he had taken all his buttons off. He was so tired that he slept standing. Our captain should have written a report. He gave him my place by the stove.\n\nHe woke up in the night and shouted. All of us were awake, but nobody said anything. In the morning we gave him some extra coffee.\n\nSalvatore",
    "review": "unreviewed",
    "sources": [
@@ -625,7 +625,7 @@
     "neutral"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Signorina Maestra,\n\nAnother year of peace, and there are days on which I am ashamed of it, and others on which I eat two portions.\n\nI should be at sea by now. They say that they cannot let us go as long as the others are fighting, \"in case\". I am living in an \"in case\".\n\nI have read the book that you sent me, all of it. I did not like how it ended. Is one allowed to say so? I have written another ending.\n\nSalvatore",
    "review": "unreviewed",
    "sources": [
@@ -642,7 +642,7 @@
     "peace_news"
    ],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Signorina Maestra,\n\nRead this one standing at the window, and so loudly that they can hear it as far as the harbour: it is over, and I am alive.\n\nThe bells were ringing and we looked for cover, out of habit. Then Bepi, the Venetian, took his hat off, filled it at the stream, and poured it over my head. He said that somebody had to baptise me.\n\nI do not know when they will let us go. Nino is to put the boat in the water and let her soak, so that the planks close up. That takes some days. I shall probably need the same.\n\nSalvatore",
    "review": "unreviewed",
    "sources": [
@@ -658,7 +658,7 @@
     "peace"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Still here. No shooting. We are clearing up. They have us filling in what we dug.\n\nI have come to the last page of the book. She will want to have it back. I have read through it, and I thought about tearing some of the pages out. Then I thought of her with the red pencil in her hand. She always said that we must not tear out a page. We should draw a line through it, so that you can still read what was wrong.\n\nI have drawn no lines. I will bring it to her myself, with a fish.",
    "review": "unreviewed",
    "sources": [
@@ -1169,7 +1169,7 @@
    "latest": "1915-05",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "peacetime": true,
    "text": "Dear Signorina Maestra,\n\nThey have given us a paper to sign, all of us, and most of the men in the hut put a cross. I signed. The clerk looked up. He turned the sheet round and read it, \"Greco Salvatore,\" and then he said, \"Good.\"\n\nI thought of the winter when you kept me in until I could do the G. I was so angry with you. My father was waiting with the boat.\n\nI do not know what it was that I signed. I read it, but I did not understand it.\n\nSalvatore",
    "review": "unreviewed",
@@ -1184,7 +1184,7 @@
    "latest": "1915-11",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "peacetime": true,
    "text": "Dear Signorina Maestra,\n\nThe captain has a gramophone, and he plays a lady on it. We lie outside in the grass. The men from my parts talk all the way through a Mass, but for her they are silent.\n\nOne of the shepherds had never seen such a thing, and he looked behind it, and underneath it. Then he asked quite seriously if she was being given enough to eat.\n\nI should like you to tell the children about it. But please do not let them laugh at the shepherd.\n\nSalvatore",
    "review": "unreviewed",
@@ -1199,7 +1199,7 @@
    "latest": "1916-04",
    "when": [],
    "form": "diary",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "peacetime": true,
    "text": "I am keeping a list of words. Everybody in the hut says \"bread\" differently, and \"girl\", and \"rain\". I put them down in columns, as she showed us. For \"rain\" I have already got nine.\n\nFor \"mother\" they all say nearly the same thing. I had to put it down only once.\n\nBepi, the Venetian, asked what I was going to do with it. I do not know.",
    "review": "unreviewed",
@@ -1214,7 +1214,7 @@
    "latest": "1916-10",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "peacetime": true,
    "text": "Dear Signorina Maestra,\n\nWe were allowed to go down to the river to swim, for one hour. The men from the mountains went in as far as their knees and stood there, blue, holding on to their holy medals. I showed them that you can lie on it. They did not believe me, until I had let myself drift off with my arms out, looking up at the sky.\n\nIt is sweet water. It does not carry you as well as ours does. But I had my ears under, and for a while there was nothing.\n\nSalvatore",
    "review": "unreviewed",
@@ -1229,7 +1229,7 @@
    "latest": "1917-06",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "peacetime": true,
    "text": "Dear Signorina Maestra,\n\nI have sewn on a button so well that the lieutenant asked me who my tailor was. It is sail thread, that does not come off again. Now I have got all the buttons of the company, and I do it in the evening. People tell one all kinds of things when they are sitting there in their shirts.\n\nI have noticed something. The ones who say the most have the least to tell, and the ones who say nothing always want a double knot.\n\nHow is my mother's cough?\n\nSalvatore",
    "review": "unreviewed",
@@ -1244,7 +1244,7 @@
    "latest": "1917-12",
    "when": [],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "peacetime": true,
    "text": "Somebody asked what day it was, and nobody knew. We made a vote on it. It came out as Tuesday.\n\nI do still know what the moon is doing. When it is full, they will be out with the lamps at home, those who are left, the old men and the boys. The light has to be low over the water, and then you wait, and then all at once it is silver from below.\n\nI have tried to explain it to Bepi, the Venetian. He said, \"I know. I know.\" He looked away.",
    "review": "unreviewed",
@@ -1259,7 +1259,7 @@
    "latest": "1918-08",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Signorina Maestra,\n\nThe post has brought me the photograph of the class. I have looked at each of them with the lens out of the field glasses. The one at the front on the left, with his mouth open, is he a Ferrara? They have all had that mouth.\n\nYou have grey hair. I beg your pardon, it is not proper to say that. I only wanted to say that I am sorry about it.\n\nI have grey hair too, on one side. Nino will laugh.\n\nSalvatore",
    "review": "unreviewed",
    "sources": [
@@ -1273,7 +1273,7 @@
    "latest": "1918-11",
    "when": [],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "An old peasant let us sleep in his stable. He has three sons away. He came in at night with a lantern, and I pretended to be asleep. He went from one of us to the next, and held the light over each face, not for long, and then he pulled up the straw.\n\nWhen he had come to the end he stood there by the door for a time. Then he put out the lantern, so as not to wake us, and I heard him bump into the bucket.",
    "review": "unreviewed",
    "sources": [
@@ -1434,7 +1434,7 @@
    "latest": "1918-11",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "peacetime": true,
    "text": "Dear Signorina Maestra,\n\nI have three things to report and then the paper is at an end.\n\nOne: I am well. Two: I have won a bet. I said that I could peel an orange in one piece with my eyes shut, and I did it, and I hung the peel on the captain's tent, where it is still hanging. Three: I have understood what a semicolon is for; it is for when one ought to stop and does not want to.\n\nYou see that I did listen.\n\nSalvatore",
    "review": "unreviewed",
@@ -1466,7 +1466,7 @@
     "winter"
    ],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Signorina Maestra,\n\nThey have told us not to sit down in this cold, not even for a moment, and to keep an eye on each other.\n\nOne of the Calabrians sat down. He had said that he was warm. We rubbed him and shouted at him, and one of us hit him in the face so that he should be angry, and he was not angry.\n\nI have both blankets. The second one was his. Do not read that part.\n\nSalvatore",
    "review": "unreviewed",
    "sources": [
@@ -1480,7 +1480,7 @@
    "latest": "1918-06",
    "when": [],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Signorina Maestra,\n\nYou write that you are sorry for some of the things that you taught us, about the flag and so on.\n\nI have thought about it. I do not know what I would have been without you. I would have been here just the same, only I could not have told anybody.\n\nThere is a boy from Bari here who cannot write. He has asked me to teach him, and he wants to begin with his own name. I showed him how to hold the pencil. I held his hand, as you did. He presses too hard.\n\nSalvatore",
    "review": "unreviewed",
    "sources": [
@@ -1613,7 +1613,7 @@
     "took_ground"
    ],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Signorina Maestra,\n\nWe have taken the place that they told us to take. I am sitting in it. I have a scratch on my ear.\n\nI do not know what it is called. The lieutenant looked it up and it has only a number. It is about as big as the school yard. From here you can see the next one.\n\nTell my mother that we were quick. It is true, those of us who were quick are here.\n\nSalvatore",
    "review": "unreviewed",
    "sources": [
@@ -1738,7 +1738,7 @@
     "home_lost"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "They are in Palermo. It was in the order of the day, underneath the price of tobacco.\n\nI know what the harbour looks like from the sea when you come in, and now they know it too. They will have tied up at our steps. My mother does not get out of anybody's way.\n\nThe Maestra will be keeping school. I am sure of it. I should like to write to her and ask what the lesson is today, but the post corporal only shook his head and gave me back my card.",
    "review": "unreviewed",
    "sources": [
@@ -1754,7 +1754,7 @@
     "retreating"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "We have been walking for three days, away from them. The officers are walking too, and leading their horses, because there are wounded on them.\n\nIt rains into my collar. In front of me goes a man with a sewing machine on his back. It is not his. He told me that he had promised somebody to look after it, and that he did not know any more who it was.\n\nThe rain was running down the road beside us. It was going the same way as we were, only quicker.",
    "review": "unreviewed",
    "sources": [

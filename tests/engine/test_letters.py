@@ -110,7 +110,7 @@ def test_people_and_letters_content_valid():
             assert letter["review"] in ("unreviewed", "checked") and letter["sources"], where
             assert not any(source.startswith("As above") for source in letter["sources"]), where
             if person["role"] == "soldier":
-                assert (type(letter.get("safe_after_loss")) is bool) != is_heavy(letter), where
+                assert (type(letter.get("fits_grave_months")) is bool) != is_heavy(letter), where
             else:
                 assert (type(letter.get("safe_after_death")) is bool) != (
                     "bereaved" in letter["when"]), where
@@ -333,7 +333,7 @@ def test_no_unfitting_letter_comes_out_of_a_war_of_slaughter(monkeypatch, power,
         battle(state, state.people[soldier]["unit"], f"{enemy}_3", **fought)
         close(state)
     letters_sent = [record_of(soldier, one) for one in sent(state, soldier)]
-    assert all(is_heavy(one) or one["safe_after_loss"] for one in letters_sent)
+    assert all(is_heavy(one) or one["fits_grave_months"] for one in letters_sent)
     assert len({one["id"] for one in letters_sent}) == len(letters_sent) >= 14
 
 
@@ -355,7 +355,7 @@ def test_no_unsafe_letter_in_the_month_after_a_heavy_loss(monkeypatch):
             assert letter["earliest"] <= entry["date"] <= letter["latest"]
             assert "winter" not in letter["when"] or entry["date"][-2:] in ("12", "01", "02")
             if heavy[month] or month and heavy[month - 1]:
-                assert is_heavy(letter) or letter["safe_after_loss"], letter["id"]
+                assert is_heavy(letter) or letter["fits_grave_months"], letter["id"]
 
 
 def test_the_letter_with_the_most_tags_is_preferred():
@@ -815,7 +815,7 @@ def test_nothing_light_stands_beside_such_a_page(monkeypatch, dead_from, army_at
     assert witness
     for turn, letter in entries:
         if turn in witness or turn - 1 in witness:
-            assert letter.get("safe_after_loss", True), letter["id"]
+            assert letter.get("fits_grave_months", True), letter["id"]
 
 
 def test_whoever_can_tell_of_an_atrocity_has_all_letters_marked():
@@ -823,9 +823,9 @@ def test_whoever_can_tell_of_an_atrocity_has_all_letters_marked():
         texts = load_json(f"letters/{power}.json")["letters"]
         if any("see_realwar" in one for one in texts):
             for letter in texts:
-                assert (type(letter.get("safe_after_loss")) is bool) != (
+                assert (type(letter.get("fits_grave_months")) is bool) != (
                     is_heavy(letter) or "bereaved" in letter["when"]), letter["id"]
-                assert "see_realwar" not in letter or letter["safe_after_loss"], letter["id"]
+                assert "see_realwar" not in letter or letter["fits_grave_months"], letter["id"]
 
 
 @pytest.mark.parametrize("steps, holder, is_told", [

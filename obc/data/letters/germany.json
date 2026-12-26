@@ -16,7 +16,7 @@
     "first_month"
    ],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Mother,\n\nI am well and we are near {near}. The boots have rubbed one heel raw but the rest of me is fine. We march, we wait, we march again. My tram feet are good for something after all.\n\nI keep reaching for my ticket punch. Yesterday I nearly told a sergeant to move down inside the car.\n\nPeople say it will be short. I hope they know. Please pay the baker what I owe him, it is one mark forty, and tell Fritz he may use my bicycle but must oil it.\n\nYour Paul",
    "review": "unreviewed",
    "sources": [
@@ -96,7 +96,7 @@
     "unit_attacked"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Mother,\n\nWe had our turn at attacking this week and it is over and I am all right. I would rather you heard it from me than from the newspaper.\n\nIt is much louder than anybody tells you. Afterwards my ears rang so badly that I thought there was a bell somewhere in {near} and kept asking who was ringing it. The others found this very funny.\n\nI carried a boy from Meissen back to the doctor. He is younger than he told the army. He will keep the leg, they think.\n\nYour Paul",
    "review": "unreviewed",
    "sources": [
@@ -112,7 +112,7 @@
     "unit_attacked"
    ],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Mother,\n\nWe have been sent forward again. I am in one piece.\n\nBefore we go, everyone has something he does. Richter turns his ring round three times. The corporal polishes his spoon. I say the stops of the line, from the depot to the terminus. If I get to the end without a mistake I feel calmer. This time I forgot one, and it bothered me the whole day.\n\nDo not send money. There is nothing here to buy. Send me a letter with nothing important in it.\n\nYour Paul",
    "review": "unreviewed",
    "sources": [
@@ -129,7 +129,7 @@
     "gained_nothing"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Over the top once more, and back. Few hurt this time. We say \"few\" now for numbers that would have made us weep in the beginning.\n\nI looked at my hands afterwards. They were perfectly steady. I would have liked it better if they had shaken.\n\nA prisoner we took gave me half a bar of chocolate without being asked. He had a tram ticket in his pocket, from his own town, punched. I turned it over and over. A round hole. Ours are square.",
    "review": "unreviewed",
    "sources": [
@@ -145,7 +145,7 @@
     "unit_defended"
    ],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Mother,\n\nThis time it was the other side that came to us. We were told on the evening before that something was going on over there, and in the morning it began.\n\nI will only say that I had thought being attacked would be easier than attacking, since you can stay where you are. It is not easier. You have more time.\n\nIt is quiet again now, and they have let both sides fetch their wounded. I did not hate anybody. I had expected to.\n\nTell Fritz the bicycle needs a new chain before winter.\n\nYour Paul",
    "review": "unreviewed",
    "sources": [
@@ -161,7 +161,7 @@
     "unit_defended"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "They shelled us and then they came. The shelling was the worse of the two.\n\nYou sit in the dugout with your back against the boards and there is nothing whatever to do. Somebody dealt cards. We held them and nobody played. The candle went out each time one landed close, and each time Richter lit it again. I think he used two boxes of matches. It gave us something to watch.\n\nWhen the shouting began outside I was almost glad to go up. That is the thing I would never tell Mother.",
    "review": "unreviewed",
    "sources": [
@@ -177,7 +177,7 @@
     "unit_defended"
    ],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Mother,\n\nThey have attacked us and we are still where we were. I am not wounded, only tired in a way that sleep does not mend.\n\nThere are fewer of us in the trench than there used to be, so each man has more of it to look after. They have more of everything over there. You can hear it.\n\nI got your letter of the 3rd in the middle of it all, brought up with the bread. It was about the neighbour's cat. I read it four times. Please write about the cat again.\n\nYour Paul",
    "review": "unreviewed",
    "sources": [
@@ -193,7 +193,7 @@
     "advancing"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Mother,\n\nWe are moving forward every day and I have walked through more towns than I ever expected to see. Now we are near {near}.\n\nIt is strange to go into other people's houses. In one the table was still laid. There was a child's copybook with a sum half done, and I wanted very much to finish it, but I left it. We slept on the floor because the beds seemed too private.\n\nThe people who are left stand in the doorways and look at our boots and not at our faces. In one street we were told not to stop and not to ask. The officers are pleased with us.\n\nYour Paul",
    "review": "unreviewed",
    "sources": [
@@ -209,7 +209,7 @@
     "advancing"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "We have gone forward. The road is full of their things, wheels, papers, one glove. You can tell where people have lain by the grass.\n\nIn their dugouts we found white bread, tins of meat, real soap. The young ones ate until they were ill. I took the soap for Mother. I sat in a stranger's bunk with a stranger's pictures pinned over my head, a woman and two small girls squinting at the sun, and I ate his jam.\n\nEveryone says it goes well. I wonder who will bring the bread up.",
    "review": "unreviewed",
    "sources": [
@@ -225,7 +225,7 @@
     "retreating"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Mother,\n\nI must be careful what I write. We are no longer where we were when I wrote last. We have gone back some way, and we walked mostly at night.\n\nI had left my good shirt drying on a fence, so someone over there has a present from you. I am sorry about it.\n\nIt is odd how much longer a road is in this direction. Nobody sang. But we are dug in now, I have a dry place to sleep, and I am unhurt, and that is all that need concern you.\n\nYour Paul",
    "review": "unreviewed",
    "sources": [
@@ -241,7 +241,7 @@
     "retreating"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Back again, fourteen kilometres in one night. Men fell asleep walking and woke when they bumped into the man in front.\n\nWe passed our own cemetery. Someone had made proper wooden crosses there, with the names burned in, and planted a hedge. Now it will be on their side. Richter stopped at one and straightened it, and then ran to catch up with us.\n\nAn officer on a horse called out that this was only to shorten the line. Nobody answered him.",
    "review": "unreviewed",
    "sources": [
@@ -257,7 +257,7 @@
     "quiet"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Mother,\n\nNothing has happened, and it has been happening for two weeks. We dig. I have dug more earth than a grave-digger, and most of it falls in again when it rains.\n\nOn still evenings we can hear them talking on the other side, and somebody over there plays a mouth organ quite badly. When he goes wrong in the same place, our whole trench groans. Last night he got it right and we clapped.\n\nI could use lice powder and a candle or two.\n\nYour Paul",
    "review": "unreviewed",
    "sources": [
@@ -273,7 +273,7 @@
     "quiet"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Mother,\n\nA quiet time near {near}. We stand watch, we mend what the rain has knocked down, we hunt lice by candlelight. Richter has a system. He says you must do the seams first.\n\nI am teaching two farm boys to play skat, and they already cheat.\n\nYou ask what I think about all day. Honestly, about food, and then sleep, and then whether the number 11 still squeaks on the bend.\n\nYour Paul",
    "review": "unreviewed",
    "sources": [
@@ -289,7 +289,7 @@
     "quiet"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "No attack, no order, no post. Rats. We have stopped chasing them.\n\nThe new lieutenant is twenty and has a book of poems in his coat. He asked me what I did before. I said I sold tickets. He asked if I would go back to it. I found I could not picture it, the bell, the ladies with parcels, making change. I told him yes, of course.\n\nI tried afterwards to say the stops of my line in order. I had to begin again twice.",
    "review": "unreviewed",
    "sources": [
@@ -305,7 +305,7 @@
     "quiet"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Mother,\n\nWe are holding a piece of line where both sides seem to have agreed to leave each other alone. I do not ask who agreed it.\n\nPlease do not send me any more parcels. The men who come back from leave tell us how things are, whatever you all write. If you send bread I will only post it back to you, and it will be a stone by then.\n\nEat it yourself. Give Fritz the crust, he is growing.\n\nYour Paul",
    "review": "unreviewed",
    "sources": [
@@ -322,7 +322,7 @@
     "entrenched_long"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Mother,\n\nWe have been in the same trench so long that it has street names. I live in the Prager Strasse, second hole on the left. Somebody has put up a tram stop sign for me. It says \"Request stop only\".\n\nI have shelves now, made from an ammunition box, and your photograph stands on one of them. When it rains, water comes down the steps and we bail with cooking pots, then cook in them.\n\nI know every stone here.\n\nYour Paul",
    "review": "unreviewed",
    "sources": [
@@ -339,7 +339,7 @@
     "entrenched_long"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Still the same trench. I came here with twenty-six teeth and have twenty-three.\n\nThere is a tree out in front that has been hit so often it is only a post now. In spring it put out one twig with leaves. Both sides must be able to see it. Nobody has shot at it, and nobody has said anything about it either.\n\nI tried to work out how many days I have been standing in this ditch. Then I wished I had not.",
    "review": "unreviewed",
    "sources": [
@@ -355,7 +355,7 @@
     "winter"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Mother,\n\nYour parcel came, and in one piece, except the gingerbread, which came in about two hundred. We ate it with spoons.\n\nIt is bitterly cold. The water in my bottle freezes while I carry it. We sleep in a heap like puppies, and the man on the outside changes every hour. Someone has a small tree with four candles and we sang, and then nobody spoke for quite a while.\n\nI had thought I would be home for this. Next year, then.\n\nYour Paul",
    "review": "unreviewed",
    "sources": [
@@ -371,7 +371,7 @@
     "winter"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Mother,\n\nAnother winter in the field. I have on both shirts, both pairs of socks and the scarf, and I look like a badly packed parcel myself.\n\nWe got two days' rest in a barn with a stove. All sixty of us washed in one tub, by turns, and I was number forty-one. You of all people can imagine the water.\n\nI thought of your hands in this cold, Mother, with all that washing. Get Fritz to carry the coal up. Tell him it is an order.\n\nYour Paul",
    "review": "unreviewed",
    "sources": [
@@ -387,7 +387,7 @@
     "winter"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "So cold that the bread has to be cut with a saw. A saw, for bread. We put the slices inside our shirts to thaw them and they taste of us.\n\nThe sentry before me was found sitting down. They rubbed him with snow and he came round, crying like a child because it hurt.\n\nMother writes that she is quite warm enough and has plenty. She has never been able to lie. She makes the letters too neat when she does it.",
    "review": "unreviewed",
    "sources": [
@@ -403,7 +403,7 @@
     "hungry"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Mother,\n\nThe field kitchen has not found us for some days, so forgive a short letter. We are living on biscuit and on what is in our heads.\n\nIn the evenings we cook out loud. Each man describes one dish from beginning to end and nobody is allowed to interrupt. I gave them your sour roast with dumplings and did it properly, with the three days in vinegar. When I finished, a man asked me to say the part about the gravy again.\n\nDo not worry. The wagons will come.\n\nYour Paul",
    "review": "unreviewed",
    "sources": [
@@ -419,7 +419,7 @@
     "hungry"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Mother,\n\nYou will laugh, but we also have turnips. Turnip soup, and turnip in the bread, and something we smoke that I believe is turnip leaf. The men call the dried vegetables \"barbed wire\".\n\nI have grown thin and my belt has two new holes, made with my old ticket punch. A friend here had one too, would you believe it, from the Leipzig trams.\n\nI dreamed about butter. Nothing happened in the dream. It was simply there, on a plate.\n\nYour Paul",
    "review": "unreviewed",
    "sources": [
@@ -435,7 +435,7 @@
     "mutiny"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "The company set out for the line this evening with eighty men. I counted them, out of habit, as they turned the corner by the pump.\n\nAt the first halt somebody had a stone in his boot and stayed behind. At the second, two had to go into the bushes. Nobody deserted. Nobody said a word against the war. We met a regiment coming back, and they called out to us that we were strike-breakers, and to go home.\n\nWhen we arrived there were thirty-one of us. The lieutenant counted too. He looked at the number, and wrote down another one.",
    "review": "unreviewed",
    "sources": [
@@ -451,7 +451,7 @@
     "transferred"
    ],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Mother,\n\nWe have been moved a long way, and they gave us a train for it. I may not say from where to where. Forty men to a wagon, with straw, and the door open a hand's width so that we could see the world go by.\n\nA conductor came along the platform at one stop, a real one, with a punch. I told him we were colleagues. He saluted me, an old man with a white beard, and I had to look away.\n\nWrite to the same number. It will find me.\n\nYour Paul",
    "review": "unreviewed",
    "sources": [
@@ -465,7 +465,7 @@
    "latest": "1915-05",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Mother,\n\nThe post has caught up with us and I had five letters at once. I put them in order by date and allowed myself one an hour, like medicine.\n\nSo Fritz wants to be a flyer. Tell him flyers need arithmetic. Tell him also that his brother has seen one come down, and it was not a thing to wish for.\n\nI am in good health.\n\nYour Paul",
    "review": "unreviewed",
    "sources": [
@@ -479,7 +479,7 @@
    "latest": "1915-12",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Mother,\n\nI want to tell you about Richter, since you ask who my friends are. He is a baker from Zwickau. He wakes at three every morning, war or no war, and lies there annoyed. He cannot stand the army bread and holds it up like a doctor with a bad tooth.\n\nHe has a little girl who was born after he left. He has a picture, and he shows it to everybody, even the captain.\n\nWe look out for each other.\n\nYour Paul",
    "review": "unreviewed",
    "sources": [
@@ -493,7 +493,7 @@
    "latest": "1916-08",
    "when": [],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Mother,\n\nThey say that there may be leave, and then they say that there may not. I have stopped listening, but I have also mended my collar, just in case.\n\nI will tell you what I want. I want to sleep in the kitchen, on the bench, and hear you moving the pots. I do not want visitors. I do not want Uncle Emil to ask me how it is out there.\n\nYour Paul",
    "review": "unreviewed",
    "sources": [
@@ -507,7 +507,7 @@
    "latest": "1917-05",
    "when": [],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "They have read us the rule again about letters. No places, no numbers, no complaints. They say it is not our own officer who reads them now. Strangers do it, at some office behind the army, and they take whichever they like out of the sack.\n\nSo I write Mother that I am well and the weather is changeable. It is a kind of code by now. She writes that she is well and they manage. We have been lying to each other so politely for so long that I think we both know everything.\n\nBoots resoled today. Good job, done by a man who used to make ladies' slippers.",
    "review": "unreviewed",
    "sources": [
@@ -521,7 +521,7 @@
    "latest": "1918-01",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Mother,\n\nSo there is a young lady on my tram, in my cap. Is she quick with the change? Tell her that the third step is slippery in the wet and that the old gentleman at the market stop always says he has a season ticket and never has.\n\nI am not angry. I was at first, for one evening. Then I thought that somebody should be on that tram.\n\nFritz must stay at school as long as they let him. Please, Mother. As long as they let him.\n\nYour Paul",
    "review": "unreviewed",
    "sources": [
@@ -535,7 +535,7 @@
    "latest": "1918-11",
    "when": [],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Richter says that when it stops he will sleep for a week and then bake white rolls and give them away on the street until the flour runs out. We have heard it so often that we join in.\n\nHe asked what I would do. I said, ride to the terminus and back, as a passenger, by the window.\n\nThere was some quarrelling today over nothing, a blanket. Everybody is so tired. I think if someone called out from the other side that we could all go home, both trenches would be empty before he had finished the sentence.",
    "review": "unreviewed",
    "sources": [
@@ -551,7 +551,7 @@
     "neutral"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Mother,\n\nHere I sit near {near} with a rifle and nothing to do with it. They called us up, they counted us, they inspected our buttons, and now we play cards and wait for the great men to finish their conversation.\n\nSome of the others are disappointed. I am not. Being bored suits me very well.\n\nI have asked when we may go home and the sergeant said, \"When you are told.\" So keep my place warm at the depot and do not let them give my line to Lehmann.\n\nYour Paul",
    "review": "unreviewed",
    "sources": [
@@ -567,7 +567,7 @@
     "neutral"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Mother,\n\nStill nothing for us but guard duty. We read about the fighting between the others in the newspaper, three days old, with butter stains on it.\n\nA man in our room has a cousin in one of the armies. He does not joke about it any more, so we have stopped as well.\n\nI walk up and down in front of a shed and I think: somewhere there is a tram conductor walking up and down in front of another shed, and people are shooting at him.\n\nYour Paul",
    "review": "unreviewed",
    "sources": [
@@ -584,7 +584,7 @@
     "peace_news"
    ],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Mother,\n\nIt has stopped. They told us in the morning and we did not believe it, and then it was so quiet that I could hear my watch.\n\nNobody cheered much. One man walked out into the open, just a few steps, and stood there with his hands in his pockets, and nothing happened to him. Then we all did it.\n\nI do not know yet when they will let us go. But I am alive, Mother, I will be coming up the stairs one day, and you may put the water on for the biggest wash of your life.\n\nYour Paul",
    "review": "unreviewed",
    "sources": [
@@ -600,7 +600,7 @@
     "peace"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "No fighting now, only waiting for papers and trains. I had thought I would be happy from morning till night. I am, for minutes at a time.\n\nAt night I still wake when it is quiet. A cart went by today with a loose board and four of us were on the ground before we knew it. We got up and brushed our knees and nobody laughed.\n\nI practised the stops again. I have them all now, all the way to the end.",
    "review": "unreviewed",
    "sources": [
@@ -1085,7 +1085,7 @@
    "latest": "1915-05",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "peacetime": true,
    "text": "Dear Mother,\n\nI have done my own washing for the first time in my life, and I take back everything that I ever said about it being easy. I used cold water and a brush meant for horses. The shirt has come out smaller, and it is now grey on both sides.\n\nThe others looked on and gave advice. I told them who my mother is and that they should show some respect.\n\nHow do you get the collars flat?\n\nYour Paul",
    "review": "unreviewed",
@@ -1100,7 +1100,7 @@
    "latest": "1915-11",
    "when": [],
    "form": "diary",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "peacetime": true,
    "text": "A fisherman from the Frisian coast has joined us, he was working in Dresden when they called him up, and for the first two days we believed that he was a foreigner. He asked for something and we passed him the salt, the lamp and a spade, one after the other. He had wanted a match.\n\nHe carves ships. He carved one for the kitchen, with a ladle for a mast, and the cook has forbidden anyone to touch it.\n\nI have begun to read whatever is lying about. Today it was the instructions for a pump.",
    "review": "unreviewed",
@@ -1115,7 +1115,7 @@
    "latest": "1916-03",
    "when": [],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Fritz,\n\nThis one is for you and not for Mother, though I know that she will read it. You wrote that you want to know how it really is.\n\nIt is mostly waiting. You remember when we waited for the doctor, that time when Father was ill, and you counted the tiles? It is like that, and then for an hour it is not like that at all, and then you count the tiles again.\n\nDo your arithmetic.\n\nPaul",
    "review": "unreviewed",
    "sources": [
@@ -1129,7 +1129,7 @@
    "latest": "1916-11",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "peacetime": true,
    "text": "Dear Mother,\n\nWe were taken to a concert, in a barn. A real violinist, from the Dresden opera he said, and he wore his uniform and very dirty boots. He played something slow. I have no idea what it was.\n\nI thought about the back court at home, on a Saturday, with all the windows open and somebody practising scales.\n\nAfterwards nobody clapped for a moment. Then we clapped far too loudly. The man next to me had something in his eye, and so had I.\n\nYour Paul",
    "review": "unreviewed",
@@ -1144,7 +1144,7 @@
    "latest": "1917-06",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "peacetime": true,
    "text": "Dear Mother,\n\nI have become a barber. It came about because I had scissors. The first one looked like a badly plucked hen, but the lieutenant has now asked for me as well, and I believe I am getting the feel of it.\n\nSome of them pull in their necks as soon as you touch them. With those I go slowly, and I tell them something about trams.\n\nKeep well.\n\nYour Paul",
    "review": "unreviewed",
@@ -1159,7 +1159,7 @@
    "latest": "1917-12",
    "when": [],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Found my conductor's licence in the lining of my wallet. There is a photograph on it. I showed it to the new ones and asked who they thought that was. \"Your little brother?\" one said.\n\nIt says that the holder is courteous, sober and able to lift twenty kilos. I read this over several times. I am still able to lift twenty kilos.\n\nI put it back in the lining.",
    "review": "unreviewed",
    "sources": [
@@ -1173,7 +1173,7 @@
    "latest": "1918-08",
    "when": [],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Mother,\n\nThere is not much to tell, and so I will tell you what I can see. A road. A line of poplars, two of them missing. A man asleep in a wheelbarrow. A dog that belongs to nobody has put his chin on the man's boot.\n\nIt is evening, and somebody is frying onions, and for as long as the smell lasts nobody talks.\n\nThat is all.\n\nYour Paul",
    "review": "unreviewed",
    "sources": [
@@ -1187,7 +1187,7 @@
    "latest": "1918-11",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Dear Mother,\n\nI got your letter with the pressed clover in it. It has three leaves only, but you had drawn on the fourth in ink. I laughed out loud. People turned round, for one does not hear that very often now.\n\nI carry it in my pay-book, at the page where they enter the boots.\n\nYou ask what I should like best. I should like to be asked for the right change by somebody in a hurry. I should like to say, \"Next stop, please.\"\n\nYour Paul",
    "review": "unreviewed",
    "sources": [
@@ -1347,7 +1347,7 @@
    "latest": "1918-11",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "peacetime": true,
    "text": "Dear Mother,\n\nOnly a short one today. I have a stub of pencil, half a card and ten minutes.\n\nI have eaten, I have shaved, and I have mended the strap. Somebody has just asked me the time, and when I told him he said, \"Thank you, conductor,\" for word has got about. So now I call out the hours to the whole company, and they pull an imaginary cord.\n\nIt costs nothing, and it makes them grin. I am thinking of you.\n\nYour Paul",
    "review": "unreviewed",
@@ -1428,7 +1428,7 @@
     "took_ground"
    ],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Dear Mother,\n\nWe attacked, and we are now sitting where the others were sitting this morning. I am not wounded.\n\nIt is just such a hole as ours, only that everything faces the wrong way. The firing step is on the other side and we have to dig it all over again. There was a coat hanging on a nail. Somebody had begun to sew on a button and the needle was still in it.\n\nThey say that it is a success. I have not slept yet.\n\nYour Paul",
    "review": "unreviewed",
    "sources": [
@@ -1553,7 +1553,7 @@
     "home_lost"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "No post from Dresden, and there will be none. It is in their hands. The lieutenant told me himself. He had me sit down.\n\nI have written to Mother all the same. I have four letters now that nobody will take. I keep them in order.\n\nI try to think what she is doing. She will have hidden the big kettle. She will be standing at the tub, because what else should she do, and somebody else's soldiers are going past the window.",
    "review": "unreviewed",
    "sources": [

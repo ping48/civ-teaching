@@ -16,7 +16,7 @@
     "first_month"
    ],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "My dear Louise,\n\nWe are near {near} and I am well. I have a pack of thirty kilos, a pair of trousers you can see from the next village, and eleven of my old pupils' fathers in the same company. They stand up straight when I speak. It is embarrassing for all of us.\n\nI left the register in the classroom cupboard, second shelf. Whoever takes the class must know that little Peyre cannot see the blackboard and is too proud to say so.\n\nKiss Lucie. Tell her that Papa is counting the days, and that she may count them with me on the abacus.\n\nÉmile",
    "review": "unreviewed",
    "sources": [
@@ -96,7 +96,7 @@
     "unit_attacked"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "My dear Louise,\n\nI have been in an attack and am out of it again. I am not hurt. I lost my cap, my spoon and my voice.\n\nI am not brave, I can tell you now. I looked to the left and to the right and saw that the others were getting up, and I would have been ashamed to stay. It is just like the children at the swimming place.\n\nMy section has made me carry the wine ration, because they say that a schoolmaster measures fairly.\n\nTell Lucie I saw a hedgehog.\n\nÉmile",
    "review": "unreviewed",
    "sources": [
@@ -113,7 +113,7 @@
     "gained_nothing"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "My dear Louise,\n\nAnother attack, and I am back in the hole that I started from, or its twin brother. My helmet has a dent as big as an egg. I keep putting my thumb in it.\n\nI should like to tell you what goes through my head in such moments, something noble. This time it was whether I had ever paid the man for the coal.\n\nDid I? Please look in the blue folder. It has become important to me that somebody should be able to say: he paid for his coal.\n\nÉmile",
    "review": "unreviewed",
    "sources": [
@@ -130,7 +130,7 @@
     "gained_nothing"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Forward and back, and this time most of us came back. I counted them in through the gap in the wire as I used to count the class in from the yard. It is the same feeling in the stomach when the number is one short.\n\nIt was one short. Then he came, limping and swearing, he had stopped to look for his pipe. I shouted at him until my voice cracked. Then I went round the corner and was sick.\n\nHe has found the pipe.",
    "review": "unreviewed",
    "sources": [
@@ -146,7 +146,7 @@
     "unit_defended"
    ],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "My dear Louise,\n\nThey came at us early, in fog, and we held. I am whole. You may have read about it, if so please believe about half.\n\nWhat I remember is that the birds had begun just before. They sang right through it. I do not think they noticed.\n\nAfterwards I found that I had been holding a piece of chalk in my left hand the whole time. It was from my coat, from school. I had squeezed it to powder. My palm is still white.\n\nÉmile",
    "review": "unreviewed",
    "sources": [
@@ -162,7 +162,7 @@
     "unit_defended"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "We were shelled for a day and a night. I have tried to describe it, as an exercise, and crossed everything out. It is like being shaken in a box by an idiot.\n\nWe drank from a puddle. Then they came, and we drove them off, and then came the shells again.\n\nWhen the relief arrived, they asked us what it was like. We were grey all over, hair, lips, everything. Not one of us could think of anything to say. They looked at us and stopped asking.",
    "review": "unreviewed",
    "sources": [
@@ -178,7 +178,7 @@
     "unit_defended"
    ],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "My dear Louise,\n\nThey tried to come through and they did not come through here. I am well, apart from my ears.\n\nI was afraid the whole time. I tell you that because you are the only one I can tell. The young ones look at me to see if they ought to be afraid, and I put on my inspector's-visit face, you know it, and I say, \"Good, now everyone check his water bottle.\"\n\nIt works on them. It worked on the class too. Nobody ever told me what to do for the man who is making the face.\n\nÉmile",
    "review": "unreviewed",
    "sources": [
@@ -194,7 +194,7 @@
     "advancing"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "My dear Louise,\n\nWe are going forward, and I have new blisters to prove it. We are near {near}, on ground that was not ours last week.\n\nThere is a village here with a school. I went in. There was a map on the wall, and on the blackboard was a date and the start of a dictation, in a very fine hand. My colleague had got as far as the second comma.\n\nI cleaned my boots before I went in.\n\nÉmile",
    "review": "unreviewed",
    "sources": [
@@ -210,7 +210,7 @@
     "advancing"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "We go forward through a place that is on my map as a village. There is a signboard to say so. Otherwise there is brick dust and one iron bedstead.\n\nAn old couple had come back already, God knows how they got through. They were standing on what must have been their kitchen. He was drawing in the dust with his stick, here the stove, here the window, and she was correcting him.\n\nI should be glad that we are advancing. I am. I only want to get past this place before dark.",
    "review": "unreviewed",
    "sources": [
@@ -226,7 +226,7 @@
     "retreating"
    ],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "My dear Louise,\n\nWe have been going the wrong way. We march by night, thirty kilometres and more, and in the ditch there are the people from the villages with their mattresses and their birdcages. They look at us as we go by. They say nothing, and that is worse than if they shouted.\n\nI have taught the campaigns of a hundred years, arrows on a map. I never told the children that an arrow pointing backwards has old women in it.\n\nMy feet are bleeding but I am unwounded. We shall stop somewhere.\n\nÉmile",
    "review": "unreviewed",
    "sources": [
@@ -242,7 +242,7 @@
     "retreating"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "We have lost the first line, the second line and the road behind it. We dig, we are told to leave it, we dig again.\n\nAn artilleryman was leading a blind horse, talking to it the whole way about the kerbs and the holes. \"Mind, there's a step.\" He never raised his voice, with everything that was coming down.\n\nI thought that if I ever have a class again, I will tell them about him, and leave out the name of the general.",
    "review": "unreviewed",
    "sources": [
@@ -258,7 +258,7 @@
     "quiet"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "My dear Louise,\n\nThings are quiet near {near}. I live in a hole, and I have been elected its housekeeper. We have a door, taken from a barn, so that people can knock.\n\nThe wine arrives in a bucket, and I do the sharing out. The mud here is a very adhesive type, you could stick posters with it.\n\nIn the evening I read aloud. We have half of \"The Three Musketeers\". The other half was used for lighting the stove before I came, so we make up the ending, a different one each night.\n\nÉmile",
    "review": "unreviewed",
    "sources": [
@@ -274,7 +274,7 @@
     "quiet"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "My dear Louise,\n\nI have become a public letter writer. Mazières cannot spell and Roques cannot start, so they come to me in the evening, one after the other. I ask, \"What do you want to say to her?\" and they go red and say, \"Well, you know.\"\n\nI do know. So I write it. There must be a dozen women between Albi and the sea who have had a tender letter from your husband. I thought that you should hear of it from me.\n\nÉmile",
    "review": "unreviewed",
    "sources": [
@@ -290,7 +290,7 @@
     "quiet"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Quiet. I corrected the captain's report for him. He had written \"slight losses\" and had misspelled \"slight\".\n\nI sat in the sun with my back to the earth wall and thought of the lesson that I used to give on the first Monday, about duty. I knew it by heart and the children knew when to look solemn. Four boys from the oldest class are out here now. I taught them that lesson.\n\nI should like to have it back. I should like at least to be able to cross something out.",
    "review": "unreviewed",
    "sources": [
@@ -306,7 +306,7 @@
     "quiet"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "My dear Louise,\n\nQuiet here. I have had the photograph for a week and I still cannot get used to it. Who is this tall person with a satchel? I left behind a round thing that fell over when it ran.\n\nShe has my mother's chin. Does she still suck the end of her plait when she thinks? Do not stop her.\n\nShe writes \"Dear Papa, I hope you are well, I am well,\" like all of them. It is a perfect sentence.\n\nÉmile",
    "review": "unreviewed",
    "sources": [
@@ -323,7 +323,7 @@
     "entrenched_long"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "My dear Louise,\n\nWe have now been in the same place so long that I could teach its geography. To the north, wire. To the south, the kitchen, reachable by a sea of mud. Population: ninety men, about nine thousand rats. Industry: rings.\n\nYes, rings. The men make them from the aluminium of shell fuses. I have made one for you. It is crooked, and there is a small bubble in it, but I filed it for six evenings, and nobody was hurt by that particular fuse.\n\nI will bring it myself.\n\nÉmile",
    "review": "unreviewed",
    "sources": [
@@ -340,7 +340,7 @@
     "entrenched_long"
    ],
    "form": "diary",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "The same bend in the same trench. I know which board will give under my foot. I step over it without waking up.\n\nRoques has a calendar, he crosses the days off before breakfast, in case he does not get to the evening. I told him that it was bad arithmetic. He told me it was the only kind he could afford.\n\nA partridge lives out in front of the wire. All the men know where. When the new lieutenant wanted to try out the machine gun, a dozen of them found something wrong with it.",
    "review": "unreviewed",
    "sources": [
@@ -356,7 +356,7 @@
     "winter"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "My dear Louise,\n\nThe scarf has come. It is two metres forty, I measured it, and the whole squad has been inside it. God bless your terrible knitting.\n\nWe are frozen. The wine froze in the canteens and we broke it up with a bayonet and sucked it like sweets. I thought of Lucie and the icicles on the school pump.\n\nAt midnight on Christmas Eve somebody a long way down the line sang \"Minuit, chrétiens\", a real voice, a tenor. Nobody made a sound until he had finished. Then we went on being cold.\n\nÉmile",
    "review": "unreviewed",
    "sources": [
@@ -372,7 +372,7 @@
     "winter"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "My dear Louise,\n\nI have been promoted. I am now responsible for thirty pairs of feet. Every evening I have them all take their boots off, and I inspect, with a candle, and rub in the grease. I who used to look at fingernails!\n\nIf one leaves the wet boots on, the feet go black. So I am a tyrant about it. They call me \"Mother Superior\".\n\nIt is snowing on {near}, large quiet flakes.\n\nÉmile",
    "review": "unreviewed",
    "sources": [
@@ -388,7 +388,7 @@
     "winter"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Minus fifteen. The ink froze and burst its bottle, so I write in pencil. The bread comes up on a sledge and has to be chopped with an axe.\n\nOne of the men had the idea of putting his hands in the horse's mouth to warm them. The horse allowed it. They stood there together for a long time with their eyes closed.\n\nI have stopped promising Louise a date. The first winter I wrote \"at Easter\", then \"for the grape harvest\". Now I write \"when I come home\", and leave the verb to do the work.",
    "review": "unreviewed",
    "sources": [
@@ -404,7 +404,7 @@
     "hungry"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "My dear Louise,\n\nThe soup has lost its way again, it is the third day. The men who carry it have to come across a stretch where one is not welcome in daylight.\n\nWe have eaten the emergency biscuits, which require a hammer. Mazières found a turnip in a field and cut it into nine slices with the care of a jeweller. It was the best thing that I have eaten since August.\n\nI dictated your cassoulet to the squad, from memory, an hour of it. Two of them took notes.\n\nÉmile",
    "review": "unreviewed",
    "sources": [
@@ -420,7 +420,7 @@
     "hungry"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Little to eat, and what there is comes cold. We no longer grumble about it, and that worries me. A class that stops grumbling is a class that is ill.\n\nA small boy from a farm came along the trench road with a basket, selling eggs, at a price that made us laugh. Roques paid for one with a gold button. He carried it about with him for half a day, he could not decide how he wanted it.\n\nIn the end he dropped it. None of us said a word. We looked the other way so that he could cry.",
    "review": "unreviewed",
    "sources": [
@@ -436,7 +436,7 @@
     "mutiny"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "The men will not go up to attack. They say so politely. They will hold the trench, they will let nobody through, but they will not go over again for two hundred metres of mud.\n\nThey came to me because I can write, and asked me to put it on paper: leave, better food, no more useless attacks. I corrected their spelling. My hand was shaking.\n\nI am a sergeant. I am supposed to order them. I looked at the paper and I could not find anything in it that was untrue.",
    "review": "unreviewed",
    "sources": [
@@ -452,7 +452,7 @@
     "transferred"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "My dear Louise,\n\nThey have put us on a train, and a long one. The wagon says \"Men 40, Horses 8\", and we had a debate about whether two horses would be better company than ten of us.\n\nI cannot tell you where we are now. The letters are read, and I should have to mark myself down for it.\n\nWe passed a level crossing with a troop of children standing behind the barrier, in rows, waving. There was a young woman with them, and I saw her counting them. She did it with her lips, just as I do. I waved to her and not to the children.\n\nÉmile",
    "review": "unreviewed",
    "sources": [
@@ -466,7 +466,7 @@
    "latest": "1915-05",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "My dear Louise,\n\nThree letters at once, and the sausage, which has arrived in good health. I shared it, in very thin slices, and I described the pig.\n\nI am glad that the allowance has come through. Do not be proud about it. You are not taking charity, they have simply rented your husband.\n\nYou say that you find it hard to sleep in the big bed. I should be glad to change with you.\n\nÉmile",
    "review": "unreviewed",
    "sources": [
@@ -480,7 +480,7 @@
    "latest": "1915-12",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "My dear Louise,\n\nThey have taken away my red trousers and dressed me in blue. \"Horizon blue\", if you please. After a day of rain I am earth brown to the waist, horizon to the collar, and beard above that. You would walk past me on the street.\n\nThe beard has grey in it. I am thirty-one! Roques says that it gives me authority. I had authority before, I had a ruler.\n\nCan Lucie count to twenty yet? Sing it to her. She always leaves out sixteen.\n\nÉmile",
    "review": "unreviewed",
    "sources": [
@@ -494,7 +494,7 @@
    "latest": "1916-08",
    "when": [],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "My dear Louise,\n\nThere is a list for leave. I am on it, somewhere below a man whose wife has had twins, and that seems just.\n\nI want to warn you. Those who come back say that it is strange. You sit at the table and your own fork feels too light. People ask questions and then answer them themselves.\n\nIf I am silent, do not think that I am unhappy. Put me in the garden with Lucie and give me something to mend. I will come back to you from the hands upwards.\n\nÉmile",
    "review": "unreviewed",
    "sources": [
@@ -508,7 +508,7 @@
    "latest": "1917-05",
    "when": [],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Newspaper from the capital, only two days old. It says that our morale is superb and that we go up to the line singing. Mazières read it out to us with gestures. When he got to \"singing\" somebody threw a boot.\n\nI kept one page, for afterwards, for the history lesson. I shall hand it out and say: children, here is a printed text. Find the mistakes.\n\nLetter from Louise. She writes that all is well at the works. She has pressed so hard with her pen that it has gone through the paper.",
    "review": "unreviewed",
    "sources": [
@@ -522,7 +522,7 @@
    "latest": "1918-01",
    "when": [],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "My dear Louise,\n\nSo you are a head of team. Twenty women! I had to read it to Roques twice, because I was proud, and then I walked about a little, because I was something else as well.\n\nYou earn more than I ever did. You mend the lock yourself and you argue with the landlord. And I sit in a ditch and get my soup brought to me. When I come home you will have to show me where I go.\n\nI am not joking altogether.\n\nÉmile",
    "review": "unreviewed",
    "sources": [
@@ -536,7 +536,7 @@
    "latest": "1918-11",
    "when": [],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Mazières has asked me to teach him to spell. Now, after all this time. He says that he wants to write to his wife himself when it is over, so that she does not go on thinking he was the one who wrote all those things.\n\nWe do ten words each evening. Today: \"return\", \"vineyard\", \"tomorrow\". He writes with his tongue between his teeth, like the little ones.\n\nIt is the only thing that I have done this month that I should like Lucie to know about.",
    "review": "unreviewed",
    "sources": [
@@ -552,7 +552,7 @@
     "neutral"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "My dear Louise,\n\nI am camping near {near} with several thousand others, at the expense of the state. There is no war for us. There is only a great deal of soup and a great deal of sergeant.\n\nThey have given me the task of teaching the recruits to read a map. It is my old trade, only the pupils are larger and shave.\n\nEvery evening there is a rumour, and every morning it is withdrawn. Go on with the garden as if I were coming home. I intend to.\n\nÉmile",
    "review": "unreviewed",
    "sources": [
@@ -568,7 +568,7 @@
     "neutral"
    ],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "My dear Louise,\n\nStill under arms and still at peace, and nobody can tell me for how long.\n\nWe hear about the others in the newspapers. Yesterday there was a map, with the losses printed underneath, and my recruits asked me how one should picture such a figure. I said: take our town, every house, every window. They were quiet, and then one asked if that was with the suburbs or without.\n\nI have asked again for my discharge. The class needs me more than this fence does.\n\nÉmile",
    "review": "unreviewed",
    "sources": [
@@ -585,7 +585,7 @@
     "peace_news"
    ],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "My dear Louise,\n\nIt is finished. A runner came along the trench, very red in the face, and he had been told to announce it properly, but he only managed to say, \"Well, that's it.\"\n\nNobody said anything clever. Roques sat down. I took out my watch and wound it. The quiet hurts one's ears.\n\nI am going to see her lose her milk teeth, or are they all gone already? I am going to stand in my own kitchen and be in the way.\n\nDo not come to the station. Yes, do come.\n\nÉmile",
    "review": "unreviewed",
    "sources": [
@@ -601,7 +601,7 @@
     "peace"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Waiting to be let go. It goes by age and by class, and there is a table for it with footnotes.\n\nI have been preparing my first lesson. I have written it five times. In the first version I explained everything. In the second I explained less. Now it consists of opening the windows, reading out the register, and waiting a moment after certain names, because the little brothers will be sitting there.\n\nThen dictation. We shall have to do something ordinary, or none of us will get through the morning.",
    "review": "unreviewed",
    "sources": [
@@ -1122,7 +1122,7 @@
    "latest": "1915-05",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "peacetime": true,
    "text": "My dear Louise,\n\nI have set up a school. It meets behind the kitchen cart, from five until the light goes, and there are four pupils, of whom one is a grandfather. We do reading. For a primer we have the label from a tin of sardines.\n\nYou would not believe how much there is on a sardine tin. We have done the plural, the south coast and the history of Portugal.\n\nI had thought that I should miss the chalk. It is the noise at break time that I miss.\n\nÉmile",
    "review": "unreviewed",
@@ -1137,7 +1137,7 @@
    "latest": "1915-11",
    "when": [],
    "form": "diary",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "There is a Breton in the squad who speaks no French to speak of, and prays a great deal. He thinks that I am a priest, because of the spectacles. I have tried to explain to him that I am more or less the opposite.\n\nToday he brought me his knife and wished me to bless it. I thought of my colleagues at the teachers' college. Then I thought of him. I said the first lines of \"The Crow and the Fox\" over it, slowly and with some feeling.\n\nHe was very content. I hope that both sides will forgive me.",
    "review": "unreviewed",
    "sources": [
@@ -1151,7 +1151,7 @@
    "latest": "1917-09",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "peacetime": true,
    "text": "My dear Lucie,\n\nMama says that you are learning to read by yourself, so this letter is for you, and she must ask you if she wants to know what is in it.\n\nHere there is a cat with one ear. He belongs to all of us. He sleeps in the captain's hat, and the captain walks about without it and says nothing, because he is a polite man.\n\nHow many ears have four such cats? Send me the answer.\n\nI kiss you on the left cheek. The right one is for next time.\n\nPapa",
    "review": "unreviewed",
@@ -1166,7 +1166,7 @@
    "latest": "1916-11",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "peacetime": true,
    "text": "My dear Louise,\n\nRoques has got hold of an accordion with three dead keys. He plays round them, as one steps over a puddle, and by now we all sing the songs with the holes in them. I am afraid that I shall never be able to hear them properly again.\n\nI washed in a stream, down to the waist. The water was so cold that I recited the departments.\n\nTell me about the garden. Tell me what you did about the slugs.\n\nÉmile",
    "review": "unreviewed",
@@ -1181,7 +1181,7 @@
    "latest": "1917-06",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "My dear Louise,\n\nSomebody has sent us a box of parlour games, with instructions. Nobody could make out who. We looked at the pictures, ladies and gentlemen round a lamp, and Mazières asked what the ladies were for.\n\nWe play the one with the letters. You draw five, and have to make a word. The baker from Agen made \"pain\". Roques made \"oie\", and that is allowed. We were all very hungry by the end.\n\nI had an L, a U and a C, and I did not say anything.\n\nÉmile",
    "review": "unreviewed",
    "sources": [
@@ -1195,7 +1195,7 @@
    "latest": "1917-12",
    "when": [],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Thirty-three today. Roques gave me an egg cup, although there are no eggs, and Mazières a poem of four lines with six mistakes in it. I did not correct it.\n\nI looked through my wallet and I found a list from the last week of July 1914. \"Order ink. Speak to Peyre's mother about the spectacles. Roof!\" I never did get to the roof.\n\nIt has been raining in there on the third bench by the window for all these years. I ought to have moved that bench.",
    "review": "unreviewed",
    "sources": [
@@ -1209,7 +1209,7 @@
    "latest": "1918-08",
    "when": [],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "My dear Louise,\n\nI saw a class of children today, on a road, with a nun, and I stopped to let them pass. They looked at us as one looks at bullocks. We must have a smell. One of them held his nose, and the nun slapped his hand away and went red.\n\nHe was quite right. I should have done it too.\n\nI thought about it afterwards. I shall need a bath before I need anything else.\n\nÉmile",
    "review": "unreviewed",
    "sources": [
@@ -1223,7 +1223,7 @@
    "latest": "1918-11",
    "when": [],
    "form": "diary",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "text": "Letter from the school inspectorate. It has been following me about since January. They wish to know if I \"intend to resume my post\", and if so, I am to return the form by the 15th.\n\nI filled it in on my knee. Intend: yes. In the box for remarks I wrote that the roof leaks over the third bench.\n\nThe runner laughed when he took it.",
    "review": "unreviewed",
    "sources": [
@@ -1390,7 +1390,7 @@
    "latest": "1918-11",
    "when": [],
    "form": "letter",
-   "safe_after_loss": false,
+   "fits_grave_months": false,
    "peacetime": true,
    "text": "My dear Louise,\n\nA few lines on the back of a requisition form, since it was good paper and nobody was using that side.\n\nI have been trying to remember the wallpaper in our kitchen. I have the colour and I have the little baskets, but I cannot get what was in the baskets. I have asked nobody, naturally. It has been on my mind for two days. It is ridiculous how much I should like to know.\n\nI am well. I have slept and my feet are dry.\n\nÉmile",
    "review": "unreviewed",
@@ -1615,7 +1615,7 @@
     "took_ground"
    ],
    "form": "letter",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "My dear Louise,\n\nWe have taken the piece of ground that they wanted. I am in it and I am whole.\n\nI looked for my watch, so as to enter the time in the report. It had stopped at ten to six. I asked the others. None of us could agree whether it had taken twenty minutes or the whole of the morning. In the end I wrote \"morning\".\n\nThe captain shook hands with those of us he could find. There is nothing here to see. It is a field with holes in it, like the one that we came from.\n\nÉmile",
    "review": "unreviewed",
    "sources": [
@@ -1740,7 +1740,7 @@
     "home_lost"
    ],
    "form": "diary",
-   "safe_after_loss": true,
+   "fits_grave_months": true,
    "text": "Toulouse. The captain called me in and shut the door, and he said it with his cap in his hand.\n\nNo letter goes there now and none comes. I had one in my pocket, stamped. The captain offered to keep it for me.\n\nRoques came and sat by me this evening. He gave me half of his tobacco. He told me that his father was at sea, and that his mother used to write to him every Sunday and put it in a tin until the boat came in. She had read them all out to him, one after the other, at the kitchen table.\n\nI have asked the cook for a tin.",
    "review": "unreviewed",
    "sources": [
