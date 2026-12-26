@@ -274,9 +274,9 @@ def why_not_accept(state: GameState, country: str, proposal: dict) -> str | None
             if diplomacy.friends_at_war_with(state, country, sender):
                 return distrust
             # It does not hold against anyone that they have left its enemies.
-            trust += load_rules()["diplomacy"]["betrayal_trust"] * sum(
-                event.kind == "alliance_broken" and event.data["country"] == sender
-                and event.data["ally"] in nation.at_war_with for event in state.events)
+            left = {event.data["ally"] for event in state.events
+                    if event.kind == "alliance_broken" and event.data["country"] == sender}
+            trust += load_rules()["diplomacy"]["betrayal_trust"] * len(left & nation.at_war_with)
             if other.at_war_with & nation.at_war_with:
                 trust += rules["common_enemy_trust"]
             return None if trust >= rules["alliance_trust"] else distrust
