@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { dateline, letterOf, letterPaper, letterTitle } from "../../obc/web/js/letters.js";
+import { dateline, letterList, letterOf, letterPaper, letterTitle } from "../../obc/web/js/letters.js";
 import { groupEvents } from "../../obc/web/js/panels/feed.js";
 import { whereabouts } from "../../obc/web/js/panels/letters.js";
 
@@ -9,6 +9,7 @@ import { whereabouts } from "../../obc/web/js/panels/letters.js";
 class Node {
   children = [];
   append(...children) { this.children.push(...children); }
+  addEventListener() {}
   get textContent() {
     return this.children.map((child) => child.textContent ?? child).join("\n");
   }
@@ -42,6 +43,22 @@ test("a notice is a form and not a letter", () => {
   assert.equal(paper.className, "paper notice");
   assert.equal(letterTitle(letter({ kind: "notice" })), "Official notice: Paul Hentschel");
   assert.equal(letterTitle(letter({ kind: "diary" })), "From the diary of Paul Hentschel");
+});
+
+test("a letter may point to what really happened, and most do not", () => {
+  const text = letterPaper(letter({ see_realwar: "1915-08" })).textContent;
+  assert.ok(text.includes('What was happening: see "In the real war", August 1915.'));
+  assert.ok(!letterPaper(letter()).textContent.includes("What was happening"));
+});
+
+test("a postcard is called one", () => {
+  assert.equal(letterTitle(letter({ kind: "postcard" })), "Postcard from Paul Hentschel");
+});
+
+test("a list of letters names each with its month", () => {
+  const list = letterList([letter(), letter({ kind: "notice", date: "1914-11" })]).textContent;
+  for (const part of ["Letter from Paul Hentschel", "September 1914",
+    "Official notice: Paul Hentschel", "November 1914"]) assert.ok(list.includes(part), part);
 });
 
 test("letters have their own place in the news, and each leads to its text", () => {

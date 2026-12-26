@@ -205,6 +205,7 @@ select { padding: 0.35em; font: inherit; }
 .paper .place { margin: 16px 0 12px; font: italic 1rem Georgia, "Times New Roman", serif; text-align: right; }
 .paper .words { font: 1.1rem/1.6 Georgia, "Times New Roman", serif; }
 .paper .words p { margin: 0 0 0.75em; white-space: pre-line; }
+.paper .real-context { margin: 12px 0 0; padding: 6px 12px; border-left: 5px solid #3d5a73; background: #e2e9ee; font: 0.95rem/1.4 Georgia, "Times New Roman", serif; }
 .paper footer { margin-top: 16px; padding-top: 8px; border-top: 1px solid var(--line); color: var(--faded); font-size: 0.82rem; }
 .paper footer p { margin: 0 0 4px; }
 .paper.notice { margin: 14px; padding: 18px 26px 10px; border: 2px solid var(--ink); outline: 1px solid var(--ink); outline-offset: 3px; background: #ecebe4; }

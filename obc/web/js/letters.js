@@ -9,6 +9,7 @@ const COMPOSITE = "Composite character \u2013 written for this game in the spiri
 /** What a letter is called in a list: "Letter from Paul Hentschel". */
 export function letterTitle({ kind, name }) {
   if (kind === "notice") return `Official notice: ${name}`;
+  if (kind === "postcard") return `Postcard from ${name}`;
   return kind === "diary" ? `From the diary of ${name}` : `Letter from ${name}`;
 }
 
@@ -25,7 +26,7 @@ export function letterOf(event, view) {
 
 /** The sheet itself. An official notice is a form: it looks like no one's hand. */
 export function letterPaper(letter) {
-  const { kind, name, role, age, from, text, quotation } = letter;
+  const { kind, name, role, age, from, text, quotation, see_realwar: month } = letter;
   const isNotice = kind === "notice";
   return element("article", { className: `paper ${kind}` },
     element("h2", { tabIndex: -1 }, letterTitle(letter)),
@@ -34,9 +35,18 @@ export function letterPaper(letter) {
     element("p", { className: "place" }, isNotice ? monthName(letter.date) : dateline(letter)),
     element("div", { className: "words" }, ...text.split("\n\n").map((part) =>
       element("p", {}, part))),
+    month ? element("p", { className: "real-context" },
+      `What was happening: see "In the real war", ${monthName(month)}.`) : "",
     element("footer", {},
       element("p", {}, COMPOSITE),
       quotation ? element("p", {}, `Real words quoted here: ${quotation.source}`) : ""));
+}
+
+/** A list of letters, each of which opens. */
+export function letterList(letters) {
+  return element("ul", { className: "rows" }, ...letters.map((letter) =>
+    element("li", {}, button([element("strong", {}, letterTitle(letter)),
+      element("span", {}, monthName(letter.date))], () => openLetters([letter])))));
 }
 
 /** The letters one after the other over the page. They close with Escape or the button,

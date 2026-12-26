@@ -1,7 +1,7 @@
 // "Letters": the two people the country follows, and all that has come from them.
 
-import { button, element, monthName } from "../dom.js";
-import { letterTitle, openLetters } from "../letters.js";
+import { button, element } from "../dom.js";
+import { letterList } from "../letters.js";
 
 /** What is known of someone, in a sentence. */
 export function whereabouts({ role, name, alive, unit, cut_off: cutOff, from }) {
@@ -29,9 +29,6 @@ export function lettersPanel({ view, showArmy }) {
       element("p", {}, element("strong", {}, whereabouts(person))),
       person.unit ? button("Show the army", () => showArmy(person.unit)) : ""))),
     element("h3", {}, "All letters so far"),
-    received.length ? element("ul", { className: "rows" }, ...received.map((letter) =>
-      element("li", {}, button([element("strong", {}, letterTitle(letter)),
-        element("span", {}, monthName(letter.date))], () => openLetters([letter])))))
-      : element("p", {}, "None yet."),
+    received.length ? letterList(received) : element("p", {}, "None yet."),
   ];
 }

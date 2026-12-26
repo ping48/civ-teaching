@@ -2,6 +2,7 @@
 // war went comes from the server's verdict.
 
 import { button, element, monthName } from "./dom.js";
+import { letterList } from "./letters.js";
 import { inText } from "./places.js";
 import { realWarPanel } from "./realwar.js";
 
@@ -43,6 +44,8 @@ export function endingPage(view, playAgain) {
       element("p", {}, measure.sentence))),
     element("h2", {}, "In short"),
     element("p", { className: "narrative" }, verdict.summary),
+    ...(view.letters_received.length ? [element("h2", {}, "The letters you received"),
+      letterList(view.letters_received)] : []),
     // Empty until the server sends the real history of the month.
     realWarPanel(view.realwar),
     button("Play again", playAgain, { className: "main" }),
