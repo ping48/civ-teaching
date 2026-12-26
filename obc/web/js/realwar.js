@@ -29,6 +29,18 @@ function listUnder(heading, texts) {
     element("ul", {}, ...texts.map((text) => element("li", {}, text)))] : [];
 }
 
+/** What the box on the main screen shows, as text to compare with what it showed before;
+ *  "" for nothing. The box is drawn again only when this changes, so as not to fold up
+ *  what is being read. */
+export function shownInTheBox(gameId, view) {
+  return view.phase === "war" ? JSON.stringify([gameId, view.realwar]) : "";
+}
+
+/** The account of the month if the view already has it, or null: then the server is asked. */
+export function accountAtHand(view, month) {
+  return view.phase === "war" && month === view.date ? view.realwar : null;
+}
+
 /** A button that opens the account of a month over the page; main.js answers it. */
 export function realWarButton(label, month) {
   return button(label, (event) => event.target.dispatchEvent(

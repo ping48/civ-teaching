@@ -14,8 +14,8 @@ import { canAct, describeArmy, holderOf, homeOf, placeName, sameHex, unitAt } fr
 import { describeSelection } from "./selection.js";
 import { createPanels } from "./panels.js";
 import { awaitsOrders } from "./panels/strip.js";
-import { closeRealWar, isReadingRealWar, openRealWar, READ_REAL_WAR, realWarButton,
-  realWarPanel } from "./realwar.js";
+import { accountAtHand, closeRealWar, isReadingRealWar, openRealWar, READ_REAL_WAR,
+  realWarButton, realWarPanel, shownInTheBox } from "./realwar.js";
 import { openStart } from "./start.js";
 
 const FIGURES = [
@@ -278,10 +278,9 @@ function showDrawer() {
   showSelection();
 }
 
-/** Draw it again only when it has changed, so as not to fold up what is being read. */
 function showRealWar() {
   const box = byId("real-war");
-  const account = view.phase === "war" ? JSON.stringify([gameId, view.realwar]) : "";
+  const account = shownInTheBox(gameId, view);
   if (box.dataset.account === account) return;
   box.dataset.account = account;
   box.replaceChildren(...(account ? [realWarPanel(view.realwar, view.you.name),
@@ -290,8 +289,9 @@ function showRealWar() {
 
 /** Open the account of any month so far, over a letter if one is open. */
 async function readRealWar(month) {
-  if (view.phase === "war" && month === view.date) {
-    openRealWar(realWarPanel(view.realwar, view.you.name));
+  const atHand = accountAtHand(view, month);
+  if (atHand) {
+    openRealWar(realWarPanel(atHand, view.you.name));
     return;
   }
   const id = gameId;
