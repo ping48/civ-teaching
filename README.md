@@ -68,7 +68,8 @@ node --test tests/web/*.mjs            # the browser code; needs Node.js
 ```
 
 The slow tests play the war with all seven powers run by the computer, and check that it comes out
-much as it really did. They also play one whole game as each country through the server.
+much as it really did. They also play one whole game as each country through the server, and 21
+games with a player who gives random orders.
 
 Two tools print reports, and change nothing:
 
@@ -186,11 +187,12 @@ A teacher should not let students conclude that the real governments had only to
   by force or sold. This is a deliberate limit for the age group, and the owner may change it.
 - "Men lost" counts some who would really have been wounded or captured.
 - Some judgements are ours and open to dispute, such as how far each country is taken to be the
-  aggressor in 1914 and how its hunger is graded.
+  aggressor in 1914 (see the owner's decisions below) and how its hunger is graded.
 
 **The program is unfinished.**
 
 - One player only. There is nothing for a teacher to set up or follow.
+- The computer powers see the whole map. There is no fog of war for them, only for the player.
 - It has been tried in Google Chrome on a desktop computer only: not in Firefox or Safari, not on a
   Chromebook, tablet or phone.
 - It has not been tested for accessibility: no screen reader, and no trial with people who have
@@ -208,6 +210,16 @@ A teacher should not let students conclude that the real governments had only to
 - With which figure for German hunger deaths should the ending compare the game? It uses 530,000, the
   middle of the range from 300,000 to 763,000. The highest figure is disputed, and a study of 1928
   gives 424,000.
+- Should the game keep a hidden figure for who is the aggressor? The choices in the July Crisis set
+  it, a declaration of war later in the game raises it, and the player is never told. It does
+  exactly one thing: a country at war whose figure is under 20 gains a little will at home each
+  month. The design also describes an effect on neutral opinion; there is none in the program. With
+  the real choices of July 1914 it comes out at about 70 for Germany, 50 for Austria-Hungary, 11 for
+  Russia, and 0 for France, Britain and Serbia. As a view of who was responsible, that can be
+  defended: it has been the main view among historians since Fritz Fischer, though Christopher
+  Clark or Sean McMeekin would dispute it. As a model of support at home it is weak: in 1914 most
+  Germans also believed that they were defending themselves. Either show the figure and explain it,
+  or give every country the same sense of defence at the start.
 
 **The diary pages from Damascus.** On 25 December 2026 the owner decided that the family in Damascus
 should tell of the deportation of the Armenians in 1915 and 1916, and of the violence. The pages are
