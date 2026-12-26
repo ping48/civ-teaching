@@ -633,6 +633,7 @@
    ],
    "form": "letter",
    "safe_after_death": false,
+   "safe_after_loss": true,
    "text": "To my husband Yusuf, from Salma. Written by Nabil, son of the schoolmaster. I am writing down exactly what she says.\n\nThey beat the drum in every quarter, and by evening there were no men on the street, only the very old ones and the cats. In the coppersmiths' street it was so quiet that your master came out to the door, to hear what was wrong.\n\nKarim is sleeping with your cap. I tried to take it away from him.\n\nWe have oil, bulgur and two sacks of charcoal. Do not think about us at night. Think about us in the daytime, when it does no harm.",
    "review": "unreviewed",
    "sources": [
@@ -647,6 +648,7 @@
    "when": [],
    "form": "letter",
    "safe_after_death": false,
+   "safe_after_loss": false,
    "text": "To Yusuf from Salma, by the hand of Nabil.\n\nHe has four teeth. I have pressed his mouth on to the paper, here, you can see it. Nabil says that it is not the proper way to write a letter.\n\nI am weaving again, for Abu Salim, by the piece. I have set the loom up under the orange tree, and Karim sits in the basket and shouts at the shuttle.\n\nYour master has kept your place for you, with your apron hung over the stool. He is taking on no one.",
    "review": "unreviewed",
    "sources": [
@@ -661,6 +663,7 @@
    "when": [],
    "form": "diary",
    "safe_after_death": true,
+   "safe_after_loss": false,
    "text": "Spoken by Salma, written by Nabil in his school book.\n\nFirst we thought it was a cloud, and we were glad because of the rain. Then the light went brown and it began to rattle on the roofs. Locusts. The whole sky. They sat on the orange tree so thickly that the branches hung down to the ground, and we heard them eating, like scissors.\n\nWe beat on pots, all of us, the whole street, on all the copper there was. It was like the old days, for noise. It did not help.\n\nIn the morning the tree was white. They had eaten even the bark. Karim was looking for the leaves.",
    "review": "unreviewed",
    "sources": [
@@ -675,6 +678,7 @@
    "when": [],
    "form": "letter",
    "safe_after_death": false,
+   "safe_after_loss": false,
    "text": "To Yusuf from Salma, by the hand of Nabil.\n\nThey came for copper. They have been through the whole of the bazaar and carried it out by weight, trays, ewers, the big cauldrons. Your master stood there, and he did not say anything until they picked up the tray with the star. Then he sat down on it. He is seventy-one years old. They went away.\n\nIt is in our house now, under the bed. I sleep over it.\n\nThe orange tree has put out one shoot. I am not telling anybody.\n\nKarim says \"tik tik tik\". It is the first thing that he has said.",
    "review": "unreviewed",
    "sources": [
@@ -689,6 +693,7 @@
    "when": [],
    "form": "diary",
    "safe_after_death": true,
+   "safe_after_loss": false,
    "text": "Spoken by Salma, written by Nabil.\n\nThey pay me in paper now. It has the Sultan's signature on it. The grain dealer says that he has the greatest respect for the Sultan, and that the price is so much in gold, and in paper it is four times that.\n\nA soldier was made to stand there in the market so that everybody should take the paper at its value. They all did so. Only, from that day on they kept the good things under the counter.\n\nI have papered over the crack in the wall with two of the small ones. Nabil says that it is forbidden.",
    "review": "unreviewed",
    "sources": [
@@ -703,6 +708,7 @@
    "when": [],
    "form": "letter",
    "safe_after_death": false,
+   "safe_after_loss": false,
    "text": "To Yusuf from Salma, by the hand of Nabil.\n\nThey are felling the trees in the gardens outside the city, for the railway, because there is no coal. Walnut trees, as old as the mosque. All day long we hear it, and then the trunk goes by on a cart, with the leaves still on.\n\nWhen they came into our courtyard, I sat down on the edge of the fountain with Karim on my lap, and told them that my husband was at the front, and that he was coming home to this tree. The one with the axe drank a glass of water, and wrote down: No tree.\n\nIt has nineteen leaves.",
    "review": "unreviewed",
    "sources": [
@@ -717,11 +723,18 @@
    "when": [],
    "form": "diary",
    "safe_after_death": true,
+   "safe_after_loss": true,
    "see_realwar": "1915-08",
+   "requires": [
+    "salma_nahhas_road1"
+   ],
    "text": "Spoken by Salma, written by Nabil.\n\nI have taken in a girl, she is about nine. She was sitting by the gate of the khan and people were walking round her. She says her prayers in Armenian. So I know whose child she is, and by which road they were brought here. The whole city knows it.\n\nShe does not tell me her name. The neighbours say, give her one of ours, it will be easier for her. I have said no. Somebody gave her a name and she still has it. Every evening I ask her. I say mine, and Karim says his, and we wait.\n\nShe will not have the lamp put out. So it stays on.",
    "review": "unreviewed",
    "sources": [
     "Armenians deported by the Ottoman government were brought through Damascus from August 1915, thousands of them by that autumn (report in the Bryce documents, 1916). Orphans of the Armenian genocide were taken into Muslim households in Syria, and many were given new names and brought up as Muslims (1914-1918-online, \"Orphans (Ottoman Empire/Middle East)\"). Salma is invented; to be checked with special care"
+   ],
+   "excludes": [
+    "salma_nahhas_any8"
    ]
   },
   {
@@ -732,6 +745,7 @@
    "when": [],
    "form": "diary",
    "safe_after_death": true,
+   "safe_after_loss": true,
    "text": "Spoken by Salma, written by Nabil. He has a moustache now, or he says that it is one.\n\nThe coppersmiths' street is quiet again. There are two hammers left in it.\n\nThe old master died in his sleep, with his hand like this, closed. They could not get it open. I said, leave it so, he is holding a hammer.\n\nKarim sat for three hours in the empty workshop today. When I found him he had beaten a piece of tin quite flat, and he said, \"I am not finished.\" I sat down on the stool and waited until he was.",
    "review": "unreviewed",
    "sources": [
@@ -748,6 +762,7 @@
    ],
    "form": "letter",
    "safe_after_death": false,
+   "safe_after_loss": true,
    "text": "To Yusuf from Salma, by the hand of Nabil.\n\nThey do not tell us anything. A paper comes to the headman, and he puts it in his sleeve and walks about with it for days, as he has not the heart. So when he goes by we all look at his sleeve.\n\nIn the bath-house on Thursday there were seven of us whose eyes were red. Nobody asked. We poured the water over one another's hands.\n\nAbu Riyad's wife is still keeping his dinner for him each night. Write something. Write only an alif. That is one stroke, Nabil says, and you could manage it even in the dark.",
    "review": "unreviewed",
    "sources": [
@@ -764,6 +779,7 @@
    ],
    "form": "diary",
    "safe_after_death": true,
+   "safe_after_loss": true,
    "text": "Spoken by Salma, written by Nabil.\n\nThe women went to the government house. We did not shout. We sat down on the steps, some two hundred of us, and each one said a name. Then the next one, and then all over again from the beginning.\n\nAn official came out, and he said that it was with God. An old woman said, \"With God, I know. I am asking you, with whom did you leave him?\"\n\nThey brought us out water in the end. We went home for the evening prayer. Tomorrow we go again. My voice has gone, but the name is short.",
    "review": "unreviewed",
    "sources": [
@@ -780,6 +796,7 @@
    ],
    "form": "diary",
    "safe_after_death": true,
+   "safe_after_loss": true,
    "text": "Spoken by Salma, written by Nabil.\n\nThere is a word here now for being taken for the army, the Turkish word, the one that they shouted out with the drum. The children use it. If something is lost, a ball or a shoe, then they say, \"It has gone to the seferberlik.\"\n\nKarim said it about the moon, when it went behind the roof.\n\nI counted in our street. Of the men who went there are three about whom we know that they are living. We keep a watch on their wives. We do not mean any harm by it.",
    "review": "unreviewed",
    "sources": [
@@ -796,6 +813,7 @@
    ],
    "form": "diary",
    "safe_after_death": true,
+   "safe_after_loss": false,
    "text": "Spoken by Salma, written by Nabil.\n\nA measure of flour costs what a whole sack cost when Karim was born. I have sold the brass lamp and the good quilt. Nobody haggles any more. They name a price and look away.\n\nI cook lentils with water, and I cook the water again the next day, with an onion, so that it shall smell like something.\n\nKarim still laughs. When he laughs he holds on to his belly.",
    "review": "unreviewed",
    "sources": [
@@ -812,6 +830,7 @@
    ],
    "form": "diary",
    "safe_after_death": true,
+   "safe_after_loss": false,
    "text": "Spoken by Salma, written by Nabil.\n\nThe bread is made of barley, millet and, God forgive them, sweepings. It crunches. Umm Riyad's mother says that it is good for the teeth, and she has only two.\n\nWe women have put our ovens together. It takes one fire instead of nine. Each of us makes a mark in her dough, so that there shall be no quarrel. Mine is the star. Last week there was one loaf too few, and nobody said anything, and we all broke a piece off ours, and at the end there was one too many.\n\nWe gave it to the porter's children. They had been standing there all the time.",
    "review": "unreviewed",
    "sources": [
@@ -828,6 +847,7 @@
    ],
    "form": "diary",
    "safe_after_death": true,
+   "safe_after_loss": false,
    "text": "Spoken by Salma, written by Nabil.\n\nThere is grain. I have seen it. The door of Abu Salim's store was open, and there it lay up to the ceiling, and he saw that I saw it. From then on he has been greeting me first.\n\nThe next morning there was a small bag on our doorstep. No one had seen anything.\n\nI thought about whether I should give it back. I thought about it for as long as the pot took to boil.",
    "review": "unreviewed",
    "sources": [
@@ -838,17 +858,20 @@
    "id": "salma_nahhas_severe1",
    "person": "salma_nahhas",
    "earliest": "1914-11",
-   "latest": "1916-12",
+   "latest": "1917-01",
    "when": [
     "hunger_severe"
    ],
    "form": "diary",
    "safe_after_death": true,
+   "safe_after_loss": true,
    "text": "Spoken by Salma, written by Nabil.\n\nThey come down from the mountains on foot, with whole families, to us, and we have nothing. They sit along the wall in the sun. In the evening fewer of them get up.\n\nI go past there with my cloth over my face. I had a crust in my sleeve, for Karim. A woman held out her hand, she did not say a word. I went by, Nabil, write it down, I went by, as far as the corner.\n\nThen I turned round. She had already closed her eyes. I put it into her hand all the same.",
    "review": "unreviewed",
    "sources": [
-    "Famine in greater Syria, 1915-18, worst in Mount Lebanon and on the coast; between a quarter and half a million deaths are estimated",
-    "By 1916 deported Armenians were also among the destitute in Damascus and southern Syria: a wartime article by Captain A. Ozanne calls the plight of the deportees there pitiable; the British Arab Bulletin of 1917 describes poor Armenian women and children selling bread in the streets of Damascus. The scene is modelled on all who starved there, and the letter does not say so"
+    "Famine in greater Syria, 1915-18, worst in Mount Lebanon and on the coast; between a quarter and half a million deaths are estimated"
+   ],
+   "excludes": [
+    "salma_nahhas_severe3"
    ]
   },
   {
@@ -861,6 +884,7 @@
    ],
    "form": "diary",
    "safe_after_death": true,
+   "safe_after_loss": true,
    "text": "Spoken by Salma, written by Nabil.\n\nKarim no longer asks. He used to ask all day long, now he sits and watches me when I have something in my hand, and if it is not food he looks away.\n\nI boil grass, mallow, the peel of the oranges from the time when there were oranges. I sold the mirror and the quilts. I sold the door of the inner room.\n\nNabil fell down while he was writing. He is still growing. I gave him the pot to lick out. He said, \"Where were we?\" I said, \"We were at the door.\"",
    "review": "unreviewed",
    "sources": [
@@ -877,6 +901,7 @@
    ],
    "form": "diary",
    "safe_after_death": true,
+   "safe_after_loss": true,
    "text": "Spoken by Salma, written by Nabil.\n\nThe weavers have stopped. The dyers too, and the saddlers, who are making only for the army. There is nobody in charge, everyone has simply let go of whatever he had in his hands. The whole bazaar had its shutters down at midday, and it was so quiet that one heard the pigeons.\n\nWe women went along in front with empty pots, and beat on them with spoons. The gendarmes did not know where to look, for one of them had his mother there.\n\nI beat on Yusuf's kettle. It has a good tone. I could tell it from all the rest.",
    "review": "unreviewed",
    "sources": [
@@ -893,6 +918,7 @@
    ],
    "form": "diary",
    "safe_after_death": true,
+   "safe_after_loss": true,
    "text": "Spoken by Salma, written by Nabil.\n\nThere was thunder for the whole of the night, and not a cloud. The hens did not go in. In the station they are fighting for the trains, the officials have got their ladders with them, and their lamps.\n\nUmm Riyad says that it is all one to her who comes, so long as he can bake. The others told her to be quiet.\n\nI have put the tray down the well, on a rope. I have put the money, the marriage paper and Karim's first shoes in a bag round my neck. I have swept the courtyard. Let whoever comes find it swept.",
    "review": "unreviewed",
    "sources": [
@@ -909,6 +935,7 @@
    ],
    "form": "diary",
    "safe_after_death": true,
+   "safe_after_loss": false,
    "text": "Spoken by Salma, written by Nabil.\n\nThe headman has a list now, and each house gets a wooden tally with notches on it, and for each notch there is a loaf. It is a small loaf, but it is the same for the rich house with the two doors as it is for ours. I should not have thought that I would live to see that.\n\nThe clerk had put us down as two. I held up Karim. \"He is small,\" the clerk said. I said, \"He is not going to stay small, if God wills, and if you write it down.\"\n\nHe wrote three.",
    "review": "unreviewed",
    "sources": [
@@ -926,6 +953,7 @@
    ],
    "form": "diary",
    "safe_after_death": true,
+   "safe_after_loss": true,
    "text": "Spoken by Salma, written by Nabil.\n\nThe pashas in Constantinople have fallen, or fled. The portrait in the government house is hanging with its face to the wall. They say that the new ones have made an end of the war.\n\nIn the square one was reading something out, and each one had understood it differently. Somebody had a flag, with colours that I do not know. Children were running about with it, for it was so light.\n\nI asked the headman, \"Does that mean that they will come back?\" He took both his hands out of his sleeves and showed them to me. They were empty. \"I do not know, my daughter. Nobody has written to me.\"",
    "review": "unreviewed",
    "sources": [
@@ -943,6 +971,7 @@
    ],
    "form": "letter",
    "safe_after_death": false,
+   "safe_after_loss": true,
    "requires": [
     "salma_nahhas_any3"
    ],
@@ -965,6 +994,7 @@
    ],
    "form": "diary",
    "safe_after_death": true,
+   "safe_after_loss": true,
    "text": "Spoken by Salma, written by Nabil.\n\nThey come in through the southern gate, and through the eastern one, in rags, barefoot, and they walk as if they were still in a column. We are standing there with water. Each of us has her jug, and looks first at the face, and only then pours.\n\nI have given water to ninety-one. I counted them. One of them did not want to drink, he said, \"Where is this?\" \"Damascus,\" I said. He said, \"Then I have come too far,\" and sat down.\n\nWe take them in turn to our houses. One night each.",
    "review": "unreviewed",
    "sources": [
@@ -981,6 +1011,7 @@
    ],
    "form": "letter",
    "safe_after_death": false,
+   "safe_after_loss": true,
    "text": "To Yusuf from Salma, by the hand of Nabil.\n\nYou are in a tent and I am in your house, and there is no war. Explain that to me. Nabil says that it is politics.\n\nThey have been here for the pots, as you foretold. I had put the big ones in the well, and set Karim down on the lid. He screamed so that they went off to the neighbours.\n\nPrices have been climbing since the drum. The merchants are saying \"the war\", and when I say to them, \"What war?\", they shrug their shoulders and say, \"The next one.\"",
    "review": "unreviewed",
    "sources": [
@@ -997,6 +1028,7 @@
    ],
    "form": "diary",
    "safe_after_death": true,
+   "safe_after_loss": true,
    "text": "Spoken by Salma, written by Nabil.\n\nThe silk has nowhere to go. It used to go to the Franks, and the Franks are shooting one another. So Abu Salim has it lying in bales to the ceiling, and pays us with bad jokes.\n\nThe storks came over, early, and in great disorder. Umm Riyad says that they have flown over something and are frightened. I told her that storks are always like that.\n\nBut then I stood on the roof until it grew dark. They were still coming.",
    "review": "unreviewed",
    "sources": [
@@ -1013,6 +1045,7 @@
    ],
    "form": "diary",
    "safe_after_death": true,
+   "safe_after_loss": true,
    "text": "Spoken by Salma, written by Nabil.\n\nAnother year without a war, and I say to God every evening, do not trouble Yourself on our account, we are content.\n\nIt is not a fat peace. There is no sugar, no paraffin, and the men are still away \"as a precaution\". But in the coppersmiths' street four hammers are going, I counted them, from the fountain.\n\nKarim stands in front of the old master and does it after him with a spoon.",
    "review": "unreviewed",
    "sources": [
@@ -1229,6 +1262,7 @@
    "when": [],
    "form": "diary",
    "safe_after_death": true,
+   "safe_after_loss": false,
    "peacetime": true,
    "text": "Spoken by Salma, written by Nabil.\n\nUmm Riyad has taught Karim to blow kisses, and he now does it to everybody, to the porter, the donkey, and the tax collector. The tax collector did not know what he should do. He looked round to see if anybody had noticed, and then he blew one back.\n\nI have dyed yarn, in the big basin, indigo. My arms are blue up to the elbow. It takes nine days to go off. They all recognise me, in the bath.\n\nNabil says that he now has a blue thumb on the page as well.",
    "review": "unreviewed",
@@ -1244,6 +1278,7 @@
    "when": [],
    "form": "diary",
    "safe_after_death": true,
+   "safe_after_loss": false,
    "peacetime": true,
    "text": "Spoken by Salma, written by Nabil.\n\nIt was very hot, and we all slept up on the roof, the whole street, roof beside roof. You can hear everyone breathing. Somebody said something funny, over by the saddler's, and it went on from roof to roof, and by the time that it had reached us it was a different joke altogether.\n\nI lay on my back. There is a star that stands exactly over our tree at midnight. I do not know what it is called.\n\nNabil says that it is called Vega. I shall go on calling it ours.",
    "review": "unreviewed",
@@ -1259,6 +1294,7 @@
    "when": [],
    "form": "diary",
    "safe_after_death": true,
+   "safe_after_loss": false,
    "peacetime": true,
    "text": "Spoken by Salma, written by Nabil.\n\nI have asked Nabil to show me how my name is written. I only wanted to see it. He drew it in the sand with a stick. Salma. It looks like a small boat with a mast, and somebody sitting in it.\n\nKarim walked through it. So he had to do it again, and I did it after him, with my finger. It was crooked. The mast fell over.\n\nNow I do it each morning, before I sweep.",
    "review": "unreviewed",
@@ -1274,6 +1310,7 @@
    "when": [],
    "form": "diary",
    "safe_after_death": true,
+   "safe_after_loss": false,
    "text": "Spoken by Salma, written by Nabil.\n\nA new pattern. I dreamed it, it is a stripe that runs along by itself for a while, and then another one comes and goes beside it. Abu Salim looked at the cloth, he turned it over, and he felt it. \"Who will buy that?\" he said. I said, \"Somebody who is waiting.\"\n\nHe put it on the shelf by the door. It is still lying there. When I bring him the next piece I look to see if somebody has unfolded it.\n\nToday there was a crease in it that was not mine.",
    "review": "unreviewed",
    "sources": [
@@ -1288,6 +1325,7 @@
    "when": [],
    "form": "diary",
    "safe_after_death": true,
+   "safe_after_loss": false,
    "peacetime": true,
    "text": "Spoken by Salma, written by Nabil.\n\nThe fountain in our street stopped. In Damascus! People stood in front of it as if somebody had died. The old men said that it had not done so since the year of the earthquake.\n\nThen we women took up the stones, since there was nobody else, and three streets further on we found a dead cat and a root in the pipe. It was not nice.\n\nWhen the water came back it was brown at first and it coughed. All the children cheered.",
    "review": "unreviewed",
@@ -1303,6 +1341,7 @@
    "when": [],
    "form": "diary",
    "safe_after_death": true,
+   "safe_after_loss": false,
    "peacetime": true,
    "text": "Spoken by Salma, written by Nabil.\n\nKarim is lying. He told Umm Riyad that a lion lives in our well. She asked what it ate. He thought about that. \"Buckets,\" he said.\n\nI ought to scold him for it. But then I lowered the bucket down and it came up without its handle, for that has been loose since the spring. He looked at me with his eyebrows raised.\n\nNow we both say good evening to the well.",
    "review": "unreviewed",
@@ -1318,6 +1357,7 @@
    "when": [],
    "form": "diary",
    "safe_after_death": true,
+   "safe_after_loss": false,
    "text": "Spoken by Salma, written by Nabil.\n\nThere was a wedding. The first one in two years. The bridegroom has one leg, and he is thirty-five, and the bride is my cousin Hind, who has a sharp tongue. We had no musicians. We had the pots.\n\nHe danced. He held on to the doorpost and he danced with the one leg, and Hind stood there with her hand over her mouth, and then she went and got hold of him by the other side.",
    "review": "unreviewed",
    "sources": [
@@ -1332,6 +1372,7 @@
    "when": [],
    "form": "diary",
    "safe_after_death": true,
+   "safe_after_loss": false,
    "text": "Spoken by Salma, written by Nabil.\n\nIt snowed. In the morning it lay on the fountain, on the wall and on the tree, and Karim stood in the doorway and would not go out, because somebody had taken away the ground.\n\nI put a handful into his palm. He looked at it, he waited, and then it was water. He looked at me as though I had done it to him.\n\n\"Where is it?\" he asked me. I said, \"It has gone home.\" He wiped his hand on my skirt, very seriously. Then he fetched the next one.",
    "review": "unreviewed",
    "sources": [
@@ -1346,6 +1387,7 @@
    "when": [],
    "form": "diary",
    "safe_after_death": true,
+   "safe_after_loss": false,
    "peacetime": true,
    "text": "Spoken by Salma, written by Nabil.\n\nI can read. Only a little. I read a sign, the one over the pharmacy, I have been going past underneath it for all these years. \"Enter in health.\" I stood there and read it once more. All that time it had been saying this to me.\n\nNabil is making a face. He is afraid that I shall not need him any longer. I need you, Nabil. Who else would argue with me about every word?\n\nHe has blotted it.",
    "review": "unreviewed",
@@ -1361,6 +1403,7 @@
    "when": [],
    "form": "diary",
    "safe_after_death": true,
+   "safe_after_loss": false,
    "text": "Spoken by Salma, written by Nabil.\n\nKarim is afraid of a scarecrow in the garden by the river. He walks all the way round it. I told him that it was only a coat and a stick.\n\nHe said, \"Then where is the man?\"\n\nI had no answer to that. We went back there, and I tied my blue kerchief on it, so that it might look more like somebody's aunt. He considered it for a long while. Then he went up to it and took hold of its sleeve, and wished it good evening.",
    "review": "unreviewed",
    "sources": [
@@ -1390,6 +1433,7 @@
    "when": [],
    "form": "diary",
    "safe_after_death": true,
+   "safe_after_loss": false,
    "peacetime": true,
    "text": "Spoken by Salma, written by Nabil.\n\nI had lost the key to the chest. We looked everywhere, in the flour jar, in the bed, in Karim. Umm Riyad came with a prayer that is meant specially for keys.\n\nIn the evening I put up my hair, and it fell out.\n\nI laughed so much that I had to sit down on the ground, and she laughed, and Karim ran round us in a circle and shouted. Nabil is asking whether he ought to write such things. Yes, Nabil.",
    "review": "unreviewed",
@@ -1407,6 +1451,7 @@
    ],
    "form": "diary",
    "safe_after_death": true,
+   "safe_after_loss": false,
    "text": "Spoken by Salma, written by Nabil.\n\nFlour has gone up again. I sold the bracelets, the thin ones. The dealer weighed them, and then he put his thumb on the scales, and I put mine on the other side. We looked at each other. He took his thumb off.\n\nI came home with half a sack and I carried it myself, on my back, like the porter. At the corner I had to put it down. An old man told me that it was not fitting. I asked him to take the other end.\n\nHe did take it.",
    "review": "unreviewed",
    "sources": [
@@ -1424,6 +1469,7 @@
    ],
    "form": "letter",
    "safe_after_death": false,
+   "safe_after_loss": true,
    "text": "To Yusuf from Salma, by the hand of Nabil.\n\nThey are saying that it is finished. The drum went round again, the same drum, and I shut the door when I heard it. Then Umm Riyad shouted across the wall that this time it was for them to come home.\n\nI have put the lamp in the window. Your apron is in the wash. Karim does not know what all the noise is about, and he is shouting along with it.\n\nCome by the Eastern Gate. I shall be standing there every evening, with the others, so you need not look for me. I shall see you first.",
    "review": "unreviewed",
    "sources": [
@@ -1735,6 +1781,181 @@
    "review": "unreviewed",
    "sources": [
     "After a costly retreat, Ottoman army"
+   ]
+  },
+  {
+   "id": "salma_nahhas_road1",
+   "person": "salma_nahhas",
+   "earliest": "1915-08",
+   "latest": "1915-12",
+   "when": [],
+   "form": "diary",
+   "safe_after_death": true,
+   "safe_after_loss": true,
+   "establishes": true,
+   "see_realwar": "1915-08",
+   "text": "Spoken by Salma, written by Nabil.\n\nSoldiers drove people through the city today, many hundreds, on foot. They are Armenians, driven out of their towns in the north, every one of them. The headman says that they had risen against the government. Those whom I saw were old women, and children. A boy had a smaller child on his back. I hardly saw a young man.\n\nThey made no noise. A woman sat down by our fountain, and a gendarme whipped her until she got up.\n\nThey are being taken to the open ground at Qadem, where there is no shade.\n\nI was holding the water jug the whole time. I did not go across to her with it.",
+   "review": "unreviewed",
+   "sources": [
+    "J. Bryce and A. Toynbee (eds), The Treatment of Armenians in the Ottoman Empire (1916), Project Gutenberg 69630, document 143, report of a foreign resident at Damascus, 20 September to 3 October 1915, read in full: from 12 August two or three convoys a week, of a few hundred to two thousand Armenians, marched through the city to the open ground at Kahdem (Qadem); old people and children, hardly any young men or women; a boy of about ten with a smaller child on his back; few tents; guards whipped those who fell behind; the governor said that they were exiled for uprisings",
+    "Salma, Nabil and the scene are invented. Unreviewed: to be checked with special care"
+   ]
+  },
+  {
+   "id": "salma_nahhas_road2",
+   "person": "salma_nahhas",
+   "earliest": "1915-09",
+   "latest": "1916-03",
+   "when": [],
+   "form": "diary",
+   "safe_after_death": true,
+   "safe_after_loss": true,
+   "establishes": true,
+   "requires": [
+    "salma_nahhas_road1"
+   ],
+   "see_realwar": "1915-07",
+   "text": "Spoken by Salma, written by Nabil.\n\nA woman from Harput came in to us for water. Nabil, who has Turkish from school, told me what she said.\n\nThe gendarmes called the men to have their names written down. They roped them together, led them away and killed them. Her husband, and her son, who was sixteen. The women and children were driven on for two months. Armed bands robbed them and carried off girls, and the gendarmes stood by. Whoever could not go on was beaten, shot, or left lying. Water had to be paid for. Her two small ones died. She was not allowed to bury them.\n\nNabil asked if he should write this. I said, all of it.",
+   "review": "unreviewed",
+   "sources": [
+    "J. Bryce and A. Toynbee (eds), The Treatment of Armenians in the Ottoman Empire (1916), Project Gutenberg 69630, document 68, narrative of an Armenian woman deported from near Harput in July 1915, opening read: the men called to a khan to be registered, those over sixteen taken too, led away roped together and killed, the women beaten and driven on",
+    "J. Bryce and A. Toynbee (eds), The Treatment of Armenians in the Ottoman Empire (1916), Project Gutenberg 69630, document 78, letter of Mary Graffam from Malatia, 1915, read: gendarmes standing back while villagers robbed the convoy, girls carried off, the dead and dying left on the road, water bought",
+    "Fa'iz El-Ghusein, Martyred Armenia (written 1916 by an Arab lawyer of Damascus), Project Gutenberg 19986, read in part: gendarmes sold the way to water, beat those who lagged, shot or abandoned the sick; mothers had to leave their children",
+    "J. Bryce and A. Toynbee (eds), The Treatment of Armenians in the Ottoman Empire (1916), Project Gutenberg 69630, document 143, report of a foreign resident at Damascus, 20 September to 3 October 1915, read in full: the camp director at Qadem said that people came from almost all the Armenian provinces",
+    "The woman and her family are a composite of these accounts. Salma, Nabil and the scene are invented. Unreviewed: to be checked with special care"
+   ]
+  },
+  {
+   "id": "salma_nahhas_post",
+   "person": "salma_nahhas",
+   "earliest": "1915-10",
+   "latest": "1915-12",
+   "when": [],
+   "form": "letter",
+   "safe_after_death": false,
+   "safe_after_loss": true,
+   "establishes": true,
+   "requires": [
+    "salma_nahhas_road2"
+   ],
+   "see_realwar": "1915-09",
+   "text": "To Yusuf from Salma, by the hand of Nabil.\n\nWe are in health. Karim is in health. There is water in the fountain.\n\nThere are many strangers in the city. I have nothing more to say about that.\n\nNabil has dipped the pen three times, and three times I have told him something else instead. Your master asks after you. Somebody asked us for water, and I gave her some.\n\nYou always knew that something was the matter from how I put down the cups. I am putting them down quietly.\n\nWhen you are home, ask me about this autumn. Do not ask me in a letter.",
+   "review": "unreviewed",
+   "sources": [
+    "Letters to Ottoman soldiers passed the military censor; what cannot be said is the subject of this one. General knowledge, to be checked",
+    "Salma, Nabil and the scene are invented. Unreviewed: to be checked with special care"
+   ]
+  },
+  {
+   "id": "salma_nahhas_road3",
+   "person": "salma_nahhas",
+   "earliest": "1916-01",
+   "latest": "1916-08",
+   "when": [],
+   "form": "diary",
+   "safe_after_death": true,
+   "safe_after_loss": true,
+   "establishes": true,
+   "requires": [
+    "salma_nahhas_road2"
+   ],
+   "see_realwar": "1916-01",
+   "text": "Spoken by Salma, written by Nabil.\n\nNobody may help the Armenians. It is a crime now. The headman went from door to door and said it quietly.\n\nUmm Riyad puts bread on the wall after dark. In the morning it is gone. The dyer took a boy of seven, because the father begged him to. In the market they are selling girls, of twelve, of thirteen, for two silver pieces. I know men who went there.\n\nAt noon a girl stood at our door. She had the fever, I could see it. I have Karim. I shut the door. I stood behind it. It was a long time before she went away.",
+   "review": "unreviewed",
+   "sources": [
+    "J. Bryce and A. Toynbee (eds), The Treatment of Armenians in the Ottoman Empire (1916), Project Gutenberg 69630, document 118, itinerary of a foreign traveller, autumn 1915, read: in Damascus it was considered a criminal offence to aid the Armenians, and hundreds were dying every day",
+    "J. Bryce and A. Toynbee (eds), The Treatment of Armenians in the Ottoman Empire (1916), Project Gutenberg 69630, document 143, report of a foreign resident at Damascus, 20 September to 3 October 1915, read in full: girls and boys were bought by people who wished to help, at the parents' own entreaty; some Muslims gave them money",
+    "Report by a resident of Syria, 27 November 1916, British National Archives FO 371/2783 (armenian-genocide.org), read: typhus among the deportees; girls of twelve to fourteen sold, from two mejidiyes, in a market that the writer saw in Damascus",
+    "How the ban was made known in the quarters is not documented; the headman's round is invented. Salma, Nabil and the scene are invented. Unreviewed: to be checked with special care"
+   ]
+  },
+  {
+   "id": "salma_nahhas_road4",
+   "person": "salma_nahhas",
+   "earliest": "1916-07",
+   "latest": "1916-12",
+   "when": [],
+   "form": "diary",
+   "safe_after_death": true,
+   "safe_after_loss": true,
+   "establishes": true,
+   "requires": [
+    "salma_nahhas_road2"
+   ],
+   "see_realwar": "1916-07",
+   "text": "Spoken by Salma, written by Nabil.\n\nThe camel driver who brings Abu Salim his wool has been on the Euphrates. He did not touch his coffee.\n\nThe Armenians had been told that they were to live there, by Deir ez-Zor. Now the camps are being emptied. The people are led out, some hundreds at a time, to the river Khabur, and there the gendarmes and bands of horsemen kill them. The women as well, and the children. He did not let his camels drink from the river.\n\nI asked him if any had got away. He had met two children on the road. They ran from him.\n\nI do not know where they took the woman from Harput.",
+   "review": "unreviewed",
+   "sources": [
+    "K. Mouradian, \"Genocide and Humanitarian Resistance in Ottoman Syria, 1915-1916\", Études arméniennes contemporaines 7 (2016), read in part: the camps on the Euphrates were emptied in spring and early summer 1916, the people marched towards Deir ez-Zor, and gendarmes and Circassian bands killed tens of thousands there and around Ras al-Ayn; strangers were kept out",
+    "Chronology of the Armenian Genocide, 1916 (armenian-genocide.org), search summary only: killings on the river Khabur",
+    "That such news reached Damascus by a camel driver is invented; no source for how it came there was found. Salma, Nabil and the scene are invented. Unreviewed: to be checked with special care"
+   ]
+  },
+  {
+   "id": "salma_nahhas_any8",
+   "person": "salma_nahhas",
+   "earliest": "1917-10",
+   "latest": "1918-06",
+   "when": [],
+   "form": "diary",
+   "safe_after_death": true,
+   "safe_after_loss": true,
+   "establishes": true,
+   "requires": [
+    "salma_nahhas_road3"
+   ],
+   "see_realwar": "1915-08",
+   "text": "Spoken by Salma, written by Nabil.\n\nI have taken in a girl, she is about nine. She was sitting by the gate of the khan and people were walking round her. I walked round her too. I got as far as the fountain. I shut the door on one of them once, and I have gone on hearing it. So I went back.\n\nShe says her prayers in Armenian. She does not tell me her name. The neighbours say, give her one of ours, it will be easier for her. I have said no. Somebody gave her a name and she still has it. Every evening I ask her. I say mine, and Karim says his, and we wait.",
+   "review": "unreviewed",
+   "sources": [
+    "Armenians deported by the Ottoman government were brought through Damascus from August 1915, thousands of them by that autumn (report in the Bryce documents, 1916). Orphans of the Armenian genocide were taken into Muslim households in Syria, and many were given new names and brought up as Muslims (1914-1918-online, \"Orphans (Ottoman Empire/Middle East)\"). Salma is invented; to be checked with special care"
+   ],
+   "excludes": [
+    "salma_nahhas_any6"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_pots",
+   "person": "yusuf_nahhas",
+   "earliest": "1915-06",
+   "latest": "1915-09",
+   "when": [
+    "near_erzurum"
+   ],
+   "form": "diary",
+   "safe_after_loss": true,
+   "establishes": true,
+   "see_realwar": "1915-06",
+   "text": "In my little book of prayers.\n\nOx-carts have been coming back to Erzurum for days, empty. The Armenians of the city had been sent away in them.\n\nA young cavalryman sat down at my fire. He had been at the gorge of Kemah. They were ordered to shoot at the Armenians there, at the women and the children too, and it went on for four hours. \"I only pretended,\" he said. Then he said that it had made no difference to them.\n\nToday a sergeant brought me copper pots and wanted the writing hammered out. I cannot read it. They are names, I think. I told him that I had no charcoal left. He took them to somebody else.",
+   "review": "unreviewed",
+   "sources": [
+    "J. Bryce and A. Toynbee (eds), The Treatment of Armenians in the Ottoman Empire (1916), Project Gutenberg 69630, document 62, statement of two Danish Red Cross nurses at Erzincan, read in part: soldiers told them of the killing of a convoy in the gorge of Kemah in June 1915; it took four hours, and a young soldier said that he had only pretended to fire",
+    "J. Bryce and A. Toynbee (eds), The Treatment of Armenians in the Ottoman Empire (1916), Project Gutenberg 69630, document 53, interview with the missionary R. Stapleton of Erzurum, read: the Armenians of the city were deported from 16 June to 28 July; their ox-carts, about 3,000, were brought back empty",
+    "The pots with Armenian writing are invented, after the many accounts of plunder. Yusuf is invented. Unreviewed: to be checked with special care"
+   ]
+  },
+  {
+   "id": "salma_nahhas_severe3",
+   "person": "salma_nahhas",
+   "earliest": "1915-10",
+   "latest": "1916-12",
+   "when": [
+    "hunger_severe"
+   ],
+   "form": "diary",
+   "safe_after_death": true,
+   "safe_after_loss": true,
+   "requires": [
+    "salma_nahhas_road1"
+   ],
+   "text": "Spoken by Salma, written by Nabil.\n\nThey come down from the mountains on foot, with whole families, to us, and we have nothing. They sit along the wall in the sun, and the Armenians sit there with them, those who have crept away from Qadem. In the evening fewer of them get up.\n\nI go past there with my cloth over my face. I had a crust in my sleeve, for Karim. A woman held out her hand, she did not say a word. I went by, Nabil, write it down, I went by, as far as the corner.\n\nThen I turned round. She had already closed her eyes. I put it into her hand all the same.",
+   "review": "unreviewed",
+   "sources": [
+    "Famine in greater Syria, 1915-18, worst in Mount Lebanon and on the coast; between a quarter and half a million deaths are estimated",
+    "By 1916 deported Armenians were also among the destitute in Damascus and southern Syria: a wartime article by Captain A. Ozanne calls the plight of the deportees there pitiable; the British Arab Bulletin of 1917 describes poor Armenian women and children selling bread in the streets of Damascus. The scene is modelled on all who starved there. That Armenians had left the camp at Qadem to beg in the city is an assumption"
+   ],
+   "excludes": [
+    "salma_nahhas_severe1"
    ]
   }
  ]

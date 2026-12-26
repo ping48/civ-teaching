@@ -159,7 +159,8 @@ def test_what_a_letter_requires_exists_and_can_have_come_before_it():
                 required.add(other)
                 assert texts[other]["earliest"] <= letter["earliest"], (letter["id"], other)
         for letter in texts.values():
-            assert not letter.get("establishes") or letter["id"] in required, letter["id"]
+            assert (not letter.get("establishes") or letter["id"] in required
+                    or "see_realwar" in letter), letter["id"]
 
 
 def test_other_versions_of_a_letter_exclude_each_other():
@@ -699,6 +700,98 @@ def test_end_turn_brings_letters():
     end_turn(state, lambda state, country: None)
     assert letters_for_player(state)
     assert all(one["date"] == "1914-08" for one in letters_for_player(state))
+
+
+# What Salma and Yusuf write of the deportation of the Armenians
+
+WITNESS = ["road1", "road2", "post", "road3", "road4"]
+SALMA = "salma_nahhas"
+
+
+def ottoman_war(monkeypatch, months, *, dead_from=None, war_from="1914-11", held_until="9999",
+                army_at="damascus"):
+    """These months for the Ottoman pair in a war with Russia that nothing else disturbs."""
+    spare_everyone(monkeypatch)
+    state = war_start("ottoman", 1)
+    state.date, state.turn = "1914-08", 1
+    assign_people(state)
+    state.units[state.people["yusuf_nahhas"]["unit"]].hex = state.cities[army_at].hex
+    while state.date <= months:
+        if state.date == war_from:
+            for one, other in (("ottoman", "russia"), ("russia", "ottoman")):
+                nation = state.countries[one]
+                nation.at_war_with.add(other)
+                nation.belligerent = nation.has_fought = True
+        if state.date == dead_from:
+            battle(state, state.people["yusuf_nahhas"]["unit"], "russia_5", destroyed=True)
+        if state.date == held_until:
+            state.cities["damascus"].controller = "russia"
+        close(state)
+    return state
+
+
+def dated(state, pid):
+    return {entry["letter"].removeprefix(f"{pid}_"): entry["date"]
+            for entry in state.people[pid]["inbox"]}
+
+
+@pytest.mark.parametrize("dead_from", [None, "1915-06", "1916-02"])
+def test_salma_tells_of_the_deportations_in_their_time(monkeypatch, dead_from):
+    came = dated(ottoman_war(monkeypatch, "1917-12", dead_from=dead_from), SALMA)
+    pages = [page for page in WITNESS if dead_from != "1915-06" or page != "post"]
+    assert [one for one in came if one in WITNESS] == pages  # to a dead man goes no letter
+    assert (came["road1"], came["road2"], came["road3"], came["road4"]) == (
+        "1915-08", "1915-09", "1916-01", "1916-07")
+    assert "any8" in came and "any6" not in came
+
+
+def test_salma_tells_nothing_of_it_in_a_game_without_an_ottoman_war(monkeypatch):
+    state = ottoman_war(monkeypatch, "1918-11", war_from="never")
+    assert not any("see_realwar" in record_of(pid, one)
+                   for pid in pair("ottoman") for one in sent(state, pid))
+    late = ottoman_war(monkeypatch, "1918-11", war_from="1917-02")
+    assert not any("see_realwar" in record_of(SALMA, one) for one in sent(late, SALMA))
+
+
+def test_no_page_comes_out_of_a_damascus_in_other_hands(monkeypatch):
+    came = dated(ottoman_war(monkeypatch, "1917-12", held_until="1915-10"), SALMA)
+    assert [one for one in came if one in WITNESS] == ["road1", "road2"]
+
+
+@pytest.mark.parametrize("army_at", ["damascus", "erzurum"])
+@pytest.mark.parametrize("dead_from", [None, "1916-02"])
+def test_nothing_light_stands_beside_such_a_page(monkeypatch, dead_from, army_at):
+    """In the same month or the next, from either of the two."""
+    state = ottoman_war(monkeypatch, "1918-11", dead_from=dead_from, army_at=army_at)
+    assert ("yusuf_nahhas_pots" in sent(state, "yusuf_nahhas")) is (army_at == "erzurum")
+    entries = [(entry["turn"], record_of(pid, entry["letter"])) for pid in pair("ottoman")
+               for entry in state.people[pid]["inbox"] if entry["letter"] != "notice"]
+    witness = {turn for turn, letter in entries if "see_realwar" in letter}
+    assert witness
+    for turn, letter in entries:
+        if turn in witness or turn - 1 in witness:
+            assert letter.get("safe_after_loss", True), letter["id"]
+
+
+def test_whoever_can_tell_of_an_atrocity_has_all_letters_marked():
+    for power in POWERS:
+        texts = load_json(f"letters/{power}.json")["letters"]
+        if any("see_realwar" in one for one in texts):
+            for letter in texts:
+                assert (type(letter.get("safe_after_loss")) is bool) != (
+                    is_heavy(letter) or "bereaved" in letter["when"]), letter["id"]
+                assert "see_realwar" not in letter or letter["safe_after_loss"], letter["id"]
+
+
+def test_yusuf_tells_of_the_road_only_from_erzurum(monkeypatch):
+    for city, is_told in (("erzurum", True), ("damascus", False)):
+        spare_everyone(monkeypatch)
+        state = at_war("ottoman", "russia")
+        state.date = "1915-05"
+        state.units[state.people["yusuf_nahhas"]["unit"]].hex = state.cities[city].hex
+        close(state)
+        close(state)
+        assert ("yusuf_nahhas_pots" in sent(state, "yusuf_nahhas")) is is_told
 
 
 # The pointer to the real war

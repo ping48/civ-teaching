@@ -6,11 +6,15 @@ says when it may be sent: between two dates, and only in a month of which all it
 hold. The tags are worked out here from what the month did to the person. Further marks:
 
     "safe_after_loss"   of a soldier's: whether it may come in a month in which his army
-                        lost heavily, or in the month after
+                        lost heavily, or in the month after; and of either's, whether it may
+                        come in the same month or the next as one that tells of an atrocity
     "safe_after_death"  of a home person's: whether it may come once the soldier is dead
     "requires"          ids of letters of the pair without which it makes no sense
     "excludes"          ids of other versions of it: only one of them is ever sent
-    "establishes"       others require it, so it goes before anything else that fits
+    "see_realwar"       it tells of an atrocity, of which this month's real history gives
+                        the account
+    "establishes"       others require it, or it must not be missed: it goes before anything
+                        else that fits
     "peacetime"         nothing in it needs a war
 
 Every number is in rules.json -> people.
@@ -33,7 +37,8 @@ SOLDIER_TAGS = ("peace_news", "peace", "neutral", "first_month", "home_lost", "u
                 "unit_defended_heavy_loss", "heavy_loss", "mutiny", "retreating",
                 "unit_attacked", "took_ground", "gained_nothing", "unit_defended", "advancing",
                 "transferred", "hungry", "in_mountains", "entrenched_long", "winter", "quiet",
-                *(f"against_{country}" for country in load_json("countries.json")["countries"]))
+                *(f"against_{country}" for country in load_json("countries.json")["countries"]),
+                *(f"near_{city['id']}" for city in load_json("cities.json")["cities"]))
 HOME_TAGS = ("newly_bereaved", "revolution", "peace_news", "peace", "neutral", "first_month",
              "city_threatened", "hunger_severe", "strikes", "bereaved", "casualty_lists_long",
              "hunger_mild", "rationing_strict")
@@ -90,7 +95,9 @@ def month_end_people(state: GameState) -> list[Event]:
             if not record["inbox"]:  # the one letter he had posted comes with the notice
                 events += _write(state, person, month, {"first_month"})
             events.append(_send_notice(state, person, month))
-    for pid, record in state.people.items():
+    # Those at home first: what they have seen decides what the soldier's letter may be.
+    for pid, record in sorted(state.people.items(),
+                              key=lambda item: people()[item[0]]["role"] == "soldier"):
         person = people()[pid]
         if record["alive"]:
             tags = (_soldier_tags if person["role"] == "soldier" else _home_tags)(
@@ -207,6 +214,7 @@ def _soldier_tags(state: GameState, person: dict, month: list[Event]) -> set[str
     if unit is None:
         return tags
 
+    tags.add(f"near_{nearest_city(state, unit.hex).id}")
     in_mountains = state.tiles[unit.hex].terrain == "m"
     if in_mountains:
         tags.add("in_mountains")
@@ -354,7 +362,10 @@ def _choose(state: GameState, person: dict, tags: set[str]) -> dict | None:
                if other["country"] == person["country"]
                for entry in state.people[pid]["inbox"]}
     is_dead = person["role"] == "home" and _soldier_is_dead(state, person)
-    has_lost_heavily = "heavy_loss" in tags | set(record["tags"])
+    is_grave = "heavy_loss" in tags | set(record["tags"]) or any(
+        "see_realwar" in letter for letter in _sent_by_pair(state, person, state.turn - 1))
+    came_lightly = any(letter.get("safe_after_loss") is False
+                       for letter in _sent_by_pair(state, person, state.turn))
     fitting = [letter for letter in letters_of(person)
                if letter["id"] not in of_pair
                and of_pair.issuperset(letter.get("requires", ()))
@@ -363,7 +374,8 @@ def _choose(state: GameState, person: dict, tags: set[str]) -> dict | None:
                and set(letter["when"]) <= tags
                and _suits_situation(person, letter, tags)
                and (not is_dead or letter.get("safe_after_death", True))
-               and (not has_lost_heavily or letter.get("safe_after_loss", True))
+               and (not is_grave or letter.get("safe_after_loss", True))
+               and not (came_lightly and "see_realwar" in letter)  # it waits for a month
                and (not record["awaits_mourning"] or "bereaved" in letter["when"])]
     # Whoever is at war for the first month introduces himself, whatever else happened.
     # And after a slaughter that comes before anything else there is to tell.
@@ -386,6 +398,13 @@ def _choose(state: GameState, person: dict, tags: set[str]) -> dict | None:
     if silent >= rules["usual_silence"] and not goes_on and set(best["when"]) - _SITUATIONS:
         return best
     return best if set(best["when"]) - set(record["tags"]) - _NO_NEWS else None
+
+
+def _sent_by_pair(state: GameState, person: dict, since: int) -> list[dict]:
+    """What this person and the other of the country have sent since that turn."""
+    return [letter for other in people().values() if other["country"] == person["country"]
+            for entry in state.people[other["id"]]["inbox"] if entry["turn"] >= since
+            for letter in letters_of(other) if letter["id"] == entry["letter"]]
 
 
 def _tells_of_heavy_loss(letter: dict) -> bool:
