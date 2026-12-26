@@ -203,6 +203,11 @@ carries its source.
 
 ### "In the real war"
 
+**Amended during the build (2026-12-25):** during the war the panel tells of the
+month just played, beside that month's results, not the month the player is
+about to play. Otherwise it would show what the real government chose while the
+player's own decision on the same question was still open.
+
 For every month and nation: a short account of what really happened and why,
 expandable for more. Plus automatically generated notes on the biggest
 differences between this game and history ("In your game Italy is still
