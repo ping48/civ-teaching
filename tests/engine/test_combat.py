@@ -225,6 +225,17 @@ def test_attack_action_reports_the_battle_and_ends_the_units_turn():
         apply_action(s, "germany", Entrench("g1"))
 
 
+def test_the_report_tells_of_the_lost_and_keeps_no_score():
+    s = tiny_state(["ppp"], ["GFF"], [("g", "germany", 0, 0), ("f", "france", 1, 0)],
+                   cities=[("lille", 2, 0)], war=[("germany", "france")])
+    [event] = apply_action(s, "germany", Attack("g", at(1, 0), "assault"))
+    men = load_rules()["combat"]["men_per_strength"]
+    assert event.text.startswith("Germany attacked near Lille and ")
+    assert " an army of France" in event.text
+    assert (f". About {event.data['attacker_loss'] * men:,} of the attackers and "
+            f"{event.data['defender_loss'] * men:,} of the defenders were lost.") in event.text
+
+
 def test_the_report_of_a_battle_names_the_city_nearest_to_it():
     s = duel(cities=[("koeln", 0, 0), ("lille", 2, 0), ("metz", 1, 0)])
     [event] = apply_action(s, "germany", Attack("g1", at(1, 0), "probe"))

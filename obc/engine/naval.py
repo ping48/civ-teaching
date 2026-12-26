@@ -91,7 +91,8 @@ def _count_submarine_month(state: GameState, events: list[Event]) -> None:
     anger = rules["submarines"][policy]["us_entry"]
     events.append(Event(
         "submarines", state.turn, ["britain", "germany"],
-        "German submarines have sunk ships bringing food and materials to Britain this month.",
+        "German submarines have sunk ships bringing food and materials to Britain this month, "
+        "and killed sailors on them.",
         {"policy": policy, "food": food_modifier(state, "britain")}))
     if policy == "unrestricted" and state.unrestricted_since is None:
         state.unrestricted_since = state.turn

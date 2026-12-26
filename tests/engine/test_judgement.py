@@ -94,6 +94,7 @@ def test_repeating_history_is_neither_better_nor_worse(country):
                           "real_text", "sentence"}
         assert m["yours"] == m["real"] and m["better"] is False
     assert "Better" not in verdict.summary and "Worse" not in verdict.summary
+    assert "held as many cities as the real one did" in verdict.summary
 
 
 def test_men_lost_are_compared_in_plain_words():
@@ -161,19 +162,10 @@ def test_hunger_that_killed_clearly_fewer_says_so():
 
 
 @pytest.mark.parametrize("country, change, says", [
-    ("germany", -1, "Better than in the real war: fewer men were lost, people went less hungry, "
-                    "the country lost fewer cities"),
-    ("germany", 0, "the country held as many cities as in 1914"),
-    ("germany", 2, "the country gained cities"),
-    ("germany", -4, "The same as in the real war: the country lost as many cities"),
-    ("germany", -5, "Worse than in the real war: the country lost more cities"),
-    ("france", -1, "Worse than in the real war: the country lost cities"),
-    ("france", 0, "Worse than in the real war: the country held no more cities than in 1914"),
-    ("france", 1, "Worse than in the real war: the country gained fewer cities"),
-    ("france", 5, "the country gained as many cities"),
-    ("france", 6, "the country gained more cities"),
-])
-def test_the_summary_agrees_with_the_cities_held(country, change, says):
+    ("germany", 0, "more cities than"), ("germany", -4, "as many cities as"),
+    ("germany", -5, "fewer cities than"), ("france", 1, "fewer cities than"),
+    ("france", 5, "as many cities as"), ("france", 6, "more cities than")])
+def test_the_summary_says_who_held_more_cities_without_praise(country, change, says):
     state = ended(country)
     from_, to = (country, "serbia") if change < 0 else ("russia", country)
     moved = [c for c in state.cities.values() if c.owner == from_][:abs(change)]
@@ -181,12 +173,49 @@ def test_the_summary_agrees_with_the_cities_held(country, change, says):
         city.controller = to
     verdict = judge(state, country)
     assert measure(verdict, "territory")["yours"] == change
-    assert says in verdict.summary
+    assert verdict.summary.endswith(f" At the end the country held {says} the real one did, "
+                                    "and its government survived.")
 
 
-def test_the_summary_says_what_became_of_a_government_as_in_reality():
-    assert judge(like_history("germany"), "germany").summary.endswith("the government fell.")
-    assert judge(like_history("france"), "france").summary.endswith("the government survived.")
+@pytest.mark.parametrize("country", POWERS)
+def test_only_the_dead_and_the_hunger_are_called_better_or_worse(country):
+    """More land is no better, nor is it that the government of the genocide survived."""
+    state = ended(country)
+    for government, fate in (("original", "survived"), ("successor", "had fallen")):
+        state.countries[country].government = government
+        summary = judge(state, country).summary
+        assert summary.endswith(f"its government {fate}.")
+        for sentence in summary.split(". "):
+            if sentence.startswith(("Better", "Worse", "The same")):
+                assert "cities" not in sentence and "government" not in sentence
+
+
+def test_no_government_is_scolded_for_falling():
+    state = ended("france")
+    state.countries["france"].government = "successor"
+    sentence = measure(judge(state, "france"), "government")["sentence"]
+    assert "The real one was not. In the real war" in sentence and "worse" not in sentence
+
+
+NOT_COUNTED = ("This figure does not count the Armenians and other Christians whom the government "
+               "deported and killed. The game gives you no order that could have caused or "
+               "prevented it.")
+
+
+@pytest.mark.parametrize("country, ending, date, said", [
+    ("ottoman", "armistice_1918", "1918-11", True), ("ottoman", "player_stopped", "1915-08", True),
+    ("ottoman", "player_stopped", "1915-07", False), ("ottoman", "peace_1914", "1914-07", False),
+    ("germany", "armistice_1918", "1918-11", False)])
+def test_an_ottoman_verdict_says_whom_its_figure_leaves_out(country, ending, date, said):
+    state = ended(country, ending, date)
+    for index in (0, 4):
+        starve(state.countries[country], index)
+        verdict = judge(state, country)
+        sentence = measure(verdict, "hunger")["sentence"]
+        assert (NOT_COUNTED in sentence) == said
+        assert all_text(verdict).count(NOT_COUNTED) == said
+        if said:  # beside the player's figure, not the real one
+            assert sentence.index(NOT_COUNTED) < sentence.index("In the real war")
 
 
 def test_territory_is_what_the_country_holds_against_1914():

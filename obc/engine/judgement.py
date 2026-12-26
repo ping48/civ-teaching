@@ -20,6 +20,12 @@ _HUNGER = [  # each level as a value, and as what "your people" did
     ("Severe hunger", "suffered severe hunger"),
     ("Famine", "suffered a famine"),
 ]
+# The game tells of the genocide only as real history. The player's own figures must not
+# seem to say that no one was murdered.
+_GENOCIDE_SINCE = "1915-08"
+_NOT_COUNTED = ("This figure does not count the Armenians and other Christians whom the government "
+                "deported and killed. The game gives you no order that could have caused or "
+                "prevented it.")
 
 
 @dataclass
@@ -138,6 +144,8 @@ def _hunger(state: GameState, country: str, real: dict) -> dict:
     if level:
         sentence += (f" Food was short for {_months(nation.hunger_months)}, and hunger and the illnesses it brings "
                      f"killed about {nation.dead_civilian:,} people.")
+    if country == "ottoman" and state.ending != "peace_1914" and state.date >= _GENOCIDE_SINCE:
+        sentence += f" {_NOT_COUNTED}"
     return _measure("hunger", "Hunger at home", level, really, level < really,
                     lambda value: _HUNGER[value][0],
                     f"{sentence} In the real war, {real['hunger_text']}")
@@ -184,13 +192,15 @@ def _government(state: GameState, country: str, real: dict) -> dict:
     else:
         sentence = "Your government was overthrown by its own people."
         if really:
-            sentence += " The real one was not, and no government can do worse than that."
+            sentence += " The real one was not."
     return _measure("government", "The government", survived, really, survived and not really,
                     lambda stood: "Survived" if stood else "Did not survive",
                     f"{sentence} In the real war, {real['government_text']}")
 
 
 def _summarize(state: GameState, country: str, measures: list[dict]) -> str:
+    """Only the dead and the hunger are called better or worse than in the real war. The
+    cities held and the government's fate are told without a grade."""
     date = month_in_words(state.date)
     parts = [{
         "peace_1914": "The great powers stepped back in the summer of 1914, and the great war "
@@ -201,24 +211,24 @@ def _summarize(state: GameState, country: str, measures: list[dict]) -> str:
     }[state.ending]]
     dead, hunger, territory, government = measures
     death_toll = _hunger_toll(state, country) if hunger["yours"] == hunger["real"] else ""
-    phrases_of = [
-        (dead, _by_sign(dead["yours"] - dead["real"], "fewer men were lost",
-                        "as many men were lost", "more men were lost")),
-        (hunger, _by_sign(hunger["yours"] - hunger["real"], "people went less hungry",
-                          "people went as hungry", "people went hungrier")),
-        (territory, _land(territory["yours"], territory["real"])),
-        (government, "the government survived" if government["yours"] else "the government fell"),
-    ]
+    phrases_of = [(dead, _by_sign(dead["yours"] - dead["real"], "fewer men were lost",
+                                  "as many men were lost", "more men were lost"))]
+    if not death_toll:  # else the hunger gets a sentence of its own
+        phrases_of.append((hunger, _by_sign(
+            hunger["yours"] - hunger["real"], "people went less hungry", "people went as hungry",
+            "people went hungrier")))
     better, worse, same = [], [], []
     for m, phrase in phrases_of:
-        if m is hunger and death_toll:
-            continue  # it gets a sentence of its own
         (better if m["better"] else same if m["yours"] == m["real"] else worse).append(phrase)
     for opening, phrases in (("Better than", better), ("Worse than", worse), ("The same as", same)):
         if phrases:
             parts.append(f"{opening} in the real war: {', '.join(phrases)}.")
     if death_toll:
         parts.append(death_toll)
+    cities = _by_sign(territory["yours"] - territory["real"], "fewer cities than",
+                      "as many cities as", "more cities than")
+    parts.append(f"At the end the country held {cities} the real one did, and its government "
+                 f"{'survived' if government['yours'] else 'had fallen'}.")
     return " ".join(parts)
 
 
@@ -235,18 +245,6 @@ def _hunger_toll(state: GameState, country: str) -> str:
         return ""
     return ("People went about as hungry as in the real war, though "
             f"{'more' if difference > 0 else 'fewer'} of them died of it.")
-
-
-def _land(yours: int, real: int) -> str:
-    """The cities held at the end, so as to agree with "2 more" or "1 fewer" than in 1914."""
-    if not yours:
-        return ("the country held no more cities than in 1914" if real > 0
-                else "the country held as many cities as in 1914")
-    if yours > 0:
-        return "the country gained " + ("cities" if real <= 0 else _by_sign(
-            yours - real, "fewer cities", "as many cities", "more cities"))
-    return "the country lost " + ("cities" if real >= 0 else _by_sign(
-        yours - real, "more cities", "as many cities", "fewer cities"))
 
 
 def _rank_value(country: str, dead: dict, hunger: dict, territory: dict,

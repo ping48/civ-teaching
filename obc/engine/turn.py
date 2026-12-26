@@ -59,7 +59,8 @@ def end_turn(state: GameState, take_bot_turn: Callable[[GameState, str], None]) 
         _end_game(state, "general_peace", "The last of the fighting has stopped. "
                                           "There is a general peace.")
     elif state.date >= load_rules()["turn"]["last_month"]:
-        _end_game(state, "armistice_1918", "An armistice has been signed. The guns fall silent.")
+        _end_game(state, "armistice_1918", "In this game too the war ends in "
+                  "November 1918: an armistice has been signed, and the guns fall silent.")
     else:
         state.date = month_after(state.date)
         state.turn += 1

@@ -139,7 +139,8 @@ def _reinforce_and_starve(state: GameState, country: str, events: list[Event]) -
             del state.units[unit.id]
             events.append(_event(
                 state, country, "unit_lost",
-                f"Cut off from supplies, one of the units of {nation.in_text()} has wasted away.",
+                f"Cut off from supplies, an army of {nation.in_text()} no longer exists. Its men "
+                "have died, been captured or scattered.",
                 unit=unit.id, hex=list(unit.hex)))
 
 

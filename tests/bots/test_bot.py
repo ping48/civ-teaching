@@ -22,9 +22,9 @@ RULES = load_rules()["bots"]
 
 @pytest.fixture(autouse=True)
 def bots_answer():
-    diplomacy.set_responder(respond_to_proposal)
+    before = diplomacy.set_responder(respond_to_proposal)
     yield
-    diplomacy.set_responder(None)
+    diplomacy.set_responder(before)
 
 
 def armies(state, country):

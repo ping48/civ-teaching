@@ -20,9 +20,9 @@ RULES = load_rules()["diplomacy"]
 
 @pytest.fixture(autouse=True)
 def default_responder():
-    diplomacy.set_responder(None)
+    before = diplomacy.set_responder(None)
     yield
-    diplomacy.set_responder(None)
+    diplomacy.set_responder(before)
 
 
 def says(answer):

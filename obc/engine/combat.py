@@ -95,22 +95,22 @@ def battle_event(state: GameState, attacker: Unit, defender: Unit, target: Hex,
     men = load_rules()["combat"]["men_per_strength"]
     ours, theirs = state.countries[attacker.owner], state.countries[defender.owner]
     if result.defender_destroyed:
-        outcome, ending = "destroyed", f"destroyed the army of {theirs.in_text()}"
+        outcome, ending = "destroyed", f"destroyed an army of {theirs.in_text()}"
     elif defender.hex != target:
-        outcome, ending = "retreated", f"drove the army of {theirs.in_text()} back"
+        outcome, ending = "retreated", f"drove an army of {theirs.in_text()} back"
     else:
-        outcome, ending = "held", f"failed to break the army of {theirs.in_text()}"
+        outcome, ending = "held", f"failed to break an army of {theirs.in_text()}"
     attacker_destroyed = attacker.id not in state.units
-    cost = (f"at a cost of {result.attacker_loss * men:,} men "
-            f"against {result.defender_loss * men:,}")
+    losses = (f"About {result.attacker_loss * men:,} of the attackers and "
+              f"{result.defender_loss * men:,} of the defenders were lost.")
     if attacker_destroyed:
-        cost += ", and its attacking army was wiped out"
+        losses += " The attacking army no longer exists."
     return Event(
         kind="battle",
         turn=state.turn,
         visible_to=[ours.id, theirs.id],
         text=(f"{ours.in_text(True)} attacked near {nearest_city(state, target).name} and "
-              f"{ending}, {cost}."),
+              f"{ending}. {losses}"),
         data={
             "attacker": ours.id, "defender": theirs.id,
             "attacker_unit": attacker.id, "defender_unit": defender.id,
