@@ -1,0 +1,178 @@
+{
+  "date": "1916-06",
+  "general": {
+    "summary": "On 4 June General Brusilov's armies broke through the Austro-Hungarian front in Galicia and Volhynia and took about 200,000 men out of action in a few days. In Mecca Sharif Hussein began a revolt against the Ottoman government with British help. At Verdun the Germans took the fort of Vaux but could not reach the city.",
+    "why": "Brusilov had trained his men carefully, hidden his preparations and attacked at many places at once, so the enemy could not send reserves to the right spot. Austria-Hungary had moved good troops and guns to Italy, and many of its soldiers no longer wanted to fight for the empire. Germany had to send help from the west, and Austria-Hungary had to stop its attack on Italy. Hussein hoped to rule a large Arab kingdom, and he feared that the Ottoman government was about to remove him. Most Arabs in the empire did not join him."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "Germany made its last great effort at Verdun and had to send troops to save its ally in the east.",
+      "why": "It was now short of reserves everywhere. The news of a huge British and French build-up on the Somme could no longer be ignored. In Berlin workers went on strike after Karl Liebknecht was sent to prison for speaking against the war."
+    },
+    "austria": {
+      "summary": "Austria-Hungary's front in the east collapsed, and it lost Czernowitz on 18 June. On 29 June it used poison gas against the Italians at Monte San Michele, and more than 2,000 men died.",
+      "why": "The army never fully recovered from Brusilov's attack. From then on it could not attack without German help."
+    },
+    "ottoman": {
+      "summary": "The Arab Revolt began in Mecca in early June. Ottoman troops held the city of Medina.",
+      "why": "Britain gave Hussein money and weapons. The railway from Damascus to Medina was the army's only supply line, and the rebels began to attack it."
+    },
+    "france": {
+      "summary": "France stopped the last German attacks only a few kilometres from Verdun.",
+      "why": "Nearly the whole French army had by now fought at Verdun, and it was exhausted. The attack on the Somme was badly needed."
+    },
+    "britain": {
+      "summary": "Britain shelled the German lines on the Somme for a week from 24 June. The war minister, Lord Kitchener, was drowned on 5 June when his ship hit a German mine.",
+      "why": "The British generals were sure that so many shells would destroy the German defences. Many of the shells did not explode, and the German shelters were deep."
+    },
+    "russia": {
+      "summary": "Russia won its greatest victory of the war under Brusilov and took back Czernowitz.",
+      "why": "The other Russian generals were supposed to attack too, further north, but they waited too long. By the end of the month even Brusilov's armies had lost nearly 300,000 men."
+    },
+    "italy": {
+      "summary": "Italy stopped the Austro-Hungarian attack and won back about half of the lost ground. Prime Minister Salandra fell, and Paolo Boselli formed a government of many parties.",
+      "why": "Parliament blamed the government for the defeat in the mountains. Cadorna kept his post, because he had managed to stop the enemy."
+    }
+  },
+  "atrocity_notes": [
+    {
+      "told_in": "austria",
+      "countries": [
+        "austria",
+        "italy"
+      ],
+      "text": "On 29 June the Austro-Hungarian army released poison gas at Monte San Michele. Between 2,000 and 2,700 Italian soldiers died, and thousands more were injured."
+    }
+  ],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "russia",
+      "italy",
+      "serbia",
+      "belgium",
+      "bulgaria"
+    ],
+    "truces": [],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "germany",
+      "lodz": "germany",
+      "brest_litovsk": "germany",
+      "vilna": "germany",
+      "riga": "russia",
+      "lemberg": "austria",
+      "przemysl": "austria",
+      "czernowitz": "russia",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "austria",
+      "nish": "bulgaria",
+      "uskub": "bulgaria",
+      "bucharest": "romania",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "russia",
+      "trebizond": "russia",
+      "kars": "russia",
+      "batum": "russia",
+      "baghdad": "ottoman",
+      "basra": "britain",
+      "jerusalem": "ottoman",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [],
+    "us_at_war": false
+  },
+  "because": {
+    "city:czernowitz": "the Austro-Hungarian army there collapsed under Brusilov's attack in June 1916"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1916'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1916",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Brussilow-Offensive 1916'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/brussilow-offensive-1916",
+      "seen": "page read",
+      "for": "over 200,000 men lost in three days; Lutsk on 7 June, Czernowitz on 18 June"
+    },
+    {
+      "title": "Wikipedia, 'Brusilov offensive'",
+      "url": "https://en.wikipedia.org/wiki/Brusilov_offensive",
+      "seen": "page read",
+      "for": "the plan, the losses on both sides"
+    },
+    {
+      "title": "Wikipedia, 'Arab Revolt'",
+      "url": "https://en.wikipedia.org/wiki/Arab_Revolt",
+      "seen": "page read",
+      "for": "its beginning, its aims and how many joined"
+    },
+    {
+      "title": "Wikipedia, 'Monte San Michele'",
+      "url": "https://en.wikipedia.org/wiki/Monte_San_Michele",
+      "seen": "page read",
+      "for": "the gas attack of 29 June: 2,700 dead"
+    },
+    {
+      "title": "Tourism FVG, 'The attack with phosgene on Mount San Michele'",
+      "url": "https://www.turismofvg.it/en/108666/the-attack-with-phosgene-on-mount-san-michele",
+      "seen": "search summary only",
+      "for": "about 2,000 dead and 5,000 poisoned"
+    },
+    {
+      "title": "Wikipedia, 'Battle of Verdun'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Verdun",
+      "seen": "page read",
+      "for": "the attacks of June"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Verdun 1916'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/verdun-1916",
+      "seen": "page read",
+      "for": "Fort Vaux"
+    },
+    {
+      "title": "Wikipedia, 'Battle of Asiago'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Asiago",
+      "seen": "page read",
+      "for": "the Italian counter-attack"
+    }
+  ]
+}

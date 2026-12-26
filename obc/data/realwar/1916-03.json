@@ -1,0 +1,193 @@
+{
+  "date": "1916-03",
+  "general": {
+    "summary": "The battle of Verdun spread to the hills on both sides of the river Meuse. Russia attacked at Lake Naroch, and Italy on the Isonzo, to help the French, and both gained nothing. On 24 March a German submarine torpedoed the passenger ferry Sussex in the English Channel, and at least 50 people were killed.",
+    "why": "Verdun forced the other Allies to attack before they were ready. At Lake Naroch the Russians advanced through mud and melting ice against German guns that were hardly damaged. The Sussex was an unarmed ferry, but the captain of the submarine took it for a warship. Several Americans were hurt, and President Wilson decided to give Germany a last warning."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "Germany attacked at Verdun on the west bank of the Meuse, around the hill called Le Mort Homme. Its submarine war led to a new crisis with the United States.",
+      "why": "French guns on that bank had been firing into the German flank. Admiral Tirpitz resigned because the Kaiser would not allow an unlimited submarine war. In Berlin butter was now rationed as well."
+    },
+    "austria": {
+      "summary": "Austria-Hungary held off the fifth Italian attack on the Isonzo.",
+      "why": "Bad weather and mountains helped the defenders. Its main effort was the secret preparation of an attack from the Trentino."
+    },
+    "ottoman": {
+      "summary": "In the camps at Ras al-Ayn in the desert the killing of the deported Armenians began in March. Over the next months tens of thousands were murdered there.",
+      "why": "The government in Constantinople had decided that the camps should be emptied. The killings were carried out mostly by armed bands under the orders of local officials."
+    },
+    "france": {
+      "summary": "France held Verdun at the price of tens of thousands of men every month.",
+      "why": "Soldiers called it 'the mill' because it ground up one unit after another. The government could not give the city up without shaking the confidence of the whole country."
+    },
+    "britain": {
+      "summary": "Britain sent more divisions to France and took over more of the front. A third attempt to save the men in Kut failed on 8 March.",
+      "why": "The French needed every man at Verdun. In Mesopotamia the attackers arrived too slowly and lost the advantage of surprise."
+    },
+    "russia": {
+      "summary": "Russia attacked at Lake Naroch from 18 March and gained nothing. In under two weeks it lost about five times as many men as the Germans.",
+      "why": "It attacked at the request of France, in the worst season of the year. Many Russian generals now believed that no attack could succeed against the Germans."
+    },
+    "italy": {
+      "summary": "Italy began its fifth attack on the Isonzo on 9 March and soon stopped it.",
+      "why": "It attacked to help France and Russia, in fog, snow and rain, and with little preparation."
+    }
+  },
+  "atrocity_notes": [
+    {
+      "told_in": "ottoman",
+      "countries": [
+        "ottoman"
+      ],
+      "text": "From March armed bands acting under the authorities murdered deported Armenians in the camps at Ras al-Ayn. Tens of thousands were killed there in the spring."
+    },
+    {
+      "told_in": "general",
+      "countries": [
+        "germany",
+        "france",
+        "britain"
+      ],
+      "text": "On 24 March a German submarine torpedoed the passenger ferry Sussex without warning; at least 50 people were killed."
+    }
+  ],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "russia",
+      "italy",
+      "serbia",
+      "belgium",
+      "bulgaria"
+    ],
+    "truces": [],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "germany",
+      "lodz": "germany",
+      "brest_litovsk": "germany",
+      "vilna": "germany",
+      "riga": "russia",
+      "lemberg": "austria",
+      "przemysl": "austria",
+      "czernowitz": "austria",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "austria",
+      "nish": "bulgaria",
+      "uskub": "bulgaria",
+      "bucharest": "romania",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "russia",
+      "trebizond": "ottoman",
+      "kars": "russia",
+      "batum": "russia",
+      "baghdad": "ottoman",
+      "basra": "britain",
+      "jerusalem": "ottoman",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [],
+    "us_at_war": false
+  },
+  "because": {
+    "city:vilna": "the Russian attack at Lake Naroch, which was meant to win it back, failed with great losses",
+    "city:trieste": "Austro-Hungarian troops had held the heights along the Isonzo through five Italian attacks"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1916'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1916",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Verdun 1916'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/verdun-1916",
+      "seen": "page read",
+      "for": "the fighting on both banks"
+    },
+    {
+      "title": "Wikipedia, 'Battle of Verdun'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Verdun",
+      "seen": "page read",
+      "for": "the losses per month"
+    },
+    {
+      "title": "Wikipedia, 'Lake Naroch offensive'",
+      "url": "https://en.wikipedia.org/wiki/Lake_Naroch_offensive",
+      "seen": "page read",
+      "for": "the losses of the first days"
+    },
+    {
+      "title": "Wikipedia, 'Brusilov offensive'",
+      "url": "https://en.wikipedia.org/wiki/Brusilov_offensive",
+      "seen": "page read",
+      "for": "the German losses at Lake Naroch about one fifth of the Russian"
+    },
+    {
+      "title": "Wikipedia, 'SS Sussex'",
+      "url": "https://en.wikipedia.org/wiki/SS_Sussex",
+      "seen": "page read",
+      "for": "at least 50 dead, perhaps 80 to 100; no American killed"
+    },
+    {
+      "title": "Wikipedia, 'Armenian genocide'",
+      "url": "https://en.wikipedia.org/wiki/Armenian_genocide",
+      "seen": "page read",
+      "for": "the clearing of the camps; Ras al-Ayn"
+    },
+    {
+      "title": "Armenian National Institute, 'Chronology of the Armenian Genocide'",
+      "url": "https://www.armenian-genocide.org/1916-1.html",
+      "seen": "page read",
+      "for": "from 14 March: Ras al-Ayn; 70,000 reported killed there by 14 April"
+    },
+    {
+      "title": "Wikipedia, 'Fifth Battle of the Isonzo'",
+      "url": "https://en.wikipedia.org/wiki/Fifth_Battle_of_the_Isonzo",
+      "seen": "page read",
+      "for": "9 to 15 March"
+    },
+    {
+      "title": "Wikipedia, 'Siege of Kut'",
+      "url": "https://en.wikipedia.org/wiki/Siege_of_Kut",
+      "seen": "page read",
+      "for": "the attempt of 8 March"
+    }
+  ]
+}

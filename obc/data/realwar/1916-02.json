@@ -1,0 +1,166 @@
+{
+  "date": "1916-02",
+  "general": {
+    "summary": "On 21 February Germany attacked the French fortress city of Verdun with the heaviest shelling the world had yet seen. The battle lasted ten months. In the Caucasus the Russians took Erzurum on 16 February.",
+    "why": "Verdun mattered to the French as a symbol, and General Falkenhayn expected that they would defend it at any price. He wrote after the war that he had wanted to make the French army bleed to death. Historians doubt that this was his plan from the start, because no paper of that time proves it, and some think that he really hoped to take the city. Whatever the plan was, the German army soon lost almost as many men as the French, because attackers on the narrow front were shelled from the hills around them."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "Germany attacked at Verdun and took the fort of Douaumont on 25 February. It also ordered submarines to sink armed merchant ships without warning.",
+      "why": "The first advance was quick, but it slowed within days. The navy and many politicians demanded a full submarine war, and the chancellor feared that this would bring America in."
+    },
+    "austria": {
+      "summary": "Austria-Hungary moved some of its best troops from the Russian front to the mountains north of Italy.",
+      "why": "Conrad wanted to punish Italy for changing sides. He did not tell his German allies clearly how much this weakened the eastern front."
+    },
+    "ottoman": {
+      "summary": "The Ottoman army lost the fortress of Erzurum on 16 February.",
+      "why": "Russian soldiers climbed ridges that the defenders thought impossible to cross in winter. The Russians found almost no Armenians alive in a province where many tens of thousands had lived."
+    },
+    "france": {
+      "summary": "France was surprised at Verdun. General Philippe Pétain took command of the defence on 25 February.",
+      "why": "He sent the units there for a short time only and then replaced them, so that most of the French army fought at Verdun at some point. Trucks brought men and shells along a single road, day and night."
+    },
+    "britain": {
+      "summary": "Britain prepared its new armies for the summer attack on the Somme. In Africa British and French troops completed the conquest of the German colony of Cameroon.",
+      "why": "Because of Verdun, Britain would now have to do more of the fighting on the Somme than had been planned. The war in Africa was fought mostly by African soldiers and by carriers, very many of whom died of hunger and disease."
+    },
+    "russia": {
+      "summary": "Russia took Erzurum. In Petrograd the Tsar appointed a new prime minister, Boris Stürmer.",
+      "why": "The victory raised hopes. But few people trusted Stürmer, and rumours said that he owed his post to Rasputin, the Empress's adviser."
+    },
+    "italy": {
+      "summary": "Italy's front was quiet in the snow. Avalanches in the Alps killed soldiers on both sides.",
+      "why": "Its troops held positions high in the mountains all winter. The command was planning another attack on the Isonzo."
+    }
+  },
+  "atrocity_notes": [
+    {
+      "told_in": "ottoman",
+      "countries": [
+        "ottoman"
+      ],
+      "text": "When the Russians entered Erzurum they found only a handful of Armenians alive in the province. In the camps of Syria tens of thousands of deported Armenians died of hunger and typhus in the winter."
+    }
+  ],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "russia",
+      "italy",
+      "serbia",
+      "belgium",
+      "bulgaria"
+    ],
+    "truces": [],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "germany",
+      "lodz": "germany",
+      "brest_litovsk": "germany",
+      "vilna": "germany",
+      "riga": "russia",
+      "lemberg": "austria",
+      "przemysl": "austria",
+      "czernowitz": "austria",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "austria",
+      "nish": "bulgaria",
+      "uskub": "bulgaria",
+      "bucharest": "romania",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "russia",
+      "trebizond": "ottoman",
+      "kars": "russia",
+      "batum": "russia",
+      "baghdad": "ottoman",
+      "basra": "britain",
+      "jerusalem": "ottoman",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [],
+    "us_at_war": false
+  },
+  "because": {
+    "city:erzurum": "Russian troops attacked it across the mountains in midwinter, when the defenders did not expect it",
+    "city:verdun": "the French army sent most of its divisions there in turn to hold it against the German attack"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1916'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1916",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Verdun 1916'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/verdun-1916",
+      "seen": "page read",
+      "for": "21 and 25 February; Pétain; the aims; losses almost equal"
+    },
+    {
+      "title": "Wikipedia, 'Battle of Verdun'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Verdun",
+      "seen": "page read",
+      "for": "Falkenhayn's later account; the losses"
+    },
+    {
+      "title": "Wikipedia, 'Erzurum offensive'",
+      "url": "https://en.wikipedia.org/wiki/Erzurum_offensive",
+      "seen": "page read",
+      "for": "16 February"
+    },
+    {
+      "title": "Armenian National Institute, 'Chronology of the Armenian Genocide'",
+      "url": "https://www.armenian-genocide.org/1916-1.html",
+      "seen": "page read",
+      "for": "the province found empty of Armenians; the camps"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'U-Boot-Krieg'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/u-boot-krieg",
+      "seen": "page read",
+      "for": "the sharper submarine war"
+    },
+    {
+      "title": "Wikipedia, 'Grigori Rasputin'",
+      "url": "https://en.wikipedia.org/wiki/Grigori_Rasputin",
+      "seen": "page read",
+      "for": "his influence"
+    }
+  ]
+}

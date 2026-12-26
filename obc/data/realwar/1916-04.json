@@ -1,0 +1,194 @@
+{
+  "date": "1916-04",
+  "general": {
+    "summary": "About 13,000 British and Indian soldiers surrendered to the Ottoman army at Kut on 29 April, after a siege of nearly five months. On 24 April Irish republicans rose against British rule in Dublin and declared a republic; the army put the rising down in six days. The United States threatened to break off relations with Germany over the submarine war.",
+    "why": "Kut was one of the worst British defeats of the war. The men had run out of food, and about as many soldiers had been lost in trying to rescue them as were in the town. In Ireland the law on Home Rule, which would have given the country its own parliament, had been put off until after the war. Most Irish people did not support the rising at first, but that changed when the British army shot its leaders. In the occupied north of France the German army took thousands of young women and men from their homes to work in the fields."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "At Easter German soldiers took about 20,000 people, three women for every man, from their homes in Lille, Roubaix and Tourcoing and sent them to do farm work in the Ardennes. The navy had to call its submarines back from attacking merchant ships.",
+      "why": "The army lacked workers and food in the occupied land, and it blamed the British blockade. Families were given only an hour or so to say goodbye. The protests of French officials and of neutral countries had some effect, and most of those taken could go home in the autumn."
+    },
+    "austria": {
+      "summary": "Austria-Hungary completed its preparations against Italy, held up by late snow.",
+      "why": "To collect enough guns, Conrad had taken them from the Russian front. He believed that the Russians would not be able to attack for months."
+    },
+    "ottoman": {
+      "summary": "The Ottoman army took Kut, but lost the port of Trebizond to the Russians on 18 April. The prisoners from Kut were made to march to the north, and thousands of them died of hunger, illness and ill-treatment.",
+      "why": "The officers were mostly treated well and the ordinary soldiers were not. The army could hardly feed its own men and had made no plans for so many prisoners. Along the Euphrates about 200,000 Armenians were still alive in the camps, and the government prepared to have them killed."
+    },
+    "france": {
+      "summary": "France still held at Verdun. Behind the German front its people were made to work for the enemy.",
+      "why": "General Nivelle, who promised more attacks, took over from Pétain at Verdun. The French government told neutral countries about the deportations from Lille."
+    },
+    "britain": {
+      "summary": "Britain lost its force at Kut and put down the Easter Rising in Dublin. In all 485 people were killed in Dublin, more than half of them civilians.",
+      "why": "The army used artillery in the middle of the city. In May it shot 15 leaders after secret trials, and one more man was hanged in August. Many Irish people who had been against the rising now turned against Britain."
+    },
+    "russia": {
+      "summary": "Russia took Trebizond on the Black Sea. The generals agreed to a great attack in the summer, though most of them doubted that it would work.",
+      "why": "Only General Aleksei Brusilov was confident. He had a new plan: to attack at many places at once, so that the enemy would not know where to send help."
+    },
+    "italy": {
+      "summary": "Italy noticed that Austro-Hungarian troops were gathering in the Trentino but did not prepare its defences well.",
+      "why": "Cadorna thought that an attack over the mountains was unlikely. The general on the spot had also placed his men too far forward."
+    }
+  },
+  "atrocity_notes": [
+    {
+      "told_in": "germany",
+      "countries": [
+        "germany",
+        "france"
+      ],
+      "text": "At Easter the German army took about 20,000 people, most of them young women and girls, from Lille, Roubaix and Tourcoing and forced them to do farm work."
+    },
+    {
+      "told_in": "ottoman",
+      "countries": [
+        "ottoman",
+        "britain"
+      ],
+      "text": "About 13,000 British and Indian prisoners taken at Kut were marched north. Thousands died of hunger, disease and ill-treatment; estimates run from about 4,000 to well over half."
+    },
+    {
+      "told_in": "britain",
+      "countries": [
+        "britain"
+      ],
+      "text": "In the Easter Rising in Dublin 485 people were killed, about 260 of them civilians, many by British artillery fire."
+    }
+  ],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "russia",
+      "italy",
+      "serbia",
+      "belgium",
+      "bulgaria"
+    ],
+    "truces": [],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "germany",
+      "lodz": "germany",
+      "brest_litovsk": "germany",
+      "vilna": "germany",
+      "riga": "russia",
+      "lemberg": "austria",
+      "przemysl": "austria",
+      "czernowitz": "austria",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "austria",
+      "nish": "bulgaria",
+      "uskub": "bulgaria",
+      "bucharest": "romania",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "russia",
+      "trebizond": "russia",
+      "kars": "russia",
+      "batum": "russia",
+      "baghdad": "ottoman",
+      "basra": "britain",
+      "jerusalem": "ottoman",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [],
+    "us_at_war": false
+  },
+  "because": {
+    "city:trebizond": "the Russian army advanced along the coast with the help of its fleet",
+    "city:baghdad": "the Ottoman army had stopped the British and taken a whole British force prisoner at Kut"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1916'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1916",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Siege of Kut'",
+      "url": "https://en.wikipedia.org/wiki/Siege_of_Kut",
+      "seen": "page read",
+      "for": "29 April; around 13,000 prisoners; about 30,000 lost in the attempts to relieve them"
+    },
+    {
+      "title": "CWGC, Kut War Cemetery, and other summaries on the prisoners of Kut",
+      "url": "https://www.cwgc.org/find-a-cemetery/cemetery/69700",
+      "seen": "search summary only",
+      "for": "deaths in captivity: from about 4,000 to 70 per cent of the British and 50 per cent of the Indian soldiers"
+    },
+    {
+      "title": "Wikipedia, 'Easter Rising'",
+      "url": "https://en.wikipedia.org/wiki/Easter_Rising",
+      "seen": "page read",
+      "for": "485 killed, 260 of them civilians; 16 executed"
+    },
+    {
+      "title": "Wikipedia, 'German occupation of north-east France during World War I'",
+      "url": "https://en.wikipedia.org/wiki/German_occupation_of_north-east_France_during_World_War_I",
+      "seen": "page read",
+      "for": "about 20,000 people taken in April 1916, three women for every man"
+    },
+    {
+      "title": "Contemporary reports on the deportations from Lille (firstworldwar.com archive; French government note)",
+      "url": "https://bac-lac.wayback.archive-it.org/web/20171107155731/http:/firstworldwar.com/source/lille_briand.htm",
+      "seen": "search summary only",
+      "for": "22 April 1916; figures from 10,000 to 25,000, all from Allied sources of the time"
+    },
+    {
+      "title": "Wikipedia, 'Brusilov offensive'",
+      "url": "https://en.wikipedia.org/wiki/Brusilov_offensive",
+      "seen": "page read",
+      "for": "Brusilov's plan"
+    },
+    {
+      "title": "Wikipedia, 'Armenian genocide'",
+      "url": "https://en.wikipedia.org/wiki/Armenian_genocide",
+      "seen": "page read",
+      "for": "200,000 people killed between March and October 1916 in the region of Deir ez-Zor"
+    },
+    {
+      "title": "Wikipedia, 'Battle of Asiago'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Asiago",
+      "seen": "page read",
+      "for": "the Italian defences"
+    }
+  ]
+}

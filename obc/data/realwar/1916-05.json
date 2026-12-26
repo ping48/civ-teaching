@@ -1,0 +1,177 @@
+{
+  "date": "1916-05",
+  "general": {
+    "summary": "On 15 May Austria-Hungary attacked Italy from the mountains of the Trentino. On 31 May and 1 June the British and German fleets fought the largest sea battle of the war, off Jutland in the North Sea. Britain and France secretly agreed how they would divide the Ottoman lands in the Middle East.",
+    "why": "Germany promised the United States that its submarines would again stop and search merchant ships before sinking them, and the danger of war with America passed for the moment. At Jutland the Germans sank more ships, but their fleet had to run back to its harbour, and the British blockade went on as before. The secret agreement is called Sykes-Picot after the two men who drew it up. It did not fit with what Britain had let Sharif Hussein of Mecca hope for, an independent Arab state. Historians still argue about how far the promises really contradicted each other, but many Arabs later felt betrayed."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "Germany gave in to the United States on 4 May and limited its submarines. At Jutland it lost 11 ships and about 2,500 men.",
+      "why": "The Kaiser called Jutland a victory, but the admirals told him that the fleet could not break the blockade. They asked again for an unlimited submarine war. At Verdun the German army took the hills on the west bank after terrible losses."
+    },
+    "austria": {
+      "summary": "Austria-Hungary attacked from the Trentino on 15 May and pushed the Italians back towards the edge of the plain.",
+      "why": "Conrad hoped to reach the plain and cut off the whole Italian army on the Isonzo. The mountains slowed his guns and supplies."
+    },
+    "ottoman": {
+      "summary": "On 6 May Cemal Pasha had 21 Arab politicians, writers and officers hanged in public in Beirut and Damascus.",
+      "why": "He accused them of plotting with France. Many Arabs had been loyal to the empire until then, and these executions turned some of them against it. In the same months the famine in Mount Lebanon was at its worst."
+    },
+    "france": {
+      "summary": "France lost ground at Verdun and failed to retake the fort of Douaumont.",
+      "why": "Its army was at the end of its strength, and Joffre urged the British to begin the attack on the Somme soon."
+    },
+    "britain": {
+      "summary": "At Jutland Britain lost 14 ships and more than 6,000 men. Compulsory service was extended to married men.",
+      "why": "Three British battlecruisers blew up because fire reached their stores of explosives. But the next day the British fleet was ready to sail again and the German one was not."
+    },
+    "russia": {
+      "summary": "Italy asked Russia for help, and Brusilov hurried to complete his preparations.",
+      "why": "The Allies had promised each other in December to help whoever was attacked. For the first time the Russian army had enough shells for a large attack."
+    },
+    "italy": {
+      "summary": "Italy was driven out of a strip of its own land north of Vicenza. Many thousands of people had to flee.",
+      "why": "The defences were badly built and the command had been slow to believe in the attack. Cadorna brought in reserves by railway and truck, and that stopped the enemy at the edge of the plain."
+    }
+  },
+  "atrocity_notes": [
+    {
+      "told_in": "ottoman",
+      "countries": [
+        "ottoman"
+      ],
+      "text": "On 6 May Cemal Pasha had 21 Arab politicians, writers and officers hanged in Beirut and Damascus. The famine in Mount Lebanon and Syria, caused by the war, the blockade, locusts and the seizing of grain, was killing people in great numbers."
+    }
+  ],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "russia",
+      "italy",
+      "serbia",
+      "belgium",
+      "bulgaria"
+    ],
+    "truces": [],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "germany",
+      "lodz": "germany",
+      "brest_litovsk": "germany",
+      "vilna": "germany",
+      "riga": "russia",
+      "lemberg": "austria",
+      "przemysl": "austria",
+      "czernowitz": "austria",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "austria",
+      "nish": "bulgaria",
+      "uskub": "bulgaria",
+      "bucharest": "romania",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "russia",
+      "trebizond": "russia",
+      "kars": "russia",
+      "batum": "russia",
+      "baghdad": "ottoman",
+      "basra": "britain",
+      "jerusalem": "ottoman",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [],
+    "us_at_war": false
+  },
+  "because": {
+    "city:trent": "it was the base from which Austria-Hungary attacked Italy in May 1916"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1916'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1916",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Battle of Jutland'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Jutland",
+      "seen": "page read",
+      "for": "ships and men lost; the German return to port"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Seeschlacht im Skagerrak 1916'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/seeschlacht-im-skagerrak-1916",
+      "seen": "page read",
+      "for": "the battle and its result"
+    },
+    {
+      "title": "Wikipedia, 'Sykes–Picot Agreement'",
+      "url": "https://en.wikipedia.org/wiki/Sykes–Picot_Agreement",
+      "seen": "page read",
+      "for": "the areas; the conflict with other promises"
+    },
+    {
+      "title": "Wikipedia, 'SS Sussex'",
+      "url": "https://en.wikipedia.org/wiki/SS_Sussex",
+      "seen": "page read",
+      "for": "the German promise of May 1916"
+    },
+    {
+      "title": "Wikipedia, 'Battle of Asiago'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Asiago",
+      "seen": "page read",
+      "for": "15 May; the threat to the plain"
+    },
+    {
+      "title": "Wikipedia, 'Martyrs' Day (Lebanon and Syria)'",
+      "url": "https://en.wikipedia.org/wiki/Martyrs%27_Day_(Lebanon_and_Syria)",
+      "seen": "page read",
+      "for": "7 hanged in Damascus and 14 in Beirut on 6 May"
+    },
+    {
+      "title": "Wikipedia, 'Great Famine of Mount Lebanon'",
+      "url": "https://en.wikipedia.org/wiki/Great_Famine_of_Mount_Lebanon",
+      "seen": "page read",
+      "for": "the famine"
+    },
+    {
+      "title": "Wikipedia, 'Arab Revolt'",
+      "url": "https://en.wikipedia.org/wiki/Arab_Revolt",
+      "seen": "page read",
+      "for": "what Hussein expected"
+    }
+  ]
+}

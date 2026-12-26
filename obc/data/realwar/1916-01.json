@@ -1,0 +1,172 @@
+{
+  "date": "1916-01",
+  "general": {
+    "summary": "The last Allied soldiers left Gallipoli on 9 January, and Austria-Hungary conquered the small kingdom of Montenegro. Britain made military service compulsory for the first time in the war. In the mountains of eastern Anatolia the Russians began a surprise attack in deep snow.",
+    "why": "All the armies had used up the men they had started with, and every government had to find more. Most countries on the continent had long called up all young men, but Britain had relied on volunteers. Many people there felt that forcing men to fight went against British freedom; others said that it was unfair for some to die while others stayed at home. The Russians attacked in the Caucasus because they expected the Ottoman army to bring its best troops back from Gallipoli soon, and they wanted to strike first."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "Germany made ready its attack on Verdun. On 15 January the first through train ran from Berlin to Constantinople.",
+      "why": "The railway across conquered Serbia tied the four allies together. In Berlin Karl Liebknecht and Rosa Luxemburg founded a group of Socialists who opposed the war, later called the Spartacus League."
+    },
+    "austria": {
+      "summary": "Austria-Hungary conquered Montenegro, whose government gave up on 25 January.",
+      "why": "It wanted to control the coast of the Adriatic. Conrad now turned to his old plan of an attack on Italy, although the Germans advised against it."
+    },
+    "ottoman": {
+      "summary": "The Ottoman army was driven back towards Erzurum by the Russians. In Mesopotamia it held off the British force that was trying to reach Kut.",
+      "why": "Its army in the Caucasus was thinly spread, badly fed and not ready for a winter battle. The deportations had also emptied the land behind the front of the farmers and craftsmen who had supplied it."
+    },
+    "france": {
+      "summary": "France strengthened its army for the joint attack planned on the Somme and did not expect a great German attack at Verdun.",
+      "why": "Some officers warned that the forts at Verdun had been stripped of their guns, which had been sent to other parts of the front. The high command took little notice at first."
+    },
+    "britain": {
+      "summary": "A law of 27 January made single men between 18 and 41 liable for military service. In Mesopotamia attempts to reach the men in Kut failed with heavy losses.",
+      "why": "The army expected to lose many men in the coming attacks. People who refused for reasons of conscience could go before a court, and some were given other work, while others went to prison."
+    },
+    "russia": {
+      "summary": "Russia attacked towards Erzurum in snow and severe cold.",
+      "why": "General Yudenich wanted to act before Ottoman troops from Gallipoli arrived. The Ottoman command did not expect any attack in the winter."
+    },
+    "italy": {
+      "summary": "Italian ships helped to bring what was left of the Serbian army to the island of Corfu.",
+      "why": "The Allies wanted to rest and arm these soldiers again. Italy also wanted to keep Austria-Hungary away from the Albanian coast opposite its own."
+    }
+  },
+  "atrocity_notes": [
+    {
+      "told_in": "ottoman",
+      "countries": [
+        "ottoman"
+      ],
+      "text": "The deportations of Armenians from the camps near Aleppo to the desert went on through the winter; in two and a half days about 1,000 people were reported to have died in the camp at Bab alone."
+    }
+  ],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "russia",
+      "italy",
+      "serbia",
+      "belgium",
+      "bulgaria"
+    ],
+    "truces": [],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "germany",
+      "lodz": "germany",
+      "brest_litovsk": "germany",
+      "vilna": "germany",
+      "riga": "russia",
+      "lemberg": "austria",
+      "przemysl": "austria",
+      "czernowitz": "austria",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "austria",
+      "nish": "bulgaria",
+      "uskub": "bulgaria",
+      "bucharest": "romania",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "ottoman",
+      "trebizond": "ottoman",
+      "kars": "russia",
+      "batum": "russia",
+      "baghdad": "ottoman",
+      "basra": "britain",
+      "jerusalem": "ottoman",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [],
+    "us_at_war": false
+  },
+  "because": {
+    "city:gallipoli": "the Allies had given up their attempt to take it and had left by 9 January 1916",
+    "government:britain": "the parties governed together, and most people still supported the war"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1916'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1916",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Burgfrieden'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/innenpolitik/burgfrieden",
+      "seen": "page read",
+      "for": "the Socialist opposition"
+    },
+    {
+      "title": "Wikipedia, 'Conscription in the United Kingdom'",
+      "url": "https://en.wikipedia.org/wiki/Conscription_in_the_United_Kingdom",
+      "seen": "page read",
+      "for": "the Military Service Act"
+    },
+    {
+      "title": "Wikipedia, 'Erzurum offensive'",
+      "url": "https://en.wikipedia.org/wiki/Erzurum_offensive",
+      "seen": "page read",
+      "for": "the Russian attack of January 1916"
+    },
+    {
+      "title": "Wikipedia, 'Montenegrin campaign'",
+      "url": "https://en.wikipedia.org/wiki/Montenegrin_campaign",
+      "seen": "page read",
+      "for": "the surrender"
+    },
+    {
+      "title": "Wikipedia, 'Siege of Kut'",
+      "url": "https://en.wikipedia.org/wiki/Siege_of_Kut",
+      "seen": "page read",
+      "for": "the failed relief attempts of January"
+    },
+    {
+      "title": "Armenian National Institute, 'Chronology of the Armenian Genocide'",
+      "url": "https://www.armenian-genocide.org/1916-1.html",
+      "seen": "page read",
+      "for": "1,029 deaths in two and a half days at Bab; the orders for Aleppo"
+    },
+    {
+      "title": "Wikipedia, 'Great Retreat (Serbian)'",
+      "url": "https://en.wikipedia.org/wiki/Great_Retreat_(Serbian)",
+      "seen": "page read",
+      "for": "Corfu"
+    }
+  ]
+}
