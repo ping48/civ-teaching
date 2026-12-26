@@ -41,7 +41,8 @@ you started the server from.
 
 1. Choose a country. In four steps you decide what it does in the July Crisis.
 2. If war comes, the map opens. One turn is one month.
-3. Drag to move the map, and scroll to zoom. Click one of your armies, then a marked hex, to move it.
+3. Drag to move the map, and scroll to zoom. Click one of your armies, then a marked hex, to move
+   it.
 4. Click an enemy army ringed in red to attack it. Trenches make attacks costly.
 5. **Dig in** (or the E key) makes an army harder to drive back.
 6. **Cities**: what each city makes. A city without orders makes munitions.
@@ -76,8 +77,9 @@ Two tools print reports, and change nothing:
 
 ## Where the content is
 
-Everything a historian or teacher would want to check is in text files in `obc/data`. None of it is
-in the program code, except for the short descriptions of rules on the screens (see below).
+Most of what a historian or teacher needs to check is in text files in `obc/data`. **Not all of
+it:** some sentences the player reads are written in the program code, and are listed after the
+table.
 
 | File | What it holds |
 | --- | --- |
@@ -101,18 +103,52 @@ present that is every one. After checking an entry, and correcting it if need be
 `"checked"`. The game plays the same either way and does not show the mark. Restart the server to
 see a change, and run `pytest`: it finds many mistakes of form, but none of history.
 
+`map.txt` and `map_owners.txt` are plain grids of letters, with no room for sources or a review
+mark. To check them, open a game and compare the map with a historical atlas of July 1914: coasts,
+mountains, borders, and where the cities lie. The letters for the countries are explained in
+`countries.json` (`owner_letters`), and those for the land in `obc/engine/state.py`, at `terrain`.
+Keep a note of the check yourself. `rules.json` has no sources or marks either.
+
+**Text in the program code.** These sentences carry no sources and no review mark, but they too make
+claims about the war, or put the claims of the data files into words. Read them as well:
+
+| File | What the player reads from it |
+| --- | --- |
+| `obc/engine/judgement.py` | The verdict at the end: its labels, the levels of hunger, and the sentences that compare the game with the real war |
+| `obc/engine/realwar.py` | The sentences on how this game differs from the real war ("In your game ... In reality ...") |
+| `obc/engine/news.py`, `combat.py`, `actions.py` | News of fighting, battles and cities taken; why an order is refused |
+| `obc/engine/naval.py`, `minors.py` | The blockade, submarines, the American entry; the small countries and the invasion of Belgium |
+| `obc/engine/diplomacy.py`, `crisis.py`, `turn.py` | Declarations of war, alliances, offers, peace and the armistice |
+| `obc/engine/homefront.py`, `economy.py`, `movement.py`, `research.py` | Hunger, strikes, mutiny, revolution, supply and research |
+| `obc/bots/bot.py` | Why another government turns down an offer |
+| `obc/server/view.py` | What a decision will lead to, in words |
+| `obc/web/index.html`, `obc/web/js/*.js` | The screens, among them the crisis (`crisis.js`), the ending (`ending.js`) and how costly an attack will be (`selection.js`) |
+| `obc/web/js/panels/*.js` | The panels, with what each policy, weapon, building and offer means |
+
 ## Known limitations
+
+**"In the real war" is the first thing to check.** It rests heavily on general reference works, and
+many statements on a single source. A historian should start with the figures for atrocities, and
+then the explanations under "Why?", which are the least well supported.
 
 **Doing nothing works too well.** This is the most serious fault for a game about why the war was so
 hard to escape. We played each country three times (seeds 1 to 3) in each of these ways:
 
-- With the real choices in July 1914 and then no orders at all, the ending ranked above that of the
-  historical course in 20 of 21 games. Germany lost 570,000 to 710,000 men (really about 2 million)
+- With the real choices in July 1914 and then no orders at all: in 20 of 21 games the game's hidden
+  ranking put the ending above what the computer achieved when it played the same country much as it
+  was really led. Germany lost 570,000 to 710,000 men (really about 2 million)
   and its government stood. Britain was at war for 52 months and lost no one. Italy and the Ottoman
   Empire were never drawn in.
-- Only digging in did as well, also 20 of 21, with fewer dead still.
+- Only digging in did as well, also 20 of 21, with fewer dead where there were any.
 - Choosing restraint at every step in July 1914 prevented the war every time for Germany,
   Austria-Hungary and Russia. That was meant to be very hard.
+
+- The player's allies pay for it, and the player is not told. With a passive Britain, France lost
+  1.8 to 2.2 million men instead of 1.0 to 1.4 million.
+- A passive Britain never sets the blockade, and Germany still goes hungry by 1917 or early 1918.
+  The blockade does make it worse: with it, hunger came about a year earlier and killed 440,000 to
+  660,000 people, against 150,000 to 330,000 without. But students should not take from the game
+  that Germany would have starved in any case.
 
 A teacher should not let students conclude that the real governments had only to sit still.
 
@@ -122,7 +158,9 @@ A teacher should not let students conclude that the real governments had only to
   across the Turkish straits, and Egypt is closed, so that there is no Suez front.
 - Serbia is never overrun, as it really was in 1915. The small countries only dig in.
 - 1918 is uneven. In some games Germany is still fighting in November, or Austria-Hungary survives.
-- In some games the British army stands behind the French for the whole war and never fights.
+- A Britain run by the computer can spend the whole war queued behind the French armies, without one
+  man lost. It did so in all three games in which Germany got no orders, and in one of
+  France's.
 - "Men lost" counts some who would really have been wounded or captured.
 - Some judgements are ours and open to dispute, such as how far each country is taken to be the
   aggressor in 1914 and how its hunger is graded.
@@ -136,6 +174,16 @@ A teacher should not let students conclude that the real governments had only to
   difficulty seeing or using a mouse. The map needs a mouse.
 - Some descriptions of the rules on the screens are written into the browser code (`obc/web/js`). If
   the rules change, they must be changed by hand.
+
+**Decisions waiting for the project's owner.**
+
+- Should sitting still score badly, or only be hard to keep up and honestly described? Three
+  proposals, none of them tried, are in the report on this measurement (`task-25-report.md` in
+  `.superpowers/sdd/2026-12-24-over-by-christmas-poc`, a working folder that is not in the
+  repository).
+- Should the restraint of one power in July 1914 be enough to prevent the war?
+- Should one diary page from Damascus in 1915 or 1916 register the deportation of the Armenians? At
+  present only "In the real war" tells of it.
 
 ## For developers: skipping months
 

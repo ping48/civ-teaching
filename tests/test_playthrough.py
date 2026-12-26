@@ -18,6 +18,7 @@ from fastapi.testclient import TestClient
 from obc.bots.bot import crisis_choice, respond_to_proposal, take_bot_turn
 from obc.engine import realwar
 from obc.engine.actions import Action, apply_action, parse_action
+from obc.engine.content import load_json
 from obc.engine.state import GameState
 from obc.server.app import create_app
 from obc.server.store import Store
@@ -28,29 +29,36 @@ VIEW_KEYS = {
     "events", "letters", "letters_received", "people", "realwar", "decisions", "proposals",
     "research", "policy_options", "attack_shells", "measured_in", "can_stop"}
 FEWEST_LETTERS = 12
-MOST_REFUSED = 0.1  # of all orders; beyond that this is no longer the government's own game
+# Of a game's orders. With seed 1 it was one order each for France (of 188) and Britain (of
+# 186), and none for the others: 2 in some 1,900.
+MOST_REFUSED = 0.02
+# What those two were. The scripts promise Italy land still to be conquered, as the real
+# governments did; a player may promise only what he holds. In the French
+# game it is the only offer tried.
+PROMISE_OF_CONQUEST = ("propose", "You cannot promise Trieste: it is held by Austria-Hungary.")
 
 
 @pytest.mark.slow
 @pytest.mark.parametrize("country", POWERS)
 def test_a_whole_game_through_the_api(country, tmp_path):
     game = Player(Store(str(tmp_path / "saves.db")), country, seed=1)
-    while game.view["phase"] == "crisis":
+    for _ in load_json("crisis.json")["steps"]:
+        assert game.view["phase"] == "crisis"
         choice = crisis_choice(game.saved(), country)
         assert game.order({"type": "crisis_choice", "option_id": choice})
 
-    months, letters = [], []
-    while game.view["phase"] == "war":
-        months.append(game.view["date"])
+    letters = []
+    for month in realwar.months():  # with this seed every game lasts to November 1918
+        assert (game.view["phase"], game.view["date"]) == ("war", month)
         assert_tells_the_real_month(game.view)
         game.play_month()
         letters += game.view["letters"]
 
     view = game.view
-    print(f"\n{country}: {view['date']}, {game.accepted} orders carried out, "
+    print(f"\n{country}: {view['date']}, {game.accepted.total()} orders carried out, "
           f"refused: {dict(game.refused)}, {len(letters)} letters")
-    assert view["phase"] == "ended"
-    assert months == realwar.months()[:len(months)]  # none left out
+    assert (view["phase"], view["date"]) == ("ended", "1918-11")
+    assert view["events"][-1]["kind"] == "armistice_1918"
     assert view["realwar"]["general"]["summary"] and view["realwar"]["yours"]["summary"]
     assert [m["key"] for m in view["verdict"]["measures"]] == ["dead", "hunger", "territory",
                                                                "government"]
@@ -58,8 +66,11 @@ def test_a_whole_game_through_the_api(country, tmp_path):
     assert letters == view["letters_received"]
     assert len(view["people"]) == 2
     assert len(letters) >= FEWEST_LETTERS or not any(p["alive"] for p in view["people"])
-    assert game.accepted > len(months)  # the seat was played, not only watched
-    assert game.refused.total() <= MOST_REFUSED * (game.accepted + game.refused.total())
+    tried = game.accepted.total() + game.refused.total()
+    assert tried > len(realwar.months())  # the seat was played, not only watched
+    assert game.refused.total() <= MOST_REFUSED * tried
+    # No type of order is refused every time it is tried.
+    assert {kind for kind, _ in game.refused.keys() - {PROMISE_OF_CONQUEST}} <= game.accepted.keys()
     assert game.get() == view  # what was sent last is what was saved
     assert_valid(game.saved())
 
@@ -73,7 +84,8 @@ class Player:
         created = self.client.post("/api/games", json={"player": country, "seed": seed})
         assert created.status_code == 200, created.text
         self.id = created.json()["id"]
-        self.accepted, self.refused = 0, Counter()
+        self.accepted = Counter()  # by type of action
+        self.refused = Counter()  # by type and reason
         self.view = self.get()
 
     def saved(self) -> GameState:
@@ -102,11 +114,11 @@ class Player:
         if response.status_code == 400:
             assert body.keys() == {"error"}, action
             assert re.fullmatch(r"[A-Z].* .*\.", body["error"]), body
-            self.refused[f"{action['type']}: {body['error']}"] += 1
+            self.refused[action["type"], body["error"]] += 1
             return False
         assert response.status_code == 200, (action, response.text)
         self._take(body)
-        self.accepted += 1
+        self.accepted[action["type"]] += 1
         return True
 
     def _take(self, body: dict) -> None:
