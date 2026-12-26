@@ -1,0 +1,194 @@
+{
+  "date": "1917-02",
+  "general": {
+    "summary": "Unrestricted submarine warfare began on 1 February, and two days later the United States broke off relations with Germany. In France the German army began to withdraw to a new, shorter line. In southern Serbia people rose against the Bulgarian occupiers at the end of the month.",
+    "why": "Germany gave up land in order to save soldiers: the new line, which the British called the Hindenburg Line, was easier to defend and freed 13 divisions, well over 100,000 men. As they left, the Germans destroyed everything that could be of use, houses, wells, roads, bridges and fruit trees, and took about 125,000 French people away to work elsewhere. The rising in Serbia, in the district of Toplica, began because Bulgaria had started to call up Serbian men for its own army. That was against the laws of war, and many men went into the mountains instead."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "Germany began to sink all ships around Britain. In France it laid waste the land that its army was leaving and deported about 125,000 people from it.",
+      "why": "Some German officers protested against the destruction. The high command wanted to make sure that the Allies could not attack across the empty land."
+    },
+    "austria": {
+      "summary": "In Austria-Hungary schools and theatres were closed because there was no coal. Emperor Karl secretly looked for a way to peace.",
+      "why": "Karl's wife, Zita, had brothers in the Belgian army, and through them he hoped to reach the French government without the Germans knowing."
+    },
+    "ottoman": {
+      "summary": "Talaat Pasha, who had organized the deportation of the Armenians, became grand vizier, the head of the government. In Mesopotamia the British took back Kut.",
+      "why": "The three most powerful men of the ruling party now openly held the highest posts. On the Tigris a new British commander, Maude, had many more men, guns and river boats than before."
+    },
+    "france": {
+      "summary": "France prepared its attack while the Germans withdrew from the land it was meant to win back.",
+      "why": "Nivelle's plan had been made for the old front line. He refused to change it much, although several generals had doubts."
+    },
+    "britain": {
+      "summary": "Ships bringing food to Britain were being sunk in rising numbers.",
+      "why": "Britain bought more than half of its food abroad. The navy did not yet have a good answer to submarines. On 21 February more than 600 Black South African labourers were drowned when their ship, the Mendi, was hit by another in the Channel."
+    },
+    "russia": {
+      "summary": "In Petrograd the police arrested workers' leaders, and more strikes followed.",
+      "why": "Queues for bread lasted for hours in the frost. Snow and worn-out engines kept trains with flour from reaching the city. The Tsar went back to his headquarters at the front and did not see how serious things were."
+    },
+    "italy": {
+      "summary": "Italian ports received less coal and grain because of the submarines.",
+      "why": "Italy had almost no coal of its own and got most of it from Britain. Factories, trains and kitchens all suffered."
+    }
+  },
+  "atrocity_notes": [
+    {
+      "told_in": "germany",
+      "countries": [
+        "germany",
+        "france"
+      ],
+      "text": "As it withdrew to a new line in France, the German army destroyed towns, farms, wells and orchards and took about 125,000 people away to work elsewhere."
+    },
+    {
+      "told_in": "general",
+      "countries": [
+        "bulgaria",
+        "austria",
+        "serbia"
+      ],
+      "text": "In southern Serbia people rose against the occupation. Bulgarian and Austro-Hungarian troops put the rising down in March and killed about 20,000 people, most of them civilians."
+    }
+  ],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "russia",
+      "italy",
+      "serbia",
+      "belgium",
+      "bulgaria",
+      "romania"
+    ],
+    "truces": [],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "germany",
+      "lodz": "germany",
+      "brest_litovsk": "germany",
+      "vilna": "germany",
+      "riga": "russia",
+      "lemberg": "austria",
+      "przemysl": "austria",
+      "czernowitz": "russia",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "austria",
+      "nish": "bulgaria",
+      "uskub": "bulgaria",
+      "bucharest": "germany",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "russia",
+      "trebizond": "russia",
+      "kars": "russia",
+      "batum": "russia",
+      "baghdad": "ottoman",
+      "basra": "britain",
+      "jerusalem": "ottoman",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [],
+    "us_at_war": false
+  },
+  "because": {
+    "city:nish": "Bulgaria and Austria-Hungary put down the rising that began near there in February 1917"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1917'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1917",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Siegfriedstellung'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/siegfriedstellung",
+      "seen": "page read",
+      "for": "the withdrawal; 125,000 people removed; 13 divisions freed"
+    },
+    {
+      "title": "Wikipedia, 'Operation Alberich'",
+      "url": "https://en.wikipedia.org/wiki/Operation_Alberich",
+      "seen": "page read",
+      "for": "the destruction and the deportation"
+    },
+    {
+      "title": "Wikipedia, 'Toplica Uprising'",
+      "url": "https://en.wikipedia.org/wiki/Toplica_Uprising",
+      "seen": "page read",
+      "for": "its cause and about 20,000 dead"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'U-Boot-Krieg'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/u-boot-krieg",
+      "seen": "page read",
+      "for": "the beginning on 1 February"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Kriegseintritt der USA 1917'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/kriegseintritt-der-usa-1917",
+      "seen": "page read",
+      "for": "3 February"
+    },
+    {
+      "title": "Wikipedia, 'Sixtus Affair'",
+      "url": "https://en.wikipedia.org/wiki/Sixtus_Affair",
+      "seen": "page read",
+      "for": "the first contacts"
+    },
+    {
+      "title": "Wikipedia, 'Siege of Kut'",
+      "url": "https://en.wikipedia.org/wiki/Siege_of_Kut",
+      "seen": "page read",
+      "for": "the town retaken on 23 or 24 February"
+    },
+    {
+      "title": "Wikipedia, 'SS Mendi'",
+      "url": "https://en.wikipedia.org/wiki/SS_Mendi",
+      "seen": "page read",
+      "for": "616 South Africans among 646 dead"
+    },
+    {
+      "title": "Wikipedia, 'February Revolution'",
+      "url": "https://en.wikipedia.org/wiki/February_Revolution",
+      "seen": "page read",
+      "for": "the shortages in Petrograd"
+    }
+  ]
+}

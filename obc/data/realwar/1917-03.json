@@ -1,0 +1,192 @@
+{
+  "date": "1917-03",
+  "general": {
+    "summary": "In Russia a revolution overthrew the Tsar. It began in Petrograd on 8 March with women protesting for bread, and when the soldiers of the city joined the crowds, Nicholas II gave up the throne on 15 March. British troops took Baghdad on 11 March.",
+    "why": "The war had put more strain on Russia than its government could bear. More than a million and a half soldiers were dead, prices had risen several times over, and food did not reach the cities. People had stopped believing in the Tsar, because he commanded the army himself, changed ministers constantly and would not share power with the parliament. His own generals told him that he had to go, and they hoped that a new government would fight the war better. Historians call it the February Revolution, because the old Russian calendar was 13 days behind."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "Germany completed its withdrawal to the Hindenburg Line. Its leaders watched the revolution in Russia with great hope.",
+      "why": "They thought that Russia might now leave the war, and then all their armies could turn to the west. They soon helped a Russian revolutionary, Vladimir Lenin, to travel home from Switzerland."
+    },
+    "austria": {
+      "summary": "On 24 March Emperor Karl wrote a secret letter in which he accepted France's claim to Alsace and Lorraine, which belonged to Germany.",
+      "why": "He wanted peace before his empire broke apart. The talks failed: Italy demanded land that Karl would not give, and he had not told his German ally what he was doing."
+    },
+    "ottoman": {
+      "summary": "The Ottoman army lost Baghdad on 11 March, but beat back a British attack at Gaza on 26 March. In Palestine Cemal Pasha had the people of Gaza driven out of their city, and then those of Jaffa.",
+      "why": "Baghdad had been one of the most famous cities of the empire, and its loss was a heavy blow. The army said that Gaza and Jaffa lay too close to the front. Tens of thousands of people, Arabs and Jews, lost their homes, and about 1,500 of those driven from Jaffa are thought to have died."
+    },
+    "france": {
+      "summary": "The government of Aristide Briand fell, and Alexandre Ribot became prime minister. French troops followed the Germans through the destroyed land.",
+      "why": "Ministers and generals quarrelled about Nivelle's plan. The sight of the ruined villages made soldiers and civilians bitter."
+    },
+    "britain": {
+      "summary": "Britain took Baghdad. In Palestine its first attack on Gaza failed.",
+      "why": "At Gaza the commanders broke off the attack although they were close to success, because they did not know how things stood. The revolution in Russia was greeted warmly in Britain at first, since the ally was no longer ruled by a Tsar."
+    },
+    "russia": {
+      "summary": "The Tsar fell; a Provisional Government of liberal politicians took over, while councils of workers and soldiers, called soviets, held much of the real power. More than 1,300 people were killed in the fighting.",
+      "why": "The new government brought in freedom of speech and of the press, promised elections and ended the laws against Jews and other groups. It also promised its allies to go on with the war. That was its greatest weakness, because soldiers and workers had expected the revolution to bring peace."
+    },
+    "italy": {
+      "summary": "Italy's leaders heard with alarm that the front in the east might collapse.",
+      "why": "If Russia stopped fighting, Austria-Hungary could send its troops against Italy. Cadorna asked his allies for help and began to prepare for an enemy attack as well as for his own."
+    }
+  },
+  "atrocity_notes": [
+    {
+      "told_in": "ottoman",
+      "countries": [
+        "ottoman"
+      ],
+      "text": "Cemal Pasha had the inhabitants of Gaza, some 35,000 to 40,000 people, and then those of Jaffa driven from their homes. About 1,500 of those expelled from Jaffa are thought to have died."
+    },
+    {
+      "told_in": "general",
+      "countries": [
+        "bulgaria",
+        "austria",
+        "serbia"
+      ],
+      "text": "Bulgarian and Austro-Hungarian troops put down the rising in the Toplica district of Serbia and killed about 20,000 people, among them women and children."
+    }
+  ],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "russia",
+      "italy",
+      "serbia",
+      "belgium",
+      "bulgaria",
+      "romania"
+    ],
+    "truces": [],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "germany",
+      "lodz": "germany",
+      "brest_litovsk": "germany",
+      "vilna": "germany",
+      "riga": "russia",
+      "lemberg": "austria",
+      "przemysl": "austria",
+      "czernowitz": "russia",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "austria",
+      "nish": "bulgaria",
+      "uskub": "bulgaria",
+      "bucharest": "germany",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "russia",
+      "trebizond": "russia",
+      "kars": "russia",
+      "batum": "russia",
+      "baghdad": "britain",
+      "basra": "britain",
+      "jerusalem": "ottoman",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [
+      "russia"
+    ],
+    "us_at_war": false
+  },
+  "because": {
+    "government:russia": "bread was short, the war had cost millions of men, and in the end the soldiers in Petrograd refused to fire on the crowds",
+    "fighting:russia": "the new government had promised its allies to go on fighting",
+    "city:baghdad": "the British had built up a much larger army there since their defeat at Kut",
+    "city:jerusalem": "the Ottoman army stopped the British at Gaza"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1917'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1917",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'February Revolution'",
+      "url": "https://en.wikipedia.org/wiki/February_Revolution",
+      "seen": "page read",
+      "for": "8 to 16 March; over 1,300 killed; the losses of the army; the role of the garrison and the generals"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Russische Revolution'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/russische-revolution",
+      "seen": "page read",
+      "for": "the causes; the promises of the Provisional Government; the decision to go on with the war"
+    },
+    {
+      "title": "Wikipedia, 'Fall of Baghdad (1917)'",
+      "url": "https://en.wikipedia.org/wiki/Fall_of_Baghdad_(1917)",
+      "seen": "page read",
+      "for": "11 March"
+    },
+    {
+      "title": "Wikipedia, 'First Battle of Gaza'",
+      "url": "https://en.wikipedia.org/wiki/First_Battle_of_Gaza",
+      "seen": "page read",
+      "for": "26 March"
+    },
+    {
+      "title": "Wikipedia, '1917 Jaffa deportation'",
+      "url": "https://en.wikipedia.org/wiki/1917_Jaffa_deportation",
+      "seen": "page read",
+      "for": "Gaza: 35,000 to 40,000 people; the order of 28 March for Jaffa; about 1,500 dead"
+    },
+    {
+      "title": "Wikipedia, 'Sixtus Affair'",
+      "url": "https://en.wikipedia.org/wiki/Sixtus_Affair",
+      "seen": "page read",
+      "for": "the letter of 24 March"
+    },
+    {
+      "title": "Wikipedia, 'Toplica Uprising'",
+      "url": "https://en.wikipedia.org/wiki/Toplica_Uprising",
+      "seen": "page read",
+      "for": "the reprisals"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Siegfriedstellung'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/siegfriedstellung",
+      "seen": "page read",
+      "for": "the withdrawal"
+    }
+  ]
+}

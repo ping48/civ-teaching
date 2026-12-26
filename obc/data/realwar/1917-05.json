@@ -1,0 +1,183 @@
+{
+  "date": "1917-05",
+  "general": {
+    "summary": "Soldiers in about half of the divisions of the French army refused to go back into the attack. General Philippe Pétain took command on 15 May and slowly restored order. In Russia the new government promised its allies to go on with the war, and Alexander Kerensky became minister of war.",
+    "why": "The French soldiers did not run away, and most of them went on holding the trenches. They refused to be sent into attacks that they thought were hopeless, and they asked for leave, better food and rest. Pétain stopped the large attacks and saw to leave and food, and he also had leaders put on trial. He said that he would wait for the Americans and the tanks. The German command heard rumours but did not understand how serious the situation was, and so it missed its chance."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "Germany's submarines still sank great numbers of ships, but fewer than in April.",
+      "why": "On 10 May the first ships had sailed in a convoy to Britain. A group of ships was hardly easier to find than one alone, and warships could attack a submarine that came near."
+    },
+    "austria": {
+      "summary": "Parliament met in Vienna on 30 May for the first time since 1914. On the Isonzo Austria-Hungary held off a tenth Italian attack.",
+      "why": "Emperor Karl wanted to win the peoples of the empire back. But the Czech, Polish and South Slav members used the first meeting to demand states of their own."
+    },
+    "ottoman": {
+      "summary": "The government began to gather a new army, with German help, to win back Baghdad.",
+      "why": "General Falkenhayn was sent to lead it. The plan was grand, but trains, coal and food were lacking for it, and the army was melting away through hunger, disease and desertion."
+    },
+    "france": {
+      "summary": "Mutinies spread through the French army. In the end about 3,400 soldiers were tried and more than 500 were sentenced to death; most of those sentences were not carried out, and between about 30 and 50 men were shot.",
+      "why": "Two and a half years of failed attacks had used up the men's trust. News of strikes in Paris and of the revolution in Russia also reached the trenches. The army kept the mutinies secret, and the public learned the full story only long after the war."
+    },
+    "britain": {
+      "summary": "Britain ended its attack at Arras after losing about 160,000 men, killed, wounded or missing. The first convoy reached it from Gibraltar.",
+      "why": "Now that the French army needed rest, the British had to carry the weight of the war in the west. Haig began to plan a great attack in Flanders."
+    },
+    "russia": {
+      "summary": "Kerensky travelled along the front and made speeches to persuade the soldiers to fight.",
+      "why": "A new order had given soldiers the right to elect committees and to be treated with respect, and many officers had lost control. Most soldiers would defend their lines but saw no reason to attack."
+    },
+    "italy": {
+      "summary": "Italy attacked for the tenth time on the Isonzo and lost about 160,000 men, killed, wounded or captured, for a gain of a few kilometres.",
+      "why": "Cadorna wanted to help the French and to reach Trieste. A counter-attack soon took some of the ground away again, and he blamed the losses on cowards and Socialists."
+    }
+  },
+  "atrocity_notes": [
+    {
+      "told_in": "general",
+      "countries": [
+        "germany"
+      ],
+      "text": "The submarine war went on. Over the whole war German submarines sank more than 5,000 merchant ships, most of them without warning after February 1917."
+    }
+  ],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "russia",
+      "italy",
+      "serbia",
+      "belgium",
+      "bulgaria",
+      "romania",
+      "usa"
+    ],
+    "truces": [],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "germany",
+      "lodz": "germany",
+      "brest_litovsk": "germany",
+      "vilna": "germany",
+      "riga": "russia",
+      "lemberg": "austria",
+      "przemysl": "austria",
+      "czernowitz": "russia",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "austria",
+      "nish": "bulgaria",
+      "uskub": "bulgaria",
+      "bucharest": "germany",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "russia",
+      "trebizond": "russia",
+      "kars": "russia",
+      "batum": "russia",
+      "baghdad": "britain",
+      "basra": "britain",
+      "jerusalem": "ottoman",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [
+      "russia"
+    ],
+    "us_at_war": true
+  },
+  "because": {
+    "government:france": "most soldiers refused only to attack and did not want a revolution, and Pétain gave them rest and better food",
+    "city:trieste": "Austro-Hungarian troops had held the high ground in front of it through ten Italian attacks",
+    "government:austria": "Emperor Karl had promised reforms and called parliament back"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1917'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1917",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, '1917 French Army mutinies'",
+      "url": "https://en.wikipedia.org/wiki/1917_French_Army_mutinies",
+      "seen": "page read",
+      "for": "nearly half of the divisions; 3,400 trials, 554 death sentences, 26 to 49 executions"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1917'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1917",
+      "seen": "page read",
+      "for": "Pétain as the man who prevented a collapse; Kerensky as minister of war on 18 May"
+    },
+    {
+      "title": "Wikipedia, 'U-boat campaign of World War I'",
+      "url": "https://en.wikipedia.org/wiki/U-boat_campaign_of_World_War_I",
+      "seen": "page read",
+      "for": "convoys"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'U-Boot-Krieg'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/u-boot-krieg",
+      "seen": "page read",
+      "for": "5,554 merchant ships sunk; the effect of convoys"
+    },
+    {
+      "title": "Wikipedia, 'Battle of Arras (1917)'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Arras_(1917)",
+      "seen": "page read",
+      "for": "about 160,000 British losses"
+    },
+    {
+      "title": "Wikipedia, 'Tenth Battle of the Isonzo'",
+      "url": "https://en.wikipedia.org/wiki/Tenth_Battle_of_the_Isonzo",
+      "seen": "page read",
+      "for": "about 157,000 to 160,000 Italian losses"
+    },
+    {
+      "title": "Wikipedia, 'Kerensky offensive'",
+      "url": "https://en.wikipedia.org/wiki/Kerensky_offensive",
+      "seen": "page read",
+      "for": "the state of the Russian army"
+    },
+    {
+      "title": "The World of the Habsburgs (Schloss Schönbrunn)",
+      "url": "https://ww1.habsburger.net/en/chapters/refugees",
+      "seen": "page read",
+      "for": "the crisis of the monarchy under Karl"
+    }
+  ]
+}

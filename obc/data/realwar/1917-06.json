@@ -1,0 +1,190 @@
+{
+  "date": "1917-06",
+  "general": {
+    "summary": "Britain and France forced King Constantine of Greece to give up his throne on 12 June, and Greece joined the war on their side. The first American troops landed in France at the end of the month. On 13 June German aeroplanes bombed London by day and killed 162 people, among them 18 children in a school.",
+    "why": "Greece had been split in two for more than a year: the king wanted neutrality, and the politician Venizelos wanted to join the Allies. The Allies had already stopped ships with food from reaching the king's part of the country and had landed troops there, although Greece was neutral. The bombing of London was planned to break the courage of the British, as well as to damage the city. It did frighten people, but it also made them angry, and Britain began to plan a separate air force to defend itself and to bomb German cities in return."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "German Gotha bombers attacked London on 13 June. In Flanders Germany lost the ridge of Messines.",
+      "why": "Aeroplanes were now large enough to carry bombs across the sea. At home the parties in parliament began to doubt that the submarines would win the war in time."
+    },
+    "austria": {
+      "summary": "Austria-Hungary stopped an Italian attack in the mountains at Ortigara. In Vienna the parties could not agree on reforms.",
+      "why": "The army still held together at the front, but many units had men of peoples who no longer wanted the empire."
+    },
+    "ottoman": {
+      "summary": "In the desert the Arab rebels, led by Hussein's son Faisal, moved north towards the port of Aqaba with the British officer Thomas Edward Lawrence.",
+      "why": "They wanted to be closer to the British army and to Syria. They attacked the railway to Medina, which kept thousands of Ottoman soldiers busy guarding it."
+    },
+    "france": {
+      "summary": "The mutinies in the French army slowly ended.",
+      "why": "Pétain visited about 90 divisions, listened to complaints and let more men go home on leave. The government refused French Socialists passports for a peace conference in Stockholm, because it feared the effect on the soldiers."
+    },
+    "britain": {
+      "summary": "On 7 June the British blew up 19 huge mines under the German trenches at Messines and took the ridge. The explosion killed several thousand German soldiers.",
+      "why": "Miners had worked on the tunnels for more than a year. The attack was carefully prepared and had a limited goal, which is why it succeeded."
+    },
+    "russia": {
+      "summary": "Russia prepared an attack that the Allies had long asked for. In the soviets most delegates still supported the government.",
+      "why": "The government hoped that a victory would unite the country and win it respect. The Bolsheviks spoke against the attack, and more and more soldiers listened to them."
+    },
+    "italy": {
+      "summary": "Italy attacked on Mount Ortigara in the Alps from 10 June and lost many thousands of men there without holding any ground.",
+      "why": "The attack was made at a height of over 2,000 metres, in fog and thunderstorms, against well-hidden guns. The same peak was won and lost within days."
+    }
+  },
+  "atrocity_notes": [
+    {
+      "told_in": "general",
+      "countries": [
+        "germany",
+        "britain"
+      ],
+      "text": "On 13 June German aeroplanes bombed London by day and killed 162 people, 18 of them children at a school in Poplar. It was the deadliest air raid on Britain in the war."
+    }
+  ],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "russia",
+      "italy",
+      "serbia",
+      "belgium",
+      "bulgaria",
+      "romania",
+      "greece",
+      "usa"
+    ],
+    "truces": [],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "germany",
+      "lodz": "germany",
+      "brest_litovsk": "germany",
+      "vilna": "germany",
+      "riga": "russia",
+      "lemberg": "austria",
+      "przemysl": "austria",
+      "czernowitz": "russia",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "austria",
+      "nish": "bulgaria",
+      "uskub": "bulgaria",
+      "bucharest": "germany",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "russia",
+      "trebizond": "russia",
+      "kars": "russia",
+      "batum": "russia",
+      "baghdad": "britain",
+      "basra": "britain",
+      "jerusalem": "ottoman",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [
+      "russia"
+    ],
+    "us_at_war": true
+  },
+  "because": {
+    "war:greece": "Britain and France forced its king, who wanted neutrality, to give up the throne in June 1917",
+    "city:salonika": "Allied troops had been there since 1915, and Greece now fought beside them"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1917'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1917",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Greece during World War I'",
+      "url": "https://en.wikipedia.org/wiki/Greece_during_World_War_I",
+      "seen": "page read",
+      "for": "the split in the country; the abdication; the declaration of war (27 to 30 June, sources differ)"
+    },
+    {
+      "title": "Wikipedia, 'German bombing of Britain, 1914–1918'",
+      "url": "https://en.wikipedia.org/wiki/German_bombing_of_Britain,_1914–1918",
+      "seen": "page read",
+      "for": "the raid of 13 June: 162 dead"
+    },
+    {
+      "title": "Wikipedia, 'Operation Türkenkreuz'",
+      "url": "https://en.wikipedia.org/wiki/Operation_Türkenkreuz",
+      "seen": "page read",
+      "for": "18 children killed in the school at Poplar"
+    },
+    {
+      "title": "Wikipedia, 'Battle of Messines (1917)'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Messines_(1917)",
+      "seen": "page read",
+      "for": "19 mines"
+    },
+    {
+      "title": "Wikipedia, '1917 French Army mutinies'",
+      "url": "https://en.wikipedia.org/wiki/1917_French_Army_mutinies",
+      "seen": "page read",
+      "for": "how they ended"
+    },
+    {
+      "title": "Wikipedia, 'Battle of Mount Ortigara'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Mount_Ortigara",
+      "seen": "page read",
+      "for": "10 to 29 June"
+    },
+    {
+      "title": "Wikipedia, 'Arab Revolt'",
+      "url": "https://en.wikipedia.org/wiki/Arab_Revolt",
+      "seen": "page read",
+      "for": "the move north"
+    },
+    {
+      "title": "Wikipedia, 'Kerensky offensive'",
+      "url": "https://en.wikipedia.org/wiki/Kerensky_offensive",
+      "seen": "page read",
+      "for": "its preparation"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1917'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1917",
+      "seen": "page read",
+      "for": "Greece, 12 and 27 June; the first American division, 26 June; Stockholm"
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "date": "1917-04",
+  "general": {
+    "summary": "The United States declared war on Germany on 6 April. In France General Nivelle's great attack on the Aisne, which began on 16 April, failed with very heavy losses. German submarines sank more ships than in any other month of the war, about 860,000 tons.",
+    "why": "President Wilson had been elected as the man who kept America out of the war. But the submarines were now sinking American ships, and in March the newspapers had printed the secret German message that offered Mexico parts of Texas, New Mexico and Arizona. Wilson said that 'the world must be made safe for democracy', and after the fall of the Tsar it was easier to say that the Allies were fighting for that. American banks and companies had also lent and sold a great deal to the Allies; historians disagree about how much this mattered to the decision. The American army was still small, and it would take a year to bring large numbers of soldiers to France."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "Germany was now at war with the United States. It held off the French attack and let Lenin travel across Germany by train on his way to Russia.",
+      "why": "It knew of Nivelle's plan and had emptied its front trenches, with strong forces waiting further back. At home bread rations were cut, and the Kaiser promised a fairer voting law after the war."
+    },
+    "austria": {
+      "summary": "Austria-Hungary was not yet at war with the United States. Its foreign minister, Count Czernin, tried to persuade Germany to give up some land in return for peace.",
+      "why": "The empire was running out of food and men. The revolution in Russia frightened the court, which feared that the same could happen at home."
+    },
+    "ottoman": {
+      "summary": "The Ottoman army beat back a second British attack at Gaza. The people of Jaffa and Tel Aviv were forced to leave their homes.",
+      "why": "The defenders had dug in well and were helped by German officers. The expulsion was worst for the Jews, who were not allowed to return, while many Arabs could come back after a time."
+    },
+    "france": {
+      "summary": "France attacked on the Aisne, along a ridge called the Chemin des Dames, and lost well over 100,000 men, killed, wounded or missing, in a few weeks. At the end of the month soldiers began to refuse to attack.",
+      "why": "Nivelle had promised to break through in 48 hours. The Germans had expected the attack, held the high ground and had deep shelters. For the soldiers it was one broken promise too many."
+    },
+    "britain": {
+      "summary": "The British attacked at Arras on 9 April, and Canadian troops took Vimy Ridge. Food in Britain ran low as ships were sunk; there was wheat for only about six weeks.",
+      "why": "The attack at Arras was meant to draw German troops away from the French. On the sea the navy at last agreed to try convoys, which means letting merchant ships sail in groups guarded by warships."
+    },
+    "russia": {
+      "summary": "Lenin came back to Petrograd and demanded peace at once, land for the peasants and all power for the soviets.",
+      "why": "At first even many in his own party, the Bolsheviks, thought that he went too far. But the Provisional Government put off the questions of land and peace, and his message spread. At the front thousands of soldiers went home."
+    },
+    "italy": {
+      "summary": "On 19 April Italy's leaders met the British and French prime ministers and agreed with them about Italy's share if the Ottoman Empire was divided.",
+      "why": "The foreign minister, Sonnino, did not want Italy to be left out when others made plans for the Middle East. The British and French also wanted to know how Italy would feel about a peace with Austria-Hungary; Italy insisted on the land it had been promised in 1915."
+    }
+  },
+  "atrocity_notes": [
+    {
+      "told_in": "general",
+      "countries": [
+        "germany"
+      ],
+      "text": "In April German submarines sank about 860,000 tons of shipping, more than in any other month. Several thousand civilian sailors and passengers lost their lives in these weeks, many of them from neutral countries."
+    },
+    {
+      "told_in": "ottoman",
+      "countries": [
+        "ottoman"
+      ],
+      "text": "The people of Jaffa and Tel Aviv, most of all the Jews, were forced to leave their homes. About 1,500 are thought to have died of hunger, cold and disease."
+    }
+  ],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "russia",
+      "italy",
+      "serbia",
+      "belgium",
+      "bulgaria",
+      "romania",
+      "usa"
+    ],
+    "truces": [],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "germany",
+      "lodz": "germany",
+      "brest_litovsk": "germany",
+      "vilna": "germany",
+      "riga": "russia",
+      "lemberg": "austria",
+      "przemysl": "austria",
+      "czernowitz": "russia",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "austria",
+      "nish": "bulgaria",
+      "uskub": "bulgaria",
+      "bucharest": "germany",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "russia",
+      "trebizond": "russia",
+      "kars": "russia",
+      "batum": "russia",
+      "baghdad": "britain",
+      "basra": "britain",
+      "jerusalem": "ottoman",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [
+      "russia"
+    ],
+    "us_at_war": true
+  },
+  "because": {
+    "war:usa": "German submarines were sinking its ships without warning, and Germany had secretly offered Mexico an alliance against it",
+    "city:reims": "the French attack from there and along the Aisne did not break the German front",
+    "city:metz": "the French offensive of April 1917 failed far to the west of it"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1917'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1917",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "US Department of State, Office of the Historian, 'American Entry into World War I, 1917'",
+      "url": "https://history.state.gov/milestones/1914-1920/wwi",
+      "seen": "page read",
+      "for": "Wilson's reasons; the dates"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Kriegseintritt der USA 1917'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/kriegseintritt-der-usa-1917",
+      "seen": "page read",
+      "for": "the submarines; the small American army"
+    },
+    {
+      "title": "Wikipedia, 'American entry into World War I'",
+      "url": "https://en.wikipedia.org/wiki/American_entry_into_World_War_I",
+      "seen": "page read",
+      "for": "the loans and the debate about the reasons"
+    },
+    {
+      "title": "Wikipedia, 'Zimmermann telegram'",
+      "url": "https://en.wikipedia.org/wiki/Zimmermann_telegram",
+      "seen": "page read",
+      "for": "the offer to Mexico; published on 1 March"
+    },
+    {
+      "title": "US National Archives, 'The Zimmermann Telegram'",
+      "url": "https://www.archives.gov/education/lessons/zimmermann",
+      "seen": "page read",
+      "for": "the telegram"
+    },
+    {
+      "title": "Wikipedia, 'U-boat campaign of World War I'",
+      "url": "https://en.wikipedia.org/wiki/U-boat_campaign_of_World_War_I",
+      "seen": "page read",
+      "for": "860,000 tons in April; wheat for six weeks"
+    },
+    {
+      "title": "Wikipedia, 'Nivelle offensive'",
+      "url": "https://en.wikipedia.org/wiki/Nivelle_offensive",
+      "seen": "page read",
+      "for": "48 hours; why it failed; the losses"
+    },
+    {
+      "title": "Wikipedia, '1917 French Army mutinies'",
+      "url": "https://en.wikipedia.org/wiki/1917_French_Army_mutinies",
+      "seen": "page read",
+      "for": "their beginning"
+    },
+    {
+      "title": "Wikipedia, 'Battle of Arras (1917)'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Arras_(1917)",
+      "seen": "page read",
+      "for": "9 April; Vimy"
+    },
+    {
+      "title": "Wikipedia, 'Second Battle of Gaza'",
+      "url": "https://en.wikipedia.org/wiki/Second_Battle_of_Gaza",
+      "seen": "page read",
+      "for": "17 to 19 April"
+    },
+    {
+      "title": "Wikipedia, 'Ottokar Czernin'",
+      "url": "https://en.wikipedia.org/wiki/Ottokar_Czernin",
+      "seen": "page read",
+      "for": "his proposals to Germany in March 1917"
+    },
+    {
+      "title": "Wikipedia, 'Agreement of Saint-Jean-de-Maurienne'",
+      "url": "https://en.wikipedia.org/wiki/Agreement_of_Saint-Jean-de-Maurienne",
+      "seen": "page read",
+      "for": "the meeting of 19 April"
+    },
+    {
+      "title": "Wikipedia, '1917 Jaffa deportation'",
+      "url": "https://en.wikipedia.org/wiki/1917_Jaffa_deportation",
+      "seen": "page read",
+      "for": "the expulsion"
+    }
+  ]
+}

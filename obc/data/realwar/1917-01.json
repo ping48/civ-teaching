@@ -1,0 +1,164 @@
+{
+  "date": "1917-01",
+  "general": {
+    "summary": "On 9 January Germany's leaders decided to let their submarines sink every ship near Britain and France without warning, neutral ships included, from 1 February. On 22 January President Wilson called for 'peace without victory'. Neither side took up his idea.",
+    "why": "The German navy calculated that Britain would run out of food and give up within six months. The chancellor, Bethmann Hollweg, expected that the United States would then enter the war, but the generals said that American soldiers would come too late to matter. They felt that Germany could not win a long war, because its enemies had more men, guns and food. So they took a great risk, and they left out what American money and food already meant for the Allies. Historians often call this one of the worst decisions of the war."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "Germany decided on unrestricted submarine warfare. It also sent a secret message to Mexico, offering an alliance against the United States.",
+      "why": "Hindenburg and Ludendorff threatened to resign if the chancellor said no. In the cities people were living on turnips in one of the coldest winters for years, and that made the leaders desperate for a quick end."
+    },
+    "austria": {
+      "summary": "Austria-Hungary agreed to the submarine war, although Emperor Karl was against it.",
+      "why": "He feared that it would bring in America and make peace impossible. But the empire depended on German help and had little choice."
+    },
+    "ottoman": {
+      "summary": "British troops drove the Ottoman army out of the Sinai at Rafa on 9 January. They stood now at the border of Palestine.",
+      "why": "The Ottoman army was short of everything: soldiers in the Caucasus were dying of hunger and typhus, and many men ran away from their units. The government in Constantinople went on hoping for a German victory."
+    },
+    "france": {
+      "summary": "General Nivelle prepared a great attack for the spring.",
+      "why": "He told ministers, officers and even visitors about his plan, and the Germans soon learned of it. After Verdun and the Somme the soldiers longed to believe him."
+    },
+    "britain": {
+      "summary": "The new government under Lloyd George agreed to put the British army in France under Nivelle's general direction for the spring attack.",
+      "why": "Lloyd George did not trust his own commander, Haig, after the Somme. The arrangement made the generals angry."
+    },
+    "russia": {
+      "summary": "In Petrograd more and more workers went on strike against hunger and the war.",
+      "why": "Bread, coal and meat were short in the city. The government of the Tsar changed its ministers again and again, but not its policy."
+    },
+    "italy": {
+      "summary": "Italy prepared for another attack on the Isonzo in the spring.",
+      "why": "The Allies did not agree on where to attack. Italy wanted guns and troops from its allies, and they did not want to give them."
+    }
+  },
+  "atrocity_notes": [],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "russia",
+      "italy",
+      "serbia",
+      "belgium",
+      "bulgaria",
+      "romania"
+    ],
+    "truces": [],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "germany",
+      "lodz": "germany",
+      "brest_litovsk": "germany",
+      "vilna": "germany",
+      "riga": "russia",
+      "lemberg": "austria",
+      "przemysl": "austria",
+      "czernowitz": "russia",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "austria",
+      "nish": "bulgaria",
+      "uskub": "bulgaria",
+      "bucharest": "germany",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "russia",
+      "trebizond": "russia",
+      "kars": "russia",
+      "batum": "russia",
+      "baghdad": "ottoman",
+      "basra": "britain",
+      "jerusalem": "ottoman",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [],
+    "us_at_war": false
+  },
+  "because": {
+    "city:jerusalem": "the British had only just reached the border of Palestine"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1917'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1917",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'U-Boot-Krieg'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/u-boot-krieg",
+      "seen": "page read",
+      "for": "the decision and the hopes behind it"
+    },
+    {
+      "title": "Wikipedia, 'U-boat campaign of World War I'",
+      "url": "https://en.wikipedia.org/wiki/U-boat_campaign_of_World_War_I",
+      "seen": "page read",
+      "for": "the navy's calculation: 600,000 tons a month and five to six months"
+    },
+    {
+      "title": "US National Archives, 'The Zimmermann Telegram'",
+      "url": "https://www.archives.gov/education/lessons/zimmermann",
+      "seen": "page read",
+      "for": "the offer to Mexico"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Kohlrübenwinter 1916/17'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/alltagsleben/kohlruebenwinter-191617",
+      "seen": "page read",
+      "for": "hunger in Germany"
+    },
+    {
+      "title": "Wikipedia, 'Peace efforts during World War I'",
+      "url": "https://en.wikipedia.org/wiki/Peace_efforts_during_World_War_I",
+      "seen": "page read",
+      "for": "Wilson's notes and speech"
+    },
+    {
+      "title": "Wikipedia, 'Nivelle offensive'",
+      "url": "https://en.wikipedia.org/wiki/Nivelle_offensive",
+      "seen": "page read",
+      "for": "the plan and the loss of secrecy"
+    },
+    {
+      "title": "Wikipedia, 'February Revolution'",
+      "url": "https://en.wikipedia.org/wiki/February_Revolution",
+      "seen": "page read",
+      "for": "the strikes and shortages before it"
+    }
+  ]
+}
