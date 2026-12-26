@@ -1,7 +1,7 @@
 // The start screen: the seven countries, and the saved games to go on with.
 
 import * as api from "./api.js";
-import { byId, button, element, monthName } from "./dom.js";
+import { byId, button, element, monthName, onFirstClick } from "./dom.js";
 import { COUNTRY_COLOURS } from "./map.js";
 import { inText } from "./places.js";
 
@@ -30,7 +30,7 @@ function countryCard({ id, name, briefing }) {
   const card = element("li", {},
     element("h3", {}, name),
     element("p", {}, briefing),
-    button(`Choose ${inText(name)}`, () => startGame(id)));
+    button(`Choose ${inText(name)}`, onFirstClick(() => startGame(id))));
   card.style.setProperty("--country", COUNTRY_COLOURS[id]);
   return card;
 }

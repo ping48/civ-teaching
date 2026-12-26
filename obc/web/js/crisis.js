@@ -1,6 +1,6 @@
 // The July Crisis: a page for each step, and one on how the war has begun.
 
-import { button, element, listed, monthName } from "./dom.js";
+import { button, element, listed, monthName, onFirstClick } from "./dom.js";
 import { inText } from "./places.js";
 import { realWarPanel } from "./realwar.js";
 
@@ -85,7 +85,7 @@ export function crisisPage(view, choose) {
         element("span", {}, option.description),
         consequences.length ? element("span", { className: "consequences" },
           `${consequences.join(". ")}.`) : "",
-      ], () => choose(option.id)));
+      ], onFirstClick(() => choose(option.id))));
     })),
     realWarPanel(view.realwar, view.you.name, element("p", { className: "hint" },
       "This is what had really happened before this step. In your game it may have gone another "
@@ -99,6 +99,6 @@ export function beginningPage(view, openMap) {
     element("p", { className: "dateline" }, monthName(view.date)),
     element("h1", { tabIndex: -1 }, "The war has begun"),
     ...howItBegan(view).map((sentence) => element("p", { className: "narrative" }, sentence)),
-    button("Open the map", openMap, { className: "main" }),
+    button("Open the map", onFirstClick(openMap), { className: "main" }),
   ];
 }

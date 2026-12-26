@@ -188,7 +188,8 @@ function dealings(context, ui, country) {
       BREAKING,
       "Yes, break it", act({ type: "break_alliance", ally: id }), settings) : "",
     relation === "neutral" || relation === "ally" ? confirmButton("Declare war",
-      `${inText(country.name, true)}'s allies may join the war against you, and others will see you as the attacker.`
+      `${inText(country.name, true)}'s allies may join the war against you, and your own allies `
+      + "do not have to follow you: an alliance binds them only if you are attacked."
       + (relation === "ally" ? " It also breaks your alliance, which costs stability and trust."
         : ""),
       `Yes, go to war with ${name}`, act({ type: "declare_war", target: id }), settings) : "");

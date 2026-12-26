@@ -1,6 +1,6 @@
 // The home front: decisions that wait for the government, and its standing policies.
 
-import { button, confirmButton, element, monthName } from "../dom.js";
+import { button, confirmButton, element, monthName, onFirstClick } from "../dom.js";
 
 // The values are in the server's order, the loosest first.
 const POLICIES = {
@@ -37,7 +37,7 @@ const POLICIES = {
   },
   blockade: {
     name: "Blockade",
-    cost: "A blockade takes food from civilians as well as soldiers.",
+    cost: "A blockade makes civilians go hungry as well as soldiers, and many die of it.",
     values: {
       off: ["Off", "Ships may carry food to your enemies."],
       on: ["On", "The navy stops ships that carry food to your enemies."],
@@ -75,8 +75,8 @@ function decisionToTake({ view, locked, send }, { id, title, text, options }) {
       element("p", {}, text),
       element("ul", { className: "rows" }, ...options.map((option) => element("li", {},
         button([element("strong", {}, option.label),
-          element("span", {}, sentence(option.consequences))], () => send(
-          { type: "answer_decision", decision_id: id, option_id: option.id }, "decisions"),
+          element("span", {}, sentence(option.consequences))], onFirstClick(() => send(
+          { type: "answer_decision", decision_id: id, option_id: option.id }, "decisions")),
         { disabled: locked })))),
       element("p", { className: "hint" }, `If you do not decide before the end of `
         + `${monthName(view.date)}, your officials will decide for you.`)),

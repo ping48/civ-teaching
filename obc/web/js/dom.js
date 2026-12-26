@@ -18,6 +18,12 @@ export function button(label, onClick, properties = {}) {
   return made;
 }
 
+/** A click handler that leaves out the second click of a double-click: that one was meant for
+ *  the button that stood in this place before. A key counts as no click, and does act. */
+export function onFirstClick(act) {
+  return (event) => { if (event.detail <= 1) act(event); };
+}
+
 /** A small table of [name, value] pairs. */
 export function facts(entries) {
   return element("dl", { className: "facts" }, ...entries.flatMap(([name, value]) =>
@@ -31,21 +37,20 @@ export function monthName(date) {
 }
 
 /** A button that first asks, in its own place on the page, whether it is meant. The safe
- *  answer comes first and has the focus, and the second click of a double-click, which
- *  was meant for the button itself, answers nothing. */
+ *  answer comes first and has the focus, and a double-click on the button itself answers
+ *  nothing. */
 export function confirmButton(label, question, yes, onYes, properties = {}) {
   const holder = element("div", { className: "confirm" });
   const ask = button(label, () => {
-    const no = button("No, go back", (event) => {
-      if (event.detail > 1) return;
+    const no = button("No, go back", onFirstClick(() => {
       holder.classList.remove("open");
       holder.replaceChildren(ask);
       ask.focus();
-    }, { className: "no" });
+    }), { className: "no" });
     holder.classList.add("open");
     holder.replaceChildren(element("p", {}, question),
       element("div", { className: "buttons" }, no,
-        button(yes, (event) => event.detail > 1 || onYes())));
+        button(yes, onFirstClick(onYes))));
     no.focus();
   }, properties);
   holder.append(ask);

@@ -1,7 +1,7 @@
 // The drawer beside the map: its tabs, the panel that is open, and at the foot what
 // still needs attention before the month ends.
 
-import { byId, button, confirmButton, element, monthName } from "./dom.js";
+import { byId, button, confirmButton, element, monthName, onFirstClick } from "./dom.js";
 import { cityPanel } from "./panels/city.js";
 import { diplomacyPanel } from "./panels/diplomacy.js";
 import { feedPanel } from "./panels/feed.js";
@@ -180,7 +180,7 @@ export function createPanels({ giveOrder, nextArmy, showArmy, endTurn }) {
       ...(asking ? [
         button(`End ${monthName(view.date)} anyway`,
           (event) => askToEnd({ clicks: event.detail, confirmed: true }), { className: "go" }),
-        button("Go back", (event) => event.detail > 1 || stopAsking(), { className: "no" }),
+        button("Go back", onFirstClick(stopAsking), { className: "no" }),
       ] : []));
   }
 

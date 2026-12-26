@@ -1,7 +1,7 @@
 // A letter from someone the player's country follows, as a sheet of paper, and the card
 // over the map on which the letters of a month arrive.
 
-import { button, byId, element, monthName } from "./dom.js";
+import { button, byId, element, monthName, onFirstClick } from "./dom.js";
 import { realWarButton } from "./realwar.js";
 
 const COMPOSITE = "Composite character \u2013 written for this game in the spirit of real letters "
@@ -67,7 +67,7 @@ export function openLetters(letters) {
       letters.length > 1 ? element("span", { className: "hint" },
         `${at + 1} of ${letters.length}`) : "",
       button(isLast ? "Put it away" : "Next letter",
-        (event) => event.detail > 1 || (isLast ? card.close() : turnTo(at + 1)))));
+        onFirstClick(() => (isLast ? card.close() : turnTo(at + 1))))));
     card.scrollTop = 0;
     card.querySelector("h2").focus({ preventScroll: true });
   };
