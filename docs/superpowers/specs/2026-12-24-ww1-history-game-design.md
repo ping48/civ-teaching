@@ -209,8 +209,15 @@ differences between this game and history ("In your game Italy is still
 neutral. In reality it joined the Allies in May 1915 because…").
 
 Atrocities, above all the Armenian genocide and the occupation of Belgium,
-appear here and only here, stated plainly as what happened. They are never a
-player choice and never a game mechanic.
+appear here, stated plainly as what happened. They are never a player choice
+and never a game mechanic.
+
+**Owner's decision, 2026-12-25 (amends "and only here"):** the Ottoman
+home-front followed person, in Damascus, also has diary pages for 1915–16 that
+record the deportation of the Armenians as she could have seen and heard it,
+and they describe the violence as well. They stay within the constraint on
+content for ages 14–18 (plain, without gore), are composites with sources, and
+point to the "In the real war" text for their month.
 
 ### The ending
 
