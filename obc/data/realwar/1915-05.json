@@ -7,7 +7,7 @@
   "by_country": {
     "germany": {
       "summary": "A German submarine, U-20, sank the Lusitania and killed about 1,200 people. In Galicia a German-led army broke the Russian line on 2 May.",
-      "why": "The breakthrough succeeded because the Germans had gathered far more heavy guns at one place than the Russians could answer. After American protests the Kaiser secretly ordered submarines to spare large passenger ships."
+      "why": "The breakthrough succeeded because the Germans had gathered far more heavy guns at one place than the Russians could answer. In June, after American protests, the Kaiser secretly ordered submarines to spare large passenger ships."
     },
     "austria": {
       "summary": "Austria-Hungary and Germany won their greatest victory so far, near Gorlice and Tarnów. Then a new front opened in the south-west, against Italy.",
@@ -31,7 +31,7 @@
     },
     "italy": {
       "summary": "On 23 May Italy declared war on Austria-Hungary.",
-      "why": "Its leaders wanted Trento, Trieste and other lands and wanted Italy to be counted as a great power. Most deputies in parliament had been for peace. But the king supported the prime minister, Salandra, loud crowds in Rome and Milan demanded war, and parliament gave way."
+      "why": "Its leaders wanted Trent, Trieste and other lands and wanted Italy to be counted as a great power. Most deputies in parliament had been for peace. But the king supported the prime minister, Salandra, loud crowds in Rome and Milan demanded war, and parliament gave way."
     }
   },
   "atrocity_notes": [
@@ -122,7 +122,7 @@
     "us_at_war": false
   },
   "because": {
-    "war:italy": "Britain, France and Russia had secretly promised it land, above all Trento and Trieste, that Austria-Hungary would not hand over",
+    "war:italy": "Britain, France and Russia had secretly promised it land, above all Trent and Trieste, that Austria-Hungary would not hand over",
     "fighting:italy": "it had promised its allies to fight on and had not yet won the land it wanted",
     "city:trieste": "Austro-Hungarian troops held the high ground along the river Isonzo in front of it",
     "city:trent": "the border there ran through mountains that were easy to defend",

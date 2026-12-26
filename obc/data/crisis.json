@@ -89,7 +89,7 @@
           "sources": ["In July 1914 much of the Liberal cabinet and the Liberal press wanted Britain to stay out of a European war"]}],
        "italy": [
          {"id": "ask_compensation", "label": "Ask what Italy would receive",
-          "description": "The alliance treaty says that if Austria-Hungary gains in the Balkans, Italy must be given something too. Remind your allies of it, and name the Italian-speaking land around Trento.",
+          "description": "The alliance treaty says that if Austria-Hungary gains in the Balkans, Italy must be given something too. Remind your allies of it, and name the Italian-speaking land around Trent.",
           "news": "Italy has reminded its allies that it must be compensated if Austria-Hungary gains in the Balkans.",
           "known_to": ["germany", "austria"], "effects": {"trust": {"austria": -3}}, "historical": true, "review": "unreviewed",
           "sources": ["10 July 1914: the foreign minister San Giuliano tells the German ambassador Flotow that Italy would want compensation, naming the Trentino", "Article VII of the Triple Alliance treaty"]},

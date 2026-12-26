@@ -197,10 +197,11 @@ def test_the_charge_of_rebellion_is_answered_where_it_is_made():
     [page] = [one for one in letters_of(people()["salma_nahhas"])
               if one["id"] == "salma_nahhas_road1"]
     assert "risen against the government" in page["text"]
-    assert "historians find no general Armenian rising" in page["reader_note"]
+    assert "There was no general rising of the Armenians." in page["reader_note"]
     notes = realwar.realwar_for(page["see_realwar"], "ottoman")["atrocity_notes"]
     assert any("accusing the Armenians of rebellion and of helping Russia" in note
-               and "Historians reject this as a pretext" in note for note in notes)
+               and "There was no general rising" in note
+               and "outside Turkey say that this was a pretext" in note for note in notes)
 
 
 def test_no_sentence_is_too_long_for_a_reader_of_fifteen():

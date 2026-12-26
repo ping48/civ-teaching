@@ -22,7 +22,7 @@
        {"id": "spare_liners", "label": "Order submarines to spare passenger liners", "effects": {"set_policy": {"submarines": "restricted"}, "us_entry": -8}, "historical": true},
        {"id": "no_limits", "label": "Reject the protest and go on sinking ships without warning", "effects": {"set_policy": {"submarines": "unrestricted"}, "us_entry": 5}}],
      "review": "unreviewed",
-     "sources": ["7 May 1915: the German submarine U-20 sinks the Lusitania; counts of the dead differ slightly (1,195 or 1,198), with 128 Americans among them (Library of Congress, web-checked)", "6 June 1915: secret German order to spare large passenger liners", "1 September 1915: after the sinking of the Arabic, Germany promises the United States not to sink liners without warning"]},
+     "sources": ["7 May 1915: the German submarine U-20 sinks the Lusitania; counts of the dead differ slightly (1,195 or 1,198), with 128 Americans among them (Library of Congress, web-checked)", "Early June 1915 (5 or 6 June in different accounts): secret German order to spare large passenger liners", "1 September 1915: after the sinking of the Arabic, Germany promises the United States not to sink liners without warning"]},
     {"id": "germany_hindenburg_programme", "country": "germany", "from": "1916-09", "until": "1916-12",
      "condition": {"at_war": true},
      "title": "The Hindenburg Programme",

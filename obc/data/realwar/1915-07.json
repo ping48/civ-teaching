@@ -61,7 +61,7 @@
         "russia"
       ],
       "genocide": true,
-      "text": "When the Russian army withdrew from Van at the end of July, the Armenians of the region fled with it. Tens of thousands of them died on the way or soon afterwards."
+      "text": "When the Russian army withdrew from Van at the end of July, the Armenians of the region fled with it, for fear of being killed. Kurdish bands attacked the columns in the mountain passes and killed thousands of them, and many more died of hunger, exhaustion and disease on the way or in the refugee camps. In all it was tens of thousands."
     }
   ],
   "facts": {
@@ -205,6 +205,18 @@
       "url": "https://muse.jhu.edu/books/9780253004789/9780253004789-10.pdf",
       "seen": "search summary only",
       "for": "the army as the one that began the violence in nearly every case examined"
+    },
+    {
+      "title": "Wikipedia, 'Defense of Van (1915)'",
+      "url": "https://en.wikipedia.org/wiki/Defense_of_Van_(1915)",
+      "seen": "passages read",
+      "for": "the flight from Van: Kurdish attacks in the mountain passes, more than 5,000 killed there; about 40,000 dead in the whole flight; hunger and disease in the camps. The page marks one of these statements, on the losses at the pass of Berkri, as lacking a citation"
+    },
+    {
+      "title": "The Treatment of Armenians in the Ottoman Empire (Bryce and Toynbee, 1916), reports on the refugees in the Caucasus",
+      "url": "https://net.lib.byu.edu/~rdh7/wwi/1915/bryce/a07.htm",
+      "seen": "search summary only",
+      "for": "the sick and destitute refugees from Van on the road to Etchmiadzin in August 1915"
     }
   ]
 }

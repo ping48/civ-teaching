@@ -1793,11 +1793,12 @@
    "fits_grave_months": true,
    "establishes": true,
    "see_realwar": "1915-08",
-   "reader_note": "That the Armenians had risen against the government was what the government said; historians find no general Armenian rising and regard the charge as a pretext for the deportations.",
+   "reader_note": "The headman repeats what the government said. There was no general rising of the Armenians. In some places, above all in the city of Van, Armenians took up arms, mostly to defend themselves against massacre and deportation. Almost all historians outside Turkey regard the government's charge as a pretext.",
    "text": "Spoken by Salma, written by Nabil.\n\nSoldiers drove people through the city today, many hundreds, on foot. They are Armenians, driven out of their towns in the north, every one of them. The headman says that they had risen against the government. Those whom I saw were old women, and children. A boy had a smaller child on his back. I hardly saw a young man.\n\nThey made no noise. A woman sat down by our fountain, and a gendarme whipped her until she got up.\n\nThey are being taken to the open ground at Qadem, where there is no shade.\n\nI was holding the water jug the whole time. I did not go across to her with it.",
    "review": "unreviewed",
    "sources": [
     "J. Bryce and A. Toynbee (eds), The Treatment of Armenians in the Ottoman Empire (1916), Project Gutenberg 69630, document 143, report of a foreign resident at Damascus, 20 September to 3 October 1915, read in full: from 12 August two or three convoys a week, of a few hundred to two thousand Armenians, marched through the city to the open ground at Kahdem (Qadem), which had few trees and very few tents; old people and children, hardly any young men or women; a boy of about ten with a smaller child on his back; the governor-general said that they were exiled for uprisings. That guards whipped those who fell behind was told to him; he did not see it",
+    "The note on the charge of rebellion: Wikipedia, 'Armenian genocide denial', 'Armenian genocide' and 'Defense of Van (1915)', passages read by an AI reviewer; 1914-1918-online on Van, search summary only; see realwar/1915-08.json",
     "Salma, Nabil and the scene are invented. Unreviewed: to be checked with special care"
    ],
    "excludes": [
@@ -1866,7 +1867,7 @@
    "establishes": true,
    "see_realwar": "1916-01",
    "reader_note": "The headman's round and the people of the street are invented. Witnesses at the time reported that helping the Armenians was treated as a crime, and that girls were sold in Damascus.",
-   "text": "Spoken by Salma, written by Nabil.\n\nIt has been a crime since the autumn to help the Armenians. The headman has been round again to say so.\n\nI have not seen one of us give them anything. Umm Riyad puts bread out after dark, and has told only me. The dyer took a boy of seven, because the father begged him to. He carries the wood now. In the market they are selling girls, of twelve, of thirteen, for two silver pieces. The barber bought one.\n\nAt noon a girl stood at our door. She had the fever. I have Karim. I shut the door. I stood behind it. It was a long time before she went away.",
+   "text": "Spoken by Salma, written by Nabil.\n\nIt has been a crime since the autumn to help the Armenians. The headman has been round again to say so.\n\nI have not seen one of us give them anything. Umm Riyad puts bread out after dark, and has told only me. The dyer took a boy of seven, because the father begged him to. He carries the wood now. In the market they are selling girls, of twelve, of thirteen, for two silver pieces. The oil merchant bought one.\n\nAt noon a girl stood at our door. She had the fever. I have Karim. I shut the door. I stood behind it. It was a long time before she went away.",
    "review": "unreviewed",
    "sources": [
     "J. Bryce and A. Toynbee (eds), The Treatment of Armenians in the Ottoman Empire (1916), Project Gutenberg 69630, document 118, itinerary of a foreign traveller, September and October 1915, read: \"in no instance did I see any Moslem giving alms to Armenians, it being considered a criminal offence for anyone to aid them\", said of Aleppo and Damascus in autumn 1915; hundreds were dying every day. That the ban still held in January 1916 is assumed",

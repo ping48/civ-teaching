@@ -107,6 +107,9 @@
     "us_at_war": false
   },
   "because": {
+    "fighting:britain": "it had promised its allies not to make peace alone and would not leave Belgium in German hands",
+    "fighting:france": "German troops stood on French land, and France had promised its allies not to make peace alone",
+    "fighting:russia": "the Tsar had promised France and Britain not to make peace alone",
     "city:paris": "French and British armies stopped the Germans at the river Marne in September 1914",
     "city:reims": "the Germans gave the city up after the battle of the Marne and dug in just outside it",
     "city:verdun": "its ring of forts held and the Germans went round it",

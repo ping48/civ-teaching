@@ -2,7 +2,7 @@
   "date": "1915-08",
   "general": {
     "summary": "In the Armenian genocide the Ottoman government's gendarmes, soldiers and armed bands had shot most of the Armenian men, and they were driving the women, children and old people towards the Syrian desert and killing many on the way. By the reports of the time more than a hundred thousand survivors reached Aleppo this month; most historians count between 600,000 and 1.5 million dead in the whole genocide. In the war German troops entered Warsaw on 5 August and the Russians lost all of Poland, while at Gallipoli a new British landing at Suvla Bay failed.",
-    "why": "The leaders of the ruling party, the Committee of Union and Progress, wanted to rid the empire of the Armenians, and most historians conclude that they meant them to die, by killing or by hunger and disease. That is why they call it genocide. The government had prepared almost no food, water or shelter for the people it drove away. Its soldiers and Kurdish tribes killed Assyrian and other Christians as well. The Turkish state accepts that many Armenians died but says that they were moved for military reasons in wartime, and it rejects the word. Most historians of the subject and more than thirty governments use it, and survivors, foreign witnesses and Ottoman documents record what was done."
+    "why": "The leaders of the ruling party, the Committee of Union and Progress, wanted to rid the empire of the Armenians, and most historians conclude that they meant them to die, by killing or by hunger and disease. That is why they call it genocide. The government had prepared almost no food, water or shelter for the people it drove away. Its soldiers and Kurdish tribes killed Assyrian and other Christians as well. The Turkish state accepts that many Armenians died but says that they were moved for military reasons in wartime, and it rejects the word. Almost all historians outside Turkey and more than thirty governments use it, and survivors, foreign witnesses and Ottoman documents record what was done."
   },
   "by_country": {
     "germany": {
@@ -47,7 +47,7 @@
         "ottoman"
       ],
       "genocide": true,
-      "text": "The Ottoman government justified the deportations by accusing the Armenians of rebellion and of helping Russia. Historians reject this as a pretext: only a small number of Armenians helped Russia, and Ottoman soldiers had begun to kill and deport Armenians in the spring before anyone in the city of Van took up arms."
+      "text": "The Ottoman government justified the deportations by accusing the Armenians of rebellion and of helping Russia. Almost all historians outside Turkey say that this was a pretext. A small number of Armenians did help Russia, and in the city of Van Armenians took up arms in April, after soldiers had begun to kill Armenians in the villages around it. There was no general rising, and the government drove out and killed women, children and old people hundreds of kilometres from any front."
     },
     {
       "countries": [
@@ -251,6 +251,24 @@
       "url": "https://www.gutenberg.org/ebooks/69630",
       "seen": "passages read",
       "for": "document 143: a foreign resident of Damascus on the convoys and the camp at Kahdem"
+    },
+    {
+      "title": "Wikipedia, 'Armenian genocide denial'",
+      "url": "https://en.wikipedia.org/wiki/Armenian_genocide_denial",
+      "seen": "passages read",
+      "for": "the charge of rebellion as a pretext: isolated resistance taken as proof of a general rising, for which neither Ottoman archives nor other sources give evidence"
+    },
+    {
+      "title": "Wikipedia, 'Defense of Van (1915)'",
+      "url": "https://en.wikipedia.org/wiki/Defense_of_Van_(1915)",
+      "seen": "passages read",
+      "for": "killing in the villages at its height on 19 April, fighting in the city from 20 April; the Armenians there on the defensive. The page also gives the view of Thomas de Waal that Van had elements of both rebellion and resistance"
+    },
+    {
+      "title": "1914-1918-online, on Van",
+      "url": "https://encyclopedia.1914-1918-online.net/",
+      "seen": "search summary only",
+      "for": "that Van is described both as rebellion and as resistance (the page did not answer)"
     }
   ]
 }

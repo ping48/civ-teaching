@@ -33,7 +33,7 @@
         },
         "italy": {
           "summary": "Italy was allied with Germany and Austria-Hungary, but many Italians saw Austria-Hungary as an old enemy.",
-          "why": "Hundreds of thousands of Italian speakers lived under Austrian rule around Trento and Trieste. The alliance was meant for defence, and it required the partners to consult each other about the Balkans."
+          "why": "Hundreds of thousands of Italian speakers lived under Austrian rule around Trent and Trieste. The alliance was meant for defence, and it required the partners to consult each other about the Balkans."
         }
       }
     },
@@ -170,10 +170,10 @@
       },
       "france": {
         "summary": "France called up its army on 1 August. Two days later Germany declared war on it.",
-        "why": "France was allied with Russia, and Germany's war plan began with an attack on France."
+        "why": "France was allied with Russia, and Germany's war plan began with an attack on France. Germany said that French airmen had bombed German railways, which was not true."
       },
       "britain": {
-        "summary": "Britain declared war on Germany on 4 August, after German troops had entered Belgium.",
+        "summary": "On 4 August German troops entered Belgium. Britain demanded that Germany respect Belgium's neutrality, got no such promise, and declared war that night.",
         "why": "The attack on Belgium settled an argument in the British cabinet, though many ministers also feared a Germany that ruled the whole continent."
       },
       "russia": {
@@ -259,11 +259,11 @@
     "fighting:germany": "its government still hoped to win and would not give up the land its army held",
     "fighting:austria": "it depended on Germany and could not make peace without it",
     "fighting:ottoman": "its leaders had tied themselves to Germany and feared that the Allies would divide up the empire",
-    "fighting:france": "German troops stood on French land, and France had promised its allies not to make peace alone",
-    "fighting:britain": "it had promised its allies not to make peace alone and would not leave Belgium in German hands",
-    "fighting:russia": "the Tsar had promised France and Britain not to make peace alone",
+    "fighting:france": "German troops stood on French land, and France had promised Russia not to make peace alone",
+    "fighting:britain": "it would not leave Belgium in German hands",
+    "fighting:russia": "the Tsar had promised France not to make peace alone",
     "fighting:serbia": "it was defending its own land",
-    "fighting:belgium": "its king and army fought on from the last corner of the country",
+    "fighting:belgium": "it was defending its own land",
     "government:germany": "most parties, even the Social Democrats, had agreed to support the government in wartime",
     "government:austria": "most of its peoples still obeyed the old emperor, and the army and the police were strong",
     "government:ottoman": "the leaders of the ruling party controlled the army and the police and allowed no opposition",
@@ -391,6 +391,18 @@
       "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
       "seen": "passages read",
       "for": "the declarations of war, mobilizations and declarations of neutrality of 1 to 6 August 1914"
+    },
+    {
+      "title": "Deutschlandmuseum, 'Germany declares war on France'; Wikipedia, 'Aircraft of Nuremberg'",
+      "url": "https://www.deutschlandmuseum.de/en/history/calendar/1914-08-03-germany-declares-war-on-france/",
+      "seen": "search summary only",
+      "for": "the German claim of 3 August that French airmen had bombed railways near Karlsruhe and Nuremberg, which was not true; whether it was invented or believed is disputed"
+    },
+    {
+      "title": "Wikipedia, 'United Kingdom declaration of war upon Germany (1914)'",
+      "url": "https://en.wikipedia.org/wiki/United_Kingdom_declaration_of_war_upon_Germany_(1914)",
+      "seen": "search summary only",
+      "for": "the British ultimatum of 4 August on Belgium's neutrality, which ran out at midnight in Berlin, 11 p.m. in London"
     }
   ]
 }
