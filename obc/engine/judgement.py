@@ -227,7 +227,7 @@ def _summarize(state: GameState, country: str, measures: list[dict]) -> str:
         parts.append(death_toll)
     cities = _by_sign(territory["yours"] - territory["real"], "fewer cities than",
                       "as many cities as", "more cities than")
-    parts.append(f"At the end the country held {cities} the real one did, and its government "
+    parts.append(f"At the end your country held {cities} the real one did, and your government "
                  f"{'survived' if government['yours'] else 'had fallen'}.")
     return " ".join(parts)
 

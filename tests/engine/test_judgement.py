@@ -173,8 +173,8 @@ def test_the_summary_says_who_held_more_cities_without_praise(country, change, s
         city.controller = to
     verdict = judge(state, country)
     assert measure(verdict, "territory")["yours"] == change
-    assert verdict.summary.endswith(f" At the end the country held {says} the real one did, "
-                                    "and its government survived.")
+    assert verdict.summary.endswith(f" At the end your country held {says} the real one did, "
+                                    "and your government survived.")
 
 
 @pytest.mark.parametrize("country", POWERS)
@@ -184,7 +184,7 @@ def test_only_the_dead_and_the_hunger_are_called_better_or_worse(country):
     for government, fate in (("original", "survived"), ("successor", "had fallen")):
         state.countries[country].government = government
         summary = judge(state, country).summary
-        assert summary.endswith(f"its government {fate}.")
+        assert summary.endswith(f"your government {fate}.")
         for sentence in summary.split(". "):
             if sentence.startswith(("Better", "Worse", "The same")):
                 assert "cities" not in sentence and "government" not in sentence
