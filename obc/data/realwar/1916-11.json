@@ -1,0 +1,179 @@
+{
+  "date": "1916-11",
+  "general": {
+    "summary": "The battle of the Somme ended on 18 November. In four and a half months more than a million men had been killed or wounded, and the front had moved about ten kilometres. Emperor Franz Joseph of Austria-Hungary died on 21 November after ruling for 68 years.",
+    "why": "Neither side had won on the Somme or at Verdun, and both had lost so many men that their leaders asked themselves how long they could go on. Some, such as Lord Lansdowne in Britain, said in private that peace should be discussed. But the governments had promised their people that the sacrifices would bring victory, and it was hard to tell them now that it had been for nothing. In the United States Woodrow Wilson was elected again, partly because he had kept the country out of the war."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "Germany and Austria-Hungary announced a new Kingdom of Poland on 5 November. German armies crossed the mountains into Romania.",
+      "why": "They hoped that Poles would now join their army, but few did, because the country remained under German and Austrian control. The announcement also made a separate peace with the Tsar much harder."
+    },
+    "austria": {
+      "summary": "Franz Joseph died at the age of 86, and his great-nephew Karl became emperor at 29.",
+      "why": "For many people the old emperor had been what held the empire together. Karl wanted peace and reforms, but he had little experience, and hunger in the cities was growing fast."
+    },
+    "ottoman": {
+      "summary": "Medina held out against the Arab rebels. In Syria and Lebanon the famine went on.",
+      "why": "The rebels had few guns and could not storm a defended city. The army's need for grain came before that of the people, and some merchants and officials grew rich by selling food at huge prices."
+    },
+    "france": {
+      "summary": "France ended its attacks on the Somme. French and Serbian troops took Monastir in the south of Serbia.",
+      "why": "The Somme had cost France about 200,000 men, killed, wounded or missing. Many members of parliament now wanted to get rid of General Joffre."
+    },
+    "britain": {
+      "summary": "Britain stopped the battle of the Somme. It had lost about 420,000 men, killed, wounded or missing.",
+      "why": "Its army had learned how to use guns, aircraft and infantry together, at a terrible price. In the government Lloyd George demanded that a small group of ministers should run the war."
+    },
+    "russia": {
+      "summary": "In the Duma the liberal leader Pavel Milyukov attacked the government and asked whether its actions were 'stupidity or treason'. Prime Minister Stürmer was dismissed.",
+      "why": "Milyukov had no proof of treason, but his speech was copied by hand and read everywhere. Even many people who supported the Tsar now believed that things could not go on like this."
+    },
+    "italy": {
+      "summary": "Italy's ninth attack on the Isonzo ended after three days. In the year 1916 the front had moved only a few kilometres.",
+      "why": "Winter came early in the mountains. Food was becoming short in the cities, and discipline in the army was very harsh."
+    }
+  },
+  "atrocity_notes": [
+    {
+      "told_in": "ottoman",
+      "countries": [
+        "ottoman"
+      ],
+      "text": "In Mount Lebanon and Syria the famine went on. Its causes are still debated: the blockade, bad harvests and locusts, the seizing of grain for the army, the orders of Cemal Pasha and people who hoarded grain to sell it dearly."
+    }
+  ],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "russia",
+      "italy",
+      "serbia",
+      "belgium",
+      "bulgaria",
+      "romania"
+    ],
+    "truces": [],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "germany",
+      "lodz": "germany",
+      "brest_litovsk": "germany",
+      "vilna": "germany",
+      "riga": "russia",
+      "lemberg": "austria",
+      "przemysl": "austria",
+      "czernowitz": "russia",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "austria",
+      "nish": "bulgaria",
+      "uskub": "bulgaria",
+      "bucharest": "romania",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "russia",
+      "trebizond": "russia",
+      "kars": "russia",
+      "batum": "russia",
+      "baghdad": "ottoman",
+      "basra": "britain",
+      "jerusalem": "ottoman",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [],
+    "us_at_war": false
+  },
+  "because": {
+    "city:warsaw": "Germany and Austria-Hungary had occupied Poland and set up a kingdom there under their own control",
+    "government:austria": "the new emperor, Karl, still had the army and the officials behind him"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1916'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1916",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Battle of the Somme'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_the_Somme",
+      "seen": "page read",
+      "for": "1 July to 18 November; about ten kilometres; the total losses"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Somme 1916'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/somme-1916",
+      "seen": "page read",
+      "for": "gains of less than ten kilometres"
+    },
+    {
+      "title": "Wikipedia, 'Franz Joseph I of Austria'",
+      "url": "https://en.wikipedia.org/wiki/Franz_Joseph_I_of_Austria",
+      "seen": "page read",
+      "for": "his death"
+    },
+    {
+      "title": "The World of the Habsburgs (Schloss Schönbrunn), chapters on 1916",
+      "url": "https://ww1.habsburger.net/en/chapters/refugees",
+      "seen": "page read",
+      "for": "his reign of 68 years and what his death meant"
+    },
+    {
+      "title": "Wikipedia, 'Pavel Milyukov'",
+      "url": "https://en.wikipedia.org/wiki/Pavel_Milyukov",
+      "seen": "page read",
+      "for": "'stupidity or treason'"
+    },
+    {
+      "title": "Wikipedia, 'Monastir offensive'",
+      "url": "https://en.wikipedia.org/wiki/Monastir_offensive",
+      "seen": "page read",
+      "for": "the capture of the town"
+    },
+    {
+      "title": "Wikipedia, 'Great Famine of Mount Lebanon'",
+      "url": "https://en.wikipedia.org/wiki/Great_Famine_of_Mount_Lebanon",
+      "seen": "page read",
+      "for": "the debate about its causes"
+    },
+    {
+      "title": "Wikipedia, 'Arab Revolt'",
+      "url": "https://en.wikipedia.org/wiki/Arab_Revolt",
+      "seen": "page read",
+      "for": "Medina"
+    }
+  ]
+}

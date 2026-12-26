@@ -1,0 +1,164 @@
+{
+  "date": "1916-09",
+  "general": {
+    "summary": "On 15 September the British used tanks in battle for the first time, on the Somme. They frightened the Germans, but there were too few and most broke down. In Transylvania German and Austro-Hungarian troops began to drive the Romanians back.",
+    "why": "The tank was an armoured vehicle on tracks, built to cross trenches and crush barbed wire. Haig had fewer than fifty ready for the attack and used them at once; critics said that he should have waited until he had hundreds. Romania was attacked from two sides, by Bulgarians, Germans and Turks in the south and by a new German army in the mountains. Its army was large but had few heavy guns and little experience, and the help that its allies had promised came late."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "Germany put its allies' armies under one command and began to beat back the Romanians near Hermannstadt.",
+      "why": "Hindenburg and Ludendorff wanted to fight on the defensive in the west and win quickly in Romania, which had grain and oil. In secret they began to build a new line of defence further back in France."
+    },
+    "austria": {
+      "summary": "On 6 September Austria-Hungary accepted a joint supreme command under the German Kaiser.",
+      "why": "After Brusilov's attack it could not refuse. The old emperor and many of his advisers saw that the empire was losing its freedom to act."
+    },
+    "ottoman": {
+      "summary": "Ottoman divisions fought far from home, in Galicia and on the lower Danube. The attack of the Second Army in the mountains of eastern Anatolia failed.",
+      "why": "That army had been moved there without enough food or roads, and tens of thousands of men died of hunger, cold and disease in the following winter."
+    },
+    "france": {
+      "summary": "France took several villages on the Somme together with the British.",
+      "why": "The French sector had more guns for its size than the British one. Prime Minister Briand called any talks with Germany dishonourable, and parliament cheered him."
+    },
+    "britain": {
+      "summary": "Britain used tanks at Flers and gained about two kilometres. The war minister, David Lloyd George, said publicly that the fight must go on to a 'knock-out'.",
+      "why": "Of 49 tanks sent forward, 17 broke down on the way. The army learned much from this about how to use them later."
+    },
+    "russia": {
+      "summary": "Russia's last attacks towards Kovel and Lemberg failed.",
+      "why": "Since June its army had lost at least half a million men, killed, wounded or captured, and some estimates are twice as high. Soldiers began to refuse orders to attack."
+    },
+    "italy": {
+      "summary": "Italy began a seventh attack on the Isonzo and stopped it after four days.",
+      "why": "Beyond Gorizia stood another line of hills and trenches. Cadorna now tried short attacks one after another."
+    }
+  },
+  "atrocity_notes": [],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "russia",
+      "italy",
+      "serbia",
+      "belgium",
+      "bulgaria",
+      "romania"
+    ],
+    "truces": [],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "germany",
+      "lodz": "germany",
+      "brest_litovsk": "germany",
+      "vilna": "germany",
+      "riga": "russia",
+      "lemberg": "austria",
+      "przemysl": "austria",
+      "czernowitz": "russia",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "austria",
+      "nish": "bulgaria",
+      "uskub": "bulgaria",
+      "bucharest": "romania",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "russia",
+      "trebizond": "russia",
+      "kars": "russia",
+      "batum": "russia",
+      "baghdad": "ottoman",
+      "basra": "britain",
+      "jerusalem": "ottoman",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [],
+    "us_at_war": false
+  },
+  "because": {
+    "city:gallipoli": "the Allies had left the peninsula in January 1916 and did not try again"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1916'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1916",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Battle of the Somme'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_the_Somme",
+      "seen": "page read",
+      "for": "Flers-Courcelette and the first tanks"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Tanks - Panzer'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/tanks-panzer",
+      "seen": "page read",
+      "for": "15 September: 49 tanks, of which 17 broke down on the way"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Siegfriedstellung'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/siegfriedstellung",
+      "seen": "page read",
+      "for": "the new German line"
+    },
+    {
+      "title": "Wikipedia, 'Romania in World War I'",
+      "url": "https://en.wikipedia.org/wiki/Romania_in_World_War_I",
+      "seen": "page read",
+      "for": "the attack from two sides"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Kriegseintritt Rumäniens 1916'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/kriegseintritt-rumaeniens-1916",
+      "seen": "page read",
+      "for": "Hermannstadt and Kronstadt"
+    },
+    {
+      "title": "Wikipedia, 'Brusilov offensive'",
+      "url": "https://en.wikipedia.org/wiki/Brusilov_offensive",
+      "seen": "page read",
+      "for": "Russian losses of 500,000 to 1,000,000"
+    },
+    {
+      "title": "Wikipedia, 'Battle of Transylvania'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Transylvania",
+      "seen": "page read",
+      "for": "the campaign"
+    }
+  ]
+}

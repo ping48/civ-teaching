@@ -1,0 +1,185 @@
+{
+  "date": "1916-12",
+  "general": {
+    "summary": "German and allied troops took Bucharest, the capital of Romania, on 6 December. On 12 December the Central Powers offered to talk about peace, and the Allies refused at the end of the month. The battle of Verdun ended, with more than 700,000 men killed or wounded on both sides together.",
+    "why": "The German offer came just after the victory over Romania and gave no conditions, so the Allies took it for a trick. President Wilson asked both sides to say what they were fighting for, but neither would say openly what it wanted. Many historians think that the offer was partly meant to prepare the way for an unlimited submarine war: if the Allies refused, Germany could say that they were to blame. Britain, France and Russia all changed ministers or commanders in these weeks, because no one was satisfied with how the war was going."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "Germany took Bucharest and made its offer of peace talks. A law made every man between 17 and 60 liable to work for the war.",
+      "why": "The potato harvest had been only about half of the usual one, and people in the cities lived on turnips. This time is remembered as the 'Turnip Winter'."
+    },
+    "austria": {
+      "summary": "The new emperor, Karl, supported the peace offer. In the cities people queued through the night for bread and coal.",
+      "why": "Hungary had more food than Austria but did not want to share it. Karl knew that the empire might not survive another year of war."
+    },
+    "ottoman": {
+      "summary": "In the Sinai desert the British advanced to the border of Palestine. Ottoman troops had taken part in the campaign against Romania.",
+      "why": "The British built a railway and a water pipe across the desert as they went. The Ottoman army had too few men to hold the open land."
+    },
+    "france": {
+      "summary": "France attacked once more at Verdun and won back most of the ground it had lost. General Nivelle replaced Joffre.",
+      "why": "Verdun had cost each side at least 300,000 men, killed, wounded or missing. Nivelle promised a breakthrough within two days, and after so many losses politicians wanted to believe him."
+    },
+    "britain": {
+      "summary": "David Lloyd George became prime minister on 7 December in place of Asquith.",
+      "why": "Many politicians and newspapers thought that Asquith was too slow. Lloyd George set up a War Cabinet of five men and promised to fight on until Germany was beaten."
+    },
+    "russia": {
+      "summary": "Rasputin was murdered in Petrograd on 30 December by a group of nobles.",
+      "why": "They thought that he was ruining the good name of the Tsar's family. His death changed nothing: the Tsar listened to fewer and fewer people, and food and fuel were running out in the cities."
+    },
+    "italy": {
+      "summary": "Italy, like its allies, turned down the offer of peace talks.",
+      "why": "It had not yet won Trieste or most of the land it had been promised. Bread, coal and meat were getting scarce, and the winter in the mountains was one of the hardest of the war; thousands of soldiers died in avalanches."
+    }
+  },
+  "atrocity_notes": [
+    {
+      "told_in": "general",
+      "countries": [
+        "germany"
+      ],
+      "text": "In the 'Turnip Winter' hunger in Germany became severe. Over the whole war hunger and the illnesses it brings killed about 300,000 to 763,000 German civilians. Estimates differ because it is hard to say which deaths were due to the blockade and which to bad harvests and bad planning."
+    }
+  ],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "russia",
+      "italy",
+      "serbia",
+      "belgium",
+      "bulgaria",
+      "romania"
+    ],
+    "truces": [],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "germany",
+      "lodz": "germany",
+      "brest_litovsk": "germany",
+      "vilna": "germany",
+      "riga": "russia",
+      "lemberg": "austria",
+      "przemysl": "austria",
+      "czernowitz": "russia",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "austria",
+      "nish": "bulgaria",
+      "uskub": "bulgaria",
+      "bucharest": "germany",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "russia",
+      "trebizond": "russia",
+      "kars": "russia",
+      "batum": "russia",
+      "baghdad": "ottoman",
+      "basra": "britain",
+      "jerusalem": "ottoman",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [],
+    "us_at_war": false
+  },
+  "because": {
+    "city:bucharest": "the Romanian army was attacked from two sides and its allies could not help it in time",
+    "city:verdun": "the French held out for ten months and won back most of the lost ground in the autumn"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1916'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1916",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Kohlrübenwinter 1916/17'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/alltagsleben/kohlruebenwinter-191617",
+      "seen": "page read",
+      "for": "the harvest at half its usual size; hunger and deaths"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Hilfsdienstgesetz'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/industrie-und-wirtschaft/hilfspflichtgesetz",
+      "seen": "page read",
+      "for": "men from 17 to 60"
+    },
+    {
+      "title": "Wikipedia, 'Battle of Verdun'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Verdun",
+      "seen": "page read",
+      "for": "about 714,000 casualties in all"
+    },
+    {
+      "title": "Wikipedia, 'Romania in World War I'",
+      "url": "https://en.wikipedia.org/wiki/Romania_in_World_War_I",
+      "seen": "page read",
+      "for": "Bucharest on 6 December"
+    },
+    {
+      "title": "Wikipedia, 'Grigori Rasputin'",
+      "url": "https://en.wikipedia.org/wiki/Grigori_Rasputin",
+      "seen": "page read",
+      "for": "30 December"
+    },
+    {
+      "title": "Wikipedia, 'Blockade of Germany (1914–1919)'",
+      "url": "https://en.wikipedia.org/wiki/Blockade_of_Germany_(1914–1919)",
+      "seen": "page read",
+      "for": "the estimates of the dead and the dispute"
+    },
+    {
+      "title": "Wikipedia, 'Turnip Winter'",
+      "url": "https://en.wikipedia.org/wiki/Turnip_Winter",
+      "seen": "page read",
+      "for": "the winter"
+    },
+    {
+      "title": "Wikipedia, 'White Friday (1916)'",
+      "url": "https://en.wikipedia.org/wiki/White_Friday_(1916)",
+      "seen": "page read",
+      "for": "at least 2,000 soldiers killed by avalanches in December"
+    },
+    {
+      "title": "Wikipedia, 'Peace efforts during World War I'",
+      "url": "https://en.wikipedia.org/wiki/Peace_efforts_during_World_War_I",
+      "seen": "page read",
+      "for": "the notes of December 1916"
+    }
+  ]
+}

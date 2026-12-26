@@ -1,0 +1,181 @@
+{
+  "date": "1916-10",
+  "general": {
+    "summary": "The German occupiers in Belgium began to deport Belgian men to Germany for forced labour. At Verdun the French took back the fort of Douaumont on 24 October. In Vienna the Austrian prime minister, Count Stürgkh, was shot dead by a Socialist who wanted parliament to meet again.",
+    "why": "Hindenburg's programme needed hundreds of thousands of workers, and most German men were in the army. The occupiers said that they were only taking the unemployed, but there was no work in Belgium largely because Germany had taken its machines and raw materials. Men were put into goods wagons and held in camps with little food if they refused to work. Taking people for forced labour broke the laws of war, and the Pope, neutral countries and Cardinal Mercier, the head of the Church in Belgium, protested. The deportations stopped in early 1917."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "From October the German army deported about 60,000 Belgian men to Germany and forced about 60,000 more to work close to the front in Belgium and France. About 2,500 of them died of hunger, cold and disease.",
+      "why": "Ludendorff and the big companies wanted the workers. The governor of Belgium, Bissing, had warned that it would do more harm than good, and in fact most of the men could not or would not do useful work. In the same month the army counted its Jewish soldiers, because anti-Jewish groups claimed that Jews avoided the front; the result, which did not support this, was kept secret."
+    },
+    "austria": {
+      "summary": "Count Stürgkh was killed by Friedrich Adler on 21 October. With German help the army drove the Romanians out of Transylvania.",
+      "why": "Stürgkh had ruled without parliament since 1914 and had newspapers strictly censored. Adler used his trial to accuse the government of the war, and many workers admired him."
+    },
+    "ottoman": {
+      "summary": "Ottoman troops helped to take the Romanian port of Constanza. At home prices were rising to many times what they had been before the war.",
+      "why": "The government paid for the war by printing money. People with fixed wages, such as officials and soldiers' families, could no longer buy enough food."
+    },
+    "france": {
+      "summary": "France retook the fort of Douaumont in a single day.",
+      "why": "General Nivelle had a line of shellfire move forward just in front of the infantry. His success made him famous and led people to believe that he could do the same on a much larger scale."
+    },
+    "britain": {
+      "summary": "Britain went on attacking on the Somme in rain and deep mud.",
+      "why": "Haig wanted to take higher ground before winter, and he believed that the Germans were nearly finished. The soldiers sometimes needed hours just to reach the front line."
+    },
+    "russia": {
+      "summary": "Workers in Petrograd went on strike against high prices and for political change. Russia sent armies to help Romania.",
+      "why": "There was enough grain in the country, but the railways were worn out and peasants held grain back because there was little to buy. Some soldiers sent against the strikers took their side."
+    },
+    "italy": {
+      "summary": "Italy attacked for the eighth time on the Isonzo and gained very little.",
+      "why": "The Austro-Hungarian defenders were also close to exhaustion. Each side hoped that the other would break first."
+    }
+  },
+  "atrocity_notes": [
+    {
+      "told_in": "general",
+      "countries": [
+        "germany",
+        "belgium",
+        "france"
+      ],
+      "text": "From October 1916 the German army deported about 60,000 Belgian men to Germany for forced labour and forced about 60,000 more to work near the front. About 2,500 of them died. The deportations to Germany were stopped in early 1917 after protests from many countries."
+    }
+  ],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "russia",
+      "italy",
+      "serbia",
+      "belgium",
+      "bulgaria",
+      "romania"
+    ],
+    "truces": [],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "germany",
+      "lodz": "germany",
+      "brest_litovsk": "germany",
+      "vilna": "germany",
+      "riga": "russia",
+      "lemberg": "austria",
+      "przemysl": "austria",
+      "czernowitz": "russia",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "austria",
+      "nish": "bulgaria",
+      "uskub": "bulgaria",
+      "bucharest": "romania",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "russia",
+      "trebizond": "russia",
+      "kars": "russia",
+      "batum": "russia",
+      "baghdad": "ottoman",
+      "basra": "britain",
+      "jerusalem": "ottoman",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [],
+    "us_at_war": false
+  },
+  "because": {
+    "city:brussels": "German troops had occupied nearly all of Belgium since 1914 and used it for their war",
+    "city:nish": "Bulgaria held on to the land it had taken from Serbia"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1916'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1916",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'German occupation of Belgium during World War I'",
+      "url": "https://en.wikipedia.org/wiki/German_occupation_of_Belgium_during_World_War_I",
+      "seen": "page read",
+      "for": "deportations from October 1916 to March 1917; as many as 120,000 workers sent to Germany by the end of the war, about 2,500 dead; about 62,000 forced to work near the front"
+    },
+    {
+      "title": "1914-1918-online, 'Labour (Belgium)'; Belgian parliamentary papers on the deportations",
+      "url": "https://encyclopedia.1914-1918-online.net/article/labour-belgium/",
+      "seen": "search summary only",
+      "for": "about 60,000 taken to Germany; 62,155 to the zone near the front; 120,655 in all"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Judenzählung 1916'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/innenpolitik/judenzaehlung-1916",
+      "seen": "page read",
+      "for": "the order of 11 October; the hidden result"
+    },
+    {
+      "title": "Wikipedia, 'Karl von Stürgkh'",
+      "url": "https://en.wikipedia.org/wiki/Karl_von_Stürgkh",
+      "seen": "page read",
+      "for": "his rule without parliament; his death on 21 October"
+    },
+    {
+      "title": "Wikipedia, 'Battle of Verdun'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Verdun",
+      "seen": "page read",
+      "for": "24 October"
+    },
+    {
+      "title": "Wikipedia, 'Romania in World War I'",
+      "url": "https://en.wikipedia.org/wiki/Romania_in_World_War_I",
+      "seen": "page read",
+      "for": "the campaign"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Brussilow-Offensive 1916'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/brussilow-offensive-1916",
+      "seen": "page read",
+      "for": "Russian troops moved to Romania"
+    },
+    {
+      "title": "Wikipedia, 'Battle of the Somme'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_the_Somme",
+      "seen": "page read",
+      "for": "the battles of October"
+    }
+  ]
+}

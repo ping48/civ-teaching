@@ -1,0 +1,186 @@
+{
+  "date": "1916-08",
+  "general": {
+    "summary": "Italy took the town of Gorizia, its first large success. On 27 August Romania declared war on Austria-Hungary and invaded Transylvania. In Germany the generals Hindenburg and Ludendorff took over the supreme command.",
+    "why": "Romania wanted Transylvania, where many Romanians lived under Hungarian rule. The Allies had promised it that land, and Brusilov's victories made it seem that Austria-Hungary was about to collapse. But Romania had waited too long: the Russian attack was already losing its force, and Germany could spare just enough troops to strike back. Falkenhayn had been sure that Romania would not move before the harvest, and this mistake cost him his post. His successors did not only command the army: they soon told the government what to do as well."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "Hindenburg and Ludendorff became the leaders of the army on 29 August. They demanded a huge increase in weapons.",
+      "why": "They were famous for Tannenberg, and people trusted them. They stopped the attacks at Verdun. Their programme for more guns and shells needed coal, workers and trains that the country did not have."
+    },
+    "austria": {
+      "summary": "Austria-Hungary lost Gorizia to Italy and was attacked by Romania in Transylvania.",
+      "why": "It now had to fight on three fronts and had almost no troops in Transylvania. The whole eastern front came under German control in all but name."
+    },
+    "ottoman": {
+      "summary": "An Ottoman attack towards the Suez Canal was beaten at Romani in the Sinai desert. Troops were sent to help Germany and Austria-Hungary in Galicia and Romania.",
+      "why": "The government wanted to show its allies that it was a useful partner. It did so while its own front in the east was falling apart."
+    },
+    "france": {
+      "summary": "France won back some ground at Verdun and went on attacking on the Somme.",
+      "why": "The army now tried to attack only where it had many more guns than the enemy. The country was tired, but the worst danger at Verdun had passed."
+    },
+    "britain": {
+      "summary": "Britain and its empire went on attacking on the Somme. Australian troops lost 23,000 men around the village of Pozières in less than seven weeks.",
+      "why": "The attacks were often small and hurried, and the Germans met each one with all their guns. Haig believed that the German army was close to breaking."
+    },
+    "russia": {
+      "summary": "Russia's attack in Galicia ground to a halt in front of the railway town of Kovel.",
+      "why": "The best troops, the Guards, were sent again and again across marshes against machine guns. Russia had to look after Romania now too, which made its front hundreds of kilometres longer."
+    },
+    "italy": {
+      "summary": "Italy took Gorizia on 8 and 9 August and declared war on Germany on 28 August.",
+      "why": "The attack was well prepared and came as a surprise. Until then Italy and Germany had not been at war, because each had hoped to avoid it; Italy's allies had long pressed for the declaration."
+    }
+  },
+  "atrocity_notes": [
+    {
+      "told_in": "ottoman",
+      "countries": [
+        "ottoman"
+      ],
+      "text": "The killing of the deported Armenians in the region of Deir ez-Zor went on through the month."
+    }
+  ],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "russia",
+      "italy",
+      "serbia",
+      "belgium",
+      "bulgaria",
+      "romania"
+    ],
+    "truces": [],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "germany",
+      "lodz": "germany",
+      "brest_litovsk": "germany",
+      "vilna": "germany",
+      "riga": "russia",
+      "lemberg": "austria",
+      "przemysl": "austria",
+      "czernowitz": "russia",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "austria",
+      "nish": "bulgaria",
+      "uskub": "bulgaria",
+      "bucharest": "romania",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "russia",
+      "trebizond": "russia",
+      "kars": "russia",
+      "batum": "russia",
+      "baghdad": "ottoman",
+      "basra": "britain",
+      "jerusalem": "ottoman",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [],
+    "us_at_war": false
+  },
+  "because": {
+    "war:romania": "the Allies had promised it Transylvania, and Brusilov's victories made Austria-Hungary look close to collapse",
+    "fighting:romania": "part of its army and its government held out in the north-east, beside the Russians",
+    "government:germany": "Hindenburg and Ludendorff were popular, and the police and the army kept strikes and protests down"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1916'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1916",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Kriegseintritt Rumäniens 1916'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/kriegseintritt-rumaeniens-1916",
+      "seen": "page read",
+      "for": "the promises of 17 August; the state of the army"
+    },
+    {
+      "title": "Wikipedia, 'Romania in World War I'",
+      "url": "https://en.wikipedia.org/wiki/Romania_in_World_War_I",
+      "seen": "page read",
+      "for": "why it joined and when"
+    },
+    {
+      "title": "Wikipedia, 'Battle of Gorizia (1916)'",
+      "url": "https://en.wikipedia.org/wiki/Sixth_Battle_of_the_Isonzo",
+      "seen": "page read",
+      "for": "6 to 17 August"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Hindenburg-Programm'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/industrie-und-wirtschaft/hindenburg-programm",
+      "seen": "page read",
+      "for": "the demands of the new command and their effects"
+    },
+    {
+      "title": "Wikipedia, 'Brusilov offensive'",
+      "url": "https://en.wikipedia.org/wiki/Brusilov_offensive",
+      "seen": "page read",
+      "for": "the end of the advance"
+    },
+    {
+      "title": "Wikipedia, 'Battle of Romani'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Romani",
+      "seen": "page read",
+      "for": "3 to 5 August"
+    },
+    {
+      "title": "Australian War Memorial, 'First World War 1914-18'",
+      "url": "https://www.awm.gov.au/articles/atwar/first-world-war",
+      "seen": "page read",
+      "for": "Australian troops in France in 1916"
+    },
+    {
+      "title": "Wikipedia, 'Battle of Pozières'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Pozières",
+      "seen": "page read",
+      "for": "the fighting there, 23 July to early September"
+    },
+    {
+      "title": "Armenian National Institute, 'Chronology of the Armenian Genocide'",
+      "url": "https://www.armenian-genocide.org/1916-2.html",
+      "seen": "page read",
+      "for": "the killings of August"
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "date": "1916-07",
+  "general": {
+    "summary": "On 1 July the British and French attacked on the river Somme in northern France. On that one day the British army had 57,470 casualties, men killed, wounded or missing, and 19,240 of them were dead. In the Syrian desert the Ottoman authorities began to kill the Armenians who were still alive in the camps around Deir ez-Zor.",
+    "why": "The British had fired for a week and believed that the German trenches were destroyed. But many shells did not explode, few were of the right kind to reach deep shelters, and the barbed wire was often uncut. The Germans came up from their shelters and shot down men who had been told to walk forward in lines. Further south the French and some British units had more guns for each metre of front and reached their goals. The battle went on, because the generals wanted to wear the German army down and to help Verdun, and in that it partly succeeded; historians still disagree about whether it was worth the price."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "Germany stopped its large attacks at Verdun and sent guns and men to the Somme.",
+      "why": "Falkenhayn ordered that every lost trench had to be taken back at once. This made the German losses nearly as high as those of the attackers."
+    },
+    "austria": {
+      "summary": "Austria-Hungary lost more ground to the Russians in Galicia and the Bukovina.",
+      "why": "German officers took over the command of more and more of its front. Both armies needed the help, but many Austro-Hungarian officers felt humiliated."
+    },
+    "ottoman": {
+      "summary": "At Deir ez-Zor the new governor, Salih Zeki, had the Armenians in the camps taken out in groups and killed. By the autumn about 200,000 people had been murdered there and along the river Khabur, many of them children.",
+      "why": "The order to clear the camps came from the government in Constantinople. An earlier governor, Ali Suad, had tried to feed and house people and had been moved away. On the Black Sea side the Russians took the town of Erzincan."
+    },
+    "france": {
+      "summary": "France attacked beside the British on the Somme and gained more ground than they did on the first days.",
+      "why": "Its gunners had learned from Verdun how to destroy trenches step by step. The pressure on Verdun became less, but the losses on the Somme now came on top."
+    },
+    "britain": {
+      "summary": "Britain began the battle of the Somme with the worst day in the history of its army. Many of the dead were volunteers of 1914 who had joined together with friends and neighbours.",
+      "why": "Whole streets and villages lost their young men at once. The commander, Sir Douglas Haig, had hoped to break through, and he went on attacking for more than four months."
+    },
+    "russia": {
+      "summary": "Russia went on attacking in Galicia. In Central Asia an order to call up Muslim men for work behind the front led to a great revolt.",
+      "why": "The people there had been free from army service and had lost much land to Russian settlers. The rebels killed several thousand settlers, and the army answered by killing whole communities; people fled over the mountains to China. Estimates of the dead run from about 100,000 to 500,000."
+    },
+    "italy": {
+      "summary": "Italy moved troops and guns from the mountains back to the Isonzo in secret.",
+      "why": "Austria-Hungary was in trouble in the east. Cadorna wanted to use the moment and attack Gorizia before the enemy could prepare."
+    }
+  },
+  "atrocity_notes": [
+    {
+      "told_in": "general",
+      "countries": [
+        "ottoman"
+      ],
+      "text": "In the summer of 1916 the Ottoman authorities had the Armenians still alive in the camps around Deir ez-Zor taken out in groups and killed. About 200,000 people were murdered there and along the river Khabur by the autumn."
+    },
+    {
+      "told_in": "russia",
+      "countries": [
+        "russia"
+      ],
+      "text": "The Russian army put down a revolt in Central Asia by killing whole communities. Estimates of the dead, with those who died while fleeing to China, run from about 100,000 to 500,000, most of them Kyrgyz and Kazakhs."
+    }
+  ],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "russia",
+      "italy",
+      "serbia",
+      "belgium",
+      "bulgaria"
+    ],
+    "truces": [],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "germany",
+      "lodz": "germany",
+      "brest_litovsk": "germany",
+      "vilna": "germany",
+      "riga": "russia",
+      "lemberg": "austria",
+      "przemysl": "austria",
+      "czernowitz": "russia",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "austria",
+      "nish": "bulgaria",
+      "uskub": "bulgaria",
+      "bucharest": "romania",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "russia",
+      "trebizond": "russia",
+      "kars": "russia",
+      "batum": "russia",
+      "baghdad": "ottoman",
+      "basra": "britain",
+      "jerusalem": "ottoman",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [],
+    "us_at_war": false
+  },
+  "because": {
+    "city:verdun": "the French army had held on, and the Germans now had to send their troops to the Somme",
+    "city:lille": "the attack on the Somme moved the front by only a few kilometres",
+    "government:russia": "Brusilov's victories had quietened the opposition for a while"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1916'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1916",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'First day on the Somme'",
+      "url": "https://en.wikipedia.org/wiki/First_day_on_the_Somme",
+      "seen": "page read",
+      "for": "57,470 casualties, 19,240 dead; shells that did not explode"
+    },
+    {
+      "title": "Wikipedia, 'Battle of the Somme'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_the_Somme",
+      "seen": "page read",
+      "for": "the aims, the French success in the south"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Somme 1916'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/somme-1916",
+      "seen": "page read",
+      "for": "almost 20,000 British dead on the first day; the deep German shelters"
+    },
+    {
+      "title": "Wikipedia, 'Armenian genocide'",
+      "url": "https://en.wikipedia.org/wiki/Armenian_genocide",
+      "seen": "page read",
+      "for": "more than 200,000 killed near Deir ez-Zor and on the Khabur between March and October 1916"
+    },
+    {
+      "title": "Armenian National Institute, 'Chronology of the Armenian Genocide'",
+      "url": "https://www.armenian-genocide.org/1916-2.html",
+      "seen": "page read",
+      "for": "Salih Zeki; reports of 200,000 killed by the middle of August; the fall of Erzincan"
+    },
+    {
+      "title": "Wikipedia, 'Deir ez-Zor camps'",
+      "url": "https://en.wikipedia.org/wiki/Deir_ez-Zor_camps",
+      "seen": "page read",
+      "for": "the camps"
+    },
+    {
+      "title": "Wikipedia, 'Central Asian revolt of 1916'",
+      "url": "https://en.wikipedia.org/wiki/Central_Asian_revolt_of_1916",
+      "seen": "page read",
+      "for": "the causes; estimates of 100,000 to 500,000 dead"
+    },
+    {
+      "title": "Wikipedia, 'Brusilov offensive'",
+      "url": "https://en.wikipedia.org/wiki/Brusilov_offensive",
+      "seen": "page read",
+      "for": "the Austro-Hungarian front"
+    }
+  ]
+}
