@@ -47,7 +47,7 @@
         "ottoman"
       ],
       "genocide": true,
-      "text": "Tens of thousands of deported Armenians were by now in Damascus, in other Syrian towns and in the land further south. The government had banned help for them, and it had threatened Muslims who hid Armenians with death. By one memoir of the time Cemal Pasha ordered that anyone who sheltered them in Damascus should be expelled from the city. How strictly this was carried out there is not known. In some places gendarmes and dealers sold women and girls. Families bought or took in children, some to save them and some to use them as servants."
+      "text": "Tens of thousands of deported Armenians were by now in Damascus, in other Syrian towns and in the land further south. Since the autumn of 1915 it had been treated as a crime in Aleppo and Damascus to help them, a traveller reported, and the government threatened Muslims who hid Armenians with death. How strictly this was carried out in Damascus is not known. A resident of Syria reported in 1916 that he had seen a market in Damascus where girls were sold. Families bought or took in children, some to save them and some to use them as servants."
     }
   ],
   "facts": {
@@ -189,10 +189,16 @@
       "for": "the ban on help for the deported people"
     },
     {
-      "title": "Article on Cemal Pasha as governor of Syria, Journal of Balkan and Near Eastern Studies (2025)",
-      "url": "https://www.tandfonline.com/doi/full/10.1080/19448953.2025.2481811",
-      "seen": "search summary only",
-      "for": "the order against sheltering Armenians in Damascus, from the memoir of an Ottoman civil officer; the date is not given"
+      "title": "The Treatment of Armenians in the Ottoman Empire (Bryce and Toynbee, 1916), Project Gutenberg",
+      "url": "https://www.gutenberg.org/ebooks/69630",
+      "seen": "passages read",
+      "for": "document 118: a foreign traveller in Aleppo and Damascus, September and October 1915, on aid as a criminal offence; document 143: parents asking people to take their children"
+    },
+    {
+      "title": "Armenian National Institute, 'Report by a resident of Syria on the condition of Armenian deportees, 27 November 1916'",
+      "url": "https://www.armenian-genocide.org/br-11-27-16-text.html",
+      "seen": "page read",
+      "for": "the market in Damascus"
     }
   ]
 }
