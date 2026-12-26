@@ -79,11 +79,17 @@ def _outrage(state: GameState, country: str) -> Event:
 
 
 def _join(state: GameState, country: str, partners: list[str]) -> list[Event]:
-    """Enter the war beside the partners that are fighting, against all their enemies."""
+    """Enter the war beside the partners that are fighting, against all their enemies. Of
+    partners who fight each other it joins only one: the one it is allied to already, or
+    the first. It stays out of the war between them."""
     nation = state.countries[country]
-    fighting = [p for p in partners if state.countries[p].at_war_with]
+    fighting: list[str] = []
+    for partner in sorted(partners, key=lambda p: p not in nation.allies):
+        enemies_of_partner = state.countries[partner].at_war_with
+        if enemies_of_partner and not enemies_of_partner & set(fighting):
+            fighting.append(partner)
     enemies = set().union(*(state.countries[p].at_war_with for p in fighting))
-    enemies -= {country, *fighting}
+    enemies -= {country, *partners}
     events = []
     for partner in fighting:
         nation.allies.add(partner)

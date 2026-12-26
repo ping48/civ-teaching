@@ -13,7 +13,6 @@ from dataclasses import asdict
 from unittest.mock import patch
 
 import pytest
-from fastapi.testclient import TestClient
 
 from obc.bots.bot import crisis_choice, respond_to_proposal, take_bot_turn
 from obc.engine import realwar
@@ -23,7 +22,7 @@ from obc.engine.dates import month_in_words
 from obc.engine.state import GameState
 from obc.server.app import create_app
 from obc.server.store import Store
-from tests.helpers import POWERS, assert_valid
+from tests.helpers import POWERS, assert_valid, browser_at
 
 VIEW_KEYS = {
     "country", "you", "countries", "tiles", "cities", "units", "visible", "phase", "date", "turn",
@@ -77,12 +76,44 @@ def test_a_whole_game_through_the_api(country, tmp_path):
     assert_valid(game.saved())
 
 
+def test_the_orders_that_no_bot_gives(tmp_path):
+    """Trains, idle cities, notice to end a ceasefire, and stopping the game."""
+    game = Player(Store(str(tmp_path / "saves.db")), "austria", seed=1)
+    while game.view["phase"] == "crisis":
+        game.order({"type": "crisis_choice", "option_id": crisis_choice(game.saved(), "austria")})
+
+    trains = ((army, to) for army, unit in game.view["units"].items() if unit["owner"] == "austria"
+              for to in game.client.get(f"/api/games/{game.id}/rail/{army}").json())
+    army, to = next(trains)
+    assert game.order({"type": "rail", "unit_id": army, "to": to})
+    assert game.view["units"][army]["hex"] == to
+
+    assert game.order({"type": "set_idle_cities", "item": "food"})
+    assert all(city["queue"] for city in game.view["cities"].values()
+               if city["controller"] == "austria")
+    assert not game.order({"type": "set_idle_cities", "item": "food"})  # none is idle now
+
+    assert not game.order({"type": "stop"})  # still at war
+    state = game.saved()
+    for nation in state.countries.values():
+        nation.will = 5  # tired of it all
+    game.store.save(game.id, state)
+    enemies = game.view["countries"]["austria"]["at_war_with"]
+    for enemy in enemies:
+        assert game.order({"type": "propose", "to": enemy, "kind": "ceasefire", "terms": {}})
+    assert game.get()["countries"]["austria"]["ceasefires"] == enemies
+    assert game.order({"type": "end_ceasefire", "target": "russia"})
+    assert game.view["events"][-1]["kind"] == "ceasefire_ending"
+    assert game.order({"type": "stop"})
+    assert (game.view["phase"], game.view["events"][-1]["kind"]) == ("ended", "player_stopped")
+
+
 class Player:
     """Someone at a browser. Every answer of the server is checked."""
 
     def __init__(self, store: Store, country: str, seed: int):
         self.store, self.country = store, country
-        self.client = TestClient(create_app(store))
+        self.client = browser_at(create_app(store))
         created = self.client.post("/api/games", json={"player": country, "seed": seed})
         assert created.status_code == 200, created.text
         self.id = created.json()["id"]

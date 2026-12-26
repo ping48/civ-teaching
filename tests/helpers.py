@@ -1,6 +1,7 @@
 """Small hand-drawn game states for tests."""
 
 import pytest
+from fastapi.testclient import TestClient
 
 from obc.engine.actions import Action, IllegalAction, apply_action
 from obc.engine.content import build_start_state, policies_of
@@ -68,6 +69,11 @@ def tiny_state(
         countries=countries, us_entry=0, crisis={}, proposals=[], pending_decisions=[],
         people={}, events=[],
     )
+
+
+def browser_at(app) -> TestClient:
+    """A client that asks for the address a player's browser asks for."""
+    return TestClient(app, base_url="http://127.0.0.1:8000")
 
 
 def war_start(player: str, seed: int) -> GameState:

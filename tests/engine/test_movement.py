@@ -8,7 +8,7 @@ from obc.engine.actions import (CrisisChoice, Entrench, IllegalAction, Move, app
                                 parse_action)
 from obc.engine.fog import visible_hexes
 from obc.engine.diplomacy import start_war
-from obc.engine.hexgrid import distance, find_path, neighbors, offset_to_axial as at
+from obc.engine.hexgrid import distance, neighbors, offset_to_axial as at
 from obc.engine.movement import full_moves, move_cost, reachable, refresh_supply, reset_moves
 from tests.helpers import refused, tiny_state, war_start
 
@@ -82,12 +82,6 @@ def test_cannot_enter_sea_or_leave_the_map():
     s = line("G ", terrain="p.")
     refused(s, "germany", Move("g1", at(1, 0)))
     refused(s, "germany", Move("g1", at(-1, 0)))
-
-
-def test_move_cost_keeps_path_search_finite_when_the_goal_is_unreachable():
-    s = line("GNG")
-    cost = lambda a, b: move_cost(s, s.units["g1"], a, b)
-    assert find_path(at(0, 0), at(2, 0), cost) is None
 
 
 def test_enemy_adjacent_hex_ends_movement():

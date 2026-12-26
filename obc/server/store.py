@@ -14,6 +14,10 @@ _TABLE = """CREATE TABLE IF NOT EXISTS games (
     phase TEXT NOT NULL, updated TEXT NOT NULL, state TEXT NOT NULL)"""
 
 
+class DamagedSave(Exception):
+    """What is stored for the game is not a state of it."""
+
+
 class Store:
     def __init__(self, path: str = "saves.db"):
         self.path = path
@@ -32,7 +36,10 @@ class Store:
             row = db.execute("SELECT state FROM games WHERE id = ?", (game_id,)).fetchone()
         if row is None:
             raise KeyError(game_id)
-        return GameState.from_dict(json.loads(row[0]))
+        try:
+            return GameState.from_dict(json.loads(row[0]))
+        except (ValueError, TypeError, LookupError, AttributeError) as error:
+            raise DamagedSave(game_id) from error
 
     def save(self, game_id: str, state: GameState) -> None:
         with self._database() as db:

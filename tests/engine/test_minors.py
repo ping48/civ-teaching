@@ -2,7 +2,7 @@ import copy
 
 import pytest
 
-from obc.engine import content
+from obc.engine import content, minors
 from obc.engine.content import ContentError, build_start_state, load_json, load_rules
 from obc.engine.diplomacy import declare_war, start_war
 from obc.engine.minors import month_end_minors
@@ -145,6 +145,23 @@ def test_a_joining_minor_does_not_fight_its_own_partners():
     declare_war(s, "germany", "france")
     month_end_minors(s)
     assert s.countries["greece"].at_war_with == {"germany"}
+
+
+def test_a_joining_minor_does_not_ally_with_partners_who_fight_each_other():
+    for former_ally, joined in ((None, "germany"), ("austria", "austria")):
+        s = game("1915-10")
+        for nation in s.countries.values():
+            nation.allies.clear()
+        if former_ally:
+            s.countries["bulgaria"].allies.add(former_ally)
+            s.countries[former_ally].allies.add("bulgaria")
+        for enemy in ("france", "austria"):
+            start_war(s, "germany", enemy)
+        start_war(s, "austria", "russia")
+        minors._join(s, "bulgaria", ["germany", "austria"])
+        bulgaria = s.countries["bulgaria"]
+        assert bulgaria.allies == {joined}
+        assert not {"germany", "austria"} & bulgaria.at_war_with
 
 
 def test_a_joining_minor_ends_an_alliance_with_an_enemy_of_its_partners():

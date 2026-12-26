@@ -1,10 +1,11 @@
 import json
 import re
+import sqlite3
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 
 import pytest
 import uvicorn
-from fastapi.testclient import TestClient
 
 from obc.bots.bot import crisis_choice, take_bot_turn
 from obc.__main__ import main
@@ -17,7 +18,7 @@ from obc.engine.state import Event
 from obc.server.app import create_app
 from obc.server.store import Store
 from obc.server.view import consequences, game_view
-from tests.helpers import POWERS
+from tests.helpers import POWERS, browser_at
 
 
 @pytest.fixture
@@ -27,7 +28,7 @@ def store(tmp_path):
 
 @pytest.fixture
 def client(store):
-    return TestClient(create_app(store))
+    return browser_at(create_app(store))
 
 
 def new_game(client, player="germany", seed=5) -> str:
@@ -394,9 +395,9 @@ def test_the_feed_holds_last_month_with_the_players_own_deeds_and_this_one_so_fa
                      and state.tiles[h].terrain != "." and not movement.unit_at(state, h))
     store.save(game_id, state)
     mine = [*do(type="attack", unit_id=ours.id, target=list(enemy.hex), commitment="probe"),
-            *do(type="propose", to="italy", kind="alliance", terms={}),
+            *do(type="propose", to="bulgaria", kind="alliance", terms={}),
             *do(type="declare_war", target="greece")]
-    assert "France attacked near" in mine[0] and "Italy has turned down" in mine[1]
+    assert "France attacked near" in mine[0] and "Bulgaria has turned down" in mine[1]
     assert "France has declared war on Greece." in mine
     assert told(client.get(f"/api/games/{game_id}").json()) == began + mine  # as they happen
 
@@ -439,7 +440,7 @@ def test_the_real_choice_is_not_always_in_one_place(client, store, tmp_path):
     positions = positions_of_the_historical_options(client, store)
     assert {0, 1, 2} <= set(positions)
     assert positions.count(0) < len(positions) / 2
-    again = TestClient(create_app(Store(store.path)))  # reloaded, with the same seed
+    again = browser_at(create_app(Store(store.path)))  # reloaded, with the same seed
     assert positions_of_the_historical_options(again, store) == positions
 
 
@@ -482,7 +483,7 @@ def test_reachable_does_not_show_where_unseen_armies_are(client, store):
 
 def test_a_lock_is_made_only_for_a_game_that_exists(store):
     app = create_app(store)
-    client = TestClient(app)
+    client = browser_at(app)
     for n in range(3):
         client.get(f"/api/games/nothing{n}")
         client.post(f"/api/games/nothing{n}/actions", json={"type": "stop"})
@@ -499,6 +500,39 @@ def test_the_port_can_be_chosen_but_not_the_host(monkeypatch, tmp_path, argv, po
     monkeypatch.setattr(uvicorn, "run", lambda app, **kwargs: calls.append(kwargs))
     main(argv)
     assert calls == [{"host": "127.0.0.1", "port": port}]
+
+
+@pytest.mark.parametrize("path", ["/docs", "/redoc", "/openapi.json"])
+def test_there_are_no_api_pages(client, path):
+    """They would load scripts from the internet."""
+    assert client.get(path).status_code == 404
+
+
+@pytest.mark.parametrize("host, status", [
+    ("127.0.0.1:8000", 200), ("localhost:8123", 200), ("localhost", 200),
+    ("evil.example", 400), ("evil.example:8000", 400), ("localhost.evil.example", 400)])
+def test_only_requests_to_this_computer_by_name_are_answered(client, host, status):
+    """A web page elsewhere can point a name of its own at 127.0.0.1."""
+    for path in ("/", "/api/countries"):
+        assert client.get(path, headers={"Host": host}).status_code == status
+
+
+@pytest.mark.parametrize("damaged", [
+    lambda saved: saved[:len(saved) // 2], lambda saved: "{}", lambda saved: "[]",
+    lambda saved: "null", lambda saved: saved.replace('"will"', '"wil"')])
+def test_a_damaged_save_says_so_and_leaves_the_others_alone(client, store, damaged):
+    sound, broken = new_game(client, "france"), new_game(client, "italy")
+    with closing(sqlite3.connect(store.path)) as db, db:
+        [saved] = db.execute("SELECT state FROM games WHERE id = ?", (broken,)).fetchone()
+        db.execute("UPDATE games SET state = ? WHERE id = ?", (damaged(saved), broken))
+    answers = [client.get(f"/api/games/{broken}"),
+               client.post(f"/api/games/{broken}/actions", json={"type": "stop"}),
+               client.post(f"/api/games/{broken}/end-turn", json={"turn": 0})]
+    for answer in answers:
+        assert (answer.status_code, answer.json()) == (
+            500, {"error": "This saved game is damaged and cannot be opened."})
+    assert {game["id"] for game in client.get("/api/games").json()} == {sound, broken}
+    assert client.get(f"/api/games/{sound}").status_code == 200
 
 
 def test_britain_is_briefed_as_a_guarantor_of_belgium(client):
@@ -547,7 +581,7 @@ class Resumed:
         self.game_id = new_game(self.client(), player, seed)
 
     def client(self):
-        return TestClient(create_app(Store(self.path)))
+        return browser_at(create_app(Store(self.path)))
 
     def request(self, method, suffix="", **kwargs):
         response = self.client().request(method, f"/api/games/{self.game_id}{suffix}", **kwargs)
@@ -794,7 +828,7 @@ def test_a_refused_offer_tells_the_player_why(client, store):
     game_id = new_game(client, "italy")
     to_war(client, store, game_id)
     body = client.post(f"/api/games/{game_id}/actions", json={
-        "type": "propose", "to": "britain", "kind": "alliance", "terms": {}}).json()
+        "type": "propose", "to": "romania", "kind": "alliance", "terms": {}}).json()
     [event] = body["events"]
     assert event["kind"] == "proposal_declined" and ": it " in event["text"]
     response = client.post(f"/api/games/{game_id}/actions", json={

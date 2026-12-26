@@ -15,6 +15,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from starlette.exceptions import HTTPException
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 from starlette.types import Scope
 
 import obc.bots  # noqa: F401 -- lets the computer powers answer offers
@@ -24,7 +25,7 @@ from obc.engine.actions import IllegalAction, apply_action, parse_action
 from obc.engine.content import load_json
 from obc.engine.fog import visible_hexes
 from obc.engine.state import GameState, Unit
-from obc.server.store import Store
+from obc.server.store import DamagedSave, Store
 from obc.server.view import game_view, visible_events
 
 WEB_DIR = Path(__file__).parent.parent / "web"
@@ -55,7 +56,10 @@ class Refused(Exception):
 
 
 def create_app(store: Store) -> FastAPI:
-    app = FastAPI(title="Over by Christmas")
+    # The pages FastAPI makes about an API load scripts from the internet.
+    app = FastAPI(title="Over by Christmas", docs_url=None, redoc_url=None, openapi_url=None)
+    # Else a web page elsewhere could reach the games by pointing its own name at this computer.
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
     locks: dict[str, threading.Lock] = {}
     app.state.locks = locks
 
@@ -69,6 +73,8 @@ def create_app(store: Store) -> FastAPI:
             return store.load(game_id)
         except KeyError:
             raise Refused(404, "There is no such saved game.") from None
+        except DamagedSave:
+            raise Refused(500, "This saved game is damaged and cannot be opened.") from None
 
     def load_with_army(game_id: str, unit_id: str) -> tuple[GameState, Unit]:
         """The game, and one of the player's armies in it."""
