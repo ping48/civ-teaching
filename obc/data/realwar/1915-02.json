@@ -1,0 +1,183 @@
+{
+  "date": "1915-02",
+  "general": {
+    "summary": "Germany declared the sea around Britain a war zone, in which its submarines would sink merchant ships without warning. In East Prussia the Germans drove out the last Russian troops and took many thousands of prisoners in the snow. British and French warships began to shell the forts at the entrance to the Dardanelles.",
+    "why": "Germany called its submarine campaign an answer to the British blockade: if Britain tried to starve Germany, Germany would try to starve Britain. By the old rules a warship had to stop a merchant ship, search it and let the crew get into boats before sinking it. A submarine that did this on the surface was easy to sink, so its commanders wanted to attack unseen. That meant killing sailors and passengers who had no chance to escape, and the United States warned Germany that it would be held responsible for American lives."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "Germany began its submarine campaign and won the 'winter battle' in Masuria. In Berlin bread was rationed from 22 February.",
+      "why": "The navy had only about twenty submarines for this, not all of them ready, and promised more than they could do. Bread cards made sure that everyone got a share, but a small one."
+    },
+    "austria": {
+      "summary": "Austria-Hungary won back Czernowitz, but its attacks in the Carpathians failed to reach Przemyśl.",
+      "why": "Whole units disappeared in the snow. By the spring the fighting in the mountains had cost both sides hundreds of thousands of men, dead, wounded, sick or captured."
+    },
+    "ottoman": {
+      "summary": "An Ottoman force crossed the desert and attacked the Suez Canal in Egypt at the beginning of February, and was beaten back. At the end of the month the army began to take the weapons away from its Armenian soldiers and to put them in labour units.",
+      "why": "The canal was Britain's road to India. The Armenian soldiers were treated as traitors because of the defeat at Sarikamish. Many of them were later killed by the guards of their units."
+    },
+    "france": {
+      "summary": "France began a new large attack in Champagne on 16 February, which cost it tens of thousands of men and moved the front by a few kilometres at most.",
+      "why": "The French wanted to stop the Germans from sending troops to the east. They found that even heavy shelling did not destroy every machine gun."
+    },
+    "britain": {
+      "summary": "British and French ships shelled the forts of the Dardanelles from 19 February.",
+      "why": "Winston Churchill, the minister for the navy, believed that ships alone could force the way to Constantinople and drive the Ottoman Empire out of the war. That would have opened a sea route to Russia."
+    },
+    "russia": {
+      "summary": "Russia lost a large part of one army in the forests near Augustów and had to leave East Prussia for good.",
+      "why": "A sudden German attack in a snowstorm surrounded part of the army. The Russian command had been slow to see the danger."
+    },
+    "italy": {
+      "summary": "Italy's leaders secretly wrote down what they would ask from Britain, France and Russia for joining the war.",
+      "why": "Austria-Hungary was still refusing to hand over land at once. The foreign minister, Sonnino, wanted to know which side would offer more."
+    }
+  },
+  "atrocity_notes": [
+    {
+      "told_in": "germany",
+      "countries": [
+        "germany",
+        "britain"
+      ],
+      "text": "Germany announced that its submarines would sink merchant ships around Britain without warning. In the course of the war between 13,000 and 15,000 British merchant seamen and fishermen lost their lives, most of them through submarines and mines."
+    }
+  ],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "russia",
+      "serbia",
+      "belgium"
+    ],
+    "truces": [],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "russia",
+      "lodz": "germany",
+      "brest_litovsk": "russia",
+      "vilna": "russia",
+      "riga": "russia",
+      "lemberg": "russia",
+      "przemysl": "austria",
+      "czernowitz": "austria",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "serbia",
+      "nish": "serbia",
+      "uskub": "serbia",
+      "bucharest": "romania",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "ottoman",
+      "trebizond": "ottoman",
+      "kars": "russia",
+      "batum": "russia",
+      "baghdad": "ottoman",
+      "basra": "britain",
+      "jerusalem": "ottoman",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [],
+    "us_at_war": false
+  },
+  "because": {
+    "city:czernowitz": "Austro-Hungarian troops won it back in a winter attack",
+    "city:konigsberg": "the winter battle in Masuria drove the last Russian army out of East Prussia"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1915'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1915",
+      "seen": "page read",
+      "for": "22 February for the start of the submarine campaign, 4-22 February for Masuria, 16 February for Champagne, the American warning"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'U-Boot-Krieg'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/u-boot-krieg",
+      "seen": "page read",
+      "for": "the prize rules and why submarines did not keep to them"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Winterschlacht in Masuren 1915'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/winterschlacht-in-masuren-1915",
+      "seen": "page read",
+      "for": "the battle and its prisoners"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Brotkarten und Brotbücher'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/alltagsleben/brotkarten-und-brotbuecher",
+      "seen": "page read",
+      "for": "bread cards in Berlin, February 1915"
+    },
+    {
+      "title": "Wikipedia, 'First Battle of Champagne'",
+      "url": "https://en.wikipedia.org/wiki/First_Battle_of_Champagne",
+      "seen": "page read",
+      "for": "French and German losses"
+    },
+    {
+      "title": "Wikipedia, 'First Suez Offensive'",
+      "url": "https://en.wikipedia.org/wiki/First_Suez_Offensive",
+      "seen": "page read",
+      "for": "the attack on the canal"
+    },
+    {
+      "title": "Wikipedia, 'Armenian genocide'",
+      "url": "https://en.wikipedia.org/wiki/Armenian_genocide",
+      "seen": "page read",
+      "for": "the decision of February 1915 to disarm the Armenian soldiers and the later killing of the labour battalions"
+    },
+    {
+      "title": "Wikipedia, 'Gallipoli campaign'",
+      "url": "https://en.wikipedia.org/wiki/Gallipoli_campaign",
+      "seen": "page read",
+      "for": "the shelling from 19 February; the aim"
+    },
+    {
+      "title": "Wikipedia, 'Sinking of the RMS Lusitania'",
+      "url": "https://en.wikipedia.org/wiki/Sinking_of_the_RMS_Lusitania",
+      "seen": "page read",
+      "for": "only 21 submarines at the start; the American warning"
+    },
+    {
+      "title": "Commonwealth War Graves Commission, Tower Hill Memorial leaflet; Insurance Day, 'We shall remember them'",
+      "url": "https://admin.cwgc.org/media/tjqilcwq/tower-hill-memorial.pdf",
+      "seen": "search summary only",
+      "for": "over 13,000 and about 14,600 merchant seamen dead"
+    }
+  ]
+}

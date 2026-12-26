@@ -1,0 +1,203 @@
+{
+  "date": "1915-04",
+  "general": {
+    "summary": "On 22 April the German army released chlorine, a poison gas, at Ypres. On the night of 24 April the Ottoman government arrested the leaders of the Armenian community in Constantinople, an act that is remembered as the beginning of the Armenian genocide: the planned destruction of a people. On 25 April British, French, Australian, New Zealand and Indian troops began to land at Gallipoli.",
+    "why": "The Ottoman Empire was ruled by the Committee of Union and Progress, a small group led by Talaat, Enver and Cemal Pasha. It wanted an empire dominated by Muslim Turks and saw the Christian Armenians as a danger, and it accused them all of helping Russia, although only a small number did. The war gave it the chance to act without foreign powers stepping in. Germany used gas because its generals hoped that it would break the deadlock of the trenches, although an international agreement of 1899 forbade it. The Allies landed at Gallipoli to open the sea route to Russia and to force the Ottoman Empire out of the war."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "On 22 April the German army released about 170 tons of chlorine from thousands of steel bottles near Ypres. Many hundreds of French and North African soldiers died, and thousands were injured.",
+      "why": "The chemist Fritz Haber had organized the attack. The army had not expected so much success and had too few reserves to use the gap. The Allies called the attack a crime, and within months they were using gas themselves."
+    },
+    "austria": {
+      "summary": "The fighting in the Carpathians died down, with hundreds of thousands lost. German troops arrived secretly in Galicia for a joint attack.",
+      "why": "Austria-Hungary could no longer hold its front alone. From now on Germany had more and more say in how it fought."
+    },
+    "ottoman": {
+      "summary": "From the night of 24 April Talaat Pasha's ministry had more than 200 Armenian writers, teachers, priests and politicians in Constantinople arrested; most of them were later killed. In the province of Van soldiers and armed bands had killed tens of thousands of Armenians in the villages, and the Armenians of the city of Van defended themselves from 20 April.",
+      "why": "The government said that it was dealing with a revolt. In fact killings and deportations, which means driving people from their homes, had begun before anyone in Van took up arms. By arresting the leaders first, it left the Armenians with no one to speak or organize for them. On 25 April the army also began to defend Gallipoli against the Allied landing, with great losses on both sides."
+    },
+    "france": {
+      "summary": "French troops were hit by the first gas cloud at Ypres and fell back. Others landed with the British at the Dardanelles.",
+      "why": "The men had no masks and did not know what the cloud was. British and Canadian troops closed most of the gap."
+    },
+    "britain": {
+      "summary": "British, Australian, New Zealand and Indian troops landed at Gallipoli on 25 April and got only a few kilometres inland. On 26 April Britain signed a secret treaty with Italy.",
+      "why": "The landings were badly planned: the maps were poor, one force came ashore in the wrong place, and the defenders held the hills. In the treaty Britain, France and Russia promised Italy land that belonged to Austria-Hungary and the Ottoman Empire."
+    },
+    "russia": {
+      "summary": "Russia held on to Galicia but did not see the great attack that was being prepared against it there.",
+      "why": "Its armies were spread out over a long front, and many soldiers had no rifle. Its commanders received reports of German troops arriving and did not act on them in time."
+    },
+    "italy": {
+      "summary": "On 26 April Italy signed the secret Treaty of London and promised to enter the war within a month.",
+      "why": "Britain, France and Russia offered Trento, South Tyrol, Trieste, Istria and part of Dalmatia. Austria-Hungary offered much less, and only after the war. The Italian parliament was not told."
+    }
+  },
+  "atrocity_notes": [
+    {
+      "told_in": "general",
+      "countries": [
+        "ottoman"
+      ],
+      "text": "From 24 April the Ottoman government arrested hundreds of Armenian leaders in Constantinople and other cities, and most of them were killed. This was part of the Armenian genocide, in which most historians count between 600,000 and 1.5 million dead."
+    },
+    {
+      "told_in": "general",
+      "countries": [
+        "germany",
+        "belgium",
+        "france"
+      ],
+      "text": "On 22 April the German army used deadly gas on a large scale for the first time, at Ypres. All the larger armies later used it. Estimates differ, but gas is thought to have killed up to 90,000 soldiers in the war and to have injured more than a million."
+    }
+  ],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "russia",
+      "serbia",
+      "belgium"
+    ],
+    "truces": [],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "russia",
+      "lodz": "germany",
+      "brest_litovsk": "russia",
+      "vilna": "russia",
+      "riga": "russia",
+      "lemberg": "russia",
+      "przemysl": "russia",
+      "czernowitz": "austria",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "serbia",
+      "nish": "serbia",
+      "uskub": "serbia",
+      "bucharest": "romania",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "ottoman",
+      "trebizond": "ottoman",
+      "kars": "russia",
+      "batum": "russia",
+      "baghdad": "ottoman",
+      "basra": "britain",
+      "jerusalem": "ottoman",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [],
+    "us_at_war": false
+  },
+  "because": {
+    "city:gallipoli": "Ottoman troops held the hills above the beaches where the Allies had landed",
+    "city:ypres": "British, Canadian, French and Belgian troops held the city against the gas attacks of April and May 1915"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1915'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1915",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "United States Holocaust Memorial Museum, 'The Armenian Genocide (1915-16): Overview'",
+      "url": "https://encyclopedia.ushmm.org/content/en/article/the-armenian-genocide-1915-16-overview",
+      "seen": "page read",
+      "for": "who ordered and carried out the genocide and why; at least 664,000 and possibly 1.2 million dead; children taken and converted"
+    },
+    {
+      "title": "Wikipedia, 'Armenian genocide'",
+      "url": "https://en.wikipedia.org/wiki/Armenian_genocide",
+      "seen": "page read",
+      "for": "the arrests ordered by Talaat; Van; the Committee's aims; 600,000 to 1.5 million dead"
+    },
+    {
+      "title": "Wikipedia, 'Deportation of Armenian intellectuals on 24 April 1915'",
+      "url": "https://en.wikipedia.org/wiki/Deportation_of_Armenian_intellectuals_on_24_April_1915",
+      "seen": "page read",
+      "for": "235 to 270 arrested; more than 80 survived"
+    },
+    {
+      "title": "Armenian National Institute, 'Chronology of the Armenian Genocide'",
+      "url": "https://www.armenian-genocide.org/1915-2.html",
+      "seen": "page read",
+      "for": "the arrests of 24 April; killings in the villages of Van; the defence of the city"
+    },
+    {
+      "title": "Wikipedia, 'Defense of Van (1915)'",
+      "url": "https://en.wikipedia.org/wiki/Defense_of_Van_(1915)",
+      "seen": "page read",
+      "for": "the killings of mid-April before the defence of the city"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Ypern 1915'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/ypern-1915",
+      "seen": "page read",
+      "for": "22 April; hundreds dead and thousands injured; the lack of reserves"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Giftgas'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/wissenschaft-und-forschung/giftgas",
+      "seen": "page read",
+      "for": "the ban of 1899; Haber; 180 tons; later use by all sides"
+    },
+    {
+      "title": "Wikipedia, 'Second Battle of Ypres'",
+      "url": "https://en.wikipedia.org/wiki/Second_Battle_of_Ypres",
+      "seen": "page read",
+      "for": "171 tons; estimates of 800 to 1,400 dead"
+    },
+    {
+      "title": "Wikipedia, 'Gallipoli campaign'",
+      "url": "https://en.wikipedia.org/wiki/Gallipoli_campaign",
+      "seen": "page read",
+      "for": "the landings and why they failed"
+    },
+    {
+      "title": "Wikipedia, 'Treaty of London (1915)'",
+      "url": "https://en.wikipedia.org/wiki/Treaty_of_London_(1915)",
+      "seen": "page read",
+      "for": "what Italy was promised"
+    },
+    {
+      "title": "Wikipedia, 'Chemical weapons in World War I'",
+      "url": "https://en.wikipedia.org/wiki/Chemical_weapons_in_World_War_I",
+      "seen": "page read",
+      "for": "the estimate of 90,000 dead and 1.3 million casualties"
+    }
+  ]
+}

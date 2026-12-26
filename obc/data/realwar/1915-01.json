@@ -1,0 +1,171 @@
+{
+  "date": "1915-01",
+  "general": {
+    "summary": "The armies in the west lay in trenches through the winter, and no one had found a way to break through. In the Caucasus the Ottoman attack at Sarikamish ended in disaster. On the night of 19 January German airships, called Zeppelins, dropped bombs on English towns and killed four people.",
+    "why": "An army in trenches could defend itself far more easily than another could attack it. Barbed wire stopped men, machine guns killed them, and the defender could bring up more soldiers by train faster than the attacker could walk. The generals tried new weapons, bigger guns and new places to attack. Bombs on towns were meant to frighten civilians and to damage ports, and they showed that people far behind the front were now targets too. The governments also began to see that the war would be decided by factories and food as much as by soldiers."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "Germany began to control its grain: at the end of the month the state took over the stocks of wheat, rye and flour.",
+      "why": "It had bought much of its food abroad before the war, and the blockade was cutting this off. In the east its army fired shells filled with tear gas at the Russians at Bolimów on 31 January, but in the cold the gas did little."
+    },
+    "austria": {
+      "summary": "On 23 January Austria-Hungary attacked across the Carpathian mountains in deep snow.",
+      "why": "About 130,000 people, most of them soldiers, were surrounded in the fortress of Przemyśl, and their food was running out. The commander, Conrad, wanted to save them. Many of the men he sent froze to death or fell ill before they met the enemy."
+    },
+    "ottoman": {
+      "summary": "The Ottoman army in the Caucasus was almost destroyed at Sarikamish. Estimates of its losses run from about 60,000 to 90,000 men, and very many of them froze to death or died of typhus.",
+      "why": "Enver Pasha had sent men through mountain passes in midwinter without tents, warm clothes or enough food. He and others in the government blamed the Armenians, a Christian people who lived on both sides of the border, although most Armenian soldiers had served loyally. This false charge soon had terrible results."
+    },
+    "france": {
+      "summary": "France went on attacking in Champagne in the cold and mud and gained very little ground.",
+      "why": "Its factories were only slowly learning to make enough heavy guns and shells. General Joffre believed that steady pressure would wear the Germans down."
+    },
+    "britain": {
+      "summary": "Zeppelins bombed Great Yarmouth and King's Lynn, and four people were killed. In London ministers agreed to plan an attack on the Dardanelles.",
+      "why": "Russia had asked for help against the Ottoman Empire. Some British leaders also hoped to find an easier way to win than attacking trenches in France."
+    },
+    "russia": {
+      "summary": "Russia won at Sarikamish and held on in Poland and in the Carpathians.",
+      "why": "Its soldiers were used to the cold and were nearer to their railways. But its factories could still make only a small part of the shells and rifles it needed."
+    },
+    "italy": {
+      "summary": "Italy was still neutral when an earthquake on 13 January killed about 30,000 people in the centre of the country, around Avezzano.",
+      "why": "The government sent soldiers to help. At the same time it went on asking Austria-Hungary for land as the price of staying out of the war."
+    }
+  },
+  "atrocity_notes": [
+    {
+      "told_in": "general",
+      "countries": [
+        "germany",
+        "britain"
+      ],
+      "text": "On 19 January German Zeppelins bombed towns in eastern England and killed four people. More than 1,400 people were killed in air raids on Britain during the war."
+    }
+  ],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "russia",
+      "serbia",
+      "belgium"
+    ],
+    "truces": [],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "russia",
+      "lodz": "germany",
+      "brest_litovsk": "russia",
+      "vilna": "russia",
+      "riga": "russia",
+      "lemberg": "russia",
+      "przemysl": "austria",
+      "czernowitz": "russia",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "serbia",
+      "nish": "serbia",
+      "uskub": "serbia",
+      "bucharest": "romania",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "ottoman",
+      "trebizond": "ottoman",
+      "kars": "russia",
+      "batum": "russia",
+      "baghdad": "ottoman",
+      "basra": "britain",
+      "jerusalem": "ottoman",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [],
+    "us_at_war": false
+  },
+  "because": {
+    "city:kars": "the Ottoman army that tried to take it was destroyed by cold and battle at Sarikamish",
+    "city:reims": "the French lines outside the city held, though German guns shelled it for most of the war"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1915'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1915",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'German bombing of Britain, 1914–1918'",
+      "url": "https://en.wikipedia.org/wiki/German_bombing_of_Britain,_1914–1918",
+      "seen": "page read",
+      "for": "four killed and 16 injured on 19 January; more than 1,400 killed in all"
+    },
+    {
+      "title": "Wikipedia, 'Battle of Sarikamish'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Sarikamish",
+      "seen": "page read",
+      "for": "the losses, frost and typhus, and Enver blaming the Armenians"
+    },
+    {
+      "title": "Armenian National Institute, 'Chronology of the Armenian Genocide'",
+      "url": "https://www.armenian-genocide.org/1915-1.html",
+      "seen": "page read",
+      "for": "a loss of 70,000 out of 85,000 men in its account; Enver's speech praising Armenian soldiers on 22 January"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Karpaten 1914/1915'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/karpaten-19141915",
+      "seen": "page read",
+      "for": "the attack of 23 January to relieve Przemyśl; snow"
+    },
+    {
+      "title": "Wikipedia, 'Battle of Bolimów'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Bolimów",
+      "seen": "page read",
+      "for": "tear gas shells, 31 January"
+    },
+    {
+      "title": "Wikipedia, 'Gallipoli campaign'",
+      "url": "https://en.wikipedia.org/wiki/Gallipoli_campaign",
+      "seen": "page read",
+      "for": "the planning of the attack"
+    },
+    {
+      "title": "Wikipedia, '1915 Avezzano earthquake'",
+      "url": "https://en.wikipedia.org/wiki/1915_Avezzano_earthquake",
+      "seen": "page read",
+      "for": "13 January; about 30,000 dead"
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "date": "1915-06",
+  "general": {
+    "summary": "The Russians were driven out of most of Galicia: Przemyśl fell on 3 June and Lemberg on 22 June. Italy began to attack along the river Isonzo. All over eastern Anatolia Armenians were being driven from their towns and killed.",
+    "why": "The Russian army had too few heavy guns, shells and even rifles, and its generals drew back to save it from being surrounded. The Armenians of Erzurum, Trebizond, Sivas and Harput were told to leave within days. Near Kemah, on the upper Euphrates, soldiers and armed bands killed many thousands of them in a few days. American, German and Swiss missionaries and consuls saw what was happening and reported it, so the world knew at the time. Germany, the Ottoman Empire's ally, was told by its own diplomats and did almost nothing, because it did not want to lose the alliance."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "Germany led the advance in Galicia. On 5 or 6 June the Kaiser secretly ordered submarines to leave large passenger ships alone.",
+      "why": "The government feared war with the United States. At home the first Socialist politicians openly asked for peace, while industrialists and professors demanded new land."
+    },
+    "austria": {
+      "summary": "Austria-Hungary won back Przemyśl and Lemberg, and held off the first Italian attacks on the Isonzo.",
+      "why": "German help had saved its eastern front. When the army returned to Galicia, it again punished people there whom it accused of having helped the Russians."
+    },
+    "ottoman": {
+      "summary": "The deportation and killing of the Armenians spread across the east of the empire. About 25,000 people are reported to have been killed at Kemah within four days in June.",
+      "why": "Orders came from Talaat Pasha's ministry and from the ruling party, and governors who objected were replaced. Assyrian and other Christians were killed as well, above all in the province of Diyarbekir under its governor, Mehmed Reshid. Kurdish and Turkish bands took part, often for loot."
+    },
+    "france": {
+      "summary": "France stopped its attack in Artois without having broken through.",
+      "why": "The Germans had built a second line of trenches out of reach of most of the French guns. Joffre began to plan an even larger attack for the autumn."
+    },
+    "britain": {
+      "summary": "At Gallipoli British and French troops attacked again and gained a few hundred metres.",
+      "why": "They were crowded on narrow beaches under fire, short of water, and many were ill. In Britain the new Ministry of Munitions began to build and control factories, and more and more women worked in them."
+    },
+    "russia": {
+      "summary": "Russia lost Galicia and in the summer began a retreat along the whole front.",
+      "why": "The government set up councils with factory owners to produce more weapons. In Moscow crowds attacked shops and homes of people with German names."
+    },
+    "italy": {
+      "summary": "Italy attacked along the Isonzo from 23 June, the first of twelve battles there.",
+      "why": "Its army had more men than the defenders but few heavy guns, and it had to attack uphill against trenches cut into rock."
+    }
+  },
+  "atrocity_notes": [
+    {
+      "told_in": "general",
+      "countries": [
+        "ottoman"
+      ],
+      "text": "In June the Armenians of Erzurum, Trebizond, Sivas, Harput and other towns were driven out, and many thousands were killed, among them about 25,000 reported dead at Kemah. In the province of Diyarbekir Assyrian and other Christians were killed as well."
+    }
+  ],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "russia",
+      "italy",
+      "serbia",
+      "belgium"
+    ],
+    "truces": [],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "russia",
+      "lodz": "germany",
+      "brest_litovsk": "russia",
+      "vilna": "russia",
+      "riga": "russia",
+      "lemberg": "austria",
+      "przemysl": "austria",
+      "czernowitz": "austria",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "serbia",
+      "nish": "serbia",
+      "uskub": "serbia",
+      "bucharest": "romania",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "ottoman",
+      "trebizond": "ottoman",
+      "kars": "russia",
+      "batum": "russia",
+      "baghdad": "ottoman",
+      "basra": "britain",
+      "jerusalem": "ottoman",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [],
+    "us_at_war": false
+  },
+  "because": {
+    "city:przemysl": "the breakthrough at Gorlice had forced the Russians to retreat",
+    "city:lemberg": "German and Austro-Hungarian armies had driven the Russians, who were short of shells, out of Galicia"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1915'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1915",
+      "seen": "page read",
+      "for": "5 June, 22 June and the peace debate in Germany"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "United States Holocaust Memorial Museum, 'The Armenian Genocide (1915-16): Overview'",
+      "url": "https://encyclopedia.ushmm.org/content/en/article/the-armenian-genocide-1915-16-overview",
+      "seen": "page read",
+      "for": "who ordered and carried out the genocide and why; at least 664,000 and possibly 1.2 million dead; children taken and converted"
+    },
+    {
+      "title": "Wikipedia, 'Armenian genocide'",
+      "url": "https://en.wikipedia.org/wiki/Armenian_genocide",
+      "seen": "page read",
+      "for": "Kemah; the convoys; the role of Germany"
+    },
+    {
+      "title": "Armenian National Institute, 'Chronology of the Armenian Genocide'",
+      "url": "https://www.armenian-genocide.org/1915-2.html",
+      "seen": "page read",
+      "for": "10 to 14 June at Kemah: 25,000 dead; Trebizond; Mardin"
+    },
+    {
+      "title": "Wikipedia, 'Sayfo'",
+      "url": "https://en.wikipedia.org/wiki/Sayfo",
+      "seen": "page read",
+      "for": "the killing of the Assyrian Christians; Talaat and local actors"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Gorlice-Tarnów 1915'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/gorlice-tarnow-1915",
+      "seen": "page read",
+      "for": "Lemberg on 22 June"
+    },
+    {
+      "title": "Wikipedia, 'Gorlice–Tarnów offensive'",
+      "url": "https://en.wikipedia.org/wiki/Gorlice–Tarnów_offensive",
+      "seen": "page read",
+      "for": "Przemyśl on 3 June"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Isonzo-Schlachten'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/isonzo",
+      "seen": "page read",
+      "for": "the first battles"
+    },
+    {
+      "title": "Wikipedia, 'Italian front (World War I)'",
+      "url": "https://en.wikipedia.org/wiki/Italian_front_(World_War_I)",
+      "seen": "page read",
+      "for": "Italian superiority in numbers; the high ground"
+    },
+    {
+      "title": "Wikipedia, 'Second Battle of Artois'",
+      "url": "https://en.wikipedia.org/wiki/Second_Battle_of_Artois",
+      "seen": "page read",
+      "for": "the end of the attack"
+    },
+    {
+      "title": "Wikipedia, 'Gallipoli campaign'",
+      "url": "https://en.wikipedia.org/wiki/Gallipoli_campaign",
+      "seen": "page read",
+      "for": "the June battles"
+    },
+    {
+      "title": "Eric Lohr on the Moscow riots of 26-29 May 1915 (Russian calendar)",
+      "url": "https://muse.jhu.edu/article/46157/pdf",
+      "seen": "search summary only",
+      "for": "the attacks on people of German name, in early June by the western calendar"
+    }
+  ]
+}

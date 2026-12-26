@@ -1,0 +1,177 @@
+{
+  "date": "1915-03",
+  "general": {
+    "summary": "On 18 March British and French battleships tried to force their way through the Dardanelles; three of them were sunk by mines and the attempt was given up. On 22 March the Austro-Hungarian fortress of Przemyśl surrendered to the Russians after months of hunger, with well over 100,000 men. In the west the British attacked at Neuve Chapelle and were stopped after three days.",
+    "why": "The ships failed because the minefields were protected by guns, and the guns could not be destroyed while the mines kept the ships away. The Allies now decided to land soldiers instead, and the Ottoman army used the next five weeks to prepare. At Neuve Chapelle the British broke into the German line with a short, heavy bombardment, but they could not send orders and fresh troops forward fast enough to use the gap. The same thing happened again and again on the western front for years. In secret Britain and France promised Russia that it would get Constantinople after the war, to keep it fighting."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "Germany held the front in the west with fewer men than its enemies and prepared a great attack in the east.",
+      "why": "General Falkenhayn feared that Austria-Hungary would collapse if it got no help. He decided to move strong forces to Galicia."
+    },
+    "austria": {
+      "summary": "The fortress of Przemyśl surrendered on 22 March. It was one of the empire's worst defeats.",
+      "why": "The garrison had eaten its horses and its last supplies. Three attempts to reach the city across the mountains in winter had failed, and they had cost many more men than were in the fortress."
+    },
+    "ottoman": {
+      "summary": "The Ottoman army and its German advisers stopped the Allied fleet at the Dardanelles on 18 March. In Syria, Lebanon and Palestine huge swarms of locusts began to eat the harvest.",
+      "why": "The victory gave the government new confidence. The loss of food in Syria came on top of the Allied blockade of the coast and the seizing of grain and animals for the army, and together they led to a famine. In the town of Zeitun and elsewhere soldiers began to arrest and drive out Armenians."
+    },
+    "france": {
+      "summary": "France ended its attack in Champagne on 17 March after heavy losses.",
+      "why": "The French command counted on wearing the enemy down. In fact the attackers had lost far more men than the defenders."
+    },
+    "britain": {
+      "summary": "The British army, with a large Indian force, attacked at Neuve Chapelle from 10 to 13 March and lost over 11,000 men, killed, wounded or missing. The navy lost ships and hundreds of men in the Dardanelles.",
+      "why": "On the first day at Neuve Chapelle the guns used up more shells than British factories could make in two weeks. Britain also announced that it would stop all goods going to or from Germany by sea."
+    },
+    "russia": {
+      "summary": "Russia took Przemyśl, one of the largest fortresses in Europe, and stood on the passes of the Carpathians.",
+      "why": "Its army had starved the fortress out and did not storm it again. But the winter battles had used up its trained men and its shells, and it was now badly prepared for an attack."
+    },
+    "italy": {
+      "summary": "Early in March Italy secretly gave Britain a list of the lands it wanted in return for joining the war. It went on negotiating with Austria-Hungary at the same time.",
+      "why": "The attack on the Dardanelles made Italy's leaders fear that the war might be decided without them. Most of parliament and the public did not know about the talks."
+    }
+  },
+  "atrocity_notes": [
+    {
+      "told_in": "ottoman",
+      "countries": [
+        "ottoman"
+      ],
+      "text": "Swarms of locusts, the Allied blockade of the coast and the army's seizing of grain began a famine in Syria and Mount Lebanon. By 1918 it had killed several hundred thousand people; estimates run from about 200,000 in Mount Lebanon alone to 500,000 in the whole region."
+    }
+  ],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "russia",
+      "serbia",
+      "belgium"
+    ],
+    "truces": [],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "russia",
+      "lodz": "germany",
+      "brest_litovsk": "russia",
+      "vilna": "russia",
+      "riga": "russia",
+      "lemberg": "russia",
+      "przemysl": "russia",
+      "czernowitz": "austria",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "serbia",
+      "nish": "serbia",
+      "uskub": "serbia",
+      "bucharest": "romania",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "ottoman",
+      "trebizond": "ottoman",
+      "kars": "russia",
+      "batum": "russia",
+      "baghdad": "ottoman",
+      "basra": "britain",
+      "jerusalem": "ottoman",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [],
+    "us_at_war": false
+  },
+  "because": {
+    "city:przemysl": "its garrison had no food left after a siege of 133 days",
+    "city:constantinople": "mines and guns stopped the Allied fleet in the Dardanelles in March 1915",
+    "city:gallipoli": "the Ottoman army prepared its defences there after the attack by sea had failed"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1915'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1915",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Gallipoli campaign'",
+      "url": "https://en.wikipedia.org/wiki/Gallipoli_campaign",
+      "seen": "page read",
+      "for": "18 March; the mines; the decision to land"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Dardanellen-Offensive 1915'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/dardanellen-offensive-1915",
+      "seen": "page read",
+      "for": "the failed attempt by sea"
+    },
+    {
+      "title": "Wikipedia, 'Siege of Przemyśl'",
+      "url": "https://en.wikipedia.org/wiki/Siege_of_Przemyśl",
+      "seen": "page read",
+      "for": "133 days, starvation, 117,000 men surrendered on 22 March"
+    },
+    {
+      "title": "Wikipedia, 'Battle of Neuve Chapelle'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Neuve_Chapelle",
+      "seen": "page read",
+      "for": "7,000 British and 4,200 Indian losses; shells used on the first day equal to 17 days' production"
+    },
+    {
+      "title": "Wikipedia, 'Constantinople Agreement'",
+      "url": "https://en.wikipedia.org/wiki/Constantinople_Agreement",
+      "seen": "page read",
+      "for": "the secret promise to Russia, 4 March to 10 April"
+    },
+    {
+      "title": "Wikipedia, '1915 Ottoman Syria locust infestation'",
+      "url": "https://en.wikipedia.org/wiki/1915_Ottoman_Syria_locust_infestation",
+      "seen": "page read",
+      "for": "March to October 1915; the harvests destroyed"
+    },
+    {
+      "title": "Wikipedia, 'Great Famine of Mount Lebanon'",
+      "url": "https://en.wikipedia.org/wiki/Great_Famine_of_Mount_Lebanon",
+      "seen": "page read",
+      "for": "causes and estimates of the dead"
+    },
+    {
+      "title": "Wikipedia, 'First Battle of Champagne'",
+      "url": "https://en.wikipedia.org/wiki/First_Battle_of_Champagne",
+      "seen": "page read",
+      "for": "the losses"
+    }
+  ]
+}
