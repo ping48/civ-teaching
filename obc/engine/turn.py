@@ -8,7 +8,7 @@ in rules.json -> turn.
 from collections.abc import Callable
 
 from obc.engine import (crisis, diplomacy, economy, homefront, judgement, letters, minors,
-                        movement, naval, news, research)
+                        movement, naval, news, realwar, research)
 from obc.engine.actions import Entrench, IllegalAction, apply_action
 from obc.engine.content import build_start_state, load_rules
 from obc.engine.dates import month_after
@@ -47,6 +47,7 @@ def end_turn(state: GameState, take_bot_turn: Callable[[GameState, str], None]) 
     if state.phase == "ended":
         raise IllegalAction("The game is over.")
     already_logged = state.events_at_end_turn = len(state.events)
+    state.events_at_last_opening = state.events_at_opening
     for country in TURN_ORDER:
         match state.countries[country].controller:
             case "bot":
@@ -107,6 +108,8 @@ def _open_month(state: GameState) -> list[Event]:
         nation.enemies_this_month = set(nation.at_war_with)
         events += homefront.offer_decisions(state, country)
     state.events += events
+    state.events_at_opening = len(state.events)
+    state.divergences = realwar.divergences(state, state.player)
     return events
 
 

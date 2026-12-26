@@ -86,8 +86,10 @@ def game_view(state: GameState) -> dict:
         "phase": state.phase,
         "date": state.date,
         "turn": state.turn,
-        # Since the player last pressed End Turn.
-        "events": visible_events(state, state.events[state.events_at_end_turn:]),
+        # All of last month, the player's own orders included, and this month so far.
+        "events": visible_events(state, state.events[
+            state.events_at_end_turn if state.events_at_last_opening is None
+            else state.events_at_last_opening:]),
         # Those of the month that has just ended, and all since the war began.
         "letters": letters.letters_for_player(state),
         "letters_received": letters.letters_received(state),
@@ -143,15 +145,11 @@ def visible_events(state: GameState, events: list[Event]) -> list[dict]:
 
 
 def _realwar(state: GameState) -> dict:
-    """What really happened: up to this step of the crisis, in this month of the war, or at
-    the end; and where the player's war has gone another way."""
-    if state.phase == "crisis":
-        account = realwar.prologue_for(state, state.player)
-    elif state.phase == "ended":
-        account = realwar.ending_for(state, state.player)
-    else:
-        account = realwar.realwar_for(state.date, state.player)
-    return account | {"divergences": realwar.divergences(state, state.player)}
+    """What really happened, and where the player's war had gone another way by then."""
+    differences = state.divergences if state.phase == "war" else None
+    if differences is None:  # at the end, or in a game saved before they were kept
+        differences = realwar.divergences(state, state.player)
+    return realwar.account_for(state, state.player) | {"divergences": differences}
 
 
 def _people(state: GameState) -> list[dict]:

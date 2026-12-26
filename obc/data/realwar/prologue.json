@@ -149,6 +149,43 @@
       }
     }
   },
+  "closing": {
+    "label": "How the war began, 1 to 6 August 1914",
+    "general": {
+      "summary": "Germany declared war on Russia on 1 August and on France on 3 August. On 4 August German troops marched into Belgium, a neutral country, and Britain declared war on Germany. The quarrel over Serbia had become a war between most of the great powers.",
+      "why": "No single step made the war certain, but each one made the next harder to avoid. Germany promised Austria-Hungary its support whatever it did, Austria-Hungary chose war with Serbia, Russia called up its army to protect Serbia, and Germany's war plan then meant an attack on France through Belgium. Every government feared that giving way would cost it its friends or its power. Historians still disagree about how to share out the responsibility. Many give the largest part to the leaders in Vienna and Berlin, and others stress that all the great powers took risks."
+    },
+    "by_country": {
+      "germany": {
+        "summary": "Germany declared war on Russia on 1 August and on France on 3 August. On 4 August its army marched into Belgium.",
+        "why": "Its war plan was to beat France first, before Russia was ready. The quickest way led through Belgium, although Prussia had promised in 1839 to respect that country's neutrality."
+      },
+      "austria": {
+        "summary": "Austria-Hungary was already at war with Serbia. On 6 August it also declared war on Russia.",
+        "why": "Its ally Germany was now fighting Russia and expected its help. So its army had to fight on two fronts, and it was not strong enough for that."
+      },
+      "ottoman": {
+        "summary": "The Ottoman Empire signed a secret alliance with Germany at the beginning of August, called up its army and declared itself neutral.",
+        "why": "Its leaders feared Russia and wanted a strong protector, but the ministers did not agree and the army was not ready."
+      },
+      "france": {
+        "summary": "France called up its army on 1 August. Two days later Germany declared war on it.",
+        "why": "France was allied with Russia, and Germany's war plan began with an attack on France."
+      },
+      "britain": {
+        "summary": "Britain declared war on Germany on 4 August, after German troops had entered Belgium.",
+        "why": "The attack on Belgium settled an argument in the British cabinet, though many ministers also feared a Germany that ruled the whole continent."
+      },
+      "russia": {
+        "summary": "Germany declared war on Russia on 1 August, because Russia had not stopped its mobilization.",
+        "why": "Russia had called up its army to support Serbia, and its generals were afraid of being the last ones ready."
+      },
+      "italy": {
+        "summary": "Italy declared itself neutral at the beginning of August.",
+        "why": "It said that its alliance with Germany and Austria-Hungary was for defence and that its allies had attacked. Its long coast also lay open to the British and French fleets, and most Italians did not want to fight."
+      }
+    }
+  },
   "facts": {
     "belligerents": [
       "germany",
@@ -348,6 +385,12 @@
       "url": "https://encyclopedia.1914-1918-online.net/article/july-crisis-1914/",
       "seen": "search summary only",
       "for": "that the question has divided historians for a hundred years (the site did not answer when the page was opened)"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "passages read",
+      "for": "the declarations of war, mobilizations and declarations of neutrality of 1 to 6 August 1914"
     }
   ]
 }

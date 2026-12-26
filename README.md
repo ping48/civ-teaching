@@ -3,8 +3,8 @@
 A strategy game about the First World War, played alone in a browser. You choose one of seven
 countries (Germany, Austria-Hungary, the Ottoman Empire, France, Britain, Russia or Italy) and lead
 it from the July Crisis of 1914 to November 1918. The computer runs the others. Letters come from
-two invented people your country follows, and every month a panel headed "In the real war" says what
-really happened and why.
+two invented people your country follows. When a month is over, a panel headed "In the real war"
+says beside its results what really happened in it and why.
 
 It is meant for high school students, aged about 14 to 18, who are learning about the war: they are
 free to decide differently from the leaders of 1914, and should find out what stood in their way.
@@ -49,7 +49,9 @@ you started the server from.
 7. **Research** and **Home front**: new weapons and methods, rationing, conscription, censorship,
    and the decisions your government has to take.
 8. **Diplomacy**: offers to other countries, and theirs to you.
-9. **This month** and **Letters**: what has happened, and who has written.
+9. **This month** and **Letters**: what you ordered last month and what came of it, and who has
+   written. The panel below, "In the real war", tells of the same month in reality. It never tells
+   of the month you are playing, so that it does not give away what the real government decided.
 10. **End Turn** (or Enter) ends the month. The game ends in November 1918, or when all the fighting
     has stopped. Once your country has fought and is out of the war, you can also stop there.
 
@@ -84,7 +86,7 @@ table.
 | File | What it holds |
 | --- | --- |
 | `realwar/1914-08.json` to `1918-11.json` | "In the real war" for each of the 52 months: the general account, one for each country, atrocities, and how things stood |
-| `realwar/prologue.json`, `realwar/ending.json` | The same for the July Crisis and for the end of the war |
+| `realwar/prologue.json`, `realwar/ending.json` | The same for the July Crisis, for how the war began, and for its end |
 | `letters/<country>.json` | The 785 letters, diary pages and postcards, and when each may be sent |
 | `people.json` | The 14 people followed. They are invented composites, and labelled so in the game |
 | `crisis.json` | The July Crisis: the steps, the choices and what they do |
@@ -171,7 +173,12 @@ A teacher should not let students conclude that the real governments had only to
   games.
 - A soldier whose army is driven back with heavy losses every month can be silent for 6 to 10 months:
   there are not enough letters for that. In a country that stays neutral to the end, the letters run
-  out during 1916 to 1918, and then none come for 10 months or more.
+  out between autumn 1916 and spring 1918. When we simulated this for each country, every person had
+  a gap of 10 to 34 months. In a game we played as a neutral Italy, nothing came after August 1917.
+- A decision that comes up later than it really did, because its conditions were not met before, can
+  still be given away: the accounts of the months since then may say what the real government chose.
+  General Diaz, for example, replaced Cadorna in November 1917, and that decision can wait until
+  December. In three games played by the computer alone none of about 50 decisions came late.
 - If the Ottoman Empire enters the war only in December 1915 or later, a diary page from Damascus
   still tells of the deportations of 1915. In that game they happened while the empire was neutral.
   The real government used the war as its cover.

@@ -4,7 +4,7 @@
 import { button, element, monthName } from "./dom.js";
 import { letterList } from "./letters.js";
 import { inText } from "./places.js";
-import { realWarPanel } from "./realwar.js";
+import { realWarButton, realWarPanel } from "./realwar.js";
 
 /** The wars still going on, as "A is at war with B, and C is at war with D", or "". */
 export function warsLeft({ countries }) {
@@ -48,7 +48,9 @@ export function endingPage(view, playAgain) {
     element("p", { className: "narrative" }, verdict.summary),
     ...(view.letters_received.length ? [element("h2", {}, "The letters you received"),
       letterList(view.letters_received)] : []),
-    ...(isPeace ? [] : [realWarPanel(view.realwar, you.name)]),
+    ...(isPeace ? [] : [realWarPanel(view.realwar, you.name,
+      ...(view.realwar.month ? [realWarButton(`Read of ${monthName(view.realwar.month)}, the last `
+        + "month of your game", view.realwar.month)] : []))]),
     button("Play again", playAgain, { className: "main" }),
   ];
 }

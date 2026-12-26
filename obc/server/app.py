@@ -138,15 +138,15 @@ def create_app(store: Store) -> FastAPI:
 
     @app.get("/api/games/{game_id}/realwar/{month}")
     def real_month(game_id: str, month: str) -> dict:
-        """What really happened in a month that has begun in the game, as the view tells it
-        of the current one. The differences are only known for now, and left empty."""
+        """What really happened in a month that is over in the game, as the view tells it of
+        the last one. The differences are only known for that one, and left empty."""
         with lock(game_id):
             state = load(game_id)
         if month not in realwar.months() or state.phase == "crisis":
             raise Refused(404, "There is no account of that month.")
-        if month > state.date:
-            raise Refused(404, "That month has not come yet.")
-        return realwar.realwar_for(month, state.player) | {"divergences": []}
+        if month not in realwar.months_over(state):
+            raise Refused(404, "That month is not over yet.")
+        return realwar.realwar_for(month, state.player) | {"month": month, "divergences": []}
 
     @app.post("/api/games/{game_id}/actions")
     def act(game_id: str, action: dict) -> dict:

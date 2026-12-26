@@ -18,8 +18,10 @@ obc/data/realwar holds one file for every month of the war, named after it, with
                           holds until a later month gives another. It reads on after the
                           word "because"
 
-and two files besides: prologue.json, on the July Crisis, and ending.json, on how the war
-ended. This module only reads. Nothing here has any effect on the game.
+and two files besides: prologue.json, on the July Crisis and, as "closing", on how the war
+began; and ending.json, on how it ended. The player reads of a month only when it is over in
+the game: what the real governments chose must not be told while the player still has to
+choose. This module only reads. Nothing here has any effect on the game.
 """
 
 from collections.abc import Callable
@@ -41,6 +43,36 @@ def months() -> list[str]:
     while dates[-1] < LAST_MONTH:
         dates.append(month_after(dates[-1]))
     return dates
+
+
+def months_over(state: GameState) -> list[str]:
+    """The months of the war that are over in this game: those that may be read about."""
+    if state.phase == "crisis" or state.ending == "peace_1914":
+        return []
+    # The war ends with the end of a month; only the player can stop in the middle of one.
+    is_last_over = state.phase == "ended" and state.ending != "player_stopped"
+    return [date for date in months()
+            if date < state.date or (date == state.date and is_last_over)]
+
+
+def account_for(state: GameState, country: str) -> dict:
+    """What to tell the player now: what had happened before this step of the crisis, or in
+    the month just past, or how the war began or ended. "month" is the last that is over."""
+    past = months_over(state)
+    if state.phase == "crisis":
+        account = prologue_for(state, country)
+    elif state.phase == "ended":
+        account = ending_for(state, country)
+    elif past:
+        account = realwar_for(past[-1], country)
+    else:
+        account = _account(load_json("realwar/prologue.json")["closing"], country)
+    return account | {"month": past[-1] if past else None}
+
+
+def _account(entry: dict, country: str) -> dict:
+    return {"label": entry["label"], "general": entry["general"],
+            "yours": entry["by_country"][country], "atrocity_notes": []}
 
 
 def realwar_for(date: str, country: str) -> dict:
@@ -69,8 +101,7 @@ def prologue_for(state: GameState, country: str) -> dict:
     governments did next is for the following step to tell: here it would give away
     which of the player's choices was theirs."""
     entry = load_json("realwar/prologue.json")["steps"][crisis.crisis_view(state, country)["step"]]
-    return {"label": entry["label"], "general": entry["general"],
-            "yours": entry["by_country"][country], "atrocity_notes": []}
+    return _account(entry, country)
 
 
 def ending_for(state: GameState, country: str) -> dict:
@@ -80,8 +111,7 @@ def ending_for(state: GameState, country: str) -> dict:
         entry = endings["peace_1914"]
         return {"label": entry["label"], "general": entry["general"], "yours": None,
                 "atrocity_notes": []}
-    return {"label": endings["war"]["label"], "general": endings["war"]["general"],
-            "yours": endings["war"]["by_country"][country], "atrocity_notes": []}
+    return _account(endings["war"], country)
 
 
 @cache
@@ -101,7 +131,9 @@ def divergences(state: GameState, country: str) -> list[str]:
     most significant first: who is in the war, then whose government has fallen, then who
     holds which city, and in each the reader's own country before the others.
 
-    The game is compared with the end of the last month that is over in it."""
+    The real war is taken as it stood at the end of the last month that is over in the game.
+    So must the game be: turn.py asks as each month opens, before anyone has acted, and keeps
+    the answer in state.divergences."""
     past = _facts_so_far(state)
     if not past:
         return []
@@ -116,10 +148,7 @@ def _facts_so_far(state: GameState) -> list[tuple[str, dict]]:
     nothing to compare the game with."""
     if state.phase == "crisis" or state.ending == "peace_1914":
         return []
-    # The war ends with the end of a month; only the player can stop in the middle of one.
-    is_last_over = state.phase == "ended" and state.ending != "player_stopped"
-    over = [date for date in months()
-            if date < state.date or (date == state.date and is_last_over)]
+    over = months_over(state)
     if not _written().issuperset(over):
         return []  # what is not written cannot be compared
     return [("1914-07", load_json("realwar/prologue.json")),

@@ -8,7 +8,7 @@ from fastapi.testclient import TestClient
 
 from obc.bots.bot import crisis_choice, take_bot_turn
 from obc.__main__ import main
-from obc.engine import crisis, economy, homefront, letters, naval, realwar, turn
+from obc.engine import crisis, economy, homefront, letters, movement, naval, realwar, turn
 from obc.engine.actions import apply_action, parse_action
 from obc.engine.fog import visible_hexes
 from obc.engine.hexgrid import neighbors
@@ -376,16 +376,39 @@ def test_the_submarine_report_holds_no_british_number(client, store, player):
     assert report["data"] == {}
 
 
-def test_events_are_those_since_the_last_end_turn(client, store):
-    game_id = new_game(client)
-    to_war(client, store, game_id)
-    view = client.post(f"/api/games/{game_id}/actions",
-                       json={"type": "declare_war", "target": "italy"}).json()["view"]
-    ours = {"country": "germany", "target": "italy"}
-    assert any(e["data"] == ours for e in view["events"])
+def test_the_feed_holds_last_month_with_the_players_own_deeds_and_this_one_so_far(client, store):
+    def told(view):
+        return [event["text"] for event in view["events"]]
+
+    def do(**action):
+        response = client.post(f"/api/games/{game_id}/actions", json=action)
+        assert response.status_code == 200, response.text
+        return [event["text"] for event in response.json()["events"]]
+
+    game_id = new_game(client, "france")
+    began = told(to_war(client, store, game_id))
+    state = store.load(game_id)
+    ours = next(u for u in state.units.values() if u.owner == "france")
+    enemy = next(u for u in state.units.values() if u.owner == "germany")
+    enemy.hex = next(h for h in neighbors(ours.hex) if h in state.tiles
+                     and state.tiles[h].terrain != "." and not movement.unit_at(state, h))
+    store.save(game_id, state)
+    mine = [*do(type="attack", unit_id=ours.id, target=list(enemy.hex), commitment="probe"),
+            *do(type="propose", to="italy", kind="alliance", terms={}),
+            *do(type="declare_war", target="greece")]
+    assert "France attacked near" in mine[0] and "Italy has turned down" in mine[1]
+    assert "France has declared war on Greece." in mine
+    assert told(client.get(f"/api/games/{game_id}").json()) == began + mine  # as they happen
+
     body = client.post(f"/api/games/{game_id}/end-turn", json={"turn": 1}).json()
-    assert body["events"] == body["view"]["events"]
-    assert not any(e["data"] == ours for e in body["view"]["events"])
+    after = told(body["view"])
+    assert after[:len(mine)] == mine  # and beside what the others did
+    assert not set(after) & set(began)
+    assert after[len(mine):] == [event["text"] for event in body["events"]
+                                 if event["text"] in after[len(mine):]]
+    assert told(client.get(f"/api/games/{game_id}").json()) == after
+    view = client.post(f"/api/games/{game_id}/end-turn", json={"turn": 2}).json()["view"]
+    assert not set(mine) & set(told(view))  # old news
 
 
 def positions_of_the_historical_options(client, store) -> list[int]:
@@ -862,21 +885,58 @@ def real_months(client, game_id, *dates) -> list:
     return [client.get(f"/api/games/{game_id}/realwar/{date}") for date in dates]
 
 
-def test_the_view_tells_of_the_real_war_in_each_part_of_the_game(client, store):
+def test_the_view_tells_of_the_month_just_past_and_at_the_end_of_the_whole_war(client, store):
     game_id = new_game(client, "ottoman")
     view = to_war(client, store, game_id)
+    assert view["realwar"]["month"] is None
+    assert view["realwar"]["label"].startswith("How the war began")
+    view = client.post(f"/api/games/{game_id}/end-turn", json={"turn": 1}).json()["view"]
     account = realwar.realwar_for("1914-08", "ottoman")
-    assert view["realwar"] == account | {"divergences": []}
+    assert view["date"] == "1914-09" and view["realwar"].items() >= account.items()
     state = store.load(game_id)
-    state.cities["paris"].controller = "germany"
-    state.date, state.turn = "1914-10", 3
-    state.events.append(Event("city_taken", 2, ["*"], "", {"city": "paris"}))
-    assert any("Paris" in text for text in game_view(state)["realwar"]["divergences"])
     state.phase, state.ending = "ended", "player_stopped"
     assert game_view(state)["realwar"]["label"] == "How the real war ended"
+    assert game_view(state)["realwar"]["month"] == "1914-08"
     state.ending = "peace_1914"
     ended = game_view(state)["realwar"]
     assert "28 July" in ended["general"]["summary"] and ended["divergences"] == []
+
+
+def test_the_differences_are_those_at_the_end_of_the_month_just_past(client, store):
+    """What the player does now is compared with history only when this month is over too."""
+    game_id = new_game(client)
+    to_war(client, store, game_id)
+    client.post(f"/api/games/{game_id}/end-turn", json={"turn": 1})
+    before = client.get(f"/api/games/{game_id}").json()["realwar"]["divergences"]
+    assert before == realwar.divergences(store.load(game_id), "germany")
+    view = client.post(f"/api/games/{game_id}/actions",
+                       json={"type": "declare_war", "target": "italy"}).json()["view"]
+    assert view["realwar"]["divergences"] == before
+    view = client.post(f"/api/games/{game_id}/end-turn", json={"turn": 2}).json()["view"]
+    assert any("Italy is already in the war" in text for text in view["realwar"]["divergences"])
+    old = store.load(game_id)
+    old.divergences = None  # as in a game saved before they were kept
+    assert game_view(old)["realwar"]["divergences"] == view["realwar"]["divergences"]
+
+
+@pytest.mark.parametrize("decision", homefront.decisions().values(), ids=lambda one: one["id"])
+def test_no_real_choice_can_be_read_while_the_decision_is_open(client, store, decision):
+    """Whatever the player opens tells of months before the one in which he decides."""
+    game_id = new_game(client, decision["country"])
+    to_war(client, store, game_id)
+    state = store.load(game_id)
+    months = realwar.months()
+    for date in months[months.index(decision["from"]):months.index(decision["until"]) + 1]:
+        state.date, state.turn = date, months.index(date) + 1
+        state.pending_decisions = [{"id": decision["id"], "country": state.player}]
+        store.save(game_id, state)
+        view = client.get(f"/api/games/{game_id}").json()
+        assert [one["id"] for one in view["decisions"]] == [decision["id"]]
+        assert (view["realwar"]["month"] or "") < date
+        answers = real_months(client, game_id, *months[months.index(date) - 1:][:3])
+        if date != months[0]:
+            assert answers.pop(0).status_code == 200
+        assert all(answer.status_code == 404 for answer in answers)
 
 
 def test_each_step_of_the_crisis_brings_its_own_real_history(client, store):
@@ -888,20 +948,21 @@ def test_each_step_of_the_crisis_brings_its_own_real_history(client, store):
     assert len(set(labels)) == 4
 
 
-def test_a_past_month_can_be_read_and_a_coming_one_cannot(client, store):
+def test_a_past_month_can_be_read_and_the_one_being_played_cannot(client, store):
     game_id = new_game(client, "ottoman")
     assert real_months(client, game_id, "1914-08")[0].status_code == 404  # not begun yet
     to_war(client, store, game_id)
     state = store.load(game_id)
     state.date = "1914-10"
     store.save(game_id, state)
-    past, now, coming, before, nonsense = real_months(
-        client, game_id, "1914-08", "1914-10", "1914-11", "1914-07", "..%2Fprologue")
-    assert past.json() == realwar.realwar_for("1914-08", "ottoman") | {"divergences": []}
-    assert now.status_code == 200
-    for refused in (coming, before, nonsense):
+    past, last, now, before, nonsense = real_months(
+        client, game_id, "1914-08", "1914-09", "1914-10", "1914-07", "..%2Fprologue")
+    assert past.json() == realwar.realwar_for("1914-08", "ottoman") | {
+        "month": "1914-08", "divergences": []}
+    assert last.status_code == 200
+    for refused in (now, before, nonsense):
         assert refused.status_code == 404
-    assert "has not come yet" in coming.json()["error"]
+    assert "is not over yet" in now.json()["error"]
 
 
 def test_a_letter_of_1917_leads_to_the_real_august_of_1915(client, store):

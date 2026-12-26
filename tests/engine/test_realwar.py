@@ -191,6 +191,18 @@ def test_the_scale_of_the_genocide_is_given_in_the_open():
     assert "genocide" in ENDING["war"]["general"]["summary"]
 
 
+def test_the_charge_of_rebellion_is_answered_where_it_is_made():
+    """The headman repeats it to Salma in August 1915; the card and the month it leads to
+    must both say what it was, and not under "Why?"."""
+    [page] = [one for one in letters_of(people()["salma_nahhas"])
+              if one["id"] == "salma_nahhas_road1"]
+    assert "risen against the government" in page["text"]
+    assert "historians find no general Armenian rising" in page["reader_note"]
+    notes = realwar.realwar_for(page["see_realwar"], "ottoman")["atrocity_notes"]
+    assert any("accusing the Armenians of rebellion and of helping Russia" in note
+               and "Historians reject this as a pretext" in note for note in notes)
+
+
 def test_no_sentence_is_too_long_for_a_reader_of_fifteen():
     def texts(entry):
         if isinstance(entry, str):
@@ -278,6 +290,31 @@ def test_the_ending_tells_how_the_war_ended_or_how_it_had_begun():
     state.ending = "peace_1914"
     peace = realwar.ending_for(state, "italy")
     assert peace["yours"] is None and "1914" in peace["general"]["summary"]
+
+
+@pytest.mark.parametrize("country", POWERS)
+def test_in_the_first_month_the_player_reads_how_the_war_began(country):
+    """And not what the month will bring, such as the choice about two German warships."""
+    account = realwar.account_for(war_start(country, 1), country)
+    assert account["month"] is None and account["label"].startswith("How the war began")
+    assert account["general"] == PROLOGUE["closing"]["general"]
+    assert account["yours"] == PROLOGUE["closing"]["by_country"][country]
+    assert not re.search("Goeben|vodka|Tannenberg|Marne|1915|1918", json.dumps(account))
+
+
+def test_an_account_is_of_the_last_month_that_is_over():
+    state = war_start("italy", 1)
+    state.date = "1915-03"
+    account = realwar.account_for(state, "italy")
+    assert (account["month"], account["label"]) == ("1915-02", "February 1915")
+    assert realwar.months_over(state)[-1] == "1915-02"
+    state.phase, state.ending = "ended", "player_stopped"
+    assert realwar.account_for(state, "italy")["month"] == "1915-02"
+    state.ending = "general_peace"
+    account = realwar.account_for(state, "italy")
+    assert (account["month"], account["label"]) == ("1915-03", ENDING["war"]["label"])
+    state.ending = "peace_1914"
+    assert realwar.account_for(state, "italy")["month"] is None
 
 
 # Where the game differs

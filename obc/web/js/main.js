@@ -14,7 +14,7 @@ import { canAct, describeArmy, holderOf, homeOf, placeName, sameHex, unitAt } fr
 import { describeSelection } from "./selection.js";
 import { createPanels } from "./panels.js";
 import { awaitsOrders } from "./panels/strip.js";
-import { accountAtHand, closeRealWar, isReadingRealWar, openRealWar, READ_REAL_WAR,
+import { accountAtHand, closeRealWar, isReadingRealWar, lastMonth, openRealWar, READ_REAL_WAR,
   realWarButton, realWarPanel, shownInTheBox } from "./realwar.js";
 import { openStart } from "./start.js";
 
@@ -283,8 +283,8 @@ function showRealWar() {
   const account = shownInTheBox(gameId, view);
   if (box.dataset.account === account) return;
   box.dataset.account = account;
-  box.replaceChildren(...(account ? [realWarPanel(view.realwar, view.you.name),
-    realWarButton("Read larger", view.date)] : []));
+  box.replaceChildren(...(account ? [realWarPanel(lastMonth(view), view.you.name),
+    realWarButton("Read larger", view.realwar.month)] : []));
 }
 
 /** Open the account of any month so far, over a letter if one is open. */

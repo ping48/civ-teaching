@@ -61,6 +61,7 @@ def test_a_whole_game_through_the_api(country, tmp_path):
     assert (view["phase"], view["date"]) == ("ended", "1918-11")
     assert view["events"][-1]["kind"] == "armistice_1918"
     assert view["realwar"]["general"]["summary"] and view["realwar"]["yours"]["summary"]
+    assert view["realwar"]["month"] == "1918-11"
     assert [m["key"] for m in view["verdict"]["measures"]] == ["dead", "hunger", "territory",
                                                                "government"]
     assert view["verdict"]["summary"]
@@ -136,8 +137,12 @@ def checked_view(view: dict) -> dict:
 
 
 def assert_tells_the_real_month(view: dict) -> None:
-    panel = view["realwar"]
-    assert panel["label"] == month_in_words(view["date"])
+    """That is, the one just past; and in the first month, how the war began."""
+    panel, months = view["realwar"], realwar.months()
+    last = months.index(view["date"]) - 1
+    assert panel["month"] == (months[last] if last >= 0 else None)
+    if last >= 0:
+        assert panel["label"] == month_in_words(months[last])
     for part in (panel["general"], panel["yours"]):
         assert part["summary"] and part["why"], view["date"]
 

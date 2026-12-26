@@ -156,9 +156,15 @@ class GameState:
     # For each month of the war that is over, what the player's country did in it: "at_war" and
     # "attacked", and "beside": country that fought beside it -> men it lost in that month
     months_of_war: list[dict] = field(default_factory=list)
+    # How the war stood differently from the real one as this month opened (realwar.py)
+    divergences: list[str] | None = None
     # Length of events when End Turn was last pressed, or before the last step of the
-    # crisis: from there on is what the player has not read yet.
+    # crisis: letters that came since are new.
     events_at_end_turn: int = 0
+    # Length of events when this month was opened for orders, and when the last one was.
+    # None if there was none, or in a game saved before they were kept.
+    events_at_opening: int | None = None
+    events_at_last_opening: int | None = None
 
     def rng(self) -> random.Random:
         """A fresh generator for one use; the next call gives a different one."""

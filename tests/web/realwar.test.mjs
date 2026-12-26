@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { accountAtHand, NOT_WRITTEN, realWarPanel, shownInTheBox } from "../../obc/web/js/realwar.js";
+import { accountAtHand, lastMonth, NOT_WRITTEN, realWarPanel, shownInTheBox } from "../../obc/web/js/realwar.js";
 
 /** As much of a page as the panel needs. */
 class Node {
@@ -26,7 +26,7 @@ function find(node, tag) {
 test("the panel says what it is and which month it tells of", () => {
   const panel = realWarPanel(account(), "France");
   assert.equal(panel.className, "real-war");
-  assert.match(find(panel, "h2")[0].textContent, /^In the real war\s+August 1915$/);
+  assert.match(find(panel, "h2")[0].textContent, /^In the real war:\s+August 1915$/);
   for (const part of ["World.", "The real France", "Own."]) {
     assert.ok(panel.textContent.includes(part), part);
   }
@@ -72,11 +72,19 @@ test("the box is drawn again only for another game or another account, and only 
   for (const phase of ["crisis", "ended"]) assert.equal(shownInTheBox("a", { ...view, phase }), "");
 });
 
-test("the month being played is at hand, and for every other the server is asked", () => {
-  const view = { phase: "war", date: "1917-10", realwar: account() };
-  assert.equal(accountAtHand(view, "1917-10"), view.realwar);
+test("the box is headed as the month just past, or in the first month as how the war began", () => {
+  const view = { phase: "war", date: "1915-09", realwar: account({ month: "1915-08" }) };
+  assert.equal(lastMonth(view).label, "August 1915, the month just past");
+  const began = account({ label: "How the war began", month: null });
+  assert.equal(lastMonth({ ...view, realwar: began }), began);
+});
+
+test("the month just past is at hand, and for every other the server is asked", () => {
+  const view = { phase: "war", date: "1917-10", realwar: account({ month: "1917-09" }) };
+  assert.deepEqual(accountAtHand(view, "1917-09"), lastMonth(view));
+  assert.equal(accountAtHand(view, "1917-10"), null);
   assert.equal(accountAtHand(view, "1915-08"), null);
-  assert.equal(accountAtHand({ ...view, phase: "ended" }, "1917-10"), null); // that is the ending's
+  assert.equal(accountAtHand({ ...view, phase: "ended" }, "1917-09"), null); // that is the ending's
 });
 
 test("text from the server stays text", () => {

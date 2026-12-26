@@ -855,7 +855,8 @@ def test_the_players_card_says_what_is_invented(monkeypatch):
     assert "invented" in received["salma_nahhas_road3"]
     assert "invented" in received["salma_nahhas_road4"]
     assert "Araksi and her children are invented" in received["salma_nahhas_road2"]
-    assert received["salma_nahhas_road1"] is None
+    assert "pretext" in received["salma_nahhas_road1"]
+    assert received["salma_nahhas_post"] is None
 
 
 @pytest.mark.parametrize("pid", [person["id"] for person in people().values()

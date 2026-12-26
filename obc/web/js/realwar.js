@@ -11,7 +11,7 @@ export const READ_REAL_WAR = "read-real-war"; // an event whose detail is a mont
 export function realWarPanel(account, name, ...more) {
   const { label, general, yours, atrocity_notes: notes, divergences } = account;
   return element("section", { className: "real-war" },
-    element("h2", { tabIndex: -1 }, "In the real war ", element("span", {}, label)),
+    element("h2", { tabIndex: -1 }, "In the real war: ", element("span", {}, label)),
     ...(general ? told(general) : [element("p", {}, NOT_WRITTEN)]),
     ...(yours ? [element("h3", {}, `The real ${name}`), ...told(yours)] : []),
     ...listUnder("Atrocities and civilian suffering", notes),
@@ -29,6 +29,13 @@ function listUnder(heading, texts) {
     element("ul", {}, ...texts.map((text) => element("li", {}, text)))] : [];
 }
 
+/** The account for the box beside the map, headed as what it is: beside the results of the
+ *  month just past, what that month was really like. */
+export function lastMonth(view) {
+  const { realwar } = view;
+  return realwar.month ? { ...realwar, label: `${realwar.label}, the month just past` } : realwar;
+}
+
 /** What the box on the main screen shows, as text to compare with what it showed before;
  *  "" for nothing. The box is drawn again only when this changes, so as not to fold up
  *  what is being read. */
@@ -38,7 +45,7 @@ export function shownInTheBox(gameId, view) {
 
 /** The account of the month if the view already has it, or null: then the server is asked. */
 export function accountAtHand(view, month) {
-  return view.phase === "war" && month === view.date ? view.realwar : null;
+  return view.phase === "war" && month === view.realwar.month ? lastMonth(view) : null;
 }
 
 /** A button that opens the account of a month over the page; main.js answers it. */

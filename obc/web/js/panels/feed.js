@@ -1,4 +1,4 @@
-// "This month": what has happened since the player last ended a month.
+// "This month": the news of last month, the player's own deeds among it, and of this one so far.
 
 import { button, element } from "../dom.js";
 import { letterOf, openLetters } from "../letters.js";
@@ -34,7 +34,7 @@ export function feedPanel({ view }) {
   const groups = groupEvents(view.events, view.country);
   return [
     element("h2", {}, "This month"),
-    element("p", { className: "hint" }, "What has happened since you last ended a month."),
+    element("p", { className: "hint" }, "What you ordered last month and what came of it, and what has happened since."),
     ...(groups.length ? groups.flatMap(({ name, events }) => [
       element("h3", {}, name),
       element("ul", { className: "events" }, ...events.map((event) =>
