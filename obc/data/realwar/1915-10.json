@@ -1,0 +1,198 @@
+{
+  "date": "1915-10",
+  "general": {
+    "summary": "Germany, Austria-Hungary and Bulgaria attacked Serbia together. Belgrade fell on 9 October, and Bulgaria entered the war on the 14th. French and British troops landed at Salonika in neutral Greece to help Serbia, but they came too late and were too few.",
+    "why": "The Central Powers wanted a direct railway to the Ottoman Empire, which was short of shells, and Serbia stood in the way. Both sides had tried to win Bulgaria. The Allies could not offer it Macedonia, which it wanted most, because that land belonged to their ally Serbia, while Germany could promise it freely. The Russian defeats and the failure at Gallipoli also made the Central Powers look like the winners. In Greece the prime minister invited the Allies in, but the king wanted to stay neutral, and the country was deeply divided."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "German troops under Mackensen crossed the Danube into Serbia. In Brussels a German court had the British nurse Edith Cavell shot on 12 October.",
+      "why": "She had helped about 200 Allied soldiers to escape from occupied Belgium, and she did not deny it. German officers wanted to frighten others. Instead her death became one of the best-known stories against Germany, and thousands of men in Britain volunteered."
+    },
+    "austria": {
+      "summary": "Austro-Hungarian and German troops took Belgrade after days of shelling and street fighting.",
+      "why": "This time the invaders had far more men and guns, and Serbia was attacked from two sides. In the parts they occupied, both the Austro-Hungarian and the Bulgarian army hanged or shot civilians and sent many more to camps."
+    },
+    "ottoman": {
+      "summary": "In Urfa the Armenians who had refused to be deported were defeated in the middle of the month and nearly all killed or driven away. Camps grew along the railway and the roads to Aleppo.",
+      "why": "About 150,000 people were reported to be stuck between Adana and Aleppo in the autumn, hungry and ill. For the government the opening of the road through Serbia mattered most, because German shells and guns could soon reach it."
+    },
+    "france": {
+      "summary": "France sent troops to Salonika. At home the government fell, and Aristide Briand became prime minister.",
+      "why": "The defeat in Champagne and the danger to Serbia had weakened the old government. Many generals did not want to send anyone away from France."
+    },
+    "britain": {
+      "summary": "Britain also sent troops to Salonika and ended its attacks at Loos.",
+      "why": "It had promised to help Serbia, but its commanders thought that the war could only be won in France."
+    },
+    "russia": {
+      "summary": "Russia declared war on Bulgaria, but could send no help to Serbia.",
+      "why": "Its army was exhausted from the retreat. Many Russians were bitter, because Russia had helped to free Bulgaria from Ottoman rule less than forty years before."
+    },
+    "italy": {
+      "summary": "Italy began its third attack on the Isonzo on 18 October.",
+      "why": "It wanted to help Serbia by keeping Austro-Hungarian troops busy, but it did not break through."
+    }
+  },
+  "atrocity_notes": [
+    {
+      "told_in": "germany",
+      "countries": [
+        "germany",
+        "belgium",
+        "britain"
+      ],
+      "text": "On 12 October a German court had the British nurse Edith Cavell and the Belgian Philippe Baucq shot in Brussels for helping Allied soldiers to escape."
+    },
+    {
+      "told_in": "austria",
+      "countries": [
+        "austria",
+        "serbia",
+        "bulgaria"
+      ],
+      "text": "In Serbia the Austro-Hungarian and Bulgarian occupiers executed civilians and sent people to camps. In the course of the war Austria-Hungary deported at least 150,000 Serbian men, women and children, and the Bulgarian army killed about 2,500 men in the town of Surdulica alone."
+    },
+    {
+      "told_in": "ottoman",
+      "countries": [
+        "ottoman"
+      ],
+      "text": "The Armenians of Urfa, who had resisted deportation, were killed or driven out. About 150,000 deported people were stuck without food or shelter between Adana and Aleppo."
+    }
+  ],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "russia",
+      "italy",
+      "serbia",
+      "belgium",
+      "bulgaria"
+    ],
+    "truces": [],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "germany",
+      "lodz": "germany",
+      "brest_litovsk": "germany",
+      "vilna": "germany",
+      "riga": "russia",
+      "lemberg": "austria",
+      "przemysl": "austria",
+      "czernowitz": "austria",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "austria",
+      "nish": "serbia",
+      "uskub": "bulgaria",
+      "bucharest": "romania",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "ottoman",
+      "trebizond": "ottoman",
+      "kars": "russia",
+      "batum": "russia",
+      "baghdad": "ottoman",
+      "basra": "britain",
+      "jerusalem": "ottoman",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [],
+    "us_at_war": false
+  },
+  "because": {
+    "war:bulgaria": "Germany could promise it Macedonia, which belonged to Serbia, and the Central Powers seemed to be winning",
+    "city:belgrade": "Germany, Austria-Hungary and Bulgaria attacked Serbia from two sides with many more men and guns",
+    "city:uskub": "Bulgaria attacked Serbia from the east and cut the railway to the south",
+    "city:salonika": "Greece was neutral, and the British and French troops there were guests it had half invited"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1915'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1915",
+      "seen": "page read",
+      "for": "5, 6, 9 and 14 October; the change of government in France"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Serbian campaign (1915)'",
+      "url": "https://en.wikipedia.org/wiki/Serbian_campaign_(1915)",
+      "seen": "page read",
+      "for": "the attack, Üsküb (Skopje) on 22 October"
+    },
+    {
+      "title": "Wikipedia, 'Bulgaria during World War I'",
+      "url": "https://en.wikipedia.org/wiki/Bulgaria_during_World_War_I",
+      "seen": "page read",
+      "for": "why it joined"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Bündnis mit dem Osmanischen Reich'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/buendnis-mit-dem-osmanischen-reich",
+      "seen": "page read",
+      "for": "the route to the Ottoman Empire as the aim of the attack on Serbia"
+    },
+    {
+      "title": "Wikipedia, 'Edith Cavell'",
+      "url": "https://en.wikipedia.org/wiki/Edith_Cavell",
+      "seen": "page read",
+      "for": "about 200 soldiers; Cavell and Baucq shot on 12 October"
+    },
+    {
+      "title": "Wikipedia, 'Austro-Hungarian occupation of Serbia'",
+      "url": "https://en.wikipedia.org/wiki/Austro-Hungarian_occupation_of_Serbia",
+      "seen": "page read",
+      "for": "150,000 to 200,000 deported"
+    },
+    {
+      "title": "Wikipedia, 'Bulgarian occupation of Serbia (World War I)'",
+      "url": "https://en.wikipedia.org/wiki/Bulgarian_occupation_of_Serbia_(World_War_I)",
+      "seen": "page read",
+      "for": "Surdulica; the policy of making people Bulgarian"
+    },
+    {
+      "title": "Wikipedia, 'Macedonian front'",
+      "url": "https://en.wikipedia.org/wiki/Macedonian_front",
+      "seen": "page read",
+      "for": "Salonika"
+    },
+    {
+      "title": "Armenian National Institute, 'Chronology of the Armenian Genocide'",
+      "url": "https://www.armenian-genocide.org/1915-4.html",
+      "seen": "page read",
+      "for": "Urfa on 15 October; 150,000 people between Adana and Aleppo; the Hauran"
+    }
+  ]
+}

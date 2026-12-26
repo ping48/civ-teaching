@@ -1,0 +1,198 @@
+{
+  "date": "1915-08",
+  "general": {
+    "summary": "German troops entered Warsaw on 5 August, and by the end of the month the Russians had lost all of Poland and the fortress of Brest-Litovsk. At Gallipoli a new British landing at Suvla Bay failed. In the Ottoman Empire, by the reports of the time, more than a hundred thousand deported Armenians reached Aleppo in Syria during the month, most of them women, children and old people.",
+    "why": "The Armenians had been driven hundreds of kilometres on foot or packed into railway wagons. The government had prepared almost no food, water or shelter for them. That was no accident: most historians conclude that the ruling party meant the Armenians to die, by killing or by hunger and disease, and that is why they call it genocide. The Turkish state accepts that many Armenians died but says that they were moved for military reasons in wartime, and it rejects the word. Most historians outside Turkey, and more than thirty governments, use it, and what was done to the Armenians is recorded by survivors, by foreign witnesses and in Ottoman documents."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "Germany took Warsaw, Kovno, Brest-Litovsk and the great fortress of Novogeorgievsk. On 19 August one of its submarines sank the British liner Arabic; 44 people were killed, three of them American.",
+      "why": "The victories in the east convinced many Germans that they could win. The sinking brought a new quarrel with the United States, and the government gave way and limited the submarine war."
+    },
+    "austria": {
+      "summary": "Austria-Hungary took part in the conquest of Poland and pushed on into Volhynia, in what is now western Ukraine.",
+      "why": "Germany and Austria-Hungary could not agree about who should rule Poland. They divided the occupied country between them and took food and workers from it."
+    },
+    "ottoman": {
+      "summary": "Aleppo filled with deported Armenians, and typhus spread among them. From there convoys were sent on to the desert along the Euphrates, towards Deir ez-Zor, and south by Hama and Homs to Damascus and the Hauran, where many died of hunger and disease.",
+      "why": "The orders came from Talaat Pasha's Ministry of the Interior. In Syria the governor, Cemal Pasha, let some Armenians work and live, but he did not stop the deportations. People in Aleppo and Damascus saw the convoys. Some of them, Arabs, Armenians, Turks and foreigners, hid people, fed them or took in orphans, and others bought or took away children and women. Many of those children lost their names and grew up without knowing who their parents had been."
+    },
+    "france": {
+      "summary": "France made ready for its autumn attack, and parliament passed a law about who should work in factories and who should fight.",
+      "why": "The army needed skilled workers to make guns and shells, but families complained that some fit men were hiding in safe jobs."
+    },
+    "britain": {
+      "summary": "Britain landed new divisions at Suvla Bay on 6 August. They did not reach the hills in time, and the attack failed with heavy losses.",
+      "why": "The commanders on the spot were slow and gave unclear orders. Ottoman reserves reached the heights first."
+    },
+    "russia": {
+      "summary": "Russia lost Warsaw, Kovno and Brest-Litovsk. In parliament, the Duma, most parties joined together and asked for a government that the people could trust.",
+      "why": "Soldiers and civilians blamed the generals and ministers for the lack of weapons. The Tsar saw the demand as an attack on his power."
+    },
+    "italy": {
+      "summary": "Italy declared war on the Ottoman Empire on 21 August. On the Isonzo its second attack ended with little gained.",
+      "why": "It wanted a share if the Ottoman lands were divided. It had already taken Libya and islands in the Aegean from the empire before 1914."
+    }
+  },
+  "atrocity_notes": [
+    {
+      "told_in": "general",
+      "countries": [
+        "ottoman"
+      ],
+      "text": "More than a hundred thousand deported Armenians reached Aleppo in August. From there they were sent on along the Euphrates towards Deir ez-Zor and south to Damascus and the Hauran, without enough food, water or shelter, and very many died."
+    },
+    {
+      "told_in": "germany",
+      "countries": [
+        "germany",
+        "britain"
+      ],
+      "text": "On 19 August a German submarine sank the liner Arabic without warning; 44 people were killed."
+    }
+  ],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "russia",
+      "italy",
+      "serbia",
+      "belgium"
+    ],
+    "truces": [],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "germany",
+      "lodz": "germany",
+      "brest_litovsk": "germany",
+      "vilna": "russia",
+      "riga": "russia",
+      "lemberg": "austria",
+      "przemysl": "austria",
+      "czernowitz": "austria",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "serbia",
+      "nish": "serbia",
+      "uskub": "serbia",
+      "bucharest": "romania",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "ottoman",
+      "trebizond": "ottoman",
+      "kars": "russia",
+      "batum": "russia",
+      "baghdad": "ottoman",
+      "basra": "britain",
+      "jerusalem": "ottoman",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [],
+    "us_at_war": false
+  },
+  "because": {
+    "city:warsaw": "the Russian army, short of guns and shells, gave up Poland so as not to be surrounded",
+    "city:brest_litovsk": "the Russians burned and left the fortress during their great retreat",
+    "city:gallipoli": "Ottoman troops had also stopped the new Allied landing at Suvla Bay in August 1915"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1915'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1915",
+      "seen": "page read",
+      "for": "5 August Warsaw, 19 August Arabic, 25 August Brest-Litovsk"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "United States Holocaust Memorial Museum, 'The Armenian Genocide (1915-16): Overview'",
+      "url": "https://encyclopedia.ushmm.org/content/en/article/the-armenian-genocide-1915-16-overview",
+      "seen": "page read",
+      "for": "who ordered and carried out the genocide and why; at least 664,000 and possibly 1.2 million dead; children taken and converted"
+    },
+    {
+      "title": "Wikipedia, 'Armenian genocide'",
+      "url": "https://en.wikipedia.org/wiki/Armenian_genocide",
+      "seen": "page read",
+      "for": "Aleppo, the camps, Cemal Pasha's district, helpers, the Turkish state's position, 36 countries that recognize the genocide"
+    },
+    {
+      "title": "Armenian National Institute, 'Chronology of the Armenian Genocide'",
+      "url": "https://www.armenian-genocide.org/1915-3.html",
+      "seen": "page read",
+      "for": "20,000 to 150,000 people reported arriving in Aleppo on single days in early August; 60,000 ordered on to the Hauran on 26 August"
+    },
+    {
+      "title": "Armenian National Institute, 'Chronology of the Armenian Genocide'",
+      "url": "https://www.armenian-genocide.org/1915-4.html",
+      "seen": "page read",
+      "for": "20,000 deportees in the Hauran in November 1915, of whom 450 were reported alive in 1918"
+    },
+    {
+      "title": "Khatchig Mouradian, on humanitarian resistance in Ottoman Syria, Études arméniennes contemporaines",
+      "url": "https://journals.openedition.org/eac/1023",
+      "seen": "page read",
+      "for": "typhus in Aleppo; the network that helped; survivors along the line from Damascus to Hama"
+    },
+    {
+      "title": "The Bryce report of 1916, on Damascus",
+      "url": "https://archive.org/details/treatmentofarmen00grea",
+      "seen": "search summary only",
+      "for": "convoys of a few hundred to two thousand Armenians marched through Damascus from August 1915"
+    },
+    {
+      "title": "Wikipedia, 'Deir ez-Zor camps'",
+      "url": "https://en.wikipedia.org/wiki/Deir_ez-Zor_camps",
+      "seen": "page read",
+      "for": "the two routes, towards Damascus and along the Euphrates"
+    },
+    {
+      "title": "Wikipedia, 'Gallipoli campaign'",
+      "url": "https://en.wikipedia.org/wiki/Gallipoli_campaign",
+      "seen": "page read",
+      "for": "Suvla, 6 August"
+    },
+    {
+      "title": "Wikipedia, 'SS Arabic (1902)'",
+      "url": "https://en.wikipedia.org/wiki/SS_Arabic_(1902)",
+      "seen": "page read",
+      "for": "44 dead, three American"
+    },
+    {
+      "title": "Wikipedia, 'Great Retreat (Russia)'",
+      "url": "https://en.wikipedia.org/wiki/Great_Retreat_(Russia)",
+      "seen": "page read",
+      "for": "Warsaw, Kovno, Novogeorgievsk, Brest-Litovsk"
+    }
+  ]
+}

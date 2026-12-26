@@ -1,0 +1,189 @@
+{
+  "date": "1915-07",
+  "general": {
+    "summary": "Germany and Austria-Hungary attacked the Russian front in Poland from the north and the south at once, and the Russians began to retreat out of the whole country. In the Ottoman Empire the deportation of the Armenians reached its height. Convoys of people on foot were moving from nearly every province towards Syria.",
+    "why": "The Russian front in Poland stuck out to the west like a bag, and the Central Powers wanted to close the bag behind the armies in it. The Russian command preferred to give up land and save its soldiers. It ordered villages, bridges and crops to be destroyed so that the enemy would find nothing, and it forced many people to leave. In the Ottoman Empire the war hid what was being done, and the state sold the houses and belongings of the Armenians, or gave them to others. Muslim refugees, who had themselves been driven out of the Balkans or had fled from the Russians, were settled in many of the empty villages."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "Germany attacked in northern Poland from 13 July and advanced towards Warsaw.",
+      "why": "Its generals argued about how far to go. Falkenhayn wanted to weaken Russia until it made peace, while Hindenburg and Ludendorff wanted to destroy its army in one great circle."
+    },
+    "austria": {
+      "summary": "Austria-Hungary advanced into southern Poland beside the Germans and stopped a second Italian attack on the Isonzo.",
+      "why": "On both fronts it was now better at defending than at attacking. Its losses since 1914 had been so great that many units consisted of new recruits and older men."
+    },
+    "ottoman": {
+      "summary": "In Sivas, Harput, Diyarbekir, Bitlis and Mush whole Armenian communities were deported or killed. At the end of the month the Russian army withdrew from Van, and the Armenians of the region fled with it; tens of thousands died on the way or soon afterwards.",
+      "why": "The men were usually killed first. The convoys of women and children were robbed and attacked on the road, and many children were taken into Muslim families or sold. The German ambassador protested in writing, but the government did not answer, and Germany did not press its ally. At Musa Dagh near the coast about 4,000 Armenians refused to go and held out on a mountain for 53 days, until French ships rescued them in September."
+    },
+    "france": {
+      "summary": "France prepared a great attack for the autumn. In July the Allies agreed to attack in France and Italy in order to help Russia.",
+      "why": "The Allied governments were afraid that Russia might be beaten or make peace. A quiet summer in the west allowed Germany to keep its troops in the east."
+    },
+    "britain": {
+      "summary": "Britain prepared new landings at Gallipoli and began to list all its men and women between 15 and 65. On 17 July thousands of women marched in London for the right to do war work.",
+      "why": "The government wanted to know who could fight and who could make weapons. Factories needed women because so many men were away."
+    },
+    "russia": {
+      "summary": "The Russian army retreated through Poland. Hundreds of thousands of people were driven or fled eastwards with it.",
+      "why": "It lacked guns, shells and rifles. Its command ordered the land to be laid waste, as in 1812 against Napoleon. But the refugees blocked the roads and railways and filled cities that had no food or housing for them."
+    },
+    "italy": {
+      "summary": "Italy attacked on the Isonzo again from 18 July, for about two weeks, and gained a little ground at great cost.",
+      "why": "Its commander, Luigi Cadorna, believed in massed attacks and punished failure harshly. The army still had too few heavy guns."
+    }
+  },
+  "atrocity_notes": [
+    {
+      "told_in": "general",
+      "countries": [
+        "ottoman"
+      ],
+      "text": "Convoys of deported Armenians were driven on foot from nearly every Ottoman province towards Syria. The men were usually killed first; the women and children were robbed, attacked and left without food."
+    },
+    {
+      "told_in": "russia",
+      "countries": [
+        "russia"
+      ],
+      "text": "As it retreated, the Russian army burned villages and crops and forced hundreds of thousands of people to leave their homes. By 1917 there were at least five million refugees in the Russian Empire."
+    }
+  ],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "russia",
+      "italy",
+      "serbia",
+      "belgium"
+    ],
+    "truces": [],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "russia",
+      "lodz": "germany",
+      "brest_litovsk": "russia",
+      "vilna": "russia",
+      "riga": "russia",
+      "lemberg": "austria",
+      "przemysl": "austria",
+      "czernowitz": "austria",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "serbia",
+      "nish": "serbia",
+      "uskub": "serbia",
+      "bucharest": "romania",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "ottoman",
+      "trebizond": "ottoman",
+      "kars": "russia",
+      "batum": "russia",
+      "baghdad": "ottoman",
+      "basra": "britain",
+      "jerusalem": "ottoman",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [],
+    "us_at_war": false
+  },
+  "because": {
+    "city:warsaw": "the Russian army was still holding the river Vistula, although it was close to being surrounded"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1915'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1915",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Armenian genocide'",
+      "url": "https://en.wikipedia.org/wiki/Armenian_genocide",
+      "seen": "page read",
+      "for": "the deportations, the theft of property, the settling of Muslim refugees, the attitude of Germany"
+    },
+    {
+      "title": "United States Holocaust Memorial Museum, 'The Armenian Genocide (1915-16): Overview'",
+      "url": "https://encyclopedia.ushmm.org/content/en/article/the-armenian-genocide-1915-16-overview",
+      "seen": "page read",
+      "for": "who ordered and carried out the genocide and why; at least 664,000 and possibly 1.2 million dead; children taken and converted"
+    },
+    {
+      "title": "Armenian National Institute, 'Chronology of the Armenian Genocide'",
+      "url": "https://www.armenian-genocide.org/1915-3.html",
+      "seen": "page read",
+      "for": "Sivas, Harput, Mush, Diyarbekir; the unanswered German protest of 4 July; the Russian withdrawal from Van"
+    },
+    {
+      "title": "Armenian National Institute, 'Chronology of the Armenian Genocide'",
+      "url": "https://www.armenian-genocide.org/1915-4.html",
+      "seen": "page read",
+      "for": "deaths among the refugees who had reached the Caucasus: almost 40,000 of 210,000 by the end of 1915"
+    },
+    {
+      "title": "Wikipedia, 'Musa Dagh'",
+      "url": "https://en.wikipedia.org/wiki/Musa_Dagh",
+      "seen": "page read",
+      "for": "53 days; the rescue by French ships"
+    },
+    {
+      "title": "Wikipedia, 'Great Retreat (Russia)'",
+      "url": "https://en.wikipedia.org/wiki/Great_Retreat_(Russia)",
+      "seen": "page read",
+      "for": "the attacks of July; the orders to devastate the land"
+    },
+    {
+      "title": "1914-1918-online, 'Refugees (Russian Empire)'; Peter Gatrell, 'A Whole Empire Walking'",
+      "url": "https://encyclopedia.1914-1918-online.net/article/refugees_russian_empire",
+      "seen": "search summary only",
+      "for": "4.9 to over 6 million refugees by 1917; the scorched-earth policy"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Isonzo-Schlachten'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/isonzo",
+      "seen": "page read",
+      "for": "the second battle"
+    },
+    {
+      "title": "Wikipedia, 'Luigi Cadorna'",
+      "url": "https://en.wikipedia.org/wiki/Luigi_Cadorna",
+      "seen": "page read",
+      "for": "his methods and discipline"
+    }
+  ]
+}

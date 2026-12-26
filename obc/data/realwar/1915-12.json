@@ -1,0 +1,184 @@
+{
+  "date": "1915-12",
+  "general": {
+    "summary": "The Allies began to leave Gallipoli, where each side had lost about 250,000 men, dead, wounded or ill. In Mesopotamia a British and Indian force was surrounded in Kut. The Allied commanders met at Chantilly in France and agreed to attack on all fronts at the same time in 1916.",
+    "why": "Gallipoli had shown how hard it was to land an army against modern weapons and to supply it from beaches. The Allies got their men away secretly and almost without loss, which was the best-planned part of the campaign. At Chantilly they argued that Germany had been able to move its reserves from one front to another in 1915, because the Allies had never attacked together. That plan led to the great battles of 1916. No government was seriously trying to make peace, because each still expected to be stronger next year."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "General Falkenhayn planned to attack France at Verdun in the new year. In parliament twenty Socialist members voted against more money for the war.",
+      "why": "After a year of victories in the east Germany was still no nearer to peace. The Socialists' vote showed that the agreement of 1914 to stand together was beginning to break."
+    },
+    "austria": {
+      "summary": "Austria-Hungary ruled the north of Serbia through a military governor and prepared to attack Montenegro.",
+      "why": "It wanted to end the danger in the Balkans once and for all, but Vienna and Budapest did not agree about whether to add more Slavs to the empire."
+    },
+    "ottoman": {
+      "summary": "The Ottoman army won at Gallipoli and surrounded the British at Kut. In the desert the Armenian deportees were dying in great numbers in camps such as Ras al-Ayn.",
+      "why": "The army had fought well at Gallipoli, though it lost very many of its best soldiers there. The government did not relax its orders against the Armenians. In Mount Lebanon and Syria bread was now so dear that poor people were starving."
+    },
+    "france": {
+      "summary": "General Joffre became commander of all the French armies and planned a joint attack with the British on the river Somme.",
+      "why": "France had carried the heaviest part of the war in the west. Joffre wanted Britain to carry more of the burden in 1916."
+    },
+    "britain": {
+      "summary": "Britain took its troops away from Suvla and Anzac at Gallipoli without being noticed. Sir Douglas Haig became commander of the army in France.",
+      "why": "The campaign had failed and winter storms made it impossible to stay. Volunteers were no longer coming forward in large enough numbers, and the government began to prepare a law to call men up."
+    },
+    "russia": {
+      "summary": "At the end of the month Russia attacked in eastern Galicia and gained almost nothing.",
+      "why": "It wanted to help Serbia and Montenegro and to encourage Romania. The attack showed that it had rebuilt its army but not yet found a way through trenches."
+    },
+    "italy": {
+      "summary": "Italy's fourth attack on the Isonzo ended early in the month. In four battles there it had lost far more men than the defenders.",
+      "why": "It had moved the front by only a few kilometres. Italian ships helped to carry the Serbian survivors from Albania to Corfu."
+    }
+  },
+  "atrocity_notes": [
+    {
+      "told_in": "ottoman",
+      "countries": [
+        "ottoman"
+      ],
+      "text": "In the camps along the railway and the Euphrates deported Armenians were dying of hunger, typhus and cold in great numbers. In Mount Lebanon and Syria many poor people were starving."
+    }
+  ],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "russia",
+      "italy",
+      "serbia",
+      "belgium",
+      "bulgaria"
+    ],
+    "truces": [],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "germany",
+      "lodz": "germany",
+      "brest_litovsk": "germany",
+      "vilna": "germany",
+      "riga": "russia",
+      "lemberg": "austria",
+      "przemysl": "austria",
+      "czernowitz": "austria",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "austria",
+      "nish": "bulgaria",
+      "uskub": "bulgaria",
+      "bucharest": "romania",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "ottoman",
+      "trebizond": "ottoman",
+      "kars": "russia",
+      "batum": "russia",
+      "baghdad": "ottoman",
+      "basra": "britain",
+      "jerusalem": "ottoman",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [],
+    "us_at_war": false
+  },
+  "because": {
+    "city:gallipoli": "the Allies gave up and took their troops away in December 1915 and January 1916",
+    "city:basra": "the British held southern Mesopotamia although one of their forces was surrounded further north, at Kut"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1915'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1915",
+      "seen": "page read",
+      "for": "Joffre, 3 December; Chantilly, 6 to 8 December"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Gallipoli campaign'",
+      "url": "https://en.wikipedia.org/wiki/Gallipoli_campaign",
+      "seen": "page read",
+      "for": "about 250,000 casualties on each side; the evacuation"
+    },
+    {
+      "title": "Wikipedia, 'Siege of Kut'",
+      "url": "https://en.wikipedia.org/wiki/Siege_of_Kut",
+      "seen": "page read",
+      "for": "from 7 December"
+    },
+    {
+      "title": "Wikipedia, 'Derby Scheme'",
+      "url": "https://en.wikipedia.org/wiki/Derby_Scheme",
+      "seen": "page read",
+      "for": "the last attempt to get volunteers"
+    },
+    {
+      "title": "Wikipedia, 'Armenian genocide'",
+      "url": "https://en.wikipedia.org/wiki/Armenian_genocide",
+      "seen": "page read",
+      "for": "Ras al-Ayn and the other camps"
+    },
+    {
+      "title": "Armenian National Institute, 'Chronology of the Armenian Genocide'",
+      "url": "https://www.armenian-genocide.org/1915-4.html",
+      "seen": "page read",
+      "for": "December 1915"
+    },
+    {
+      "title": "Wikipedia, 'Great Famine of Mount Lebanon'",
+      "url": "https://en.wikipedia.org/wiki/Great_Famine_of_Mount_Lebanon",
+      "seen": "page read",
+      "for": "the famine and its causes"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Neujahrsschlacht in Galizien 1915/1916'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/neujahrsschlacht-in-galizien-19151916",
+      "seen": "page read",
+      "for": "the Russian attack from 27 December"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Burgfrieden'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/innenpolitik/burgfrieden",
+      "seen": "page read",
+      "for": "the end of unity among the parties"
+    },
+    {
+      "title": "Wikipedia, 'Great Retreat (Serbian)'",
+      "url": "https://en.wikipedia.org/wiki/Great_Retreat_(Serbian)",
+      "seen": "page read",
+      "for": "the evacuation to Corfu"
+    }
+  ]
+}

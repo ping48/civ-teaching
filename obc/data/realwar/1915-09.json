@@ -1,0 +1,179 @@
+{
+  "date": "1915-09",
+  "general": {
+    "summary": "The Russian retreat ended after the loss of Vilna, and the front in the east settled far inside Russia. On 25 September France attacked in Champagne and Artois and Britain at Loos. The attacks cost the Allies well over 150,000 men, killed, wounded or missing, and broke no front.",
+    "why": "The Allies believed that they had to attack to help Russia, and that enough guns would open the way. The guns destroyed the first German line. But the second line lay behind hills, out of sight, and the attackers reached it tired and without support. The Germans had needed only a small part of the attackers' numbers to hold on. In the east the Central Powers stopped because their supplies could not follow over ruined roads, and the Russians had more shells again. In Zimmerwald in Switzerland Socialists from several countries met and called for peace without conquests."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "Germany took Vilna on 18 and 19 September and held off the Allied attacks in the west. It stopped most of its submarine war around Britain.",
+      "why": "It feared that the United States would join the war. In the conquered lands in the north-east, called Ober Ost, the army ruled directly, and people had to hand over food and work for it."
+    },
+    "austria": {
+      "summary": "Austria-Hungary attacked alone towards Rovno in Volhynia and was beaten back with great losses.",
+      "why": "Conrad wanted to show that he could win without the Germans. In the end he again needed German troops."
+    },
+    "ottoman": {
+      "summary": "Convoys of Armenians, now also from the west of the empire, went on moving through Konya and across the mountains into Syria. A new law let the state take over their houses and goods.",
+      "why": "The Armenians of the towns near Constantinople were sent partly by railway, crowded into goods wagons for which they often had to pay. Foreign newspapers reported the killings. The government denied them and called the Armenians traitors."
+    },
+    "france": {
+      "summary": "France attacked in Champagne and in Artois from 25 September. It lost over 100,000 men, killed, wounded or missing, and moved the front by about four kilometres at most.",
+      "why": "General Joffre had promised a decisive success. He had about three times as many guns as the Germans in Champagne, but they could not reach the second line."
+    },
+    "britain": {
+      "summary": "Britain attacked at Loos and used poison gas for the first time. In some places the wind blew it back on its own soldiers.",
+      "why": "It attacked mainly to support France, although its commanders thought the ground unsuitable. Many of the men were volunteers of 1914 in their first battle. Its losses of between 50,000 and 60,000 men were about twice those of the Germans."
+    },
+    "russia": {
+      "summary": "On 5 September Tsar Nicholas II took command of the army himself, against the advice of most of his ministers. He also sent the parliament home.",
+      "why": "He felt that his place was with the soldiers. But from now on people blamed him for every defeat, and in Petrograd the Empress and her adviser Rasputin gained influence. Since May the army had lost about two million men, killed, wounded or captured."
+    },
+    "italy": {
+      "summary": "Italy prepared another attack on the Isonzo.",
+      "why": "Its allies pressed it to attack at the same time as they did. Mountain warfare made everything slow: guns, food and even water had to be carried up by men and mules."
+    }
+  },
+  "atrocity_notes": [
+    {
+      "told_in": "ottoman",
+      "countries": [
+        "ottoman"
+      ],
+      "text": "The deportation of the Armenians continued, now also from the west of the Ottoman Empire, and a law let the state take their property. By the autumn hundreds of thousands were dead."
+    },
+    {
+      "told_in": "britain",
+      "countries": [
+        "britain"
+      ],
+      "text": "At Loos the British army used poison gas for the first time, as the German army had done in April."
+    }
+  ],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "russia",
+      "italy",
+      "serbia",
+      "belgium"
+    ],
+    "truces": [],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "germany",
+      "lodz": "germany",
+      "brest_litovsk": "germany",
+      "vilna": "germany",
+      "riga": "russia",
+      "lemberg": "austria",
+      "przemysl": "austria",
+      "czernowitz": "austria",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "serbia",
+      "nish": "serbia",
+      "uskub": "serbia",
+      "bucharest": "romania",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "ottoman",
+      "trebizond": "ottoman",
+      "kars": "russia",
+      "batum": "russia",
+      "baghdad": "ottoman",
+      "basra": "britain",
+      "jerusalem": "ottoman",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [],
+    "us_at_war": false
+  },
+  "because": {
+    "city:vilna": "a last German attack pushed the Russian army back there before the front came to rest",
+    "city:riga": "the Russians stopped the Germans on the river Dvina, in front of the city",
+    "city:lille": "the Allied attacks in Artois and at Loos did not break the German front"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1915'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1915",
+      "seen": "page read",
+      "for": "5 and 18 September, 22 September for the shelling in Champagne, Zimmerwald"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Champagne 1915'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/champagne-1915",
+      "seen": "page read",
+      "for": "27 French divisions with 1,650 guns against 7 German ones with 475; the second line"
+    },
+    {
+      "title": "Wikipedia, 'Second Battle of Champagne'",
+      "url": "https://en.wikipedia.org/wiki/Second_Battle_of_Champagne",
+      "seen": "page read",
+      "for": "the gains and the losses"
+    },
+    {
+      "title": "Wikipedia, 'Battle of Loos'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Loos",
+      "seen": "page read",
+      "for": "the first British gas; the losses"
+    },
+    {
+      "title": "Wikipedia, 'Great Retreat (Russia)'",
+      "url": "https://en.wikipedia.org/wiki/Great_Retreat_(Russia)",
+      "seen": "page read",
+      "for": "the Russian losses; Vilna"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Tarnopol 1915'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/tarnopol-1915",
+      "seen": "page read",
+      "for": "the Austro-Hungarian attack in Volhynia; the Tsar's command"
+    },
+    {
+      "title": "Wikipedia, 'Tehcir Law'",
+      "url": "https://en.wikipedia.org/wiki/Tehcir_Law",
+      "seen": "page read",
+      "for": "the law of September 1915 on property"
+    },
+    {
+      "title": "Armenian National Institute, 'Chronology of the Armenian Genocide'",
+      "url": "https://www.armenian-genocide.org/1915-3.html",
+      "seen": "page read",
+      "for": "convoys at Eskishehir, Konya and Bozanti; press reports"
+    }
+  ]
+}

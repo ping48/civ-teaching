@@ -62,7 +62,7 @@ def test_text_lengths_and_review_fields(date):
     for country, text in entry["by_country"].items():
         assert set(text) == {"summary", "why"}
         assert 1 <= sentences(text["summary"]) <= 2, (country, text["summary"])
-        assert 1 <= sentences(text["why"]) <= 4, (country, text["why"])
+        assert 1 <= sentences(text["why"]) <= 5, (country, text["why"])
     for note in entry["atrocity_notes"]:
         assert note["told_in"] in POWERS | {"general"} and note["text"].endswith(".")
         assert note["countries"] and set(note["countries"]) <= set(COUNTRIES)

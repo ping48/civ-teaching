@@ -1,0 +1,200 @@
+{
+  "date": "1915-11",
+  "general": {
+    "summary": "Serbia was conquered. Its army, its old king and tens of thousands of civilians fled on foot across the snow-covered mountains of Albania towards the sea. In Mesopotamia, the land of today's Iraq, Ottoman troops stopped a British advance on Baghdad at Ctesiphon.",
+    "why": "The Serbian army would not surrender, and the only way out led over the mountains. It was winter, there was hardly any food, and Albanian bands, whose people had suffered under the Serbian army in the Balkan Wars, attacked the columns. The British had gone up the river Tigris with too few men, boats and doctors, because easy successes had made them careless. The Ottoman army there was now stronger than they thought. After two years in which small countries were drawn in, no front in Europe was closer to a decision."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "Germany and its allies held a continuous strip of land from the North Sea to Baghdad.",
+      "why": "The road to Constantinople was open, and shells and guns could now reach the Ottoman army. At home meat and fat were getting scarce, and there were days on which meat could not be sold."
+    },
+    "austria": {
+      "summary": "Austria-Hungary occupied northern Serbia and held off Italy in the third and fourth battles of the Isonzo. On 8 November a submarine under its flag sank the Italian liner Ancona, and about 200 people were killed.",
+      "why": "The submarine was in fact German, with a German captain, but Germany and Italy were not yet at war. The United States protested, because Americans were among the dead."
+    },
+    "ottoman": {
+      "summary": "Ottoman troops stopped the British at Ctesiphon, close to Baghdad, between 22 and 25 November. In Syria the camps of deported Armenians around Aleppo were broken up and the people were sent on towards the desert.",
+      "why": "New divisions had reached Baghdad in time. The authorities feared that typhus would spread from the camps to the army and the towns, so they drove the sick and hungry people further along the Euphrates and the railway."
+    },
+    "france": {
+      "summary": "French troops pushed north from Salonika to meet the Serbs, but Bulgarian troops blocked them.",
+      "why": "They had been sent too late and with too little. In France the front was quiet again after the autumn attacks."
+    },
+    "britain": {
+      "summary": "In Mesopotamia a British and Indian force lost a large part of its men at Ctesiphon and retreated to the town of Kut.",
+      "why": "It had been sent to take Baghdad to make up for the failure at Gallipoli. At Gallipoli the government now decided to give up."
+    },
+    "russia": {
+      "summary": "Russia's front was quiet. The army received more rifles and shells from its own factories and from abroad.",
+      "why": "In the cities prices were rising faster than wages, and bread and fuel began to run short, because the railways had to carry soldiers, refugees and weapons first."
+    },
+    "italy": {
+      "summary": "Italy attacked on the Isonzo for the fourth time from 10 November. At the end of the month it formally promised its allies not to make peace alone.",
+      "why": "Cadorna wanted to take Gorizia before the winter. Rain, mud and disease made the attacks even more costly."
+    }
+  },
+  "atrocity_notes": [
+    {
+      "told_in": "general",
+      "countries": [
+        "serbia"
+      ],
+      "text": "During the retreat of the Serbian army and of civilians across Albania in the winter of 1915-16 very large numbers died of cold, hunger, disease and attacks. Serbian estimates are as high as 160,000 civilians and 77,000 soldiers."
+    },
+    {
+      "told_in": "austria",
+      "countries": [
+        "austria",
+        "germany",
+        "italy"
+      ],
+      "text": "On 8 November a German submarine flying the Austro-Hungarian flag sank the Italian liner Ancona; about 200 people were killed."
+    },
+    {
+      "told_in": "ottoman",
+      "countries": [
+        "ottoman"
+      ],
+      "text": "The Armenians in the camps around Aleppo were driven on towards the desert, to Ras al-Ayn and along the Euphrates to Deir ez-Zor."
+    }
+  ],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "russia",
+      "italy",
+      "serbia",
+      "belgium",
+      "bulgaria"
+    ],
+    "truces": [],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "germany",
+      "lodz": "germany",
+      "brest_litovsk": "germany",
+      "vilna": "germany",
+      "riga": "russia",
+      "lemberg": "austria",
+      "przemysl": "austria",
+      "czernowitz": "austria",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "austria",
+      "nish": "bulgaria",
+      "uskub": "bulgaria",
+      "bucharest": "romania",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "ottoman",
+      "trebizond": "ottoman",
+      "kars": "russia",
+      "batum": "russia",
+      "baghdad": "ottoman",
+      "basra": "britain",
+      "jerusalem": "ottoman",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [],
+    "us_at_war": false
+  },
+  "because": {
+    "city:nish": "the Bulgarian army took it when Serbia was attacked from two sides",
+    "city:baghdad": "Ottoman troops stopped the British at Ctesiphon in November 1915"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1915'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1915",
+      "seen": "page read",
+      "for": "8, 24 and 30 November"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Great Retreat (Serbian)'",
+      "url": "https://en.wikipedia.org/wiki/Great_Retreat_(Serbian)",
+      "seen": "page read",
+      "for": "the numbers of the dead; the attacks by Albanian groups and their reasons"
+    },
+    {
+      "title": "Wikipedia, 'Serbian campaign (1915)'",
+      "url": "https://en.wikipedia.org/wiki/Serbian_campaign_(1915)",
+      "seen": "page read",
+      "for": "the conquest"
+    },
+    {
+      "title": "Wikipedia, 'Battle of Ctesiphon (1915)'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Ctesiphon_(1915)",
+      "seen": "page read",
+      "for": "the battle and the retreat"
+    },
+    {
+      "title": "Wikipedia, 'Fourth Battle of the Isonzo'",
+      "url": "https://en.wikipedia.org/wiki/Fourth_Battle_of_the_Isonzo",
+      "seen": "page read",
+      "for": "10 November to early December"
+    },
+    {
+      "title": "Wikipedia, 'Third Battle of the Isonzo'",
+      "url": "https://en.wikipedia.org/wiki/Third_Battle_of_the_Isonzo",
+      "seen": "page read",
+      "for": "the losses"
+    },
+    {
+      "title": "Wikipedia, 'SS Ancona'",
+      "url": "https://en.wikipedia.org/wiki/SS_Ancona",
+      "seen": "page read",
+      "for": "sources give from 194 to 300 dead"
+    },
+    {
+      "title": "Wikipedia, 'Armenian genocide'",
+      "url": "https://en.wikipedia.org/wiki/Armenian_genocide",
+      "seen": "page read",
+      "for": "the clearing of the camps around Aleppo"
+    },
+    {
+      "title": "Armenian National Institute, 'Chronology of the Armenian Genocide'",
+      "url": "https://www.armenian-genocide.org/1915-4.html",
+      "seen": "page read",
+      "for": "Aleppo and Katma in November"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Lebensmittelversorgung'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/alltagsleben/lebensmittelversorgung",
+      "seen": "page read",
+      "for": "shortages in Germany"
+    }
+  ]
+}
