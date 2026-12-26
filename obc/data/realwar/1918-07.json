@@ -2,7 +2,7 @@
   "date": "1918-07",
   "general": {
     "summary": "The last German attack in the west, on both sides of Reims, failed within three days. On 18 July French and American troops struck back with several hundred tanks and drove the Germans from the Marne. In Russia the Bolsheviks killed the former Tsar, his wife and their five children on the night of 16 July.",
-    "why": "The French knew the place and the hour of the German attack from prisoners and had almost emptied their front trenches, so the German shells fell on empty ground. Then the Allies attacked the side of the long German bulge. From this day on they decided where the fighting took place, and the German army only defended. It had shrunk by almost a million men in half a year, while more and more American soldiers were landing in France. The Tsar's family was killed because anti-Bolshevik troops were getting close to the city where they were held, and the Bolsheviks did not want them to be freed."
+    "why": "The French knew the place and the hour of the German attack from prisoners and east of Reims they had almost emptied their front trenches, so the German shells fell on empty ground. Then the Allies attacked the side of the long German bulge. From this day on they decided where the fighting took place, and the German army only defended. It had shrunk by almost a million men in half a year, while more and more American soldiers were landing in France. The Tsar's family was killed because anti-Bolshevik troops were getting close to the city where they were held, and the Bolsheviks did not want them to be freed."
   },
   "by_country": {
     "germany": {
@@ -14,8 +14,8 @@
       "why": "He was blamed for the defeat on the Piave. Soldiers were deserting in great numbers, and armed bands of them lived in the woods of Croatia and Bosnia."
     },
     "ottoman": {
-      "summary": "Sultan Mehmed V died on 3 July, and his brother Mehmed VI followed him. The army marched on towards Baku.",
-      "why": "The new sultan disliked the war party of Enver and Talaat, but he had little power. In Palestine the soldiers received too little bread and had hardly any trucks or aircraft."
+      "summary": "Sultan Mehmed V died on 3 July, and his brother Mehmed VI followed him. In Persia the Ottoman army took Urmia; its troops and Kurdish bands killed Assyrian and Armenian Christians there and attacked tens of thousands of others who fled south.",
+      "why": "The new sultan disliked the war party of Enver and Talaat, but he had little power. Assyrian militias at Urmia had fought on the side of Russia and Britain, and in the spring they had killed Muslims. In Palestine the Ottoman soldiers received too little bread and had hardly any trucks or aircraft."
     },
     "france": {
       "summary": "France stopped the Germans at Reims and attacked on the Marne on 18 July.",
@@ -34,7 +34,20 @@
       "why": "Foch asked for a large Italian attack, but Diaz wanted more tanks, guns and men first. He knew that his country could not bear another defeat."
     }
   },
-  "atrocity_notes": [],
+  "atrocity_notes": [
+    {
+      "countries": [
+        "ottoman"
+      ],
+      "text": "In July the Ottoman army marched on Urmia in Persia. From 18 July tens of thousands of Assyrians and Armenians fled south towards the British at Hamadan; Ottoman troops and Kurdish bands attacked them on the way, killed thousands and carried off women, and others died of exhaustion. Earlier in the year Christian militias in Urmia had killed Muslims."
+    },
+    {
+      "countries": [
+        "russia"
+      ],
+      "text": "On the night of 16 July Bolshevik guards shot the former Tsar, his wife, their five children and four of their household in Yekaterinburg."
+    }
+  ],
   "facts": {
     "belligerents": [
       "germany",
@@ -150,6 +163,12 @@
       "url": "https://en.wikipedia.org/wiki/Spanish_flu",
       "seen": "passages read",
       "for": "the illness in the armies"
+    },
+    {
+      "title": "Wikipedia, 'Sayfo'",
+      "url": "https://en.wikipedia.org/wiki/Sayfo",
+      "seen": "passages read",
+      "for": "Urmia and the flight to Hamadan, July 1918; the violence of the Christian militias before it"
     }
   ]
 }

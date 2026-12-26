@@ -6,7 +6,7 @@
   },
   "by_country": {
     "germany": {
-      "summary": "A German attack near Compiègne was stopped after a few days. Hundreds of thousands of German soldiers fell ill.",
+      "summary": "A German attack near Compiègne was stopped after a few days, and hundreds of thousands of German soldiers fell ill. A German submarine sank a hospital ship and then rammed and fired on the lifeboats.",
       "why": "The Allies had learned where the attack would come and were prepared. In parliament the foreign minister said that the war could not be ended by weapons alone, and the generals forced him out for it."
     },
     "austria": {
@@ -22,7 +22,7 @@
       "why": "The arrival of the Americans changed the mood: they were young, healthy and well fed, and there seemed to be no end to them."
     },
     "britain": {
-      "summary": "Britain rebuilt its army after the losses of the spring.",
+      "summary": "Britain rebuilt its army after the losses of the spring. On 27 June a German submarine sank the Canadian hospital ship Llandovery Castle and killed 234 people.",
       "why": "It sent boys of eighteen to France and brought troops back from Palestine and Italy. Factories replaced the lost guns within weeks."
     },
     "russia": {
@@ -34,7 +34,23 @@
       "why": "It knew the exact hour of the attack and opened fire first. The victory restored the confidence that had been lost at Caporetto, but Diaz refused to attack at once, because he did not want to risk another disaster."
     }
   },
-  "atrocity_notes": [],
+  "atrocity_notes": [
+    {
+      "countries": [
+        "germany",
+        "britain"
+      ],
+      "text": "On 27 June the German submarine U-86 sank the Canadian hospital ship Llandovery Castle, which carried the sign of the Red Cross, and then rammed and fired on the lifeboats. In all 234 people died, among them 14 nurses."
+    },
+    {
+      "countries": [
+        "britain",
+        "russia",
+        "ottoman"
+      ],
+      "text": "In neutral Persia famine and disease were killing people in enormous numbers between 1917 and 1919, about two million by the estimate most often given. British, Russian and Ottoman troops had occupied parts of the country and taken grain; drought and hoarding also played a part. The numbers and the blame are disputed."
+    }
+  ],
   "facts": {
     "belligerents": [
       "germany",
@@ -174,6 +190,18 @@
       "url": "https://en.wikipedia.org/wiki/Caucasus_campaign",
       "seen": "passages read",
       "for": "the Treaty of Batum, 4 June"
+    },
+    {
+      "title": "Wikipedia, 'HMHS Llandovery Castle'",
+      "url": "https://en.wikipedia.org/wiki/HMHS_Llandovery_Castle",
+      "seen": "passages read",
+      "for": "234 dead; the attack on the lifeboats"
+    },
+    {
+      "title": "Wikipedia, 'Persian famine of 1917–1919'",
+      "url": "https://en.wikipedia.org/wiki/Persian_famine_of_1917–1919",
+      "seen": "passages read",
+      "for": "about two million dead; the causes and the dispute"
     }
   ]
 }

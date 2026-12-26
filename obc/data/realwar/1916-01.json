@@ -14,7 +14,7 @@
       "why": "It wanted to control the coast of the Adriatic. Conrad now turned to his old plan of an attack on Italy, although the Germans advised against it."
     },
     "ottoman": {
-      "summary": "The Ottoman army was driven back towards Erzurum by the Russians. In Mesopotamia it held off the British force that was trying to reach Kut.",
+      "summary": "The Ottoman army was driven back towards Erzurum by the Russians and held off the British force that was trying to reach Kut. In Syria its government sent the deported Armenians on from the camps near Aleppo into the desert, and thousands of them died every week.",
       "why": "Its army in the Caucasus was thinly spread, badly fed and not ready for a winter battle. The deportations had also emptied the land behind the front of the farmers and craftsmen who had supplied it."
     },
     "france": {
@@ -22,7 +22,7 @@
       "why": "Some officers warned that the forts at Verdun had been stripped of their guns, which had been sent to other parts of the front. The high command took little notice at first."
     },
     "britain": {
-      "summary": "A law of 27 January made single men between 18 and 41 liable for military service. In Mesopotamia attempts to reach the men in Kut failed with heavy losses.",
+      "summary": "A law of 27 January obliged single men between 18 and 41 to serve in the army. In Mesopotamia attempts to reach the men in Kut failed with heavy losses.",
       "why": "The army expected to lose many men in the coming attacks. People who refused for reasons of conscience could go before a court, and some were given other work, while others went to prison."
     },
     "russia": {
@@ -36,11 +36,10 @@
   },
   "atrocity_notes": [
     {
-      "told_in": "ottoman",
       "countries": [
         "ottoman"
       ],
-      "text": "The deportations of Armenians from the camps near Aleppo to the desert went on through the winter; in two and a half days about 1,000 people were reported to have died in the camp at Bab alone."
+      "text": "The Ottoman government went on deporting Armenians from the camps near Aleppo to the desert through the winter. In two and a half days about 1,000 people were reported to have died in the camp at Bab alone."
     }
   ],
   "facts": {

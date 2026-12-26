@@ -10,8 +10,8 @@
       "why": "They wanted peace without conquests, more food and a fair voting law. The army put factories under military control and sent many strikers to the front, where they carried their anger with them."
     },
     "austria": {
-      "summary": "After the flour ration was cut in the middle of January, strikes spread from Wiener Neustadt to Vienna, Budapest and other cities.",
-      "why": "Food was the first reason and peace the second. The Socialist leaders talked the workers into going back when the government promised to do its best at Brest-Litovsk, but nothing really improved."
+      "summary": "People in Austria-Hungary were dying of hunger and the illnesses it brings. After the flour ration was cut in the middle of January, strikes spread from Wiener Neustadt to Vienna, Budapest and other cities.",
+      "why": "Food was the first reason and peace the second. The Socialist leaders talked the workers into going back when the government promised to do its best at Brest-Litovsk, but nothing really improved. One study puts the deaths from hunger and hardship in Austria-Hungary during the war at about 467,000; other estimates differ."
     },
     "ottoman": {
       "summary": "At sea the former German cruisers, now under the Ottoman flag, left the Dardanelles on 20 January. The Breslau was sunk by mines and the Goeben badly damaged.",
@@ -22,7 +22,7 @@
       "why": "He thought that nothing was more dangerous than doubt at home."
     },
     "britain": {
-      "summary": "Lloyd George stated Britain's war aims in a speech to trade unionists on 5 January. Sugar was rationed.",
+      "summary": "Lloyd George stated what Britain was fighting for in a speech to trade unionists on 5 January. Sugar was rationed.",
       "why": "The unions wanted to know why the war was going on after the Bolsheviks had published the secret treaties. He said that Britain did not want to destroy Germany, but that Belgium had to be free and the land taken by force given back."
     },
     "russia": {
@@ -34,7 +34,15 @@
       "why": "General Diaz gave the soldiers better food, more leave and clearer reasons to fight, above all the defence of their homes. Britain and France sent coal, guns and food."
     }
   },
-  "atrocity_notes": [],
+  "atrocity_notes": [
+    {
+      "countries": [
+        "austria",
+        "britain"
+      ],
+      "text": "Hunger was killing people in Vienna and other cities of Austria-Hungary. One study puts the deaths from hunger and hardship in the empire during the war at about 467,000; other estimates differ. The causes were the Allied blockade, led by Britain, bad harvests, too few trains, and Hungary's refusal to share its food."
+    }
+  ],
   "facts": {
     "belligerents": [
       "germany",
@@ -178,6 +186,12 @@
       "url": "https://en.wikipedia.org/wiki/Battle_of_Imbros_(1918)",
       "seen": "passages read",
       "for": "20 January"
+    },
+    {
+      "title": "Wikipedia, 'World War I casualties'",
+      "url": "https://en.wikipedia.org/wiki/World_War_I_casualties",
+      "seen": "passages read",
+      "for": "467,000 deaths from wartime privation in Austria-Hungary (Grebler 1940)"
     }
   ]
 }

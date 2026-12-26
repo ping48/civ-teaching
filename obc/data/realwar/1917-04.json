@@ -1,8 +1,8 @@
 {
   "date": "1917-04",
   "general": {
-    "summary": "The United States declared war on Germany on 6 April. In France General Nivelle's great attack on the Aisne, which began on 16 April, failed with very heavy losses. German submarines sank more ships than in any other month of the war, about 860,000 tons.",
-    "why": "President Wilson had been elected as the man who kept America out of the war. But the submarines were now sinking American ships, and in March the newspapers had printed the secret German message that offered Mexico parts of Texas, New Mexico and Arizona. Wilson said that 'the world must be made safe for democracy', and after the fall of the Tsar it was easier to say that the Allies were fighting for that. American banks and companies had also lent and sold a great deal to the Allies; historians disagree about how much this mattered to the decision. The American army was still small, and it would take a year to bring large numbers of soldiers to France."
+    "summary": "The United States declared war on Germany on 6 April. In France General Nivelle's great attack on the Aisne, which began on 16 April, failed with very heavy losses. German submarines sank more ships than in any other month of the war, about 860,000 tons, and killed more than a thousand people on merchant and passenger ships.",
+    "why": "President Wilson had been elected as the man who kept America out of the war. But the submarines were now sinking American ships, and in March the newspapers had printed the secret German message that promised Mexico the land it had once lost in Texas, New Mexico and Arizona if America entered the war. Wilson said that 'the world must be made safe for democracy', and after the fall of the Tsar it was easier to say that the Allies were fighting for that. American banks and companies had also lent and sold a great deal to the Allies; historians disagree about how much this mattered to the decision. The American army was still small, and it would take a year to bring large numbers of soldiers to France."
   },
   "by_country": {
     "germany": {
@@ -14,8 +14,8 @@
       "why": "The empire was running out of food and men. The revolution in Russia frightened the court, which feared that the same could happen at home."
     },
     "ottoman": {
-      "summary": "The Ottoman army beat back a second British attack at Gaza. The people of Jaffa and Tel Aviv were forced to leave their homes.",
-      "why": "The defenders had dug in well and were helped by German officers. The expulsion was worst for the Jews, who were not allowed to return, while many Arabs could come back after a time."
+      "summary": "The Ottoman army beat back a second British attack at Gaza. On 6 April Cemal Pasha had the people of Jaffa and Tel Aviv driven from their homes.",
+      "why": "The defenders had dug in well and were helped by German officers. Cemal Pasha said that the towns were too close to the front. The expulsion was worst for the Jews, who were not allowed to return until 1918, while the Muslims could come back after a time."
     },
     "france": {
       "summary": "France attacked on the Aisne, along a ridge called the Chemin des Dames, and lost well over 100,000 men, killed, wounded or missing, in a few weeks. At the end of the month soldiers began to refuse to attack.",
@@ -36,18 +36,17 @@
   },
   "atrocity_notes": [
     {
-      "told_in": "general",
       "countries": [
-        "germany"
+        "germany",
+        "britain"
       ],
-      "text": "In April German submarines sank about 860,000 tons of shipping, more than in any other month. Several thousand civilian sailors and passengers lost their lives in these weeks, many of them from neutral countries."
+      "text": "In April German submarines sank about 860,000 tons of shipping, more than in any other month. More than a thousand people were killed on British merchant and passenger ships alone, and others on ships of neutral countries."
     },
     {
-      "told_in": "ottoman",
       "countries": [
         "ottoman"
       ],
-      "text": "The people of Jaffa and Tel Aviv, most of all the Jews, were forced to leave their homes. About 1,500 are thought to have died of hunger, cold and disease."
+      "text": "On the order of Cemal Pasha Ottoman soldiers and police drove the people of Jaffa and Tel Aviv, most of all the Jews, from their homes. Many died of hunger, cold and disease in the following months; the deaths were badly recorded, and estimates differ."
     }
   ],
   "facts": {
@@ -114,8 +113,8 @@
     "us_at_war": true
   },
   "because": {
-    "war:usa": "German submarines were sinking its ships without warning, and Germany had secretly offered Mexico an alliance against it",
-    "city:reims": "the French attack from there and along the Aisne did not break the German front",
+    "war:usa": "German submarines were sinking its ships without warning, and Germany had secretly offered Mexico an alliance in case of war with it",
+    "city:reims": "the French had held it since September 1914",
     "city:metz": "the French offensive of April 1917 failed far to the west of it"
   },
   "review": "unreviewed",
@@ -160,7 +159,7 @@
       "title": "Wikipedia, 'Zimmermann telegram'",
       "url": "https://en.wikipedia.org/wiki/Zimmermann_telegram",
       "seen": "passages read",
-      "for": "the offer to Mexico; published on 1 March"
+      "for": "the offer to Mexico; published on 1 March; the offer depended on America entering the war"
     },
     {
       "title": "US National Archives, 'The Zimmermann Telegram'",
@@ -215,6 +214,12 @@
       "url": "https://en.wikipedia.org/wiki/1917_Jaffa_deportation",
       "seen": "passages read",
       "for": "the expulsion"
+    },
+    {
+      "title": "naval-history.net, 'British merchant ships lost at sea, 1917'",
+      "url": "https://www.naval-history.net/WW1LossesBrMS1917.htm",
+      "seen": "passages read",
+      "for": "the lives lost ship by ship; adding up the April entries gives roughly 1,100 to 1,500, soldiers on troopships included"
     }
   ]
 }

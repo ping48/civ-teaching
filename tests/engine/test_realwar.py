@@ -4,26 +4,26 @@ import json
 
 import pytest
 
+from obc.bots.bot import respond_to_proposal, take_bot_turn
 from obc.bots.script import SIDES
-from obc.engine import realwar
+from obc.engine import diplomacy, realwar
 from obc.engine.content import DATA_DIR, load_json
 from obc.engine.letters import letters_of, people
-from obc.engine.state import GameState
-from obc.engine.turn import new_game
+from obc.engine.state import Event, GameState
+from obc.engine.turn import end_turn, new_game
 from tests.helpers import war_start
 from tools.replay_report import august_1914, great_powers
 
 POWERS = set(great_powers())
 STEPS = [step["id"] for step in load_json("crisis.json")["steps"]]
 MONTHS = realwar.months()
-WRITTEN = [date for date in MONTHS if (DATA_DIR / "realwar" / f"{date}.json").exists()]
 PROLOGUE = load_json("realwar/prologue.json")
 ENDING = load_json("realwar/ending.json")
 FILES = {"prologue": PROLOGUE, "ending": ENDING,
-         **{date: load_json(f"realwar/{date}.json") for date in WRITTEN}}
+         **{date: load_json(f"realwar/{date}.json") for date in MONTHS}}
 COUNTRIES = load_json("countries.json")["countries"]
 CITIES = {city["id"]: city for city in load_json("cities.json")["cities"]}
-WITH_FACTS = ["prologue", *WRITTEN]
+WITH_FACTS = ["prologue", *MONTHS]
 
 
 def sentences(text: str) -> int:
@@ -44,17 +44,12 @@ def test_every_month_and_prologue_present_with_all_seven_countries():
     for step in PROLOGUE["steps"].values():
         assert set(step["by_country"]) == POWERS
     assert set(ENDING["war"]["by_country"]) == POWERS
-    assert [date for date in MONTHS if date not in WRITTEN] == [], "months without an account"
     for date in MONTHS:
         assert set(FILES[date]["by_country"]) == POWERS, date
         assert FILES[date]["date"] == date
 
 
-def test_what_is_written_has_no_gaps():
-    assert WRITTEN == MONTHS[:len(WRITTEN)]
-
-
-@pytest.mark.parametrize("date", WRITTEN)
+@pytest.mark.parametrize("date", MONTHS)
 def test_text_lengths_and_review_fields(date):
     entry = FILES[date]
     assert 2 <= sentences(entry["general"]["summary"]) <= 3, entry["general"]["summary"]
@@ -64,7 +59,7 @@ def test_text_lengths_and_review_fields(date):
         assert 1 <= sentences(text["summary"]) <= 2, (country, text["summary"])
         assert 1 <= sentences(text["why"]) <= 5, (country, text["why"])
     for note in entry["atrocity_notes"]:
-        assert note["told_in"] in POWERS | {"general"} and note["text"].endswith(".")
+        assert set(note) == {"countries", "text"} and note["text"].endswith(".")
         assert note["countries"] and set(note["countries"]) <= set(COUNTRIES)
 
 
@@ -120,9 +115,9 @@ def test_facts_agree_with_scripts():
         months = load_json(f"scripts/{country}.json")["months"]
         for date, intents in months.items():
             for intent in intents:
-                if intent["kind"] == "join_war" and date in WRITTEN:
+                if intent["kind"] == "join_war":
                     assert country in FILES[date]["facts"]["belligerents"], (country, date)
-                    earlier = WRITTEN[:WRITTEN.index(date)]
+                    earlier = MONTHS[:MONTHS.index(date)]
                     assert intent["side"] in SIDES
                     if date == min(d for d, i in months.items()
                                    if any(x["kind"] == "join_war" for x in i)):
@@ -160,11 +155,20 @@ def test_a_reader_gets_the_world_and_the_own_country():
     assert account["general"] == entry["general"] and account["yours"] == entry["by_country"]["france"]
 
 
-def test_an_atrocity_told_in_another_countrys_text_is_noted_for_everyone_else(monkeypatch):
-    notes = [{"told_in": "general", "text": "A."}, {"told_in": "germany", "text": "B."}]
-    monkeypatch.setattr(realwar, "_month", lambda date: FILES["1914-08"] | {"atrocity_notes": notes})
-    assert realwar.realwar_for("1914-08", "germany")["atrocity_notes"] == []
-    assert realwar.realwar_for("1914-08", "france")["atrocity_notes"] == ["B."]
+@pytest.mark.parametrize("date", MONTHS)
+def test_every_atrocity_of_the_month_reaches_every_reader(date):
+    texts = [note["text"] for note in FILES[date]["atrocity_notes"]]
+    for country in sorted(POWERS):
+        assert realwar.realwar_for(date, country)["atrocity_notes"] == texts
+
+
+def test_the_genocide_is_named_and_its_authors_and_its_scale_are_given():
+    for date in ("1915-04", "1915-05", "1915-08", "1916-07"):
+        notes = " ".join(note["text"] for note in FILES[date]["atrocity_notes"])
+        entry = FILES[date]
+        open_text = entry["general"]["summary"] + entry["by_country"]["ottoman"]["summary"]
+        assert "genocide" in open_text, date
+        assert "Ottoman" in open_text and "600,000 and 1.5 million" in open_text + notes, date
 
 
 def test_whom_an_atrocity_concerns_is_said_in_the_data():
@@ -178,13 +182,39 @@ def test_a_month_without_an_account_says_so():
         "label": "January 1919", "general": None, "yours": None, "atrocity_notes": []}
 
 
-def test_the_prologue_never_tells_ahead_of_its_step():
-    """The step's own text is what had happened before it."""
-    state = new_game("austria", 1)
-    assert realwar.prologue_for(state, "austria")["general"] == PROLOGUE["steps"][STEPS[0]]["general"]
-    state.crisis["step"] = 1
-    before = realwar.prologue_for(state, "austria")
-    assert "ultimatum" not in json.dumps(before)  # which is the choice about to be made
+# What the real choice of each step was, in the words that would give it away.
+GIVES_AWAY = {
+    "blank_cheque": {
+        "germany": ["support", "blank cheque"], "austria": ["berlin", "ask for"],
+        "russia": ["warn", "too far"], "france": ["state visit"], "britain": ["all sides"],
+        "italy": ["receive", "in return"], "ottoman": ["alliance"]},
+    "ultimatum": {
+        "germany": ["ultimatum", "keep out"], "austria": ["ultimatum", "48 hours"],
+        "russia": ["prepare for war", "mobiliz"], "france": ["assured russia"],
+        "britain": ["four powers", "conference"], "italy": ["not bound"],
+        "ottoman": ["germany an alliance", "enver"]},
+    "mobilization": {
+        "germany": ["danger of war", "ultimatums"], "austria": ["declared war", "declare war"],
+        "russia": ["general mobilization", "whole army", "begin early"], "france": ["kilometres"],
+        "britain": ["fleet", "warned germany"], "italy": ["bargain"], "ottoman": ["draft", "treaty"]},
+    "declarations": {
+        "germany": ["belgium", "belgian"], "austria": ["stand by germany", "stood by germany"],
+        "russia": ["abandon"], "france": ["general mobilization of france", "france mobilized"],
+        "britain": ["belgium", "belgian"], "italy": ["neutral"], "ottoman": ["secret", "signed"]},
+}
+
+
+@pytest.mark.parametrize("country", sorted(POWERS))
+def test_the_prologue_never_tells_ahead_of_its_step(country):
+    """The step's own text is what had happened, and been said, before it."""
+    state = new_game(country, 1)
+    assert set(GIVES_AWAY) == set(STEPS)
+    for number, step in enumerate(STEPS):
+        state.crisis["step"] = number
+        account = realwar.prologue_for(state, country)
+        assert account["general"] == PROLOGUE["steps"][step]["general"]
+        for phrase in GIVES_AWAY[step][country]:
+            assert phrase not in json.dumps(account).lower(), (step, phrase)
 
 
 def test_the_ending_tells_how_the_war_ended_or_how_it_had_begun():
@@ -217,20 +247,41 @@ def as_it_was(date: str, player: str = "germany") -> GameState:
     return state
 
 
-def needs(date: str):
-    """Skip only while the accounts up to this month are still being written; that they
-    are missing is what the test of completeness is for."""
-    return pytest.mark.skipif(date not in WRITTEN, reason=f"nothing written for {date} yet")
-
-
-def test_no_divergence_reported_for_a_historical_replay_state_on_belligerents():
+def test_a_game_that_stands_as_the_war_did_has_no_differences():
     for player in sorted(POWERS):
-        for date in WRITTEN:
+        for date in MONTHS:
             assert realwar.divergences(as_it_was(date, player), player) == [], date
     assert realwar.divergences(august_1914(1), "france") == []
 
 
-@needs("1916-01")
+def test_the_differences_of_a_real_game_are_true_of_it():
+    """Fourteen months played by the computer: each city named is held by whom the text
+    says, really was held by another, and those named are the ones that changed last."""
+    before = diplomacy.set_responder(respond_to_proposal)
+    try:
+        state = august_1914(1)
+        named = set()
+        for _ in range(14):
+            end_turn(state, take_bot_turn)
+            facts = FILES[MONTHS[MONTHS.index(state.date) - 1]]["facts"]
+            texts = realwar.divergences(state, "france")
+            assert len(texts) <= 3
+            by_name = {city.name: city for city in state.cities.values()}
+            for text in texts:
+                name = text.removeprefix("In your game ").split(" is in the hands of ")[0]
+                city = by_name[name]  # the scripts bring everyone into the war on time
+                holder = facts["controllers"][city.id]
+                assert state.countries[city.controller].name in text
+                assert state.countries[holder].name in text and city.controller != holder
+                assert ", because " in text
+                named.add(city.id)
+    finally:
+        diplomacy.set_responder(before)
+    assert state.date == "1915-10"
+    # Warsaw, lost in August 1915, has pushed out what differed in the first winter.
+    assert "warsaw" in named and named & {"brussels", "antwerp", "reims", "ypres"}
+
+
 def test_divergence_reported_when_italy_still_neutral_in_1916():
     state = as_it_was("1916-01")
     italy = state.countries["italy"]
@@ -295,9 +346,46 @@ def test_a_game_is_compared_with_the_month_that_is_over():
     state.cities["lemberg"].controller = "austria"  # lost in September
     [text] = realwar.divergences(state, "germany")
     assert "since September 1914, because " in text
+    # The Ottoman Empire came in at the end of October. The player who gives up in the middle
+    # of the month cannot be told so; a war that ends does so with the end of the month.
     state.phase, state.ending = "ended", "player_stopped"
-    if "1914-10" in WRITTEN:  # the Ottoman Empire came in at the end of October
-        assert any("Ottoman Empire is still neutral" in t for t in realwar.divergences(state, "italy"))
+    assert not any("still neutral" in t for t in realwar.divergences(state, "italy"))
+    state.ending = "general_peace"
+    assert any("Ottoman Empire is still neutral" in t for t in realwar.divergences(state, "italy"))
+
+
+def test_the_reason_is_that_of_the_month_the_sentence_names(monkeypatch):
+    """A reason given after the change is about how things stood later."""
+    later = {**FILES["1914-10"], "because": {**FILES["1914-10"]["because"],
+                                             "city:lemberg": "of something else"}}
+    month = realwar._month
+    monkeypatch.setattr(realwar, "_month", lambda date: later if date == "1914-10" else month(date))
+    state = as_it_was("1914-11")
+    state.cities["lemberg"].controller = "austria"
+    [text] = realwar.divergences(state, "germany")
+    assert "since September 1914, because " in text and "something else" not in text
+    past = realwar._facts_so_far(state)
+    assert realwar._because(past, "city:lemberg") == ", because of something else."
+
+
+def test_countries_neutral_in_reality_were_on_no_ones_side():
+    """The Ottoman Empire and Italy were both neutral in August 1914: that they fight each
+    other is told as their being in the war, not as a quarrel among allies."""
+    facts = FILES["1914-08"]["facts"]
+    assert realwar._same_side("france", "russia", facts)
+    assert not realwar._same_side("italy", "france", facts)
+    assert not realwar._same_side("germany", "ottoman", facts)
+    assert realwar._same_side("italy", "italy", facts)
+
+
+def test_the_latest_change_of_a_city_comes_first():
+    state = as_it_was("1914-12")
+    for turn, city in ((1, "paris"), (3, "nancy"), (2, "calais"), (4, "warsaw")):
+        state.cities[city].controller = "germany"
+        state.events.append(Event("city_taken", turn, ["*"], "", {"city": city}))
+    state.turn = 5
+    assert [text.split(" is ")[0].split("game ")[1]
+            for text in realwar.divergences(state, "france")] == ["Warsaw", "Nancy", "Calais"]
 
 
 def test_the_first_month_is_compared_with_the_beginning_of_the_war():

@@ -6,7 +6,7 @@
   },
   "by_country": {
     "germany": {
-      "summary": "Germany's submarines still sank great numbers of ships, but fewer than in April.",
+      "summary": "Germany's submarines still sank great numbers of ships and killed many hundreds of sailors, but fewer than in April.",
       "why": "On 10 May the first ships had sailed in a convoy to Britain. A group of ships was hardly easier to find than one alone, and warships could attack a submarine that came near."
     },
     "austria": {
@@ -18,7 +18,7 @@
       "why": "General Falkenhayn was sent to lead it. The plan was grand, but trains, coal and food were lacking for it, and the army was melting away through hunger, disease and desertion."
     },
     "france": {
-      "summary": "Mutinies spread through the French army. In the end about 3,400 soldiers were tried and more than 500 were sentenced to death; most of those sentences were not carried out, and between about 30 and 50 men were shot.",
+      "summary": "Mutinies spread through the French army. In the end about 3,400 soldiers were tried and more than 500 were sentenced to death; most of those sentences were not carried out, and between about 26 and 50 men were shot; historians count the cases differently.",
       "why": "Two and a half years of failed attacks had used up the men's trust. News of strikes in Paris and of the revolution in Russia also reached the trenches. The army kept the mutinies secret, and the public learned the full story only long after the war."
     },
     "britain": {
@@ -27,7 +27,7 @@
     },
     "russia": {
       "summary": "Kerensky travelled along the front and made speeches to persuade the soldiers to fight.",
-      "why": "A new order had given soldiers the right to elect committees and to be treated with respect, and many officers had lost control. Most soldiers would defend their lines but saw no reason to attack."
+      "why": "An order of March had given soldiers the right to elect committees and to be treated with respect, and many officers had lost control. Most soldiers would defend their lines but saw no reason to attack."
     },
     "italy": {
       "summary": "Italy attacked for the tenth time on the Isonzo and lost about 160,000 men, killed, wounded or captured, for a gain of a few kilometres.",
@@ -36,11 +36,11 @@
   },
   "atrocity_notes": [
     {
-      "told_in": "general",
       "countries": [
-        "germany"
+        "germany",
+        "britain"
       ],
-      "text": "The submarine war went on. Over the whole war German submarines sank more than 5,000 merchant ships, most of them without warning after February 1917."
+      "text": "The submarine war went on. Over the whole war German submarines sank more than 5,000 merchant ships, most of them without warning after February 1917. About 15,000 British merchant sailors and fishermen were killed, most of them by submarines and mines, besides sailors of other countries and passengers, for whom there is no agreed total."
     }
   ],
   "facts": {
@@ -172,6 +172,12 @@
       "url": "https://ww1.habsburger.net/en/chapters/refugees",
       "seen": "passages read",
       "for": "the crisis of the monarchy under Karl"
+    },
+    {
+      "title": "Commonwealth War Graves Commission, Tower Hill Memorial leaflet; Insurance Day, 'We shall remember them'",
+      "url": "https://admin.cwgc.org/media/tjqilcwq/tower-hill-memorial.pdf",
+      "seen": "search summary only",
+      "for": "over 13,000 and about 14,600 merchant seamen dead"
     }
   ]
 }

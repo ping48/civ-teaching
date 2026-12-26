@@ -2,11 +2,11 @@
   "date": "1918-03",
   "general": {
     "summary": "On 3 March Russia signed the Peace of Brest-Litovsk and left the war. It gave up Poland, the Baltic lands, Finland and Ukraine, and with them about a third of its people. On 21 March Germany began a huge attack in France and advanced up to 60 kilometres in two weeks, further than anyone had got in the west since 1914.",
-    "why": "Lenin called it a shameful peace, but he needed time to save his government. For Germany it was a victory that opened the way to the west: with troops from the east it had for a few months more divisions there than the Allies. Ludendorff wanted to win before the Americans arrived in large numbers. Specially trained storm troops, a short and very heavy bombardment and fog helped the Germans to break the British front. The Allies were so shocked that they agreed to put all their armies under one man, the French general Ferdinand Foch. The treaty of Brest-Litovsk also showed the Allied countries what kind of peace Germany would make if it won."
+    "why": "Lenin called it a shameful peace, but he needed time to save his government. For Germany it was a victory that opened the way to the west: with troops from the east it had for a few months more divisions there than the Allies. Ludendorff wanted to win before the Americans arrived in large numbers. Specially trained storm troops, a short and very heavy bombardment and fog helped the Germans to break the British front. The Allies were so shocked that they agreed to let one man, the French general Ferdinand Foch, coordinate their armies. The treaty of Brest-Litovsk also showed the Allied countries what kind of peace Germany would make if it won."
   },
   "by_country": {
     "germany": {
-      "summary": "Germany signed the peace with Russia and attacked in the west on 21 March with 71 divisions. From 23 March a gun with a range of over 100 kilometres shelled Paris.",
+      "summary": "Germany signed the peace with Russia and attacked in the west on 21 March with 71 divisions. From 23 March it shelled Paris with a gun that fired over 100 kilometres and killed about 250 people by August.",
       "why": "The attack won land but no decision. The best soldiers were lost first, supplies could not keep up, and hungry men stopped to eat what they found in British stores. The gun could hit nothing smaller than a city: on 29 March, Good Friday, a shell fell on the church of Saint-Gervais and killed 91 people."
     },
     "austria": {
@@ -14,19 +14,19 @@
       "why": "The people in Vienna were still hungry, because there were too few trains and the Ukrainian peasants hid their grain. Peasants who resisted were punished severely."
     },
     "ottoman": {
-      "summary": "By the treaty with Russia the Ottoman Empire was to get Kars, Ardahan and Batum, which it had lost in 1878. Its troops took back Erzurum on 12 March.",
+      "summary": "By the treaty with Russia the Ottoman Empire was to get Kars, Ardahan and Batum, which it had lost in 1878. Its troops took back Erzurum on 12 March; as they advanced they killed Armenians, and retreating Armenian units killed Muslims.",
       "why": "Enver Pasha dreamed of an empire reaching to the Caspian Sea. The Armenians and Georgians of the Caucasus had not been asked, and refugees who had survived 1915 now had to flee again."
     },
     "france": {
       "summary": "French divisions hurried north to close the gap between the British and French armies. In Paris shells fell from a gun that no one could see.",
-      "why": "Pétain was ready to protect Paris first. Clemenceau and the British insisted that the two armies must not be separated, and they agreed on 26 March that Foch should direct both."
+      "why": "Pétain was ready to protect Paris first. Clemenceau and the British insisted that the two armies must not be separated, and they agreed on 26 March that Foch should coordinate both."
     },
     "britain": {
       "summary": "The British front near the Somme broke on 21 March. In two weeks Britain lost about 178,000 men, killed, wounded or captured.",
       "why": "It had taken over a long piece of front from the French shortly before, and it was short of men; many soldiers had been kept in Britain, and Lloyd George and the generals blamed each other for that. Dense fog hid the attackers."
     },
     "russia": {
-      "summary": "Russia left the war. By the treaty it lost about a third of its people, half of its industry and most of its coal mines.",
+      "summary": "Russia left the war; by the treaty it lost about a third of its people, half of its industry and most of its coal mines. In Baku, at the end of the month, Bolshevik and Armenian forces killed thousands of Muslims.",
       "why": "Lenin believed that revolution in Germany would soon make the treaty worthless. Many Russians, even some of his partners in government, called it treason. The Allies landed small forces in the north, and the civil war grew."
     },
     "italy": {
@@ -36,15 +36,19 @@
   },
   "atrocity_notes": [
     {
-      "told_in": "general",
       "countries": [
         "germany",
         "france"
       ],
-      "text": "From 23 March to August a German long-range gun shelled Paris and killed about 250 people. On Good Friday one shell hit the church of Saint-Gervais and killed 91."
+      "text": "From 23 March to August a German long-range gun shelled Paris and killed about 250 people. On Good Friday one of its shells hit the church of Saint-Gervais and killed 91."
     },
     {
-      "told_in": "ottoman",
+      "countries": [
+        "russia"
+      ],
+      "text": "From 30 March to 2 April Bolshevik and Armenian forces fought Muslims, most of them Azerbaijanis, for control of Baku, and then killed Muslim civilians in their homes and streets. Most independent historians think that about 3,000 were killed; Azerbaijani officials said 12,000."
+    },
+    {
       "countries": [
         "ottoman"
       ],
@@ -183,6 +187,12 @@
       "url": "https://en.wikipedia.org/wiki/Operation_Michael",
       "seen": "passages read",
       "for": "177,739 British losses; about 239,000 German and 77,000 French"
+    },
+    {
+      "title": "Wikipedia, 'March Days'",
+      "url": "https://en.wikipedia.org/wiki/March_Days",
+      "seen": "passages read",
+      "for": "about 3,000 by most independent historians, 12,000 by Azerbaijani officials"
     }
   ]
 }

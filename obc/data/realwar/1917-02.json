@@ -1,7 +1,7 @@
 {
   "date": "1917-02",
   "general": {
-    "summary": "Unrestricted submarine warfare began on 1 February, and two days later the United States broke off relations with Germany. In France the German army began to withdraw to a new, shorter line. In southern Serbia people rose against the Bulgarian occupiers at the end of the month.",
+    "summary": "Unrestricted submarine warfare began on 1 February, and two days later the United States broke off relations with Germany. In France the German army began to withdraw to a new, shorter line, destroyed the land it left and carried off about 125,000 people. In southern Serbia people rose against the Bulgarian occupiers at the end of the month.",
     "why": "Germany gave up land in order to save soldiers: the new line, which the British called the Hindenburg Line, was easier to defend and freed 13 divisions, well over 100,000 men. As they left, the Germans destroyed everything that could be of use, houses, wells, roads, bridges and fruit trees, and took about 125,000 French people away to work elsewhere. The rising in Serbia, in the district of Toplica, began because Bulgaria had started to call up Serbian men for its own army. That was against the laws of war, and many men went into the mountains instead."
   },
   "by_country": {
@@ -14,8 +14,8 @@
       "why": "Karl's wife, Zita, had brothers in the Belgian army, and through them he hoped to reach the French government without the Germans knowing."
     },
     "ottoman": {
-      "summary": "Talaat Pasha, who had organized the deportation of the Armenians, became grand vizier, the head of the government. In Mesopotamia the British took back Kut.",
-      "why": "The three most powerful men of the ruling party now openly held the highest posts. On the Tigris a new British commander, Maude, had many more men, guns and river boats than before."
+      "summary": "Talaat Pasha, who had organized the Armenian genocide, became grand vizier, the head of the government. In Mesopotamia the British took back Kut.",
+      "why": "The three most powerful men of the ruling party now openly held the highest posts. Their state had killed or driven out most of the Armenians; the Turkish state today disputes that this was genocide, while most historians of the subject and many governments use the word. On the Tigris a new British commander, Maude, had many more men, guns and river boats than before."
     },
     "france": {
       "summary": "France prepared its attack while the Germans withdrew from the land it was meant to win back.",
@@ -23,7 +23,7 @@
     },
     "britain": {
       "summary": "Ships bringing food to Britain were being sunk in rising numbers.",
-      "why": "Britain bought more than half of its food abroad. The navy did not yet have a good answer to submarines. On 21 February more than 600 Black South African labourers were drowned when their ship, the Mendi, was hit by another in the Channel."
+      "why": "Britain bought more than half of its food abroad. At a conference in Calais on 26 February Lloyd George had the British army in France placed under Nivelle's general direction for the spring attack, which made the generals angry. On 21 February more than 600 Black South African labourers were drowned when their ship, the Mendi, was hit by another in the Channel."
     },
     "russia": {
       "summary": "In Petrograd the police arrested workers' leaders, and more strikes followed.",
@@ -36,7 +36,6 @@
   },
   "atrocity_notes": [
     {
-      "told_in": "germany",
       "countries": [
         "germany",
         "france"
@@ -44,13 +43,12 @@
       "text": "As it withdrew to a new line in France, the German army destroyed towns, farms, wells and orchards and took about 125,000 people away to work elsewhere."
     },
     {
-      "told_in": "general",
       "countries": [
         "bulgaria",
         "austria",
         "serbia"
       ],
-      "text": "In southern Serbia people rose against the occupation. Bulgarian and Austro-Hungarian troops put the rising down in March and killed about 20,000 people, most of them civilians."
+      "text": "In southern Serbia people rose against the occupation. Bulgarian and Austro-Hungarian troops put the rising down in March, burned villages and killed very many civilians; there is no reliable count."
     }
   ],
   "facts": {
@@ -189,6 +187,18 @@
       "url": "https://en.wikipedia.org/wiki/February_Revolution",
       "seen": "passages read",
       "for": "the shortages in Petrograd"
+    },
+    {
+      "title": "Wikipedia, 'Calais Conference (1917)'",
+      "url": "https://en.wikipedia.org/wiki/Calais_Conference_(1917)",
+      "seen": "passages read",
+      "for": "26 February"
+    },
+    {
+      "title": "Wikipedia, 'Armenian genocide'",
+      "url": "https://en.wikipedia.org/wiki/Armenian_genocide",
+      "seen": "passages read",
+      "for": "the recognition of the genocide"
     }
   ]
 }

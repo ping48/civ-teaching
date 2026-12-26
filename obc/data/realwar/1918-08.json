@@ -7,7 +7,7 @@
   "by_country": {
     "germany": {
       "summary": "Germany's front was broken at Amiens, and its armies retreated towards the Hindenburg Line.",
-      "why": "Fresh troops who came up were shouted at by others that they were only making the war longer. Even so the government did not ask for peace yet, because it hoped to hold the line and get better terms."
+      "why": "Retreating soldiers shouted at fresh troops that they were only making the war longer. Even so the government did not ask for peace yet, because it hoped to hold the line and get better terms."
     },
     "austria": {
       "summary": "Emperor Karl told the Kaiser that his empire could not fight on through another winter.",
@@ -19,14 +19,14 @@
     },
     "france": {
       "summary": "French troops attacked south of Amiens and on the Aisne.",
-      "why": "France had been bled white, and its generals now relied on guns and tanks to spare their men."
+      "why": "France had lost so many men that its generals now relied on guns and tanks to spare their men."
     },
     "britain": {
       "summary": "The British army, with strong Canadian and Australian forces, won at Amiens and went on attacking for the rest of the month.",
-      "why": "The attack had been kept strictly secret. Factories at home, where very many women now worked, gave the army more shells than it could use."
+      "why": "The attack had been kept strictly secret. Factories at home, where very many women now worked, gave the army the shells it needed."
     },
     "russia": {
-      "summary": "Lenin was shot and badly wounded on 30 August. American, British, French and Japanese troops landed in the north and in the far east.",
+      "summary": "Lenin was shot and badly wounded on 30 August, and his secret police began to shoot thousands of people as enemies. American, British, French and Japanese troops landed in the north and in the far east.",
       "why": "The Bolsheviks answered the attempt on Lenin's life with the 'Red Terror': the secret police shot thousands of people as enemies, most of them without a trial."
     },
     "italy": {
@@ -36,7 +36,6 @@
   },
   "atrocity_notes": [
     {
-      "told_in": "russia",
       "countries": [
         "russia"
       ],

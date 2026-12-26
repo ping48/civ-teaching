@@ -1,12 +1,12 @@
 {
   "date": "1917-01",
   "general": {
-    "summary": "On 9 January Germany's leaders decided to let their submarines sink every ship near Britain and France without warning, neutral ships included, from 1 February. On 22 January President Wilson called for 'peace without victory'. Neither side took up his idea.",
+    "summary": "On 9 January Germany's leaders decided to let their submarines sink every ship near Britain and France without warning, neutral ships included, from 1 February, although this meant killing civilian sailors and passengers. On 22 January President Wilson called for 'peace without victory'. Neither side took up his idea.",
     "why": "The German navy calculated that Britain would run out of food and give up within six months. The chancellor, Bethmann Hollweg, expected that the United States would then enter the war, but the generals said that American soldiers would come too late to matter. They felt that Germany could not win a long war, because its enemies had more men, guns and food. So they took a great risk, and they left out what American money and food already meant for the Allies. Historians often call this one of the worst decisions of the war."
   },
   "by_country": {
     "germany": {
-      "summary": "Germany decided on unrestricted submarine warfare. It also sent a secret message to Mexico, offering an alliance against the United States.",
+      "summary": "Germany decided on unrestricted submarine warfare. It also sent a secret message to Mexico, offering an alliance if the United States entered the war against Germany.",
       "why": "Hindenburg and Ludendorff put the chancellor under great pressure. In the cities people were living on turnips in one of the coldest winters for years, and that made the leaders desperate for a quick end."
     },
     "austria": {
@@ -14,7 +14,7 @@
       "why": "He feared that it would bring in America and make peace impossible. But the empire depended on German help and had little choice."
     },
     "ottoman": {
-      "summary": "British troops drove the Ottoman army out of the Sinai at Rafa on 9 January. They stood now at the border of Palestine.",
+      "summary": "British troops drove the Ottoman army out of the Sinai at Rafa on 9 January and stood now at the border of Palestine. In the north the government went on deporting Greeks from the Black Sea coast.",
       "why": "The Ottoman army was short of everything: soldiers in the Caucasus were dying of hunger and typhus, and many men ran away from their units. The government in Constantinople went on hoping for a German victory."
     },
     "france": {
@@ -22,8 +22,8 @@
       "why": "The plan was badly kept secret, and the Germans soon learned of it. After Verdun and the Somme the soldiers longed to believe him."
     },
     "britain": {
-      "summary": "The new government under Lloyd George agreed to put the British army in France under Nivelle's general direction for the spring attack.",
-      "why": "Lloyd George did not trust his own commander, Haig, after the Somme. The arrangement made the generals angry."
+      "summary": "Lloyd George met General Nivelle in London, liked his plan and agreed to support the French attack in the spring.",
+      "why": "Lloyd George did not trust his own commander, Haig, after the Somme. Nivelle spoke good English and promised a quick success."
     },
     "russia": {
       "summary": "In Petrograd more and more workers went on strike against hunger and the war.",
@@ -34,7 +34,14 @@
       "why": "The Allies did not agree on where to attack. Italy wanted guns and troops from its allies, and they did not want to give them."
     }
   },
-  "atrocity_notes": [],
+  "atrocity_notes": [
+    {
+      "countries": [
+        "ottoman"
+      ],
+      "text": "The Ottoman government went on deporting Greek communities from the Black Sea coast into the interior in the middle of winter; many people died on the way."
+    }
+  ],
   "facts": {
     "belligerents": [
       "germany",
@@ -159,6 +166,18 @@
       "url": "https://en.wikipedia.org/wiki/February_Revolution",
       "seen": "passages read",
       "for": "the strikes and shortages before it"
+    },
+    {
+      "title": "Wikipedia, 'Greek genocide'",
+      "url": "https://en.wikipedia.org/wiki/Greek_genocide",
+      "seen": "passages read",
+      "for": "the reports of January 1917"
+    },
+    {
+      "title": "Wikipedia, 'Zimmermann telegram'",
+      "url": "https://en.wikipedia.org/wiki/Zimmermann_telegram",
+      "seen": "passages read",
+      "for": "the German text: an attempt to keep the United States neutral, and an alliance only if that failed"
     }
   ]
 }

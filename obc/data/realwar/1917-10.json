@@ -6,7 +6,7 @@
   },
   "by_country": {
     "germany": {
-      "summary": "Germany sent seven divisions to help Austria-Hungary, and together they broke the Italian front. In the Baltic Sea German troops took the islands in front of the Gulf of Riga.",
+      "summary": "Germany sent seven divisions to help Austria-Hungary, and together they broke the Italian front after killing hundreds of soldiers with poison gas. In the Baltic Sea German troops took the islands in front of the Gulf of Riga.",
       "why": "Ludendorff wanted to keep his ally in the war. In parliament the new chancellor, Michaelis, lost his support after only three months."
     },
     "austria": {
@@ -26,23 +26,28 @@
       "why": "Haig wanted to reach the ridge before winter, and he believed that a stop would look like a defeat. Many historians think that he should have ended the battle at the latest in early October."
     },
     "russia": {
-      "summary": "The Bolsheviks decided in secret to take power by force. Germany landed troops on the islands near Riga, and Petrograd seemed in danger.",
+      "summary": "The Bolshevik Leon Trotsky was elected head of the soviet of Petrograd, and his party decided in secret to take power by force. Germany landed troops on the islands near Riga, and Petrograd seemed in danger.",
       "why": "Lenin argued that waiting would be a crime, because Kerensky might give up the city or call for loyal troops. Two leading comrades voted against him."
     },
     "italy": {
-      "summary": "Italy lost the battle of Caporetto. About half a million civilians fled with the army, and the prime minister, Boselli, was replaced by Vittorio Orlando.",
+      "summary": "Italy lost the battle of Caporetto. About half a million civilians fled with the army, and on Cadorna's orders officers shot soldiers without trial; the prime minister, Boselli, was replaced by Vittorio Orlando.",
       "why": "Roads and bridges were jammed with soldiers, guns and families. Cadorna had officers and men who had lost their units shot without trial, and that only added to the chaos."
     }
   },
   "atrocity_notes": [
     {
-      "told_in": "general",
       "countries": [
-        "italy",
-        "germany",
-        "austria"
+        "italy"
       ],
-      "text": "German troops used a deadly mixture of gases at Caporetto, against which the Italian masks gave no lasting protection. During the retreat Italian officers had soldiers shot without trial. About half a million civilians fled."
+      "text": "During the retreat from Caporetto Italian officers, on General Cadorna's orders, had soldiers shot without trial. About half a million civilians fled."
+    },
+    {
+      "countries": [
+        "germany",
+        "austria",
+        "italy"
+      ],
+      "text": "At Caporetto the German army fired a deadly mixture of gases into the Italian trenches; the Italian masks gave no lasting protection, and 500 to 600 men died in one valley alone."
     }
   ],
   "facts": {
@@ -167,7 +172,7 @@
       "title": "Wikipedia, 'October Revolution'",
       "url": "https://en.wikipedia.org/wiki/October_Revolution",
       "seen": "passages read",
-      "for": "the decision of the Bolshevik leaders"
+      "for": "the decision of the Bolshevik leaders; Trotsky and the soviet; sources give dates from 21 September to 8 October by the western calendar"
     },
     {
       "title": "Wikipedia, 'Battle of Beersheba (1917)'",

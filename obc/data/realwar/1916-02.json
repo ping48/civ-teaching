@@ -14,8 +14,8 @@
       "why": "Conrad wanted to punish Italy for changing sides. He did not tell his German allies clearly how much this weakened the eastern front."
     },
     "ottoman": {
-      "summary": "The Ottoman army lost the fortress of Erzurum on 16 February.",
-      "why": "Russian soldiers climbed ridges that the defenders thought impossible to cross in winter. The Russians found almost no Armenians alive in a province where many tens of thousands had lived."
+      "summary": "The Ottoman army lost the fortress of Erzurum on 16 February, and the Russians found almost no Armenians alive in the province. In the camps of Syria tens of thousands of the Armenians whom the government had deported died of hunger and typhus in these months.",
+      "why": "Russian soldiers climbed ridges that the defenders thought impossible to cross in winter. Before the deportations many tens of thousands of Armenians had lived in the province; Ottoman gendarmes and bands had killed them or driven them away the summer before."
     },
     "france": {
       "summary": "France was surprised at Verdun. General Philippe Pétain took command of the defence on 25 February.",
@@ -36,11 +36,10 @@
   },
   "atrocity_notes": [
     {
-      "told_in": "ottoman",
       "countries": [
         "ottoman"
       ],
-      "text": "When the Russians entered Erzurum they found only a handful of Armenians alive in the province. In the camps of Syria tens of thousands of deported Armenians died of hunger and typhus in the winter."
+      "text": "When the Russians entered Erzurum they found only a handful of Armenians alive in the province, which the Ottoman authorities had emptied in 1915. In the camps of Syria tens of thousands of deported Armenians died of hunger and typhus in the winter."
     }
   ],
   "facts": {

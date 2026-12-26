@@ -14,8 +14,8 @@
       "why": "Conrad hoped to reach the plain and cut off the whole Italian army on the Isonzo. The mountains slowed his guns and supplies."
     },
     "ottoman": {
-      "summary": "On 6 May Cemal Pasha had 21 Arab politicians, writers and officers hanged in public in Beirut and Damascus.",
-      "why": "He accused them of plotting with France. Many Arabs had been loyal to the empire until then, and these executions turned some of them against it. In the same months people in Mount Lebanon were dying of hunger."
+      "summary": "On 6 May Cemal Pasha had 21 Arab politicians, writers and officers hanged in public in Beirut and Damascus. In Mount Lebanon people were dying of hunger in very great numbers.",
+      "why": "He accused them of plotting with France. Many Arabs had been loyal to the empire until then, and these executions turned some of them against it. Historians disagree about how much each cause of the famine counted: the blockade by Britain and France, the army's seizing of grain, Cemal Pasha's refusal to let enough grain into Mount Lebanon, or merchants who held it back."
     },
     "france": {
       "summary": "France lost ground at Verdun and failed to retake the fort of Douaumont.",
@@ -23,7 +23,7 @@
     },
     "britain": {
       "summary": "At Jutland Britain lost 14 ships and more than 6,000 men. Compulsory service was extended to married men.",
-      "why": "Three British battlecruisers blew up because fire reached their stores of explosives. But the next day the British fleet was ready to sail again and the German one was not."
+      "why": "Three British battlecruisers, fast ships with big guns and thin armour, blew up because fire reached their stores of explosives. But the next day the British fleet was ready to sail again and the German one was not."
     },
     "russia": {
       "summary": "Italy asked Russia for help, and Brusilov hurried to complete his preparations.",
@@ -36,11 +36,18 @@
   },
   "atrocity_notes": [
     {
-      "told_in": "ottoman",
       "countries": [
         "ottoman"
       ],
-      "text": "On 6 May Cemal Pasha had 21 Arab politicians, writers and officers hanged in Beirut and Damascus. The famine in Mount Lebanon and Syria, caused by the war, the blockade, locusts and the seizing of grain, was killing people in great numbers."
+      "text": "On 6 May Cemal Pasha, who governed Syria, had 21 Arab politicians, writers and officers hanged, 14 in Beirut and 7 in Damascus."
+    },
+    {
+      "countries": [
+        "ottoman",
+        "britain",
+        "france"
+      ],
+      "text": "The famine in Mount Lebanon and Syria was killing people in great numbers: Britain and France blockaded the coast, the Ottoman army took grain, and Cemal Pasha let little of it into Mount Lebanon. By 1918 about 100,000 to 200,000 of the 400,000 people of Mount Lebanon had died, and in the whole of Syria perhaps as many as 500,000."
     }
   ],
   "facts": {
@@ -103,7 +110,8 @@
     "us_at_war": false
   },
   "because": {
-    "city:trent": "it was the base from which Austria-Hungary attacked Italy in May 1916"
+    "city:trent": "it was the base from which Austria-Hungary attacked Italy in May 1916",
+    "city:venice": "the Italian army stopped the Austro-Hungarian attack from the mountains at the edge of the plain"
   },
   "review": "unreviewed",
   "sources": [
@@ -172,6 +180,12 @@
       "url": "https://en.wikipedia.org/wiki/Arab_Revolt",
       "seen": "passages read",
       "for": "what Hussein expected"
+    },
+    {
+      "title": "Graham Pitts, 'Was Capitalism the Crisis? Mount Lebanon's World War I Famine', Environment and Society Portal",
+      "url": "https://www.environmentandsociety.org/arcadia/was-capitalism-crisis-mount-lebanons-world-war-i-famine",
+      "seen": "passages read",
+      "for": "how historians disagree about the causes of the famine; aid refused passage through the blockade"
     }
   ]
 }

@@ -14,8 +14,8 @@
       "why": "The sailors asked for better food, equal treatment and peace. The government hoped for grain from Ukraine, because the stores in Vienna were empty."
     },
     "ottoman": {
-      "summary": "The Ottoman army marched east and took back Erzincan and, on 24 February, Trebizond.",
-      "why": "The Russian army had gone home, and only small Armenian and Georgian units stood in the way. In towns that changed hands both Armenians and Muslims were killed in acts of revenge."
+      "summary": "The Ottoman army marched east and took back Erzincan and, on 24 February, Trebizond. Armenian units killed Muslims as they retreated, and Ottoman troops and Kurdish bands killed Armenians.",
+      "why": "The Russian army had gone home, and only small Armenian and Georgian units stood in the way. The Armenian units knew what had been done to their people in 1915."
     },
     "france": {
       "summary": "France went on building lines of defence and trained with the first American divisions.",
@@ -30,13 +30,12 @@
       "why": "The old army had dissolved, and the new Red Army was only beginning. The government prepared to move from Petrograd to Moscow, further away from the front."
     },
     "italy": {
-      "summary": "Italy's allies kept several British and French divisions behind the Piave.",
-      "why": "They feared another Caporetto. Italy also began to work with Czechs and South Slavs who had left Austria-Hungary, although it wanted land where South Slavs lived."
+      "summary": "Several British and French divisions held part of the front on the Piave.",
+      "why": "The Allies feared another Caporetto. Italy also began to work with Czechs and South Slavs who had left Austria-Hungary, although it wanted land where South Slavs lived."
     }
   },
   "atrocity_notes": [
     {
-      "told_in": "ottoman",
       "countries": [
         "ottoman",
         "russia"
@@ -112,7 +111,8 @@
   },
   "because": {
     "city:trebizond": "the Russian army had gone home after the revolution, and Ottoman troops marched back in",
-    "city:riga": "the German army still held it and was marching on into Russia"
+    "city:riga": "the German army still held it and was marching on into Russia",
+    "fighting:russia": "the peace talks had broken down and the German army was marching into Russia"
   },
   "review": "unreviewed",
   "sources": [

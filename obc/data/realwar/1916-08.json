@@ -14,7 +14,7 @@
       "why": "It now had to fight on three fronts and had almost no troops in Transylvania. The whole eastern front came under German control in all but name."
     },
     "ottoman": {
-      "summary": "An Ottoman attack towards the Suez Canal was beaten at Romani in the Sinai desert. Troops were sent to help Germany and Austria-Hungary in Galicia and Romania.",
+      "summary": "An Ottoman attack towards the Suez Canal was beaten at Romani in the Sinai desert, while troops were sent to help Germany and Austria-Hungary in Galicia and Romania. In the desert around Deir ez-Zor its officials and armed bands went on murdering the deported Armenians.",
       "why": "The government wanted to show its allies that it was a useful partner. It did so while its own front in the east was falling apart."
     },
     "france": {
@@ -36,11 +36,10 @@
   },
   "atrocity_notes": [
     {
-      "told_in": "ottoman",
       "countries": [
         "ottoman"
       ],
-      "text": "The killing of the deported Armenians in the region of Deir ez-Zor went on through the month."
+      "text": "Around Deir ez-Zor armed bands under Ottoman officials went on murdering the deported Armenians through the month."
     }
   ],
   "facts": {

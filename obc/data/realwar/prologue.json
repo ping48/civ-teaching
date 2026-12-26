@@ -66,7 +66,7 @@
         },
         "russia": {
           "summary": "Russia received the French leaders and warned that it would not accept an attack on Serbia's independence.",
-          "why": "Its foreign minister, Sergei Sazonov, had heard rumours that Vienna was planning something harsh."
+          "why": "Its foreign minister, Sergei Sazonov, had heard rumours that Vienna was planning something against Serbia."
         },
         "italy": {
           "summary": "Italy let its allies know that it expected something in return if Austria-Hungary took land in the Balkans.",
@@ -87,7 +87,7 @@
         },
         "austria": {
           "summary": "Austria-Hungary delivered the ultimatum on 23 July and rejected Serbia's answer two days later. It called up the part of its army that was meant for Serbia.",
-          "why": "It waited until the French leaders had left Russia, so that France and Russia could not easily agree on an answer. Its leaders had already decided that only war would end the danger they saw in Serbia."
+          "why": "It waited until the French leaders had left Russia, so that France and Russia could not easily agree on an answer. Most of its leaders saw Serbia as a danger to the empire that talks could not remove."
         },
         "ottoman": {
           "summary": "On 22 July the war minister, Enver Pasha, offered Germany an alliance. The German ambassador at first turned him down.",
@@ -98,12 +98,12 @@
           "why": "The French ambassador in St Petersburg assured Russia of French support. Historians dispute how far he went beyond his orders."
         },
         "britain": {
-          "summary": "Britain proposed that it, Germany, France and Italy should help to settle the quarrel. After a naval exercise its fleet was kept together.",
+          "summary": "Britain proposed that it, Germany, France and Italy should help to settle the quarrel. Germany turned the idea down.",
           "why": "Grey thought that powers without a direct interest could find a way out. But he could not say what Britain would do in a war, because its ministers did not agree."
         },
         "russia": {
           "summary": "On 24 and 25 July Russia's ministers and the Tsar decided to support Serbia. The army began secret preparations on 26 July.",
-          "why": "The country was so large that its army needed much longer to gather than others. The generals therefore wanted to begin early, though this alarmed Germany."
+          "why": "The country was so large that its army needed much longer to gather than others. Its leaders thought that Austria-Hungary would not listen to words alone."
         },
         "italy": {
           "summary": "Italy complained that it had not been consulted, and said that it was not bound to help in a war started in this way.",
@@ -115,7 +115,7 @@
       "label": "28 to 31 July 1914",
       "general": {
         "summary": "On 28 July Austria-Hungary declared war on Serbia, and the next day it shelled Belgrade. On 30 July the Tsar ordered the whole Russian army to mobilize, which means to call up its men and move them to the borders. On 31 July Germany demanded that Russia stop within twelve hours.",
-        "why": "Each army had a timetable that could not easily be changed, and each government feared to be the last one ready. Germany's plan was the most rigid: it meant beating France quickly before the slow Russian army had gathered, so for Germany mobilizing meant attacking almost at once. In the last days there were attempts to stop. Britain and Germany both spoke of a halt in Belgrade, and the Tsar once took back his order, but by then the generals were pressing hard. Historians weigh these days very differently: some stress the decisions in Vienna and Berlin, and others also stress Russia's early mobilization."
+        "why": "Germany's army above all had a timetable that could not easily be changed, and each government feared to be the last one ready. The German plan meant beating France quickly before the slow Russian army had gathered, so for Germany mobilizing meant attacking almost at once. In the last days there were attempts to stop. Britain and Germany both spoke of a halt in Belgrade, and the Tsar once took back his order, but by then the generals were pressing hard. Historians weigh these days very differently: since the 1960s many have given Vienna and Berlin the larger share of the responsibility, while others spread it more widely and also point to Russia's early mobilization."
       },
       "by_country": {
         "germany": {
@@ -124,10 +124,10 @@
         },
         "austria": {
           "summary": "Austria-Hungary declared war on Serbia by telegram on 28 July. On 31 July it mobilized its whole army.",
-          "why": "Its leaders wanted the war to begin before anyone could arrange talks. Now they had to face Russia as well, although their army was not strong enough for two fronts."
+          "why": "Its leaders wanted the war to begin before anyone could arrange talks. But Russia was now mobilizing, and their army was not strong enough for two fronts."
         },
         "ottoman": {
-          "summary": "The Ottoman leaders secretly worked out a treaty with Germany against Russia.",
+          "summary": "At the end of July the Ottoman leaders sent Berlin a draft of a treaty against Russia.",
           "why": "Russia was the neighbour they feared most. Britain was at the same time about to take over two warships that it had been building for the Ottoman navy and that had been paid for."
         },
         "france": {

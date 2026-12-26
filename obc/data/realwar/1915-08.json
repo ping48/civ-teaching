@@ -1,12 +1,12 @@
 {
   "date": "1915-08",
   "general": {
-    "summary": "German troops entered Warsaw on 5 August, and by the end of the month the Russians had lost all of Poland and the fortress of Brest-Litovsk. At Gallipoli a new British landing at Suvla Bay failed. In the Ottoman Empire, by the reports of the time, more than a hundred thousand deported Armenians reached Aleppo in Syria during the month, most of them women, children and old people.",
-    "why": "The Armenians had been driven hundreds of kilometres on foot or packed into railway wagons. The government had prepared almost no food, water or shelter for them. That was no accident: most historians conclude that the ruling party meant the Armenians to die, by killing or by hunger and disease, and that is why they call it genocide. The Turkish state accepts that many Armenians died but says that they were moved for military reasons in wartime, and it rejects the word. Most historians outside Turkey, and more than thirty governments, use it, and what was done to the Armenians is recorded by survivors, by foreign witnesses and in Ottoman documents."
+    "summary": "The Ottoman government was destroying the Armenian people: its gendarmes, soldiers and armed bands had shot most of the men, and they were driving the women, children and old people south towards the Syrian desert, killing many on the way. By the reports of the time more than a hundred thousand survivors reached Aleppo this month; this was the Armenian genocide, in which most historians count between 600,000 and 1.5 million dead. In the war German troops entered Warsaw on 5 August and the Russians lost all of Poland, while at Gallipoli a new British landing at Suvla Bay failed.",
+    "why": "The leaders of the ruling party, the Committee of Union and Progress, wanted to rid the empire of the Armenians, and most historians conclude that they meant them to die, by killing or by hunger and disease. That is why they call it genocide. The government had prepared almost no food, water or shelter for the people it drove away. Its soldiers and Kurdish tribes killed Assyrian and other Christians as well. The Turkish state accepts that many Armenians died but says that they were moved for military reasons in wartime, and it rejects the word. Most historians of the subject and more than thirty governments use it, and survivors, foreign witnesses and Ottoman documents record what was done."
   },
   "by_country": {
     "germany": {
-      "summary": "Germany took Warsaw, Kovno, Brest-Litovsk and the great fortress of Novogeorgievsk. On 19 August one of its submarines sank the British liner Arabic; 44 people were killed, three of them American.",
+      "summary": "Germany took Warsaw, Kovno, Brest-Litovsk and the great fortress of Novogeorgievsk. On 19 August one of its submarines sank the British liner Arabic without warning and killed 44 people, three of them American.",
       "why": "The victories in the east convinced many Germans that they could win. The sinking brought a new quarrel with the United States, and the government gave way and limited the submarine war."
     },
     "austria": {
@@ -14,7 +14,7 @@
       "why": "Germany and Austria-Hungary could not agree about who should rule Poland. They divided the occupied country between them and took food and workers from it."
     },
     "ottoman": {
-      "summary": "Aleppo filled with deported Armenians, and typhus spread among them. From there convoys were sent on to the desert along the Euphrates, towards Deir ez-Zor, and south by Hama and Homs to Damascus and the Hauran, where many died of hunger and disease.",
+      "summary": "Ottoman gendarmes and bands killed deported Armenians on the roads, and those who survived came to Aleppo, where typhus spread among them; in Beirut Cemal Pasha had eleven Arab politicians and writers hanged. The authorities sent convoys of Armenians on into the desert, to camps along the Euphrates as far as Deir ez-Zor, and south by Hama and Homs to Damascus and the Hauran, where very many died of hunger and disease.",
       "why": "The orders came from Talaat Pasha's Ministry of the Interior. In Syria the governor, Cemal Pasha, let some Armenians work and live, but he did not stop the deportations. People in Aleppo and Damascus saw the convoys. Some of them, Arabs, Armenians, Turks and foreigners, hid people, fed them or took in orphans, and others bought or took away children and women. Many of those children lost their names and grew up without knowing who their parents had been."
     },
     "france": {
@@ -27,7 +27,7 @@
     },
     "russia": {
       "summary": "Russia lost Warsaw, Kovno and Brest-Litovsk. In parliament, the Duma, most parties joined together and asked for a government that the people could trust.",
-      "why": "Soldiers and civilians blamed the generals and ministers for the lack of weapons. The Tsar saw the demand as an attack on his power."
+      "why": "Soldiers and civilians blamed the generals and ministers for the lack of weapons. The Tsar saw the demand as an attack on his power. Because so many Jews had been driven from the front zone, the government now let Jews live in towns outside the western provinces to which the law had confined them."
     },
     "italy": {
       "summary": "Italy declared war on the Ottoman Empire on 21 August. On the Isonzo its second attack ended with little gained.",
@@ -36,19 +36,23 @@
   },
   "atrocity_notes": [
     {
-      "told_in": "general",
       "countries": [
         "ottoman"
       ],
-      "text": "More than a hundred thousand deported Armenians reached Aleppo in August. From there they were sent on along the Euphrates towards Deir ez-Zor and south to Damascus and the Hauran, without enough food, water or shelter, and very many died."
+      "text": "Ottoman gendarmes, soldiers and bands killed most of the Armenian men and drove the women, children and old people south. By the reports of the time more than a hundred thousand reached Aleppo in August; from there the authorities sent them on along the Euphrates towards Deir ez-Zor and south to Damascus and the Hauran, without enough food, water or shelter. In the whole genocide most historians count between 600,000 and 1.5 million dead, commonly about a million or more."
     },
     {
-      "told_in": "germany",
+      "countries": [
+        "ottoman"
+      ],
+      "text": "On 21 August Cemal Pasha, who governed Syria, had eleven Arab politicians and writers hanged in Beirut for contacts with France."
+    },
+    {
       "countries": [
         "germany",
         "britain"
       ],
-      "text": "On 19 August a German submarine sank the liner Arabic without warning; 44 people were killed."
+      "text": "On 19 August a German submarine sank the liner Arabic without warning and killed 44 people."
     }
   ],
   "facts": {
@@ -193,6 +197,30 @@
       "url": "https://en.wikipedia.org/wiki/Great_Retreat_(Russia)",
       "seen": "passages read",
       "for": "Warsaw, Kovno, Novogeorgievsk, Brest-Litovsk"
+    },
+    {
+      "title": "United States Holocaust Memorial Museum, 'The Armenian Genocide (1915-16): In Depth'",
+      "url": "https://encyclopedia.ushmm.org/content/en/article/the-armenian-genocide-1915-16-in-depth",
+      "seen": "page read",
+      "for": "the aim of the party; the Special Organization"
+    },
+    {
+      "title": "1914-1918-online, 'Martyrs/Separatists (Syrian and Lebanese)'",
+      "url": "https://encyclopedia.1914-1918-online.net/article/martyrsseparatists_syrian_and_lebanese",
+      "seen": "search summary only",
+      "for": "eleven men hanged in Beirut on 21 August 1915"
+    },
+    {
+      "title": "Wikipedia, 'Sayfo'",
+      "url": "https://en.wikipedia.org/wiki/Sayfo",
+      "seen": "passages read",
+      "for": "Assyrians killed in the same months"
+    },
+    {
+      "title": "Wikipedia, 'Pale of Settlement'",
+      "url": "https://en.wikipedia.org/wiki/Pale_of_Settlement",
+      "seen": "passages read",
+      "for": "19 August 1915"
     }
   ]
 }

@@ -1,12 +1,12 @@
 {
   "date": "1915-07",
   "general": {
-    "summary": "Germany and Austria-Hungary attacked the Russian front in Poland from the north and the south at once, and the Russians began to retreat out of the whole country. In the Ottoman Empire the deportation of the Armenians reached its height. Convoys of people on foot were moving from nearly every province towards Syria.",
+    "summary": "Ottoman gendarmes, soldiers and bands were killing or driving out the Armenians in nearly every province: they usually shot the men first and then marched the women, children and old people towards Syria. Germany and Austria-Hungary attacked the Russian front in Poland from the north and the south at once. The Russians began to retreat out of the whole country, and their army burned villages and drove hundreds of thousands of people from their homes, many of them Jews.",
     "why": "The Russian front in Poland stuck out to the west like a bag, and the Central Powers wanted to close the bag behind the armies in it. The Russian command preferred to give up land and save its soldiers. It ordered villages, bridges and crops to be destroyed so that the enemy would find nothing, and it forced many people to leave. In the Ottoman Empire the war hid what was being done, and the state sold the houses and belongings of the Armenians, or gave them to others. Muslim refugees, who had themselves been driven out of the Balkans or had fled from the Russians, were settled in many of the empty villages."
   },
   "by_country": {
     "germany": {
-      "summary": "Germany attacked in northern Poland from 13 July and advanced towards Warsaw.",
+      "summary": "Germany attacked in northern Poland from 13 July and advanced towards Warsaw. In south-west Africa its colony surrendered to South African troops on 9 July.",
       "why": "Its generals argued about how far to go. Falkenhayn wanted to weaken Russia until it made peace, while Hindenburg and Ludendorff wanted to destroy its army in one great circle."
     },
     "austria": {
@@ -14,8 +14,8 @@
       "why": "On both fronts it was now better at defending than at attacking. Its losses since 1914 had been so great that many units consisted of new recruits and older men."
     },
     "ottoman": {
-      "summary": "In Sivas, Harput, Diyarbekir, Bitlis and Mush whole Armenian communities were deported or killed. At the end of the month the Russian army withdrew from Van, and the Armenians of the region fled with it; tens of thousands died on the way or soon afterwards.",
-      "why": "The men were usually killed first. The convoys of women and children were robbed and attacked on the road, and many children were taken into Muslim families or sold. The German ambassador protested in writing, but the government did not answer, and Germany did not press its ally. At Musa Dagh near the coast about 4,000 Armenians refused to go and held out on a mountain for 53 days, until French ships rescued them in September."
+      "summary": "In Trebizond, Sivas, Harput, Diyarbekir, Bitlis and Mush officials, soldiers and armed bands killed or deported whole Armenian communities. When the Russian army withdrew from Van at the end of the month, the Armenians of the region fled with it, and tens of thousands of them died on the way or soon afterwards.",
+      "why": "The Special Organization, gendarmes and bands did most of the killing; soldiers murdered the Armenians in the army's labour units. On the road the escorts and bands robbed and killed the women and children, and many children were taken into Muslim families or sold. The German ambassador protested in writing, but the government did not answer, and Germany did not press its ally. At Musa Dagh near the coast about 4,000 Armenians refused to go and held out on a mountain for 53 days, until French ships rescued them in September."
     },
     "france": {
       "summary": "France prepared a great attack for the autumn. In July the Allies agreed to attack in France and Italy in order to help Russia.",
@@ -26,7 +26,7 @@
       "why": "The government wanted to know who could fight and who could make weapons. Factories needed women because so many men were away."
     },
     "russia": {
-      "summary": "The Russian army retreated through Poland. Hundreds of thousands of people were driven or fled eastwards with it.",
+      "summary": "The Russian army retreated through Poland, burned villages and crops and drove hundreds of thousands of people eastwards, among them very many Jews. In many places its soldiers robbed, beat and killed Jews.",
       "why": "It lacked guns, shells and rifles. Its command ordered the land to be laid waste, as in 1812 against Napoleon. But the refugees blocked the roads and railways and filled cities that had no food or housing for them."
     },
     "italy": {
@@ -36,18 +36,16 @@
   },
   "atrocity_notes": [
     {
-      "told_in": "general",
       "countries": [
         "ottoman"
       ],
-      "text": "Convoys of deported Armenians were driven on foot from nearly every Ottoman province towards Syria. The men were usually killed first; the women and children were robbed, attacked and left without food."
+      "text": "In nearly every Ottoman province gendarmes, soldiers, the Special Organization and armed bands deported and killed the Armenians. They usually shot the men first; on the roads to Syria they robbed and killed women and children, and left the others without food and water."
     },
     {
-      "told_in": "russia",
       "countries": [
         "russia"
       ],
-      "text": "As it retreated, the Russian army burned villages and crops and forced hundreds of thousands of people to leave their homes. By 1917 there were at least five million refugees in the Russian Empire."
+      "text": "As it retreated, the Russian army burned villages and crops and drove hundreds of thousands of people from their homes, among them very many Jews, whom its soldiers often robbed, beat and killed. By 1917 there were about five to six million refugees in the Russian Empire."
     }
   ],
   "facts": {
@@ -184,6 +182,12 @@
       "url": "https://en.wikipedia.org/wiki/Luigi_Cadorna",
       "seen": "passages read",
       "for": "his methods and discipline"
+    },
+    {
+      "title": "Eric Lohr on the violence of the Russian army against Jews in 1915, chapter 1 of 'Anti-Jewish Violence' (Indiana University Press)",
+      "url": "https://muse.jhu.edu/books/9780253004789/9780253004789-10.pdf",
+      "seen": "search summary only",
+      "for": "the army as the one that began the violence in nearly every case examined"
     }
   ]
 }

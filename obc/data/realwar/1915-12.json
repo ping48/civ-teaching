@@ -2,7 +2,7 @@
   "date": "1915-12",
   "general": {
     "summary": "The Allies began to leave Gallipoli, where each side had lost about 250,000 men, dead, wounded or ill. In Mesopotamia a British and Indian force was surrounded in Kut. The Allied commanders met at Chantilly in France and agreed to attack on all fronts at the same time in 1916.",
-    "why": "Gallipoli had shown how hard it was to land an army against modern weapons and to supply it from beaches. The Allies got their men away secretly and almost without loss, which was the best-planned part of the campaign. At Chantilly they argued that Germany had been able to move its reserves from one front to another in 1915, because the Allies had never attacked together. That plan led to the great battles of 1916. No government was seriously trying to make peace, because each still expected to be stronger next year."
+    "why": "Gallipoli had shown how hard it was to land an army against modern weapons and to supply it from beaches. The Allies got their men away secretly and almost without loss. At Chantilly they argued that Germany had been able to move its reserves from one front to another in 1915, because the Allies had never attacked together. That plan led to the great battles of 1916. No government was seriously trying to make peace, because each still expected to be stronger next year."
   },
   "by_country": {
     "germany": {
@@ -14,7 +14,7 @@
       "why": "It wanted to end the danger in the Balkans once and for all, but Vienna and Budapest did not agree about whether to add more Slavs to the empire."
     },
     "ottoman": {
-      "summary": "The Ottoman army won at Gallipoli and surrounded the British at Kut. In the desert the Armenian deportees were dying in great numbers in camps such as Ras al-Ayn.",
+      "summary": "The Ottoman army won at Gallipoli and surrounded the British at Kut. In the desert, in camps such as Ras al-Ayn, the Armenians whom the government had deported were dying of hunger, cold and typhus in great numbers, and guards and bands killed others.",
       "why": "The army had fought well at Gallipoli, though it lost very many of its best soldiers there. The government did not relax its orders against the Armenians. In Mount Lebanon and Syria bread was now so dear that poor people were starving."
     },
     "france": {
@@ -36,11 +36,18 @@
   },
   "atrocity_notes": [
     {
-      "told_in": "ottoman",
       "countries": [
         "ottoman"
       ],
-      "text": "In the camps along the railway and the Euphrates deported Armenians were dying of hunger, typhus and cold in great numbers. In Mount Lebanon and Syria many poor people were starving."
+      "text": "In the camps along the railway and the Euphrates, where the Ottoman government had sent them, deported Armenians were dying of hunger, typhus and cold in great numbers, and guards and armed bands robbed and killed them."
+    },
+    {
+      "countries": [
+        "ottoman",
+        "britain",
+        "france"
+      ],
+      "text": "In Mount Lebanon and Syria poor people were starving. Britain and France were blockading the coast, the Ottoman army was seizing grain, and merchants were hoarding it."
     }
   ],
   "facts": {
@@ -104,7 +111,8 @@
   },
   "because": {
     "city:gallipoli": "the Allies gave up and took their troops away in December 1915 and January 1916",
-    "city:basra": "the British held southern Mesopotamia although one of their forces was surrounded further north, at Kut"
+    "city:basra": "the British held southern Mesopotamia although one of their forces was surrounded further north, at Kut",
+    "fighting:serbia": "its army had escaped over the mountains to the sea and was being made ready to fight on beside the Allies"
   },
   "review": "unreviewed",
   "sources": [

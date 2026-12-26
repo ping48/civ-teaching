@@ -2,11 +2,11 @@
   "date": "1916-04",
   "general": {
     "summary": "About 13,000 British and Indian soldiers surrendered to the Ottoman army at Kut on 29 April, after a siege of nearly five months. On 24 April Irish republicans rose against British rule in Dublin and declared a republic; the army put the rising down in six days. The United States threatened to break off relations with Germany over the submarine war.",
-    "why": "Kut was one of the worst British defeats of the war. The men had run out of food, and about as many soldiers had been lost in trying to rescue them as were in the town. In Ireland the law on Home Rule, which would have given the country its own parliament, had been put off until after the war. Most Irish people did not support the rising at first, but that changed when the British army shot its leaders. In the occupied north of France the German army took thousands of young women and men from their homes to work in the fields."
+    "why": "Kut was one of the worst British defeats of the war. The men had run out of food, and more soldiers were lost in trying to rescue them, about 23,000, than were in the town. In Ireland the law on Home Rule, which would have given the country its own parliament, had been put off until after the war. Most Irish people did not support the rising at first, but that changed when the British army shot its leaders. In the occupied north of France the German army took thousands of young women and men from their homes to work in the fields."
   },
   "by_country": {
     "germany": {
-      "summary": "At Easter German soldiers took about 20,000 people, three women for every man, from their homes in Lille, Roubaix and Tourcoing and sent them to do farm work in the Ardennes. The navy had to call its submarines back from attacking merchant ships.",
+      "summary": "At Easter German soldiers took about 20,000 people by most counts, three women for every man, from their homes in Lille, Roubaix and Tourcoing and sent them to do farm work in the Ardennes. The navy had to call its submarines back from attacking merchant ships.",
       "why": "The army lacked workers and food in the occupied land, and it blamed the British blockade. French officials, the government in Paris and neutral countries protested."
     },
     "austria": {
@@ -14,11 +14,11 @@
       "why": "To collect enough guns, Conrad had taken them from the Russian front. He believed that the Russians would not be able to attack for months."
     },
     "ottoman": {
-      "summary": "The Ottoman army took Kut, but lost the port of Trebizond to the Russians on 18 April. The prisoners from Kut were made to march to the north, and thousands of them died of hunger, illness and ill-treatment.",
+      "summary": "The Ottoman army took Kut, but lost the port of Trebizond to the Russians on 18 April. Its guards made the prisoners from Kut march north through the desert with little food, and beat and robbed many of them; thousands died.",
       "why": "The officers were mostly treated well and the ordinary soldiers were not. The army could hardly feed its own men and had made no plans for so many prisoners. Along the Euphrates about 200,000 Armenians were still alive in the camps, and the government prepared to have them killed."
     },
     "france": {
-      "summary": "France still held at Verdun. Behind the German front its people were made to work for the enemy.",
+      "summary": "France still held at Verdun. In the occupied north the German army took about 20,000 people from Lille and its neighbour towns and forced them to work.",
       "why": "General Nivelle, who promised more attacks, took over from Pétain at Verdun. The French government told neutral countries about the deportations from Lille."
     },
     "britain": {
@@ -36,23 +36,20 @@
   },
   "atrocity_notes": [
     {
-      "told_in": "germany",
       "countries": [
         "germany",
         "france"
       ],
-      "text": "At Easter the German army took about 20,000 people, most of them young women and girls, from Lille, Roubaix and Tourcoing and forced them to do farm work."
+      "text": "At Easter the German army took about 20,000 people by most counts, most of them young women and girls, from Lille, Roubaix and Tourcoing and forced them to do farm work. In the same month it set up labour battalions for the men of the occupied north of France."
     },
     {
-      "told_in": "ottoman",
       "countries": [
         "ottoman",
         "britain"
       ],
-      "text": "About 13,000 British and Indian prisoners taken at Kut were marched north. Thousands died of hunger, disease and ill-treatment; estimates run from about 4,000 to well over half."
+      "text": "Ottoman guards marched about 13,000 British and Indian prisoners from Kut to the north. Thousands died of hunger, disease and ill-treatment; estimates run from about 4,000 to well over half."
     },
     {
-      "told_in": "britain",
       "countries": [
         "britain"
       ],
@@ -189,6 +186,18 @@
       "url": "https://en.wikipedia.org/wiki/Battle_of_Asiago",
       "seen": "passages read",
       "for": "the Italian defences"
+    },
+    {
+      "title": "National Army Museum, 'Mesopotamia Campaign'",
+      "url": "https://www.nam.ac.uk/explore/mesopotamia-campaign",
+      "seen": "passages read",
+      "for": "about 23,000 casualties in the attempts to reach Kut"
+    },
+    {
+      "title": "Pas-de-Calais, First World War, 'The Brassards Rouges'",
+      "url": "https://www.history-pas-de-calais.com/first-world-war/they-came-from-across-the-globe/french/",
+      "seen": "passages read",
+      "for": "civilians of occupied France forced into labour battalions; the date of April 1916 is from a search summary only"
     }
   ]
 }

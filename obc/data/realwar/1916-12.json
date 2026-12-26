@@ -6,7 +6,7 @@
   },
   "by_country": {
     "germany": {
-      "summary": "Germany took Bucharest and made its offer of peace talks. A law made every man between 17 and 60 liable to work for the war.",
+      "summary": "Germany took Bucharest and made its offer of peace talks. A law obliged every man between 17 and 60 to work for the war.",
       "why": "The potato harvest had been only about half of the usual one, and people in the cities lived on turnips. This time is remembered as the 'Turnip Winter'."
     },
     "austria": {
@@ -14,8 +14,8 @@
       "why": "Hungary had more food than Austria but did not want to share it. Karl knew that the empire might not survive another year of war."
     },
     "ottoman": {
-      "summary": "In the Sinai desert the British advanced to the border of Palestine. Ottoman troops had taken part in the campaign against Romania.",
-      "why": "The British built a railway and a water pipe across the desert as they went. The Ottoman army had too few men to hold the open land."
+      "summary": "In the Sinai desert the British advanced to El Arish, a short march from the border of Palestine. On the Black Sea coast the government began to deport Greek communities, whom its soldiers and bands robbed and attacked on the way.",
+      "why": "The British built a railway and a water pipe across the desert as they went, and the Ottoman army had too few men to stop them. The government said that the Greeks of the coast might help the Russians. Like the Armenians, they were a Christian people whom the ruling party did not trust."
     },
     "france": {
       "summary": "France attacked once more at Verdun and won back most of the ground it had lost. General Nivelle replaced Joffre.",
@@ -36,11 +36,17 @@
   },
   "atrocity_notes": [
     {
-      "told_in": "general",
       "countries": [
-        "germany"
+        "germany",
+        "britain"
       ],
-      "text": "In the 'Turnip Winter' hunger in Germany became severe. Over the whole war hunger and the illnesses it brings killed about 300,000 to 763,000 German civilians. Estimates differ because it is hard to say which deaths were due to the blockade and which to bad harvests and bad planning."
+      "text": "In the 'Turnip Winter' hunger in Germany became severe. Over the whole war hunger and the illnesses it brings killed about 300,000 to 763,000 German civilians. Estimates differ because it is hard to say which deaths were due to the blockade, led by Britain, and which to bad harvests and bad planning."
+    },
+    {
+      "countries": [
+        "ottoman"
+      ],
+      "text": "The Ottoman government deported Greek communities from the Black Sea coast to the interior; soldiers and bands robbed and killed many of the people on the way, and others died of hunger and cold. How many Ottoman Greeks died before the end of the war is not agreed. Estimates for all the years from 1914 to 1922 run from about 289,000 to 750,000, much of it after 1918."
     }
   ],
   "facts": {
@@ -180,6 +186,18 @@
       "url": "https://en.wikipedia.org/wiki/Peace_efforts_during_World_War_I",
       "seen": "passages read",
       "for": "the notes of December 1916"
+    },
+    {
+      "title": "Wikipedia, 'Greek genocide'",
+      "url": "https://en.wikipedia.org/wiki/Greek_genocide",
+      "seen": "passages read",
+      "for": "the deportations from the Black Sea coast from December 1916; estimates for 1914 to 1922"
+    },
+    {
+      "title": "Wikipedia, 'Battle of Magdhaba'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Magdhaba",
+      "seen": "passages read",
+      "for": "El Arish"
     }
   ]
 }

@@ -2,12 +2,12 @@
   "date": "1917-12",
   "general": {
     "summary": "Russia signed an armistice with the Central Powers on 15 December, and peace talks began at Brest-Litovsk. Romania had stopped fighting some days before. British troops entered Jerusalem, and the United States declared war on Austria-Hungary.",
-    "why": "Lenin needed peace at any price, because his government had no army that would fight and he had promised it to the people. The Allies refused to take part in the talks. The Bolsheviks also published the Tsar's secret treaties, in which the Allies had divided up other people's lands. That embarrassed the Allies, and it was one of the reasons why President Wilson soon stated his own aims for peace. For the Allies it was a dark winter: Russia was out, Italy had been beaten, France was exhausted, and the Americans were not yet there."
+    "why": "Lenin needed peace at any price, because his government had no army that would fight and he had promised it to the people. The Allies refused to take part in the talks. The Bolsheviks also published the Tsar's secret treaties, among them the Sykes-Picot agreement, in which the Allies had divided up other people's lands. That embarrassed the Allies, and it was one of the reasons why President Wilson soon stated his own aims for peace. For the Allies it was a dark winter: Russia was out, Italy had been beaten, France was exhausted, and the Americans were not yet there."
   },
   "by_country": {
     "germany": {
       "summary": "Germany began peace talks with Russia and moved troops from the east to the west.",
-      "why": "The generals wanted to keep Poland, Lithuania and Courland under German control. They did not care much for the principle of peace without conquests on which the Russians insisted."
+      "why": "The generals wanted to keep Poland, Lithuania and Courland, today a part of Latvia, under German control. They did not care much for the principle of peace without conquests on which the Russians insisted."
     },
     "austria": {
       "summary": "Austria-Hungary's foreign minister, Czernin, went to Brest-Litovsk with one aim above all: peace and grain.",
@@ -30,11 +30,20 @@
       "why": "The government wanted to break all resistance, and the Cheka soon arrested and shot people without trial. Generals and politicians who opposed the Bolsheviks gathered in the south, and a civil war began."
     },
     "italy": {
-      "summary": "Italy held the Piave and Monte Grappa against further attacks. British and French divisions stood behind its front.",
+      "summary": "Italy held the Piave and Monte Grappa against further attacks. British and French divisions now held part of its front.",
       "why": "The government promised the soldiers, most of whom were poor farm workers, land and help after the war. It founded an office for former soldiers and gave every soldier a life insurance."
     }
   },
-  "atrocity_notes": [],
+  "atrocity_notes": [
+    {
+      "countries": [
+        "austria",
+        "germany",
+        "italy"
+      ],
+      "text": "Hundreds of thousands of Italian soldiers had been captured at Caporetto. Tens of thousands of Italian prisoners died in camps in Austria-Hungary and Germany, mostly of hunger and disease; one estimate is about 100,000 in the whole war, and others are lower. The camps had little food, and the Italian government held back parcels because it saw the prisoners as deserters."
+    }
+  ],
   "facts": {
     "belligerents": [
       "germany",
@@ -168,6 +177,24 @@
       "url": "https://en.wikipedia.org/wiki/Ottokar_Czernin",
       "seen": "passages read",
       "for": "Brest-Litovsk"
+    },
+    {
+      "title": "Fornasin and Freni on Italian prisoners who died; Rauchensteiner, 'The First World War' (austria-forum.org); Wikipedia, 'Italian prisoners of war in World War I'",
+      "url": "https://en.wikipedia.org/wiki/Italian_prisoners_of_war_in_World_War_I",
+      "seen": "search summary only",
+      "for": "100,000 or more by Italian historians, 92,451 by Kramer, which Rauchensteiner thinks far too high; the parcels"
+    },
+    {
+      "title": "The Long, Long Trail, 'The campaign in Italy'",
+      "url": "https://www.longlongtrail.co.uk/battles/the-campaign-in-italy-2/",
+      "seen": "passages read",
+      "for": "British divisions holding part of the front line on the Piave"
+    },
+    {
+      "title": "Italian Army, 'The Great War: 1917'",
+      "url": "https://www.esercito.difesa.it/en/History/The-Great-War/Pagine/1917.aspx",
+      "seen": "search summary only",
+      "for": "French and British divisions between Monte Tomba and the Montello in December"
     }
   ]
 }

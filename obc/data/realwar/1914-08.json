@@ -1,12 +1,12 @@
 {
   "date": "1914-08",
   "general": {
-    "summary": "Within a week the quarrel over Serbia became a war between most of the great powers of Europe, as Germany declared war on Russia and on France, and Britain on Germany. German armies marched through neutral Belgium into northern France, and in the east they surrounded and defeated a Russian army at Tannenberg. In Belgium and northern France German soldiers killed thousands of civilians.",
-    "why": "Germany expected to fight France and Russia at once, so its plan was to beat France in about six weeks, before Russia was ready. The quickest way led round the French forts and through Belgium, although the great powers, Prussia among them, had promised in 1839 to respect that country's neutrality. The attack on Belgium brought Britain in: it settled an argument in the British cabinet, though many ministers also feared a Germany that ruled the whole continent. Russia attacked earlier than Germany had expected, to help France. Machine guns and fast-firing guns killed men who attacked in the open in numbers that no army had expected."
+    "summary": "Within a week the quarrel over Serbia became a war between most of the great powers: Germany declared war on Russia and France, Britain declared war on Germany, and on 23 August Japan did so too. German armies marched through neutral Belgium into northern France, and in the east they surrounded a Russian army at Tannenberg. On the way German soldiers killed thousands of unarmed civilians in Belgium and northern France and burned towns, among them Leuven and, in Russian Poland, Kalisz.",
+    "why": "Germany expected to fight France and Russia at once, so its plan was to beat France in about six weeks, before Russia was ready. The quickest way led round the French forts and through Belgium, although the great powers, Prussia among them, had promised in 1839 to respect that country's neutrality. The attack on Belgium brought Britain in: it settled an argument in the British cabinet, though many ministers also feared a Germany that ruled the whole continent. Russia attacked earlier than Germany had expected, to help France. In what follows, Germany, Austria-Hungary and those who later joined them are called the Central Powers, and France, Russia, Britain and their partners the Allies."
   },
   "by_country": {
     "germany": {
-      "summary": "Germany sent most of its army west through Belgium, and a smaller one stopped the Russians in East Prussia. From 5 August German troops shot civilians and burned towns in Belgium and northern France: 674 people were killed in Dinant on 23 August, and from 25 August Leuven was burned with its university library and about 248 people were killed.",
+      "summary": "Germany sent most of its army west through Belgium, and a smaller one stopped the Russians in East Prussia. From 5 August German troops shot civilians and burned towns in Belgium and northern France: they killed 674 people in Dinant on 23 August, and from 25 August they burned Leuven with its university library and killed about 248 people.",
       "why": "The soldiers believed that civilians were shooting at them, as armed civilians had done in the war of 1870. The historians John Horne and Alan Kramer, who studied the archives of both sides, found that this belief was wrong: there was hardly any such resistance. Officers ordered many of the killings as punishment and to frighten others. By the end of the autumn about 6,500 civilians had been killed in Belgium and France."
     },
     "austria": {
@@ -18,7 +18,7 @@
       "why": "Its leaders feared Russia and wanted a strong protector, but the ministers did not agree and the army was not ready. Britain had just taken over two new warships that it was building for the Ottoman navy, which made many people angry."
     },
     "france": {
-      "summary": "France attacked in Lorraine and in the Ardennes and was beaten back everywhere. About 27,000 French soldiers were killed on 22 August alone, more than on any other day in France's history.",
+      "summary": "France attacked in Lorraine and in the Ardennes and was beaten back everywhere. About 27,000 French soldiers were killed on 22 August alone, more than on any other day in France's history, and in the villages of the north-east German troops shot hundreds of civilians.",
       "why": "The French generals believed in fast attacks and did not expect the main German blow to come so far north. The infantry often attacked without help from its own guns."
     },
     "britain": {
@@ -36,16 +36,21 @@
   },
   "atrocity_notes": [
     {
-      "told_in": "germany",
       "countries": [
         "germany",
         "belgium",
         "france"
       ],
-      "text": "From 5 August the German army shot civilians and burned towns in Belgium and northern France, saying that civilians had fired on it; historians have found hardly any evidence of that. In Dinant 674 people were killed on 23 August, and in Leuven about 248 from 25 August, when the university library was burned. By the end of the autumn about 6,500 civilians had been killed."
+      "text": "From 5 August the German army shot civilians and burned towns in Belgium and northern France, saying that civilians had fired on it; historians have found hardly any evidence of that. German soldiers killed 218 people in Andenne, 383 in Tamines, 674 in Dinant and about 248 in Leuven, where they burned the university library. By the end of the autumn they had killed about 6,500 civilians."
     },
     {
-      "told_in": "austria",
+      "countries": [
+        "germany",
+        "russia"
+      ],
+      "text": "In August German troops shelled and burned Kalisz, a city in Russian Poland that the Russian army had left without a fight, took hostages and shot inhabitants. Accounts of the number of dead differ."
+    },
+    {
       "countries": [
         "austria",
         "serbia"
@@ -147,7 +152,7 @@
       "title": "Wikipedia, 'German atrocities of 1914'",
       "url": "https://en.wikipedia.org/wiki/German_atrocities_of_1914",
       "seen": "passages read",
-      "for": "Dinant 674, Leuven 248, dates; Horne and Kramer's finding that the francs-tireurs were a delusion"
+      "for": "Dinant 674, Leuven 248, dates; Horne and Kramer's finding that the francs-tireurs were a delusion; Andenne 218, Tamines 383"
     },
     {
       "title": "History.com, 'Germans burn Belgian town of Louvain'",
@@ -208,6 +213,18 @@
       "url": "https://en.wikipedia.org/wiki/Recruitment_to_the_British_Army_during_World_War_I",
       "seen": "passages read",
       "for": "Kitchener's calls for volunteers"
+    },
+    {
+      "title": "Wikipedia, 'Destruction of Kalisz'",
+      "url": "https://en.wikipedia.org/wiki/Destruction_of_Kalisz",
+      "seen": "passages read",
+      "for": "2 to 22 August; the shelling, the hostages and the burning"
+    },
+    {
+      "title": "Wikipedia, 'Siege of Tsingtao'",
+      "url": "https://en.wikipedia.org/wiki/Siege_of_Tsingtao",
+      "seen": "passages read",
+      "for": "Japan's declaration of war, 23 August"
     }
   ]
 }

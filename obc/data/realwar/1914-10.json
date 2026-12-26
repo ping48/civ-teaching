@@ -10,8 +10,8 @@
       "why": "Falkenhayn wanted the harbours on the Channel, through which Britain supplied its army. The new divisions had been trained for only a few weeks."
     },
     "austria": {
-      "summary": "Austria-Hungary went forward again for a short time and reached its besieged fortress of Przemyśl, but then lost ground once more.",
-      "why": "It could now attack only when German troops helped it. Thousands of its Ruthenian citizens were locked up in camps such as Thalerhof near Graz, where about a third of roughly 7,000 prisoners died of typhus in the following winter."
+      "summary": "Austria-Hungary went forward again for a short time and reached its besieged fortress of Przemyśl, but then lost ground once more. Its government locked up thousands of its own Ruthenian (Ukrainian) citizens in camps such as Thalerhof near Graz, where many of them died.",
+      "why": "Its army could now attack only when German troops helped it. The government suspected the Ruthenians of siding with Russia, often without any proof. The prisoners at Thalerhof had to sleep in the open or in dirty barracks, and typhus, a deadly fever carried by lice, spread among them in the winter."
     },
     "ottoman": {
       "summary": "On 29 October Ottoman ships under a German admiral, Wilhelm Souchon, attacked Odessa, Sevastopol and other Russian ports.",
@@ -36,11 +36,10 @@
   },
   "atrocity_notes": [
     {
-      "told_in": "austria",
       "countries": [
         "austria"
       ],
-      "text": "Austria-Hungary interned thousands of its own Ruthenian (Ukrainian) citizens on suspicion of siding with Russia. In the camp of Thalerhof about a third of some 7,000 prisoners died of typhus in the winter of 1914-15."
+      "text": "Austria-Hungary interned thousands of its own Ruthenian (Ukrainian) citizens on suspicion of siding with Russia. In the camp of Thalerhof many died of typhus and hardship, most of them in the first winter. Estimates of the number differ widely, because not all deaths were recorded."
     }
   ],
   "facts": {
@@ -104,11 +103,12 @@
     "war:ottoman": "a group around the war minister, Enver Pasha, wanted to win back land from Russia with German help and sent the fleet to attack Russian ports",
     "city:antwerp": "heavy German guns destroyed its forts",
     "city:lille": "the French had few troops there when the front moved north",
-    "city:batum": "the Ottoman attack of October came only from the sea",
+    "city:batum": "the Ottoman army had not yet attacked there",
     "city:ypres": "British, French and Belgian troops held on there to protect the Channel ports",
     "city:calais": "the German attack was stopped at Ypres and on the flooded land by the river Yser",
     "city:czernowitz": "the Russians had moved troops north to defend Poland",
-    "city:warsaw": "Russia brought armies to the Vistula in time and drove back the first German advance"
+    "city:warsaw": "Russia brought armies to the Vistula in time and drove back the first German advance",
+    "war:romania": "its leaders were divided and waited to see which side would win and which would offer more"
   },
   "review": "unreviewed",
   "sources": [
@@ -177,6 +177,18 @@
       "url": "https://en.wikipedia.org/wiki/Duchy_of_Bukovina",
       "seen": "passages read",
       "for": "Czernowitz changing hands; that it was retaken about 21 October comes from a search summary of a history of its Jewish community"
+    },
+    {
+      "title": "Encyclopedia of Ukraine, 'Thalerhof'",
+      "url": "https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CT%5CH%5CThalerhof.htm",
+      "seen": "passages read",
+      "for": "the registered deaths, far fewer than Wikipedia's third of the prisoners, and the remark that there were probably more; hence no number in the text"
+    },
+    {
+      "title": "Wikipedia, 'Ferdinand I of Romania'",
+      "url": "https://en.wikipedia.org/wiki/Ferdinand_I_of_Romania",
+      "seen": "passages read",
+      "for": "King Carol I followed by Ferdinand on 10 October 1914"
     }
   ]
 }

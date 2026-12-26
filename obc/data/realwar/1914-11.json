@@ -6,7 +6,7 @@
   },
   "by_country": {
     "germany": {
-      "summary": "Germany lost about 80,000 men, killed, wounded or missing, around Ypres, among them many young volunteers, and gave up the attack there. In Poland it attacked again towards Lodz.",
+      "summary": "Germany lost about 80,000 men, killed, wounded or missing, around Ypres, among them many young volunteers, and gave up the attack there. In China Japanese and British troops took the German port of Tsingtau on 7 November.",
       "why": "At Langemarck about 2,000 soldiers were killed on 10 November. The army's report made a heroic story of it, and that story hid how badly the attack had been prepared."
     },
     "austria": {
@@ -22,8 +22,8 @@
       "why": "The army had begun the war with costly attacks in the open. Now it faced an enemy dug in on French soil, and its leaders felt that they had to attack in order to drive him out."
     },
     "britain": {
-      "summary": "At Ypres the old professional British army was largely used up, with about 54,000 dead, wounded and missing. Britain took Basra to protect the oil fields in nearby Persia, which supplied its navy.",
-      "why": "The new armies of volunteers were still being trained and would not be ready for months. Until then troops from India helped to hold the line in France."
+      "summary": "At Ypres the old professional British army was largely used up, with about 54,000 dead, wounded and missing. The British navy tightened its blockade of Germany and began to stop food as well as weapons, and British and Indian troops took Basra to protect the oil fields in nearby Persia.",
+      "why": "Britain had a small army and the strongest navy in the world, so it used the navy. The blockade was meant to weaken Germany's army and factories, but it struck civilians too. Over the whole war hunger and the illnesses it brings killed several hundred thousand German civilians; estimates run from about 300,000 to 763,000, and historians disagree about how much was due to the blockade and how much to bad harvests and bad planning."
     },
     "russia": {
       "summary": "Russia fought the Germans around Lodz and marched into the Ottoman Empire in the Caucasus, where it was soon stopped.",
@@ -36,7 +36,6 @@
   },
   "atrocity_notes": [
     {
-      "told_in": "britain",
       "countries": [
         "britain",
         "germany"
@@ -189,6 +188,12 @@
       "url": "https://en.wikipedia.org/wiki/Salandra_II_Cabinet",
       "seen": "passages read",
       "for": "the new government of 5 November"
+    },
+    {
+      "title": "Wikipedia, 'Siege of Tsingtao'",
+      "url": "https://en.wikipedia.org/wiki/Siege_of_Tsingtao",
+      "seen": "passages read",
+      "for": "7 November"
     }
   ]
 }

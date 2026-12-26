@@ -14,8 +14,8 @@
       "why": "For many people the old emperor had been what held the empire together. Karl wanted peace and reforms, but he had little experience, and hunger in the cities was growing fast."
     },
     "ottoman": {
-      "summary": "Medina held out against the Arab rebels. In Syria and Lebanon the famine went on.",
-      "why": "The rebels had few guns and could not storm a defended city. The army's need for grain came before that of the people, and some merchants and officials grew rich by selling food at huge prices."
+      "summary": "Medina held out against the Arab rebels. In Syria and Mount Lebanon the famine went on; by 1918 it had killed about 100,000 to 200,000 of the 400,000 people of Mount Lebanon.",
+      "why": "The rebels had few guns and could not storm a defended city. Historians disagree about the causes of the famine: Britain and France blockaded the coast and let no food through, the Ottoman army took grain for itself, Cemal Pasha let little of it into Mount Lebanon, and some merchants and officials grew rich by selling food at huge prices."
     },
     "france": {
       "summary": "France ended its attacks on the Somme. French and Serbian troops took Monastir in the south of Serbia.",
@@ -36,11 +36,12 @@
   },
   "atrocity_notes": [
     {
-      "told_in": "ottoman",
       "countries": [
-        "ottoman"
+        "ottoman",
+        "britain",
+        "france"
       ],
-      "text": "In Mount Lebanon and Syria the famine went on. Its causes are still debated: the blockade, bad harvests and locusts, the seizing of grain for the army, the orders of Cemal Pasha and people who hoarded grain to sell it dearly."
+      "text": "In Mount Lebanon and Syria the famine went on. By 1918 it had killed about 100,000 to 200,000 of the 400,000 people of Mount Lebanon, and perhaps as many as 500,000 in the whole of Syria. Historians still debate its causes: the blockade by Britain and France, the Ottoman army's seizing of grain, the policy of its governor Cemal Pasha, bad harvests and locusts, and people who hoarded grain to sell it dearly."
     }
   ],
   "facts": {
@@ -174,6 +175,12 @@
       "url": "https://en.wikipedia.org/wiki/Arab_Revolt",
       "seen": "passages read",
       "for": "Medina"
+    },
+    {
+      "title": "Graham Pitts, 'Was Capitalism the Crisis? Mount Lebanon's World War I Famine', Environment and Society Portal",
+      "url": "https://www.environmentandsociety.org/arcadia/was-capitalism-crisis-mount-lebanons-world-war-i-famine",
+      "seen": "passages read",
+      "for": "how historians disagree about the causes of the famine; aid refused passage through the blockade"
     }
   ]
 }

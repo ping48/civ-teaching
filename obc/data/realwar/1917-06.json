@@ -36,12 +36,18 @@
   },
   "atrocity_notes": [
     {
-      "told_in": "general",
       "countries": [
         "germany",
         "britain"
       ],
       "text": "On 13 June German aeroplanes bombed London by day and killed 162 people, 18 of them children at a school in Poplar. It was the deadliest air raid on Britain in the war."
+    },
+    {
+      "countries": [
+        "britain",
+        "france"
+      ],
+      "text": "To force Greece into the war Britain and France had for months stopped ships with food for the part of the country that was loyal to the king, and people there went hungry."
     }
   ],
   "facts": {

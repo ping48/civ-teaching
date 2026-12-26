@@ -1,12 +1,12 @@
 {
   "date": "1915-05",
   "general": {
-    "summary": "On 7 May a German submarine sank the British passenger liner Lusitania off Ireland without warning, and about 1,200 people were killed, 128 of them American. In the east German and Austro-Hungarian armies broke through the Russian front near Gorlice, and on 23 May Italy declared war on Austria-Hungary. In the Ottoman Empire the deportation of the Armenians became law at the end of the month.",
-    "why": "The new law allowed the army to remove anyone it suspected, and it was used to drive out nearly the whole Armenian population, women, children and old people included. The government said that this was needed for the safety of the front, but it also emptied towns that were hundreds of kilometres from any fighting. On 24 May Britain, France and Russia declared that its members would be held responsible for 'crimes against humanity and civilization'. The Lusitania carried ammunition as well as passengers, and Germany had warned travellers in the newspapers. For most people outside Germany that did not excuse the killing of about 1,200 civilians, and it turned many Americans against Germany."
+    "summary": "At the end of the month the Ottoman government made the deportation of the Armenians law, and in the eastern provinces its soldiers, gendarmes and armed bands were already killing them; this was the Armenian genocide. On 7 May a German submarine sank the British passenger liner Lusitania off Ireland without warning and killed about 1,200 people, 128 of them American. In the east German and Austro-Hungarian armies broke through the Russian front near Gorlice, and on 23 May Italy declared war on Austria-Hungary.",
+    "why": "The new law allowed the army to remove anyone it suspected, and it was used to drive out nearly the whole Armenian population, women, children and old people included. The government said that this was needed for the safety of the front, but it also emptied towns that were hundreds of kilometres from any fighting. On 24 May Britain, France and Russia declared that its members would be held responsible for 'crimes against humanity and civilization'. The Lusitania carried ammunition as well as passengers, and Germany had warned travellers in the newspapers. In Britain and America few people thought that this excused the killing of about 1,200 civilians."
   },
   "by_country": {
     "germany": {
-      "summary": "A German submarine, U-20, sank the Lusitania. In Galicia a German-led army broke the Russian line on 2 May.",
+      "summary": "A German submarine, U-20, sank the Lusitania and killed about 1,200 people. In Galicia a German-led army broke the Russian line on 2 May.",
       "why": "The breakthrough succeeded because the Germans had gathered far more heavy guns at one place than the Russians could answer. After American protests the Kaiser secretly ordered submarines to spare large passenger ships."
     },
     "austria": {
@@ -14,8 +14,8 @@
       "why": "The empire had few troops to spare for the Italian border. But the border ran along high mountains and a steep river valley, which were easy to defend, and many of its soldiers felt more strongly about this enemy than about any other."
     },
     "ottoman": {
-      "summary": "At the end of May the government passed a law on deportation, and Talaat Pasha's ministry ordered the Armenians to be sent away, province by province. Thousands were killed near their homes or on the roads.",
-      "why": "In many places the men were separated and shot, and the women, children and old people were forced to walk south towards the Syrian desert with little food or water. Soldiers, police, the 'Special Organization' and armed bands carried this out. Some officials and neighbours refused to take part and hid people, and some of those officials were dismissed. The Russian army reached Van in the middle of May and found tens of thousands of dead in the province."
+      "summary": "Talaat Pasha's Ministry of the Interior ordered the Armenians to be driven out, province by province, and in the province of Van alone the advancing Russians found tens of thousands of dead. Ottoman gendarmes, soldiers and the 'Special Organization', a secret force that took its orders from the ruling party, separated the men and shot them, and forced the women, children and old people to walk towards the Syrian desert.",
+      "why": "The leaders of the ruling party wanted eastern Anatolia to be Turkish and Muslim, and they used the war to destroy the Armenians there. They said that they were only moving a disloyal people away from the front. Local bands, some of them freed prisoners, and some Kurdish tribes took part, often for loot. Some officials and neighbours refused and hid people, and the government dismissed some of those officials."
     },
     "france": {
       "summary": "France attacked in Artois from 9 May and lost over 100,000 men, killed, wounded or missing, in about six weeks.",
@@ -26,7 +26,7 @@
       "why": "Newspapers blamed the failures in France on a lack of shells. Together with the trouble at Gallipoli, this forced the prime minister, Asquith, to form a government of several parties, in which David Lloyd George took charge of munitions."
     },
     "russia": {
-      "summary": "The Russian front in Galicia collapsed. In the middle of the month the army drove about 200,000 Jews from their homes in the provinces of Kovno and Courland, many of them within a day or two.",
+      "summary": "The Russian front in Galicia collapsed. In the middle of the month the army drove about 200,000 Jews from their homes in the provinces of Kovno and Courland, in today's Lithuania and Latvia, many of them within a day or two.",
       "why": "The high command, above all General Yanushkevich, accused the Jews of helping the Germans. There was no evidence for this, and it served to explain away defeats. People had to leave behind nearly everything they owned, and many were robbed or beaten on the way."
     },
     "italy": {
@@ -36,34 +36,30 @@
   },
   "atrocity_notes": [
     {
-      "told_in": "general",
       "countries": [
         "ottoman"
       ],
-      "text": "At the end of May the Ottoman government made the deportation of the Armenians law. Men were often killed near their homes, and women, children and old people were forced to walk towards the Syrian desert; very many were killed or died on the way."
+      "text": "At the end of May the Ottoman government made the deportation of the Armenians law. Its gendarmes, soldiers and the 'Special Organization' killed most of the men near their homes and forced women, children and old people to walk towards the Syrian desert; on the way escorts and armed bands killed many of them, and others died of hunger, thirst and disease. In the whole genocide most historians count between 600,000 and 1.5 million Armenian dead."
     },
     {
-      "told_in": "general",
       "countries": [
         "germany",
         "britain"
       ],
-      "text": "On 7 May a German submarine sank the passenger liner Lusitania without warning. About 1,200 people were killed, 128 of them American."
+      "text": "On 7 May a German submarine sank the passenger liner Lusitania without warning and killed about 1,200 people, 128 of them American."
     },
     {
-      "told_in": "russia",
       "countries": [
         "russia"
       ],
-      "text": "In May the Russian army drove about 200,000 Jews from their homes in Kovno and Courland. In 1914 and 1915 it deported at least half a million Jews, and also hundreds of thousands of Germans, Poles and others, from the lands near the front."
+      "text": "In May the Russian army drove about 200,000 Jews from their homes in Kovno and Courland. Estimates of all the Jews whom it drove from the lands near the front in 1914 and 1915, or who had to flee, run from about 250,000 to a million. It also deported hundreds of thousands of Germans, Poles and others, and its soldiers robbed and killed Jews in many places."
     },
     {
-      "told_in": "britain",
       "countries": [
         "germany",
         "britain"
       ],
-      "text": "On 31 May a German airship bombed London for the first time; seven people were killed."
+      "text": "On 31 May a German airship bombed London for the first time and killed seven people."
     }
   ],
   "facts": {
@@ -167,7 +163,7 @@
       "title": "Wikipedia, 'Armenian genocide'",
       "url": "https://en.wikipedia.org/wiki/Armenian_genocide",
       "seen": "passages read",
-      "for": "the deportations; the killing of the men; the Allied declaration of 24 May"
+      "for": "the deportations; the killing of the men; the Allied declaration of 24 May; who carried out the killings: the Special Organization, gendarmes, local militias, bands"
     },
     {
       "title": "Wikipedia, 'Tehcir Law'",
@@ -222,6 +218,12 @@
       "url": "https://en.wikipedia.org/wiki/German_bombing_of_Britain,_1914–1918",
       "seen": "passages read",
       "for": "31 May 1915: seven killed in London"
+    },
+    {
+      "title": "United States Holocaust Memorial Museum, 'The Armenian Genocide (1915-16): In Depth'",
+      "url": "https://encyclopedia.ushmm.org/content/en/article/the-armenian-genocide-1915-16-in-depth",
+      "seen": "page read",
+      "for": "instructions from Constantinople, enforced through the Special Organization and local officials"
     }
   ]
 }

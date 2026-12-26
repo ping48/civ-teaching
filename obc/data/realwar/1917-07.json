@@ -2,16 +2,16 @@
   "date": "1917-07",
   "general": {
     "summary": "Russia attacked in Galicia on 1 July. After a few days of success its army fell apart, and by the end of the month it was in full retreat. In Berlin a majority in parliament voted for a peace without conquests, and on 31 July the British began a great attack near Ypres that is known as Passchendaele.",
-    "why": "Kerensky had hoped that a victory would save the new Russia. But only some units were willing to fight, and when the Germans struck back on 19 July, whole divisions left the front. In the German parliament Catholics, Liberals and Social Democrats saw that the submarines had not beaten Britain and that people wanted peace. Their resolution had little effect, because Hindenburg and Ludendorff had just forced the chancellor out and now controlled the government. Both sides therefore went on fighting, although millions of people on both sides wanted to stop."
+    "why": "Kerensky had hoped that a victory would save the new Russia. But only some units were willing to fight, and when the Germans struck back on 19 July, whole divisions left the front. In the German parliament Catholics, left-wing Liberals and Social Democrats saw that the submarines had not beaten Britain and that people wanted peace. Their resolution had little effect, because Hindenburg and Ludendorff had just forced the chancellor out and now controlled the government. Both sides therefore went on fighting, although millions of people on both sides wanted to stop."
   },
   "by_country": {
     "germany": {
-      "summary": "The chancellor, Bethmann Hollweg, was pushed out of office, and the parliament passed its peace resolution on 19 July by 212 votes to 126. Near Ypres the army used a new weapon, mustard gas, for the first time on 12 July.",
+      "summary": "The chancellor, Bethmann Hollweg, was pushed out of office, and the parliament passed its peace resolution on 19 July by 212 votes to 126. Near Ypres the army used a new weapon, mustard gas, for the first time on 12 July, and its aeroplanes killed 57 people in London.",
       "why": "The generals wanted a chancellor who would obey them. Mustard gas burned the skin and the eyes and stayed on the ground for days, so masks alone did not protect against it. The Allies copied it as soon as they could."
     },
     "austria": {
       "summary": "Austro-Hungarian and German troops drove the Russians out of eastern Galicia. Emperor Karl pardoned hundreds of political prisoners.",
-      "why": "He hoped that the Czechs in particular would forgive the harsh treatment of the first war years. Many German-speaking Austrians were angry about it."
+      "why": "He hoped that the Czechs in particular would forgive the harsh treatment of the first war years. Many German-speaking Austrians were angry about it. On the island of Corfu the Serbian government and South Slavs who had left Austria-Hungary agreed on 20 July to found one state after the war."
     },
     "ottoman": {
       "summary": "On 6 July the Arab rebels took Aqaba on the Red Sea.",
@@ -22,7 +22,7 @@
       "why": "Pétain told his allies only a part of what had happened. He wanted to wait for tanks and Americans before he tried another large attack."
     },
     "britain": {
-      "summary": "On 31 July the British attacked near Ypres in heavy rain. On 7 July German aeroplanes had again bombed London and killed about 50 people.",
+      "summary": "On 31 July the British attacked near Ypres; that afternoon heavy rain began. On 7 July German aeroplanes had again bombed London and killed 57 people.",
       "why": "Haig wanted to reach the Belgian coast, where German submarines had their bases, and he thought that Germany was near its end. Lloyd George doubted this but did not forbid the attack."
     },
     "russia": {
@@ -36,12 +36,11 @@
   },
   "atrocity_notes": [
     {
-      "told_in": "germany",
       "countries": [
         "germany",
         "britain"
       ],
-      "text": "On 12 July the German army used mustard gas for the first time, near Ypres. On 7 July German aeroplanes bombed London and killed about 50 people."
+      "text": "On 12 July the German army used mustard gas for the first time, near Ypres; until the end of the war it killed about 4,000 British soldiers and injured about 160,000. On 7 July German aeroplanes bombed London and killed 57 people."
     }
   ],
   "facts": {
@@ -173,7 +172,7 @@
       "title": "Wikipedia, 'German bombing of Britain, 1914–1918'",
       "url": "https://en.wikipedia.org/wiki/German_bombing_of_Britain,_1914–1918",
       "seen": "passages read",
-      "for": "the raid of 7 July: 57 dead; the LeMO chronicle has 47"
+      "for": "the raid of 7 July: 57 dead; the LeMO chronicle has 47; 7 July: 57 dead"
     },
     {
       "title": "Wikipedia, 'Battle of Passchendaele'",
@@ -186,6 +185,18 @@
       "url": "https://en.wikipedia.org/wiki/Arab_Revolt",
       "seen": "passages read",
       "for": "Aqaba"
+    },
+    {
+      "title": "Wikipedia, 'Chemical weapons in World War I'",
+      "url": "https://en.wikipedia.org/wiki/Chemical_weapons_in_World_War_I",
+      "seen": "passages read",
+      "for": "4,086 British soldiers killed and 160,526 injured by mustard gas"
+    },
+    {
+      "title": "Wikipedia, 'Corfu Declaration'",
+      "url": "https://en.wikipedia.org/wiki/Corfu_Declaration",
+      "seen": "passages read",
+      "for": "20 July 1917"
     }
   ]
 }

@@ -1,12 +1,12 @@
 {
   "date": "1916-10",
   "general": {
-    "summary": "The German occupiers in Belgium began to deport Belgian men to Germany for forced labour. At Verdun the French took back the fort of Douaumont on 24 October. In Vienna the Austrian prime minister, Count Stürgkh, was shot dead by a Socialist who wanted parliament to meet again.",
-    "why": "Hindenburg's programme needed hundreds of thousands of workers, and most German men were in the army. The occupiers said that they were only taking the unemployed, but there was no work in Belgium largely because Germany had taken its machines and raw materials. Men were put into goods wagons and held in camps with little food if they refused to work. Taking people for forced labour broke the laws of war, and the Pope, neutral countries and Cardinal Mercier, the head of the Church in Belgium, protested. The deportations stopped in early 1917."
+    "summary": "The German occupiers in Belgium began to seize Belgian men and take them to Germany for forced labour, and they made Belgian and French civilians work close to the front. At Verdun the French took back the fort of Douaumont on 24 October. In Vienna the Austrian prime minister, Count Stürgkh, was shot dead by a Socialist who wanted parliament to meet again.",
+    "why": "Hindenburg's programme needed hundreds of thousands of workers, and most German men were in the army. The occupiers said that they were only taking the unemployed, but there was no work in Belgium largely because Germany had taken its machines and raw materials. The soldiers put the men into goods wagons and held those who refused to work in camps with little food. Taking people for forced labour broke the laws of war, and the Pope, neutral countries and Cardinal Mercier, the head of the Church in Belgium, protested. The transports to Germany stopped in early 1917, but forced labour behind the front went on until the end of the war."
   },
   "by_country": {
     "germany": {
-      "summary": "From October the German army deported about 60,000 Belgian men to Germany and forced about 60,000 more to work close to the front in Belgium and France. About 2,500 of them died of hunger, cold and disease.",
+      "summary": "From October the German army took about 60,000 Belgian men to Germany by force and made about 60,000 more, and French civilians too, work close to the front. About 2,500 of the Belgians died of hunger, cold and disease.",
       "why": "Ludendorff and the big companies wanted the workers. But the deported men did little to help German industry, and many of them refused to work. In the same month the army counted its Jewish soldiers, because anti-Jewish groups claimed that Jews avoided the front; the result, which did not support this, was kept secret."
     },
     "austria": {
@@ -36,13 +36,12 @@
   },
   "atrocity_notes": [
     {
-      "told_in": "general",
       "countries": [
         "germany",
         "belgium",
         "france"
       ],
-      "text": "From October 1916 the German army deported about 60,000 Belgian men to Germany for forced labour and forced about 60,000 more to work near the front. About 2,500 of them died. The deportations to Germany were stopped in early 1917 after protests from many countries."
+      "text": "From October 1916 the German army took about 60,000 Belgian men to Germany for forced labour and forced about 60,000 more to work near the front; about 2,500 of them died. It also forced French men and women of the occupied north to work for it, some of them in labour battalions behind the front; there is no agreed figure for how many. The transports to Germany stopped in early 1917 after protests from many countries."
     }
   ],
   "facts": {
@@ -176,6 +175,12 @@
       "url": "https://en.wikipedia.org/wiki/Battle_of_the_Somme",
       "seen": "passages read",
       "for": "the battles of October"
+    },
+    {
+      "title": "Pas-de-Calais, First World War, 'The Brassards Rouges'",
+      "url": "https://www.history-pas-de-calais.com/first-world-war/they-came-from-across-the-globe/french/",
+      "seen": "passages read",
+      "for": "civilians of occupied France forced into labour battalions; no total"
     }
   ]
 }

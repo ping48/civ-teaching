@@ -2,7 +2,7 @@
   "date": "1917-11",
   "general": {
     "summary": "On 7 November the Bolsheviks under Lenin seized power in Petrograd. They promised peace, land and bread, and at once asked all the countries at war for an armistice. The battle of Passchendaele ended, and on 20 November the British attacked at Cambrai with nearly 400 tanks.",
-    "why": "The Provisional Government had put off the two things that most people wanted, peace and land, and hardly anyone was ready to defend it any more. The Bolsheviks were a small party, but they were well organized and had the support of many workers and soldiers in the big cities. The event is called the October Revolution, because it was still October by the old Russian calendar. On 2 November the British foreign secretary, Arthur Balfour, promised to support a 'national home for the Jewish people' in Palestine, as long as the rights of the other people living there were not harmed. That promise and those made to the Arabs were hard to fit together, and the conflict over the land has lasted to this day."
+    "why": "The Provisional Government had put off the two things that most people wanted, peace and land, and hardly anyone was ready to defend it any more. The Bolsheviks were a small party, but they had the support of many workers and soldiers in the big cities; by the old Russian calendar it was still October, hence the name October Revolution. Historians dispute whether it was a popular rising or the seizure of power by a small party. On 2 November the British government, in a letter of its foreign secretary Arthur Balfour, promised to support 'a national home for the Jewish people' in Palestine; it added that 'the civil and religious rights of existing non-Jewish communities' must not be harmed, but it did not name the Arabs, who were the great majority there, or speak of their political rights, and this difference is at the heart of the later dispute."
   },
   "by_country": {
     "germany": {
@@ -10,7 +10,7 @@
       "why": "Ludendorff now planned to bring his armies from the east and win in the west in the spring of 1918, before too many Americans arrived."
     },
     "austria": {
-      "summary": "Austro-Hungarian and German troops stopped at the river Piave, about 30 kilometres from Venice. In the occupied Italian provinces the armies took food and animals from the people.",
+      "summary": "Austro-Hungarian and German troops stopped at the river Piave, about 30 kilometres from Venice. In the occupied Italian provinces their armies took food and animals from the people and left them hungry.",
       "why": "Their soldiers were tired and far ahead of their supplies. Nearly a million Italians were now under occupation, and they went hungry for a year, because the armies lived off the land."
     },
     "ottoman": {
@@ -22,7 +22,7 @@
       "why": "He promised to put winning the war above everything else, and he had people arrested who were suspected of working for a compromise peace. The Allies also set up a council in Versailles to plan the war together."
     },
     "britain": {
-      "summary": "Canadian troops took what was left of Passchendaele. The battle had cost each side between about 200,000 and 300,000 men, killed, wounded or missing, for a gain of about eight kilometres.",
+      "summary": "Canadian troops took what was left of Passchendaele, and in East Africa the last German troops left their colony. The battle had cost each side between about 200,000 and 300,000 men, killed, wounded or missing, for a gain of about eight kilometres.",
       "why": "At Cambrai the tanks broke the German line in a few hours, and church bells rang in Britain for the first time in the war. But half of the tanks were lost or broke down on the first day, and there were no fresh troops to follow."
     },
     "russia": {
@@ -36,13 +36,20 @@
   },
   "atrocity_notes": [
     {
-      "told_in": "austria",
       "countries": [
         "austria",
         "germany",
         "italy"
       ],
       "text": "In the parts of northern Italy that they had occupied, the Austro-Hungarian and German armies took harvests and animals from about 900,000 people, who suffered hunger and violence for a year."
+    },
+    {
+      "countries": [
+        "britain",
+        "germany",
+        "belgium"
+      ],
+      "text": "In East Africa the armies of Britain, Germany and Belgium had forced hundreds of thousands of Africans to carry their supplies. About 95,000 porters died in British service, most of them of hunger, exhaustion and disease, and thousands more in German and Belgian service. The armies also took food and cattle from the villages, and hundreds of thousands of civilians died in the famines that followed; estimates differ."
     }
   ],
   "facts": {
@@ -193,6 +200,18 @@
       "url": "https://encyclopedia.1914-1918-online.net/article/occupation-during-and-after-the-war-italy/",
       "seen": "search summary only",
       "for": "about 900,000 people under occupation; the seizing of the harvest"
+    },
+    {
+      "title": "Wikipedia, 'East African campaign (World War I)'",
+      "url": "https://en.wikipedia.org/wiki/East_African_campaign_(World_War_I)",
+      "seen": "passages read",
+      "for": "about 95,000 porters dead; 300,000 to 365,000 civilian deaths in famines"
+    },
+    {
+      "title": "National Army Museum, 'East Africa Campaign'",
+      "url": "https://www.nam.ac.uk/explore/east-africa-campaign",
+      "seen": "passages read",
+      "for": "around 100,000 carriers and camp followers dead on both sides; hunger among civilians"
     }
   ]
 }

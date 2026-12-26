@@ -870,7 +870,8 @@ def test_the_view_tells_of_the_real_war_in_each_part_of_the_game(client, store):
     assert view["realwar"] == account | {"divergences": []}
     state = store.load(game_id)
     state.cities["paris"].controller = "germany"
-    state.date = "1914-10"
+    state.date, state.turn = "1914-10", 3
+    state.events.append(Event("city_taken", 2, ["*"], "", {"city": "paris"}))
     assert any("Paris" in text for text in game_view(state)["realwar"]["divergences"])
     state.phase, state.ending = "ended", "player_stopped"
     assert game_view(state)["realwar"]["label"] == "How the real war ended"
@@ -916,6 +917,6 @@ def test_a_letter_of_1917_leads_to_the_real_august_of_1915(client, store):
     pointer = next(one["see_realwar"] for one in received if one["letter"] == "salma_nahhas_any6")
     [account] = real_months(client, game_id, pointer)
     assert account.status_code == 200 and account.json()["label"] == "August 1915"
-    if "1915-08" in realwar._written():
-        told = account.json()["yours"]
-        assert "Armenian" in told["summary"] + told["why"]
+    told = account.json()
+    assert "Armenian" in told["general"]["summary"] and "Damascus" in told["yours"]["summary"]
+    assert any("Armenian" in note for note in told["atrocity_notes"])

@@ -1,12 +1,12 @@
 {
   "date": "1914-12",
   "general": {
-    "summary": "The Serbian army threw the Austro-Hungarians out of Serbia and won back Belgrade on 15 December, less than two weeks after losing it. On 16 December German warships shelled the English towns of Scarborough, Hartlepool and Whitby. At Christmas about 100,000 British and German soldiers stopped fighting for a day or longer, met between the trenches, sang and exchanged small gifts.",
+    "summary": "The Serbian army threw the Austro-Hungarians out of Serbia and won back Belgrade on 15 December, less than two weeks after losing it. On 16 December German warships shelled the English towns of Scarborough, Hartlepool and Whitby and killed 137 people, most of them civilians. At Christmas about 100,000 British and German soldiers stopped fighting for a day or longer, met between the trenches, sang and exchanged small gifts.",
     "why": "The war was not over by Christmas, as many people had hoped, and neither side had a plan for a long one. All the armies had lost huge numbers of men, and the shells made in peacetime were used up. The truce at Christmas was not agreed by any government: it began with songs and shouts from trench to trench. The commanders forbade it to happen again. The governments thought instead about how to find new ways round the deadlock."
   },
   "by_country": {
     "germany": {
-      "summary": "Germany took Lodz on 6 December. Its navy shelled three towns on the English coast, where about 100 people were killed, most of them civilians.",
+      "summary": "Germany took Lodz on 6 December. Its navy shelled three towns on the English coast, and killed 137 people, most of them civilians.",
       "why": "The navy hoped to draw part of the stronger British fleet into a trap. In parliament one member, the Socialist Karl Liebknecht, voted against more money for the war."
     },
     "austria": {
@@ -14,20 +14,20 @@
       "why": "Its soldiers in Serbia were exhausted, frozen and short of supplies. By one count the empire had lost about 750,000 men by the end of the year, killed, wounded or captured, and others are higher."
     },
     "ottoman": {
-      "summary": "In the last days of December Enver Pasha led an attack through snowy mountains against the Russians at Sarikamish.",
-      "why": "He wanted to surround them and win back the lands lost to Russia in 1878. Many of his men had no winter clothes, and thousands froze to death on the march."
+      "summary": "In the last days of December Enver Pasha led an attack through snowy mountains against the Russians at Sarikamish. In Palestine the government expelled Jews with Russian citizenship from Jaffa.",
+      "why": "Enver Pasha wanted to surround the Russians and win back the lands lost to Russia in 1878. Many of his men had no winter clothes, and thousands froze to death on the march."
     },
     "france": {
       "summary": "France began new attacks in Artois and, on 20 December, in Champagne. They gained almost nothing.",
       "why": "Joffre wanted to keep the Germans busy and to free French land. He did not yet have the heavy guns that were needed against trenches."
     },
     "britain": {
-      "summary": "The shelling of its coast shocked Britain. British soldiers took part in the Christmas truce.",
+      "summary": "The shelling of its coast shocked Britain. At sea the British navy sank a German squadron off the Falkland Islands on 8 December.",
       "why": "The government used the raid to call for more volunteers. People were also angry with their own navy, which had not prevented it."
     },
     "russia": {
-      "summary": "Russia gave up Lodz but held Warsaw. In the Caucasus its army was attacked at Sarikamish.",
-      "why": "It was desperately short of rifles and shells. In occupied Galicia Russian officials persecuted Jews and leading Ukrainians, many of whom were arrested or sent to Russia."
+      "summary": "Russia gave up Lodz but held Warsaw. In the part of Galicia that it occupied, its army and officials arrested and sent away thousands of Jews and Ukrainians.",
+      "why": "It was desperately short of rifles and shells. In Galicia the Tsar's officials wanted to make the land Russian, and they held Jews in particular to be friends of Austria."
     },
     "italy": {
       "summary": "Italy asked Austria-Hungary for land in return for staying neutral, and its troops occupied the port of Vlorë in Albania.",
@@ -36,20 +36,24 @@
   },
   "atrocity_notes": [
     {
-      "told_in": "germany",
       "countries": [
         "germany",
         "britain"
       ],
-      "text": "On 16 December German warships shelled Scarborough, Hartlepool and Whitby in England. About 100 people were killed, most of them civilians."
+      "text": "On 16 December German warships shelled Scarborough, Hartlepool and Whitby in England and killed 137 people, most of them civilians."
     },
     {
-      "told_in": "russia",
       "countries": [
         "russia",
         "austria"
       ],
       "text": "In the part of Austrian Galicia that it occupied, the Russian army arrested and sent away thousands of people, above all Jews and leading Ukrainians, whom it held to be disloyal."
+    },
+    {
+      "countries": [
+        "ottoman"
+      ],
+      "text": "In December the Ottoman authorities expelled Jews with Russian citizenship from Jaffa in Palestine, because Russia was now an enemy. The numbers given for those expelled differ widely."
     }
   ],
   "facts": {
@@ -193,6 +197,18 @@
       "url": "https://spartacus-educational.com/FWWaustriaA.htm",
       "seen": "search summary only",
       "for": "750,000 casualties in 1914; other counts are higher"
+    },
+    {
+      "title": "English Heritage, 'The Shelling of Scarborough'",
+      "url": "https://www.english-heritage.org.uk/visit/places/scarborough-castle/history/shelling-of-scarborough",
+      "seen": "passages read",
+      "for": "137 dead in the three towns"
+    },
+    {
+      "title": "Wikipedia, '1917 Jaffa deportation'",
+      "url": "https://en.wikipedia.org/wiki/1917_Jaffa_deportation",
+      "seen": "passages read",
+      "for": "the expulsion of December 1914, 'up to 6,000' by its account"
     }
   ]
 }

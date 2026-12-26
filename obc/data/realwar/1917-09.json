@@ -2,7 +2,7 @@
   "date": "1917-09",
   "general": {
     "summary": "German troops took Riga on 3 September, and the way to Petrograd seemed open. In Russia General Kornilov sent troops towards the capital, and the government had to ask the Bolsheviks for help to stop him. Near Ypres the British made some progress in better weather.",
-    "why": "At Riga the Germans tried out a new way of attacking. After a short, very heavy bombardment with much gas, small groups of well-trained men slipped past the strong points and left them to those who followed. In Petrograd the affair of Kornilov changed everything. People now believed that the generals wanted to end the revolution, Kerensky looked weak, and the Bolsheviks came out as its defenders. Within weeks they had a majority in the soviets of Petrograd and Moscow."
+    "why": "At Riga the Germans tried out a new way of attacking. After a short, very heavy bombardment with much gas, small groups of well-trained men slipped past the strong points and left them to those who followed. In Petrograd the affair of Kornilov changed everything. People now believed that the generals wanted to end the revolution, Kerensky looked weak, and the Bolsheviks came out as its defenders. Within weeks they had a majority in the councils of workers and soldiers, the soviets, of Petrograd and Moscow."
   },
   "by_country": {
     "germany": {
@@ -27,7 +27,7 @@
     },
     "russia": {
       "summary": "Russia lost Riga. General Kornilov's march on Petrograd failed because railway workers stopped his trains and his soldiers would not fight.",
-      "why": "The Russian soldiers at Riga were outnumbered in guns and had little will to resist. The Bolshevik leader Trotsky, who had been in prison, was elected head of the soviet of Petrograd."
+      "why": "The Russian soldiers at Riga were outnumbered in guns and had little will to resist. The Bolsheviks were let out of prison to help defend the city, and they kept the weapons they were given."
     },
     "italy": {
       "summary": "Italy ended its attack and went over to the defence.",
@@ -36,7 +36,6 @@
   },
   "atrocity_notes": [
     {
-      "told_in": "germany",
       "countries": [
         "germany",
         "russia"

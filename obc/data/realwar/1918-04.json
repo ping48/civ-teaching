@@ -14,7 +14,7 @@
       "why": "Germany was furious that Karl had been ready to give Alsace and Lorraine to France. To make up for it, he had to tie his empire to Germany even more closely, and a separate peace became impossible."
     },
     "ottoman": {
-      "summary": "The Ottoman army took Batum on 14 April and Kars on 25 April. In Palestine its front held east of the Jordan.",
+      "summary": "The Ottoman army took Batum on 14 April and Kars on 25 April and killed or drove out many Armenian villagers on the way. In Palestine its front held east of the Jordan.",
       "why": "The government sent its best troops to the Caucasus, where it hoped for land and oil, and not to Palestine, where the real danger was. The German generals complained about this in vain."
     },
     "france": {
@@ -23,7 +23,7 @@
     },
     "britain": {
       "summary": "The British army fought to hold the Channel ports. The age limit for military service was raised to 50, and a law made it possible to call up men in Ireland.",
-      "why": "Trade unions, bishops and all the national parties in Ireland protested, and a general strike followed. The law was never used there, but it drove many Irish people to the party that wanted full independence, Sinn Féin."
+      "why": "Trade unions, bishops and all the national parties in Ireland protested, and workers all over the country went on strike. The law was never used there, but it drove many Irish people to the party that wanted full independence, Sinn Féin."
     },
     "russia": {
       "summary": "German troops occupied Ukraine and the Crimea. In Ukraine they put a general in charge in place of the elected government.",
@@ -36,19 +36,17 @@
   },
   "atrocity_notes": [
     {
-      "told_in": "russia",
       "countries": [
         "russia",
         "germany"
       ],
-      "text": "In the civil war in Finland, which had just become independent of Russia, about 38,000 people died. Thousands were executed by one side or the other, and about 12,500 'Red' prisoners died of hunger and disease in camps."
+      "text": "In the civil war in Finland, which had just become independent of Russia, about 38,000 people died. 'Reds' and, in much greater numbers, 'Whites' executed thousands of prisoners, and the victorious 'Whites' let about 12,500 'Red' prisoners die of hunger and disease in camps."
     },
     {
-      "told_in": "ottoman",
       "countries": [
         "ottoman"
       ],
-      "text": "Ottoman troops moved into Armenian lands in the Caucasus. Many Armenian villagers were killed or fled."
+      "text": "Ottoman troops moved into Armenian lands in the Caucasus, killed many Armenian villagers and put others to flight."
     }
   ],
   "facts": {

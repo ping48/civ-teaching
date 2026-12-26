@@ -2,7 +2,7 @@
   "date": "1915-10",
   "general": {
     "summary": "Germany, Austria-Hungary and Bulgaria attacked Serbia together. Belgrade fell on 9 October, and Bulgaria entered the war on the 14th. French and British troops landed at Salonika in neutral Greece to help Serbia, but they came too late and were too few.",
-    "why": "The Central Powers wanted a direct railway to the Ottoman Empire, which was short of shells, and Serbia stood in the way. Both sides had tried to win Bulgaria. The Allies could not offer it Macedonia, which it wanted most, because that land belonged to their ally Serbia, while Germany could promise it freely. The Russian defeats and the failure at Gallipoli also made the Central Powers look like the winners. In Greece the prime minister invited the Allies in, but the king wanted to stay neutral, and the country was deeply divided."
+    "why": "The Central Powers wanted a direct railway to the Ottoman Empire, which was short of shells, and Serbia stood in the way. Both sides had tried to win Bulgaria. The Allies offered it part of Macedonia, but only after the war, because that land belonged to their ally Serbia, which did not want to give it up; Germany could promise more, and at once. The Russian defeats and the failure at Gallipoli also made the Central Powers look like the winners. In Greece the prime minister invited the Allies in, but the king wanted to stay neutral, and the country was deeply divided."
   },
   "by_country": {
     "germany": {
@@ -10,12 +10,12 @@
       "why": "She had helped about 200 Allied soldiers to escape from occupied Belgium, and she did not deny it. German officers wanted to frighten others. Instead her death turned many people in Britain and in neutral countries against Germany."
     },
     "austria": {
-      "summary": "Austro-Hungarian and German troops took Belgrade after days of shelling and street fighting.",
-      "why": "This time the invaders had far more men and guns, and Serbia was attacked from two sides. In the parts they occupied, both the Austro-Hungarian and the Bulgarian army hanged or shot civilians and sent many more to camps."
+      "summary": "Austro-Hungarian and German troops took Belgrade after days of shelling and street fighting. In the parts of Serbia that they occupied, the Austro-Hungarian and Bulgarian armies hanged and shot civilians and sent many more to camps.",
+      "why": "This time the invaders had far more men and guns, and Serbia was attacked from two sides. The occupiers wanted to break all resistance and saw every teacher, priest or student as a possible leader of it. In the course of the war Austria-Hungary deported at least 150,000 people from Serbia."
     },
     "ottoman": {
-      "summary": "In Urfa the Armenians who had refused to be deported were defeated in the middle of the month and nearly all killed or driven away. Camps grew along the railway and the roads to Aleppo.",
-      "why": "About 150,000 people were reported to be stuck between Adana and Aleppo in the autumn, hungry and ill. For the government the opening of the road through Serbia mattered most, because German shells and guns could soon reach it."
+      "summary": "At Urfa Ottoman troops with artillery defeated the Armenians who had refused to be deported, and killed or drove away nearly all of them. The authorities left about 150,000 deported people stuck between Adana and Aleppo, hungry and ill, by the reports of the time.",
+      "why": "The government did not mean to let any Armenian community remain in Anatolia. For its army the opening of the road through Serbia mattered most, because German shells and guns could soon reach it."
     },
     "france": {
       "summary": "France sent troops to Salonika. At home the government fell, and Aristide Briand became prime minister.",
@@ -36,16 +36,14 @@
   },
   "atrocity_notes": [
     {
-      "told_in": "germany",
       "countries": [
         "germany",
         "belgium",
         "britain"
       ],
-      "text": "On 12 October a German court had the British nurse Edith Cavell and the Belgian Philippe Baucq shot in Brussels for helping Allied soldiers to escape."
+      "text": "On 12 October a German military court had the British nurse Edith Cavell and the Belgian Philippe Baucq shot in Brussels for helping Allied soldiers to escape."
     },
     {
-      "told_in": "austria",
       "countries": [
         "austria",
         "serbia",
@@ -54,11 +52,10 @@
       "text": "In Serbia the Austro-Hungarian and Bulgarian occupiers executed civilians and sent people to camps. In the course of the war Austria-Hungary deported at least 150,000 Serbian men, women and children, and the Bulgarian army killed about 2,500 men in the town of Surdulica alone."
     },
     {
-      "told_in": "ottoman",
       "countries": [
         "ottoman"
       ],
-      "text": "The Armenians of Urfa, who had resisted deportation, were killed or driven out. About 150,000 deported people were stuck without food or shelter between Adana and Aleppo."
+      "text": "Ottoman troops killed or drove out the Armenians of Urfa, who had resisted deportation. The authorities left about 150,000 deported people without food or shelter between Adana and Aleppo, by the reports of the time."
     }
   ],
   "facts": {
@@ -124,7 +121,7 @@
     "war:bulgaria": "Germany could promise it Macedonia, which belonged to Serbia, and the Central Powers seemed to be winning",
     "city:belgrade": "Germany, Austria-Hungary and Bulgaria attacked Serbia from two sides with many more men and guns",
     "city:uskub": "Bulgaria attacked Serbia from the east and cut the railway to the south",
-    "city:salonika": "Greece was neutral, and the British and French troops there were guests it had half invited"
+    "city:salonika": "Greece was neutral; its prime minister had invited the British and French troops there, and its king had not"
   },
   "review": "unreviewed",
   "sources": [
@@ -193,6 +190,18 @@
       "url": "https://www.armenian-genocide.org/1915-4.html",
       "seen": "page read",
       "for": "Urfa on 15 October; 150,000 people between Adana and Aleppo; the Hauran"
+    },
+    {
+      "title": "Wikipedia, 'Negotiations of Bulgaria with the Central Powers and the Entente'",
+      "url": "https://en.wikipedia.org/wiki/Negotiations_of_Bulgaria_with_the_Central_Powers_and_the_Entente",
+      "seen": "passages read",
+      "for": "what each side offered"
+    },
+    {
+      "title": "Fakti.bg, '16 May 1915: the Entente courts Bulgaria'; a Routledge chapter on the talks",
+      "url": "https://www.fakti.bg/en/bulgaria/237483-may-16-1915-the-entente-courts-bulgaria",
+      "seen": "search summary only",
+      "for": "the 'undisputed zone' of Macedonia promised after the war; Serbia's reluctance"
     }
   ]
 }

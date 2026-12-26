@@ -3,9 +3,8 @@
 obc/data/realwar holds one file for every month of the war, named after it, with
 
     general, by_country   a "summary" and a "why" each: the world, and each great power
-    atrocity_notes        [{"told_in": "general" or a country, "countries", "text"}]: the
-                          same thing in brief, for the players whose own texts do not tell
-                          it. "countries": who did it, and where it was done
+    atrocity_notes        [{"countries", "text"}]: every atrocity of the month, shown to
+                          every reader. "countries": who did it, and where it was done
     facts                 how things stood at the end of the month: "belligerents",
                           "truces" (countries whose fighting had been stopped by an
                           armistice, fully or in part), "controllers" (city -> who
@@ -50,8 +49,7 @@ def realwar_for(date: str, country: str) -> dict:
     return account | {
         "general": entry["general"],
         "yours": entry["by_country"][country],
-        "atrocity_notes": [note["text"] for note in entry["atrocity_notes"]
-                           if note["told_in"] not in ("general", country)],
+        "atrocity_notes": [note["text"] for note in entry["atrocity_notes"]],
     }
 
 
@@ -119,8 +117,10 @@ def _facts_so_far(state: GameState) -> list[tuple[str, dict]]:
     nothing to compare the game with."""
     if state.phase == "crisis" or state.ending == "peace_1914":
         return []
+    # The war ends with the end of a month; only the player can stop in the middle of one.
+    is_last_over = state.phase == "ended" and state.ending != "player_stopped"
     over = [date for date in months()
-            if date < state.date or (date == state.date and state.phase == "ended")]
+            if date < state.date or (date == state.date and is_last_over)]
     if not _written().issuperset(over):
         return []  # what is not written cannot be compared
     return [("1914-07", load_json("realwar/prologue.json")),
@@ -133,10 +133,11 @@ def _own_first(country: str, names: list[str]) -> list[str]:
     return sorted(names, key=lambda c: (c != country, not entries[c]["playable"] and c != "usa"))
 
 
-def _because(past: list[tuple[str, dict]], key: str) -> str:
-    """The latest reason given, as the end of a sentence."""
-    reason = next((entry["because"][key] for _, entry in reversed(past)
-                   if key in entry["because"]), None)
+def _because(past: list[tuple[str, dict]], key: str, date: str | None = None) -> str:
+    """The latest reason given, as the end of a sentence. date: the month in which the
+    sentence says that it came about; a reason given only later is about something else."""
+    reason = next((entry["because"][key] for month, entry in reversed(past)
+                   if key in entry["because"] and (date is None or month <= date)), None)
     return f", because {reason}." if reason else "."
 
 
@@ -165,7 +166,8 @@ def _wars(state: GameState, country: str, past: list[tuple[str, dict]]) -> list[
         name = in_text(nation.name)
         really_in = cid in facts["belligerents"]
         since = _since(past, lambda f: (cid in f["belligerents"]) == really_in)
-        reason = _because(past, f"war:{cid}")
+        # Why it is in, or has left, was said when it did so; why it is still neutral, last.
+        reason = _because(past, f"war:{cid}", since or (past[0][0] if really_in else None))
         if really_in and not nation.has_fought:
             entered = (f"it entered the war in {in_words(since)}" if since
                        else "it was in the war from the start")
@@ -174,7 +176,7 @@ def _wars(state: GameState, country: str, past: list[tuple[str, dict]]) -> list[
             texts.append(f"In your game {name} has stopped fighting. In reality it was still in "
                          f"the war {_when(date)}"
                          f"{_because(past, f'fighting:{cid}')}")
-        elif really_in and all(_same_side(cid, enemy) for enemy in nation.at_war_with):
+        elif really_in and all(_same_side(cid, enemy, facts) for enemy in nation.at_war_with):
             enemies = " and ".join(in_text(state.countries[c].name)
                                    for c in sorted(nation.at_war_with))
             texts.append(f"In your game {name} is at war with {enemies}. In reality they were on "
@@ -187,9 +189,10 @@ def _wars(state: GameState, country: str, past: list[tuple[str, dict]]) -> list[
     return texts
 
 
-def _same_side(a: str, b: str) -> bool:
-    """In the real war, once both were in it."""
-    return (a in _CENTRAL) == (b in _CENTRAL)
+def _same_side(a: str, b: str, facts: dict) -> bool:
+    """In the real war, and in that month: a neutral country was on no one's side."""
+    return a == b or ({a, b} <= set(facts["belligerents"])
+                      and (a in _CENTRAL) == (b in _CENTRAL))
 
 
 def _governments(state: GameState, country: str, past: list[tuple[str, dict]]) -> list[str]:
@@ -200,34 +203,53 @@ def _governments(state: GameState, country: str, past: list[tuple[str, dict]]) -
         name = in_text(nation.name)
         really_fell = cid in entry["facts"]["governments_fallen"]
         fell = nation.government != "original"
-        reason = _because(past, f"government:{cid}")
         if really_fell and not fell:
             since = _since(past, lambda f: cid in f["governments_fallen"])
             texts.append(f"In your game the government of {name} is still in power. In reality it "
-                         f"fell in {in_words(since)}{reason}")
+                         f"fell in {in_words(since)}{_because(past, f'government:{cid}', since)}")
         elif fell and not really_fell:
             texts.append(f"In your game a revolution has overthrown the government of {name}. In "
-                         f"reality it was still in power {_when(date)}{reason}")
+                         f"reality it was still in power {_when(date)}"
+                         f"{_because(past, f'government:{cid}')}")
     return texts
 
 
 def _cities(state: GameState, country: str, past: list[tuple[str, dict]]) -> list[str]:
     """Cities held by the other side than in reality; which of the allies on a side holds
-    a city matters less, and is left out, and so is a city that a new state held."""
+    a city matters less, and is left out, and so is a city that a new state held.
+
+    What changed last, in the game or in the real war, comes first, so that a difference
+    of long standing gives way to a new one."""
     date, entry = past[-1]
+    facts = entry["facts"]
     entries = {c["id"]: c for c in load_json("cities.json")["cities"]}
-    different = [cid for cid, holder in entry["facts"]["controllers"].items()
-                 if holder and not _same_side(state.cities[cid].controller, holder)]
-    different.sort(key=lambda c: (country not in (entries[c]["owner"], state.cities[c].controller),
-                                  not entries[c]["capital"]))
+    different = {}  # city -> the month since which its real holder had held it
+    for cid, holder in facts["controllers"].items():
+        if holder and not _same_side(state.cities[cid].controller, holder, facts):
+            different[cid] = _since(past, lambda f: f["controllers"][cid] == holder)
+    if not different:
+        return []
+    taken = _taken_in_game(state)
+
+    def order(cid: str) -> tuple:
+        changed = max(taken.get(cid, -1), months().index(different[cid]) if different[cid] else -1)
+        return (-changed, country not in (entries[cid]["owner"], state.cities[cid].controller),
+                not entries[cid]["capital"])
+
     texts = []
-    for cid in different:
-        city, holder = state.cities[cid], entry["facts"]["controllers"][cid]
-        real = in_text(state.countries[holder].name)
-        since = _since(past, lambda f: f["controllers"][cid] == holder)
+    for cid in sorted(different, key=order):
+        city, since = state.cities[cid], different[cid]
+        real = in_text(state.countries[facts["controllers"][cid]].name)
         really = (f"it had been in the hands of {real} since {in_words(since)}" if since
                   else f"{real} still held it {_when(date)}")
         texts.append(f"In your game {city.name} is in the hands of "
                      f"{in_text(state.countries[city.controller].name)}. In reality {really}"
-                     f"{_because(past, f'city:{cid}')}")
+                     f"{_because(past, f'city:{cid}', since)}")
     return texts
+
+
+def _taken_in_game(state: GameState) -> dict[str, int]:
+    """The month of the war, counted from 0, in which each city last changed hands by force."""
+    now = months().index(state.date)
+    return {event.data["city"]: now - (state.turn - event.turn)
+            for event in state.events if event.kind == "city_taken"}

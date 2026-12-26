@@ -14,8 +14,8 @@
       "why": "The garrison had eaten its horses and its last supplies. Three attempts to reach the city across the mountains in winter had failed, and they had cost many more men than were in the fortress."
     },
     "ottoman": {
-      "summary": "The Ottoman army and its German advisers stopped the Allied fleet at the Dardanelles on 18 March. In Syria, Lebanon and Palestine huge swarms of locusts began to eat the harvest.",
-      "why": "The victory gave the government new confidence. The loss of food in Syria came on top of the Allied blockade of the coast and the seizing of grain and animals for the army, and together they led to a famine. In the town of Zeitun and elsewhere soldiers began to arrest and drive out Armenians."
+      "summary": "The Ottoman army and its German advisers stopped the Allied fleet at the Dardanelles on 18 March, and in the town of Zeitun Ottoman soldiers killed Armenians and began to drive the others from their homes. In Syria, Lebanon and Palestine huge swarms of locusts ate the harvest, and a famine began that killed hundreds of thousands of people by 1918.",
+      "why": "The victory gave the government new confidence. Historians disagree about how much each cause of the famine counted: the blockade of the coast by Britain and France, the seizing of grain for the army, the orders of the governor, Cemal Pasha, who let little grain into Mount Lebanon, the locusts, or merchants who held grain back to sell it dearly."
     },
     "france": {
       "summary": "France ended its attack in Champagne on 17 March after heavy losses.",
@@ -36,18 +36,18 @@
   },
   "atrocity_notes": [
     {
-      "told_in": "ottoman",
       "countries": [
         "ottoman"
       ],
-      "text": "In the town of Zeitun and elsewhere soldiers began to arrest Armenians and to drive them from their homes."
+      "text": "In the town of Zeitun and elsewhere Ottoman soldiers arrested and killed Armenians and began to drive the others from their homes."
     },
     {
-      "told_in": "ottoman",
       "countries": [
-        "ottoman"
+        "ottoman",
+        "britain",
+        "france"
       ],
-      "text": "Swarms of locusts, the Allied blockade of the coast and the army's seizing of grain began a famine in Syria and Mount Lebanon. By 1918 it had killed several hundred thousand people; estimates run from about 200,000 in Mount Lebanon alone to 500,000 in the whole region."
+      "text": "A famine began in Syria and Mount Lebanon. By 1918 about 100,000 to 200,000 of the 400,000 people of Mount Lebanon had died, and in the whole of Syria perhaps as many as 500,000. Its causes were the blockade by Britain and France, the seizing of grain by the Ottoman army, the policy of its governor Cemal Pasha, locusts and hoarding; historians disagree about how much each counted."
     }
   ],
   "facts": {
@@ -179,6 +179,18 @@
       "url": "https://en.wikipedia.org/wiki/First_Battle_of_Champagne",
       "seen": "passages read",
       "for": "the losses"
+    },
+    {
+      "title": "Graham Pitts, 'Was Capitalism the Crisis? Mount Lebanon's World War I Famine', Environment and Society Portal",
+      "url": "https://www.environmentandsociety.org/arcadia/was-capitalism-crisis-mount-lebanons-world-war-i-famine",
+      "seen": "passages read",
+      "for": "how historians disagree about the causes of the famine; aid refused passage through the blockade"
+    },
+    {
+      "title": "Armenian National Institute, 'Chronology of the Armenian Genocide'",
+      "url": "https://www.armenian-genocide.org/1915-1.html",
+      "seen": "page read",
+      "for": "Zeitun, 9 and 18 March"
     }
   ]
 }

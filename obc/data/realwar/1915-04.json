@@ -1,8 +1,8 @@
 {
   "date": "1915-04",
   "general": {
-    "summary": "On 22 April the German army released chlorine, a poison gas, at Ypres. On the night of 24 April the Ottoman government arrested the leaders of the Armenian community in Constantinople, an act that is remembered as the beginning of the Armenian genocide: the planned destruction of a people. On 25 April British, French, Australian, New Zealand and Indian troops began to land at Gallipoli.",
-    "why": "The Ottoman Empire was ruled by the Committee of Union and Progress, a small group led by Talaat, Enver and Cemal Pasha. It wanted an empire dominated by Muslim Turks and saw the Christian Armenians as a danger, and it accused them all of helping Russia, although only a small number did. The war gave it the chance to act without foreign powers stepping in. Germany used gas because its generals hoped that it would break the deadlock of the trenches, although an international agreement of 1899 forbade it. The Allies landed at Gallipoli to open the sea route to Russia and to force the Ottoman Empire out of the war."
+    "summary": "On 22 April the German army released chlorine at Ypres, the first use of deadly gas on a large scale. On the night of 24 April the Ottoman government arrested the leaders of the Armenian community in Constantinople, most of whom it later had killed; this is remembered as the beginning of the Armenian genocide, the planned destruction of a people, in which most historians count between 600,000 and 1.5 million dead. On 25 April British, French, Australian, New Zealand and Indian troops landed at Gallipoli.",
+    "why": "The Ottoman Empire was ruled by the Committee of Union and Progress, a political party that allowed no other; the decisions were taken by its leaders, above all Talaat Pasha, the minister of the interior, and Enver Pasha. They wanted an empire dominated by Muslim Turks and saw the Christian peoples, and most of all the Armenians, as a danger. They accused all Armenians of helping Russia, although only a small number did, and the war gave them the chance to act without other powers stepping in. Germany used gas because its generals hoped to break the deadlock of the trenches; an agreement of 1899 forbade shells filled with poison gas, and Germany argued that this did not cover gas from cylinders. The Allies landed at Gallipoli to open the sea route to Russia and to force the Ottoman Empire out of the war."
   },
   "by_country": {
     "germany": {
@@ -14,8 +14,8 @@
       "why": "Austria-Hungary could no longer hold its front alone. From now on Germany had more and more say in how it fought."
     },
     "ottoman": {
-      "summary": "From the night of 24 April Talaat Pasha's ministry had more than 200 Armenian writers, teachers, priests and politicians in Constantinople arrested; most of them were later killed. In the province of Van soldiers and armed bands killed tens of thousands of Armenians in the villages in the course of the month, and the Armenians of the city of Van defended themselves from 20 April.",
-      "why": "The government said that it was dealing with a revolt. In fact killings and deportations, which means driving people from their homes, had begun before anyone in Van took up arms. By arresting the leaders first, it left the Armenians with no one to speak or organize for them. On 25 April the army also began to defend Gallipoli against the Allied landing, with great losses on both sides."
+      "summary": "From the night of 24 April Talaat Pasha's ministry had more than 200 Armenian writers, teachers, priests and politicians in Constantinople arrested, and Ottoman officials and gendarmes murdered most of them in the following months. In the province of Van Ottoman soldiers and irregular bands killed tens of thousands of Armenians in their villages, while those in the city of Van defended themselves from 20 April.",
+      "why": "The government said that it was putting down a revolt. In fact its soldiers had begun to kill and deport Armenians, which means to drive them from their homes, before anyone in Van took up arms. By arresting the leaders first, it left the Armenians with no one to speak or organize for them. On 25 April the army also began to defend Gallipoli against the Allied landing, with great losses on both sides."
     },
     "france": {
       "summary": "French troops were hit by the first gas cloud at Ypres and fell back. Others landed with the British at the Dardanelles.",
@@ -36,14 +36,12 @@
   },
   "atrocity_notes": [
     {
-      "told_in": "general",
       "countries": [
         "ottoman"
       ],
-      "text": "From 24 April the Ottoman government arrested hundreds of Armenian leaders in Constantinople and other cities, and most of them were killed. This was part of the Armenian genocide, in which most historians count between 600,000 and 1.5 million dead."
+      "text": "From 24 April the Ottoman government arrested hundreds of Armenian leaders in Constantinople and other cities and had most of them killed. In the province of Van its soldiers and irregular bands killed tens of thousands of villagers. This was the beginning of the Armenian genocide, in which most historians count between 600,000 and 1.5 million dead, commonly about a million or more."
     },
     {
-      "told_in": "general",
       "countries": [
         "germany",
         "belgium",
@@ -198,6 +196,18 @@
       "url": "https://en.wikipedia.org/wiki/Chemical_weapons_in_World_War_I",
       "seen": "passages read",
       "for": "the estimate of 90,000 dead and 1.3 million casualties"
+    },
+    {
+      "title": "United States Holocaust Memorial Museum, 'The Armenian Genocide (1915-16): In Depth'",
+      "url": "https://encyclopedia.ushmm.org/content/en/article/the-armenian-genocide-1915-16-in-depth",
+      "seen": "page read",
+      "for": "the leaders at the centre of the decision; the Special Organization; the aim of the party"
+    },
+    {
+      "title": "Avalon Project, Yale Law School, Hague Declaration of 1899 on asphyxiating gases",
+      "url": "https://avalon.law.yale.edu/19th_century/dec99-02.asp",
+      "seen": "passages read",
+      "for": "the ban covers 'projectiles'"
     }
   ]
 }

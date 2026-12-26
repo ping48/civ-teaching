@@ -1,7 +1,7 @@
 {
   "date": "1914-09",
   "general": {
-    "summary": "Between 5 and 12 September French and British armies stopped the Germans at the river Marne, east of Paris, and pushed them back to the river Aisne. There both sides began to dig trenches. In the east the Russians were driven out of East Prussia, but they took Lemberg and most of Austrian Galicia.",
+    "summary": "Between 5 and 12 September French and British armies stopped the Germans at the river Marne, east of Paris, and pushed them back to the river Aisne, where both sides began to dig trenches. In the east the Germans drove the Russians out of East Prussia, but the Russians took Lemberg and most of Austrian Galicia. The German army went on killing civilians in northern France, and in Galicia the Austro-Hungarian army hanged and shot thousands of its own country's civilians as supposed traitors.",
     "why": "The German soldiers had marched for a month, were worn out and had run ahead of their supplies. Two of their armies drifted apart, and French and British troops moved into the gap. France could bring men from other parts of the front by train, while the Germans had to walk. Historians disagree about whether the German plan could ever have worked, and about how much its commanders spoiled it by changing it. The failure mattered greatly either way, because Germany now had the war on two fronts that it had tried to avoid."
   },
   "by_country": {
@@ -10,8 +10,8 @@
       "why": "Moltke had lost touch with his armies and lost his nerve. In secret the chancellor's office listed what Germany would demand after victory, including control over Belgium."
     },
     "austria": {
-      "summary": "Austria-Hungary lost Lemberg on 3 September and had to retreat far to the west. Its army lost over 300,000 men in Galicia, killed, wounded or captured.",
-      "why": "Its commander, Conrad, had attacked the larger Russian army while part of his own was still on the way from Serbia. Many experienced officers were lost, and they could not be replaced. In the retreat soldiers and military courts executed many civilians, above all Ruthenians (Ukrainians), whom they suspected of helping Russia."
+      "summary": "Austria-Hungary lost Lemberg on 3 September and over 300,000 men in Galicia, killed, wounded or captured. As the army retreated, its soldiers and military courts executed large numbers of the empire's own civilians, above all Ruthenians (Ukrainians), whom they suspected of helping Russia.",
+      "why": "Its commander, Conrad, had attacked the larger Russian army while part of his own was still on the way from Serbia. Many experienced officers were lost, and they could not be replaced. The officers looked for spies to explain the defeat, and a rumour or a careless word could be enough for a death sentence."
     },
     "ottoman": {
       "summary": "The Ottoman government, still neutral, announced the end of the 'capitulations', the old treaties that gave foreigners special rights. At the end of the month the Dardanelles were closed to all ships.",
@@ -36,7 +36,6 @@
   },
   "atrocity_notes": [
     {
-      "told_in": "germany",
       "countries": [
         "germany",
         "france",
@@ -45,7 +44,6 @@
       "text": "In the first days of September German troops still shot civilians and burned villages in northern France. In August and September together they killed about 900 civilians in France and more than 5,500 in Belgium."
     },
     {
-      "told_in": "austria",
       "countries": [
         "austria"
       ],

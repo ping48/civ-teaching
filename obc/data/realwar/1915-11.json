@@ -1,7 +1,7 @@
 {
   "date": "1915-11",
   "general": {
-    "summary": "Serbia was conquered. Its army, its old king and tens of thousands of civilians fled on foot across the snow-covered mountains of Albania towards the sea. In Mesopotamia, the land of today's Iraq, Ottoman troops stopped a British advance on Baghdad at Ctesiphon.",
+    "summary": "Serbia was conquered. Its army, its old king and very many civilians fled on foot across the snow-covered mountains of Albania, and in the following weeks tens of thousands of them died of cold, hunger and disease or were killed by Albanian bands and enemy fire. In Mesopotamia, the land of today's Iraq, Ottoman troops stopped a British advance on Baghdad at Ctesiphon.",
     "why": "The Serbian army would not surrender, and the only way out led over the mountains. It was winter, there was hardly any food, and Albanian bands, whose people had suffered under the Serbian army in the Balkan Wars, attacked the columns. The British had gone up the river Tigris with too few men, boats and doctors, because easy successes had made them careless. The Ottoman army there was now stronger than they thought. Germany and its allies had now won in the Balkans, but on the main fronts no decision was in sight."
   },
   "by_country": {
@@ -10,11 +10,11 @@
       "why": "The road to Constantinople was open, and shells and guns could now reach the Ottoman army. At home meat and fat were getting scarce, and there were days on which meat could not be sold."
     },
     "austria": {
-      "summary": "Austria-Hungary occupied northern Serbia and held off Italy in the third and fourth battles of the Isonzo. On 8 November a submarine under its flag sank the Italian liner Ancona, and about 200 people were killed.",
+      "summary": "Austria-Hungary occupied northern Serbia and held off Italy in the third and fourth battles of the Isonzo. On 8 November a submarine under its flag sank the Italian liner Ancona and killed about 200 people.",
       "why": "The submarine was in fact German, with a German captain, but Germany and Italy were not yet at war. The United States protested, because Americans were among the dead."
     },
     "ottoman": {
-      "summary": "Ottoman troops stopped the British at Ctesiphon, close to Baghdad, between 22 and 25 November. In Syria the camps of deported Armenians around Aleppo were broken up and the people were sent on towards the desert.",
+      "summary": "Ottoman troops stopped the British at Ctesiphon, close to Baghdad, between 22 and 25 November. In Syria the authorities broke up the camps of deported Armenians around Aleppo and drove the people on towards the desert, where very many died or were killed.",
       "why": "New divisions had reached Baghdad in time. The authorities feared that typhus would spread from the camps to the army and the towns, so they drove the sick and hungry people further along the Euphrates and the railway."
     },
     "france": {
@@ -23,7 +23,7 @@
     },
     "britain": {
       "summary": "In Mesopotamia a British and Indian force lost a large part of its men at Ctesiphon and retreated to the town of Kut.",
-      "why": "It had been sent to take Baghdad to make up for the failure at Gallipoli. At Gallipoli the government now decided to give up."
+      "why": "It had been sent to take Baghdad to make up for the failure at Gallipoli. The government also began to decide to give up at Gallipoli."
     },
     "russia": {
       "summary": "Russia's front was quiet. The army received more rifles and shells from its own factories and from abroad.",
@@ -36,27 +36,24 @@
   },
   "atrocity_notes": [
     {
-      "told_in": "general",
       "countries": [
         "serbia"
       ],
-      "text": "During the retreat of the Serbian army and of civilians across Albania in the winter of 1915-16 very large numbers died of cold, hunger, disease and attacks. Serbian estimates are as high as 160,000 civilians and 77,000 soldiers."
+      "text": "During the retreat of the Serbian army and of civilians across Albania in the winter of 1915-16 very large numbers died of cold, hunger and disease or were killed by Albanian bands and by enemy troops and aircraft. Serbian estimates are as high as 160,000 civilians and 77,000 soldiers."
     },
     {
-      "told_in": "austria",
       "countries": [
         "austria",
         "germany",
         "italy"
       ],
-      "text": "On 8 November a German submarine flying the Austro-Hungarian flag sank the Italian liner Ancona; about 200 people were killed."
+      "text": "On 8 November a German submarine flying the Austro-Hungarian flag sank the Italian liner Ancona and killed about 200 people."
     },
     {
-      "told_in": "ottoman",
       "countries": [
         "ottoman"
       ],
-      "text": "The Armenians in the camps around Aleppo were driven on towards the desert, to Ras al-Ayn and along the Euphrates to Deir ez-Zor."
+      "text": "The Ottoman authorities drove the Armenians in the camps around Aleppo on towards the desert, to Ras al-Ayn and along the Euphrates to Deir ez-Zor. Very many died of hunger and typhus or were killed by the escorts."
     }
   ],
   "facts": {

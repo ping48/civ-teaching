@@ -6,11 +6,11 @@
   },
   "by_country": {
     "germany": {
-      "summary": "Germany made its last great effort at Verdun and had to send troops to save its ally in the east.",
+      "summary": "Germany made one of its last great efforts at Verdun and had to send troops to save its ally in the east.",
       "why": "It was now short of reserves everywhere. The news of a huge British and French build-up on the Somme could no longer be ignored. In Berlin workers went on strike after Karl Liebknecht was sent to prison for speaking against the war."
     },
     "austria": {
-      "summary": "Austria-Hungary's front in the east collapsed, and it lost Czernowitz on 18 June. On 29 June it used poison gas against the Italians at Monte San Michele, and more than 2,000 men died.",
+      "summary": "Austria-Hungary's front in the east collapsed, and it lost Czernowitz on 18 June. On 29 June its army killed more than 2,000 Italian soldiers with poison gas at Monte San Michele.",
       "why": "The army never fully recovered from Brusilov's attack. From then on it could not attack without German help."
     },
     "ottoman": {
@@ -18,7 +18,7 @@
       "why": "Britain gave Hussein money and weapons. The railway from Damascus to Medina was the army's only supply line, and the rebels began to attack it."
     },
     "france": {
-      "summary": "France stopped the last German attacks only a few kilometres from Verdun.",
+      "summary": "France stopped the last large German attacks only a few kilometres from Verdun. On 22 June French aircraft bombed the German city of Karlsruhe and killed 120 people, many of them children at a circus.",
       "why": "Nearly the whole French army had by now fought at Verdun, and it was exhausted. The attack on the Somme was badly needed."
     },
     "britain": {
@@ -36,12 +36,18 @@
   },
   "atrocity_notes": [
     {
-      "told_in": "austria",
       "countries": [
         "austria",
         "italy"
       ],
-      "text": "On 29 June the Austro-Hungarian army released poison gas at Monte San Michele. Between 2,000 and 2,700 Italian soldiers died, and thousands more were injured."
+      "text": "On 29 June the Austro-Hungarian army released poison gas at Monte San Michele. It killed between 2,000 and 2,700 Italian soldiers and injured thousands more."
+    },
+    {
+      "countries": [
+        "france",
+        "germany"
+      ],
+      "text": "On 22 June French aircraft bombed Karlsruhe in Germany and killed 120 people. Many were children at a circus; the airmen had meant to hit the railway station and had old maps."
     }
   ],
   "facts": {
@@ -173,6 +179,12 @@
       "url": "https://en.wikipedia.org/wiki/Battle_of_Asiago",
       "seen": "passages read",
       "for": "the Italian counter-attack"
+    },
+    {
+      "title": "City of Karlsruhe, Stadtchronik, 22 June 1916",
+      "url": "https://web1.karlsruhe.de/db/stadtchronik/detail.php?id=813",
+      "seen": "passages read",
+      "for": "120 dead and 169 injured; the children; the old maps"
     }
   ]
 }

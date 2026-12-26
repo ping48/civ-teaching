@@ -1,12 +1,12 @@
 {
   "date": "1916-03",
   "general": {
-    "summary": "The battle of Verdun spread to the hills on both sides of the river Meuse. Russia attacked at Lake Naroch, and Italy on the Isonzo, to help the French, and both gained nothing. On 24 March a German submarine torpedoed the passenger ferry Sussex in the English Channel, and at least 50 people were killed.",
+    "summary": "The battle of Verdun spread to the hills on both sides of the river Meuse, and Russia at Lake Naroch and Italy on the Isonzo attacked to help the French and gained nothing. On 24 March a German submarine torpedoed the passenger ferry Sussex in the English Channel and killed at least 50 people. In the desert camp of Ras al-Ayn in Syria armed bands under Ottoman officials began to murder the deported Armenians.",
     "why": "Verdun forced the other Allies to attack before they were ready. At Lake Naroch the Russians advanced through mud and melting ice against German guns that were hardly damaged. The Sussex was an unarmed ferry, but the captain of the submarine took it for a warship. Several Americans were hurt, and President Wilson decided to give Germany a last warning."
   },
   "by_country": {
     "germany": {
-      "summary": "Germany attacked at Verdun on the west bank of the Meuse, around the hill called Le Mort Homme. Its submarine war led to a new crisis with the United States.",
+      "summary": "Germany attacked at Verdun on the west bank of the Meuse, around the hill called Le Mort Homme. One of its submarines torpedoed the ferry Sussex and killed at least 50 people, which led to a new crisis with the United States; Germany also declared war on Portugal.",
       "why": "French guns on that bank had been firing into the German flank. Admiral Tirpitz resigned because the Kaiser would not allow an unlimited submarine war. In Berlin butter was now rationed as well."
     },
     "austria": {
@@ -14,7 +14,7 @@
       "why": "Bad weather and mountains helped the defenders. Its main effort was the secret preparation of an attack from the Trentino."
     },
     "ottoman": {
-      "summary": "In the camps at Ras al-Ayn in the desert the killing of the deported Armenians began in March. Over the next months tens of thousands were murdered there.",
+      "summary": "In the camps at Ras al-Ayn in the desert armed bands under the orders of Ottoman officials began in March to kill the deported Armenians. Over the next months they murdered tens of thousands there.",
       "why": "The government in Constantinople had decided that the camps should be emptied. The killings were carried out mostly by armed bands under the orders of local officials."
     },
     "france": {
@@ -36,20 +36,18 @@
   },
   "atrocity_notes": [
     {
-      "told_in": "ottoman",
       "countries": [
         "ottoman"
       ],
-      "text": "From March armed bands acting under the authorities murdered deported Armenians in the camps at Ras al-Ayn. Tens of thousands were killed there in the spring."
+      "text": "From March armed bands acting under Ottoman officials murdered deported Armenians in the camps at Ras al-Ayn. They killed tens of thousands of people there in the spring; one estimate is 80,000."
     },
     {
-      "told_in": "general",
       "countries": [
         "germany",
         "france",
         "britain"
       ],
-      "text": "On 24 March a German submarine torpedoed the passenger ferry Sussex without warning; at least 50 people were killed."
+      "text": "On 24 March a German submarine torpedoed the passenger ferry Sussex without warning and killed at least 50 people."
     }
   ],
   "facts": {

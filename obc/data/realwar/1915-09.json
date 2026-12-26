@@ -1,7 +1,7 @@
 {
   "date": "1915-09",
   "general": {
-    "summary": "The Russian retreat ended after the loss of Vilna, and the front in the east settled far inside Russia. On 25 September France attacked in Champagne and Artois and Britain at Loos. The attacks cost the Allies well over 150,000 men, killed, wounded or missing, and broke no front.",
+    "summary": "The Russian retreat ended after the loss of Vilna, and the front in the east settled far inside Russia. On 25 September France attacked in Champagne and Artois and Britain at Loos. The attacks cost the Allies about 250,000 men, killed, wounded or missing, and broke no front; in the Ottoman Empire the government went on deporting and killing the Armenians.",
     "why": "The Allies believed that they had to attack to help Russia, and that enough guns would open the way. The guns destroyed the first German line. But the second line lay behind hills, out of sight, and the attackers reached it tired and without support. The Germans had needed only a small part of the attackers' numbers to hold on. In the east the Central Powers stopped because their supplies could not follow over ruined roads, and the Russians had more shells again. In Zimmerwald in Switzerland Socialists from several countries met and called for peace without conquests."
   },
   "by_country": {
@@ -14,15 +14,15 @@
       "why": "Conrad wanted to show that he could win without the Germans. In the end he again needed German troops."
     },
     "ottoman": {
-      "summary": "Convoys of Armenians, now also from the west of the empire, went on moving through Konya and across the mountains into Syria. A new law let the state take over their houses and goods.",
+      "summary": "The government now had the Armenians of the west of the empire deported as well: soldiers and gendarmes drove them through Konya and across the mountains into Syria. By now hundreds of thousands of Armenians had been killed or had died, and a new law let the state take over their houses and goods.",
       "why": "The Armenians of the towns near Constantinople were sent partly by railway, crowded into goods wagons for which they often had to pay. Foreign newspapers reported the killings. The government denied them and called the Armenians traitors."
     },
     "france": {
-      "summary": "France attacked in Champagne and in Artois from 25 September. It lost over 100,000 men, killed, wounded or missing, and moved the front by about four kilometres at most.",
+      "summary": "France attacked in Champagne and in Artois from 25 September. It lost about 190,000 men, killed, wounded or missing, and moved the front by about four kilometres at most.",
       "why": "General Joffre had promised a decisive success. He had about three times as many guns as the Germans in Champagne, but they could not reach the second line."
     },
     "britain": {
-      "summary": "Britain attacked at Loos and used poison gas for the first time. In some places the wind blew it back on its own soldiers.",
+      "summary": "Britain attacked at Loos and used poison gas for the first time, and in some places the wind blew it back on its own soldiers. German Zeppelins bombed London on several nights and killed dozens of people.",
       "why": "It attacked mainly to support France, although its commanders thought the ground unsuitable. Many of the men were volunteers of 1914 in their first battle. Its losses of between 50,000 and 60,000 men were about twice those of the Germans."
     },
     "russia": {
@@ -36,18 +36,29 @@
   },
   "atrocity_notes": [
     {
-      "told_in": "ottoman",
       "countries": [
         "ottoman"
       ],
-      "text": "The deportation of the Armenians continued, now also from the west of the Ottoman Empire, and a law let the state take their property. By the autumn hundreds of thousands were dead."
+      "text": "The Ottoman government went on with the genocide: its gendarmes and soldiers now deported the Armenians of the west of the empire too, and a law let the state take their property. By the autumn hundreds of thousands of Armenians were dead."
     },
     {
-      "told_in": "britain",
+      "countries": [
+        "ottoman"
+      ],
+      "text": "Ottoman troops and Kurdish tribes drove the Assyrian Christians out of the mountains of Hakkari. Thousands were killed or died on the flight to Persia; estimates differ."
+    },
+    {
       "countries": [
         "britain"
       ],
       "text": "At Loos the British army used poison gas for the first time, as the German army had done in April."
+    },
+    {
+      "countries": [
+        "germany",
+        "britain"
+      ],
+      "text": "On the nights around 8 September German Zeppelins bombed London and killed dozens of people."
     }
   ],
   "facts": {
@@ -111,7 +122,8 @@
   "because": {
     "city:vilna": "a last German attack pushed the Russian army back there before the front came to rest",
     "city:riga": "the Russians stopped the Germans on the river Dvina, in front of the city",
-    "city:lille": "the Allied attacks in Artois and at Loos did not break the German front"
+    "city:lille": "the Allied attacks in Artois and at Loos did not break the German front",
+    "government:russia": "the army and the police still obeyed the Tsar, although strikes had begun again"
   },
   "review": "unreviewed",
   "sources": [
@@ -174,6 +186,36 @@
       "url": "https://www.armenian-genocide.org/1915-3.html",
       "seen": "page read",
       "for": "convoys at Eskishehir, Konya and Bozanti; press reports"
+    },
+    {
+      "title": "National Army Museum, 'Battle of Loos'",
+      "url": "https://www.nam.ac.uk/explore/battle-loos",
+      "seen": "passages read",
+      "for": "over 50,000 British casualties, almost double the German number"
+    },
+    {
+      "title": "Wikipedia, 'Third Battle of Artois'",
+      "url": "https://en.wikipedia.org/wiki/Third_Battle_of_Artois",
+      "seen": "passages read",
+      "for": "48,230 French casualties"
+    },
+    {
+      "title": "historyofwar.org, 'Second Battle of Champagne'",
+      "url": "https://www.historyofwar.org/articles/battles_champagneII.html",
+      "seen": "page read",
+      "for": "143,567 French casualties; with the 48,230 in Artois about 190,000"
+    },
+    {
+      "title": "Wikipedia, 'Sayfo'",
+      "url": "https://en.wikipedia.org/wiki/Sayfo",
+      "seen": "passages read",
+      "for": "Hakkari emptied by September"
+    },
+    {
+      "title": "Wikipedia, 'German bombing of Britain, 1914–1918'",
+      "url": "https://en.wikipedia.org/wiki/German_bombing_of_Britain,_1914–1918",
+      "seen": "passages read",
+      "for": "the raids of 7 to 9 September"
     }
   ]
 }

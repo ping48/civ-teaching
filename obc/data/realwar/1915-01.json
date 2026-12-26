@@ -1,7 +1,7 @@
 {
   "date": "1915-01",
   "general": {
-    "summary": "The armies in the west lay in trenches through the winter, and no one had found a way to break through. In the Caucasus the Ottoman attack at Sarikamish ended in disaster. On the night of 19 January German airships, called Zeppelins, dropped bombs on English towns and killed four people.",
+    "summary": "The armies in the west lay in trenches through the winter, and no one had found a way to break through. In the Caucasus the Ottoman attack at Sarikamish ended in disaster. On the night of 19 January German airships, called Zeppelins, dropped bombs on English towns and killed four people, and in Serbia an epidemic of typhus, a deadly fever carried by lice, was killing soldiers, prisoners and civilians in great numbers.",
     "why": "An army in trenches could defend itself far more easily than another could attack it. Barbed wire stopped men, machine guns killed them, and the defender could bring up more soldiers by train faster than the attacker could walk. The generals tried new weapons, bigger guns and new places to attack. Bombs on towns were meant to frighten civilians and to damage ports, and they showed that people far behind the front were now targets too. The governments also began to see that the war would be decided by factories and food as much as by soldiers."
   },
   "by_country": {
@@ -15,7 +15,7 @@
     },
     "ottoman": {
       "summary": "The Ottoman army in the Caucasus was almost destroyed at Sarikamish. Estimates of its losses run from about 60,000 to 90,000 men, and very many of them froze to death or died of typhus.",
-      "why": "Enver Pasha had sent men through mountain passes in midwinter without tents, warm clothes or enough food. He and others in the government blamed the Armenians, a Christian people who lived on both sides of the border, although most Armenian soldiers had served loyally. This false charge soon had terrible results."
+      "why": "Enver Pasha had sent men through mountain passes in midwinter without tents, warm clothes or enough food. To cover up his own failure he and others in the government blamed the Armenians, a Christian people who lived on both sides of the border. The charge was false: most Armenian soldiers had served loyally."
     },
     "france": {
       "summary": "France went on attacking in Champagne in the cold and mud and gained very little ground.",
@@ -27,7 +27,7 @@
     },
     "russia": {
       "summary": "Russia won at Sarikamish and held on in Poland and in the Carpathians.",
-      "why": "Its soldiers were used to the cold and were nearer to their railways. But its factories could still make only a small part of the shells and rifles it needed."
+      "why": "Its army in the Caucasus was closer to its railway and better supplied than the attackers. But its factories could still make only a small part of the shells and rifles it needed."
     },
     "italy": {
       "summary": "Italy was still neutral when an earthquake on 13 January killed about 30,000 people in the centre of the country, around Avezzano.",
@@ -36,12 +36,18 @@
   },
   "atrocity_notes": [
     {
-      "told_in": "general",
       "countries": [
         "germany",
         "britain"
       ],
-      "text": "On 19 January German Zeppelins bombed towns in eastern England and killed four people. More than 1,400 people were killed in air raids on Britain during the war."
+      "text": "On 19 January German Zeppelins bombed towns in eastern England and killed four people. German air raids killed more than 1,400 people in Britain during the war."
+    },
+    {
+      "countries": [
+        "serbia",
+        "austria"
+      ],
+      "text": "From the winter of 1914 to the summer of 1915 typhus killed at least 150,000 people in Serbia, by the figure most often given: civilians, Serbian soldiers and about half of the Austro-Hungarian prisoners of war there. The invasions had left the country full of refugees, wounded men and prisoners and almost without doctors."
     }
   ],
   "facts": {
@@ -166,6 +172,18 @@
       "url": "https://en.wikipedia.org/wiki/1915_Avezzano_earthquake",
       "seen": "passages read",
       "for": "13 January; about 30,000 dead"
+    },
+    {
+      "title": "British Library, European Studies blog, 'The Serbian typhus epidemic 100 years on'",
+      "url": "https://britishlibrary.typepad.co.uk/european/2015/03/the-serbian-typhus-epidemic-100-years-on.html",
+      "seen": "search summary only",
+      "for": "upwards of 150,000 dead; its end in June 1915"
+    },
+    {
+      "title": "University of Kansas Medical Center, 'Typhus on the Eastern Front'",
+      "url": "https://www.kumc.edu/school-of-medicine/academics/departments/history-and-philosophy-of-medicine/archives/wwi/essays/medicine/typhus-on-the-eastern-front.html",
+      "seen": "search summary only",
+      "for": "half of the Austrian prisoners dead"
     }
   ]
 }

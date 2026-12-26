@@ -1,8 +1,8 @@
 {
   "date": "1915-06",
   "general": {
-    "summary": "The Russians were driven out of most of Galicia: Przemyśl fell on 3 June and Lemberg on 22 June. Italy began to attack along the river Isonzo. All over eastern Anatolia Armenians were being driven from their towns and killed.",
-    "why": "The Russian army had too few heavy guns, shells and even rifles, and its generals drew back to save it from being surrounded. The Armenians of Erzurum, Trebizond, Sivas and Harput were told to leave within days. Near Kemah, on the upper Euphrates, soldiers and armed bands killed many thousands of them in a few days. American, German and Swiss missionaries and consuls saw what was happening and reported it, so the world knew at the time. Germany, the Ottoman Empire's ally, was told by its own diplomats and did almost nothing, because it did not want to lose the alliance."
+    "summary": "Ottoman soldiers, gendarmes and armed bands were driving the Armenians of eastern Anatolia from their towns and killing them, about 25,000 people at Kemah within four days by the reports of the time, and they killed Assyrian and other Christians as well. In the war the Russians were driven out of most of Galicia: Przemyśl fell on 3 June and Lemberg on 22 June. Italy began to attack along the river Isonzo.",
+    "why": "The Russian army had too few heavy guns, shells and even rifles, and its generals drew back to save it from being surrounded. The Ottoman government had the Armenians of Erzurum deported in June and gave the orders for Trebizond, Sivas and Harput, which its officials emptied in July. American, German and Swiss missionaries and consuls saw what was happening and reported it, so the world knew at the time. Germany, the Ottoman Empire's ally, was told by its own diplomats and did almost nothing, because it did not want to lose the alliance."
   },
   "by_country": {
     "germany": {
@@ -11,11 +11,11 @@
     },
     "austria": {
       "summary": "Austria-Hungary won back Przemyśl and Lemberg, and held off the first Italian attacks on the Isonzo.",
-      "why": "German help had saved its eastern front. When the army returned to Galicia, it again punished people there whom it accused of having helped the Russians."
+      "why": "German help had saved its eastern front. When the army returned to Galicia, its military courts again executed and imprisoned people there whom they accused of having helped the Russians."
     },
     "ottoman": {
-      "summary": "The deportation and killing of the Armenians spread across the east of the empire. About 25,000 people are reported to have been killed at Kemah within four days in June.",
-      "why": "Orders came from Talaat Pasha's ministry and from the ruling party, and governors who objected were replaced. Assyrian and other Christians were killed as well, above all in the province of Diyarbekir under its governor, Mehmed Reshid. Kurdish and Turkish bands took part, often for loot."
+      "summary": "At the gorge of Kemah on the Euphrates Ottoman cavalry, gendarmes and bands killed about 25,000 Armenians within four days in June, by the reports of the time. In the province of Diyarbekir the governor, Mehmed Reshid, had Armenians and also Assyrian and other Christians killed, and in the mountains of Hakkari Ottoman troops and Kurdish tribes attacked the Assyrian villages.",
+      "why": "Orders came from Talaat Pasha's ministry and from the ruling party, and it replaced governors who objected. The killing of the Assyrians, who call it Sayfo, 'the sword', owed more to local leaders, but the government ordered some of the attacks. After the war their own leaders counted about 250,000 dead in the Ottoman Empire and Persia; the number is uncertain."
     },
     "france": {
       "summary": "France stopped its attack in Artois without having broken through.",
@@ -36,11 +36,16 @@
   },
   "atrocity_notes": [
     {
-      "told_in": "general",
       "countries": [
         "ottoman"
       ],
-      "text": "In June the Armenians of Erzurum, Trebizond, Sivas, Harput and other towns were driven out, and many thousands were killed, among them about 25,000 reported dead at Kemah. In the province of Diyarbekir Assyrian and other Christians were killed as well."
+      "text": "In June Ottoman troops, gendarmes and bands drove out the Armenians of the province of Erzurum and killed many thousands of them, about 25,000 at Kemah alone by the reports of the time. In Sivas and Harput they arrested and killed Armenian men; from the beginning of July they emptied Trebizond, Sivas and Harput too."
+    },
+    {
+      "countries": [
+        "ottoman"
+      ],
+      "text": "Ottoman troops, militias and Kurdish tribes also killed Assyrian, Syriac and Chaldean Christians, above all in the province of Diyarbekir with the hills of Tur Abdin, in Hakkari and in north-western Persia. Their own delegation counted about 250,000 dead after the war; the number is uncertain."
     }
   ],
   "facts": {
@@ -141,13 +146,13 @@
       "title": "Armenian National Institute, 'Chronology of the Armenian Genocide'",
       "url": "https://www.armenian-genocide.org/1915-2.html",
       "seen": "page read",
-      "for": "10 to 14 June at Kemah: 25,000 dead; Trebizond; Mardin"
+      "for": "10 to 14 June at Kemah: 25,000 dead; Trebizond; Mardin; the order for Trebizond of late June; arrests in Sivas and Harput"
     },
     {
       "title": "Wikipedia, 'Sayfo'",
       "url": "https://en.wikipedia.org/wiki/Sayfo",
       "seen": "passages read",
-      "for": "the killing of the Assyrian Christians; Talaat and local actors"
+      "for": "the killing of the Assyrian Christians; Talaat and local actors; Diyarbekir, Tur Abdin and Hakkari; the part of the government and of local leaders; 250,000 dead by the delegation's count"
     },
     {
       "title": "German Historical Museum (LeMO), 'Gorlice-Tarnów 1915'",
@@ -190,6 +195,12 @@
       "url": "https://muse.jhu.edu/article/46157/pdf",
       "seen": "search summary only",
       "for": "the attacks on people of German name, in early June by the western calendar"
+    },
+    {
+      "title": "Armenian National Institute, 'Chronology of the Armenian Genocide'",
+      "url": "https://www.armenian-genocide.org/1915-3.html",
+      "seen": "page read",
+      "for": "the convoys from Trebizond, Sivas and Harput in July"
     }
   ]
 }

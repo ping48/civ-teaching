@@ -6,7 +6,7 @@
   },
   "by_country": {
     "germany": {
-      "summary": "Germany put its allies' armies under one command and began to beat back the Romanians near Hermannstadt.",
+      "summary": "Germany put its allies' armies under one command and began to beat back the Romanians near Hermannstadt. On the Danube Bulgarian and German troops had already taken the fortress of Turtucaia.",
       "why": "Hindenburg and Ludendorff wanted to fight on the defensive in the west and win quickly in Romania, which had grain and oil. In secret they began to build a new line of defence further back in France."
     },
     "austria": {
@@ -34,7 +34,14 @@
       "why": "Beyond Gorizia stood another line of hills and trenches. Cadorna now tried short attacks one after another."
     }
   },
-  "atrocity_notes": [],
+  "atrocity_notes": [
+    {
+      "countries": [
+        "ottoman"
+      ],
+      "text": "The murder of the deported Armenians in the region of Deir ez-Zor by armed bands under Ottoman officials went on into the autumn. Of the hundreds of thousands who had reached the desert, few were left alive."
+    }
+  ],
   "facts": {
     "belligerents": [
       "germany",
@@ -159,6 +166,18 @@
       "url": "https://en.wikipedia.org/wiki/Battle_of_Transylvania",
       "seen": "passages read",
       "for": "the campaign"
+    },
+    {
+      "title": "Wikipedia, 'Battle of Turtucaia'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Turtucaia",
+      "seen": "passages read",
+      "for": "2 to 6 September"
+    },
+    {
+      "title": "Wikipedia, 'Armenian genocide'",
+      "url": "https://en.wikipedia.org/wiki/Armenian_genocide",
+      "seen": "passages read",
+      "for": "the killings of March to October 1916"
     }
   ]
 }

@@ -2,11 +2,11 @@
   "date": "1918-10",
   "general": {
     "summary": "Germany asked President Wilson for an armistice on 4 October. The Ottoman Empire signed one on 30 October, and Austria-Hungary broke apart as Czechs, South Slavs and Hungarians set up their own states. A second, much deadlier wave of influenza was sweeping round the world.",
-    "why": "Wilson took almost four weeks to answer, and he demanded more each time: that Germany leave all occupied land, stop its submarines and be ruled by people who answered to parliament. The Allies had learned that the peoples of Austria-Hungary would not fight for it any longer, and they now supported their wish for states of their own. The influenza killed mostly young adults, often within days. In the whole world it killed at least 17 million and perhaps 50 million people or more, more than the fighting had. Soldiers and refugees on ships and trains carried it everywhere."
+    "why": "Wilson answered on 8, 14 and 23 October and demanded more each time: that Germany leave all occupied land, stop its submarines and be ruled by people who answered to parliament. The Allies had learned that the peoples of Austria-Hungary would not fight for it any longer, and they now supported their wish for states of their own. The influenza killed mostly young adults, often within days. In the whole world it killed at least 17 million and perhaps 50 million people or more. The war did not cause this disease, and nobody is sure where it began, but crowded camps, troopships and trains spread it, and hunger made people weaker."
   },
   "by_country": {
     "germany": {
-      "summary": "Prince Max of Baden became chancellor with a government based on parliament, and Ludendorff was dismissed on 26 October. On 10 October a German submarine sank the Irish mail boat Leinster, and more than 560 people were killed.",
+      "summary": "Prince Max of Baden became chancellor with a government based on parliament, and Ludendorff was dismissed on 26 October. On 10 October a German submarine sank the Irish mail boat Leinster and killed more than 560 people.",
       "why": "The reforms came too late to win back trust. When the admirals secretly planned one last great battle against the British fleet, the sailors in Wilhelmshaven refused to sail, because they did not want to die for nothing days before the peace. On 20 October Germany stopped its submarine war."
     },
     "austria": {
@@ -14,11 +14,11 @@
       "why": "The offer came years too late and did not include Hungary. On 24 October Italy attacked; at first the army still resisted, and then the Hungarian and Slav units went home."
     },
     "ottoman": {
-      "summary": "British and Arab troops took Damascus on 1 October and Aleppo on 26 October. The government of Talaat and Enver resigned, and on 30 October the empire signed an armistice at Mudros.",
-      "why": "The army in Syria had been destroyed, and Bulgaria's surrender left the capital without defence. Talaat, Enver and Cemal fled on a German ship a few days later. As they advanced through Syria the British freed between 100,000 and 150,000 Armenians who had been made to work for the army."
+      "summary": "British and Arab troops took Damascus on 1 October and Aleppo on 26 October, and as they advanced they freed more than 100,000 Armenian survivors of the genocide. The government of Talaat and Enver resigned, and on 30 October the empire signed an armistice at Mudros.",
+      "why": "The army in Syria had been destroyed, and Bulgaria's surrender left the capital without defence. Talaat, Enver and Cemal fled on a German ship a few days later. The Ottoman army had made many of the Armenian survivors work for it under very bad conditions."
     },
     "france": {
-      "summary": "French and British troops freed Lille on 17 October.",
+      "summary": "The British freed Lille on 17 October, and all along the front the French advanced through the occupied north.",
       "why": "The people of the city had lived under occupation for four years, and most of them were badly undernourished. The Germans were retreating everywhere, destroying railways, mines and bridges on the way."
     },
     "britain": {
@@ -36,19 +36,17 @@
   },
   "atrocity_notes": [
     {
-      "told_in": "germany",
       "countries": [
         "germany",
         "britain"
       ],
-      "text": "On 10 October a German submarine sank the mail boat Leinster in the Irish Sea; more than 560 people were killed."
+      "text": "On 10 October a German submarine sank the mail boat Leinster in the Irish Sea and killed more than 560 people."
     },
     {
-      "told_in": "ottoman",
       "countries": [
         "ottoman"
       ],
-      "text": "As they advanced through Palestine and Syria the British freed between 100,000 and 150,000 Armenian survivors who had been made to work for the Ottoman army. Many had lost their families, and many children had been taken into other homes."
+      "text": "As they advanced through Palestine and Syria the British freed between 100,000 and 150,000 Armenian survivors of the genocide, whom the Ottoman army had made to work for it. The Ottoman state had killed the families of many of them, and many children had been taken into other homes."
     }
   ],
   "facts": {
@@ -204,6 +202,18 @@
       "url": "https://en.wikipedia.org/wiki/German_occupation_of_north-east_France_during_World_War_I",
       "seen": "passages read",
       "for": "Lille freed; the health of the people"
+    },
+    {
+      "title": "US Department of State, Foreign Relations of the United States, 1918: list of the notes of October 1918",
+      "url": "https://history.state.gov/historicaldocuments/frus1918Supp01v01/ch1subch16",
+      "seen": "passages read",
+      "for": "the American answers of 8 October and, on the next page of the list, 14 October; 23 October is in LeMO's Jahreschronik 1918"
+    },
+    {
+      "title": "'Relationship between purulent bronchitis in military populations in Europe prior to 1918 and the 1918-1919 influenza pandemic' (PubMed Central)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5779808",
+      "seen": "passages read",
+      "for": "the origin is uncertain; ill soldiers on a troopship"
     }
   ]
 }
