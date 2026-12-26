@@ -532,6 +532,9 @@
    "review": "unreviewed",
    "sources": [
     "Changed relations between soldiers and those who had urged them to war, Italy 1917-18"
+   ],
+   "excludes": [
+    "salvatore_greco_any7"
    ]
   },
   {
@@ -542,7 +545,7 @@
    "when": [],
    "form": "diary",
    "safe_after_loss": false,
-   "text": "Bepi has drawn the boat. It is on the back of an order of the day, seven metres, half in his shape and half in mine, so that it looks like a donkey crossed with a swan. We both of us signed it.\n\nI asked him what we should call her. He said, not after a saint, they have had enough to do. We are thinking about it.\n\nWe have agreed that we will not talk of it when there is an uneven number of us, or on Fridays, or if somebody is cleaning a rifle.",
+   "text": "Bepi, the Venetian, has drawn the boat that we are going to build. It is on the back of an order of the day, seven metres, half in his shape and half in mine, so that it looks like a donkey crossed with a swan. We both of us signed it.\n\nI asked him what we should call her. He said, not after a saint, they have had enough to do. We are thinking about it.\n\nWe have agreed that we will not talk of it when there is an uneven number of us, or on Fridays, or if somebody is cleaning a rifle.",
    "review": "unreviewed",
    "sources": [
     "Italian soldiers in 1918"
@@ -640,7 +643,7 @@
    ],
    "form": "letter",
    "safe_after_loss": true,
-   "text": "Dear Signorina Maestra,\n\nRead this one standing at the window, and so loudly that they can hear it as far as the harbour: it is over, and I am alive.\n\nThe bells were ringing and we looked for cover, out of habit. Then Bepi took his hat off, filled it at the stream, and poured it over my head. He said that somebody had to baptise me.\n\nI do not know when they will let us go. Nino is to put the boat in the water and let her soak, so that the planks close up. That takes some days. I shall probably need the same.\n\nSalvatore",
+   "text": "Dear Signorina Maestra,\n\nRead this one standing at the window, and so loudly that they can hear it as far as the harbour: it is over, and I am alive.\n\nThe bells were ringing and we looked for cover, out of habit. Then Bepi, the Venetian, took his hat off, filled it at the stream, and poured it over my head. He said that somebody had to baptise me.\n\nI do not know when they will let us go. Nino is to put the boat in the water and let her soak, so that the planks close up. That takes some days. I shall probably need the same.\n\nSalvatore",
    "review": "unreviewed",
    "sources": [
     "Italian soldiers when the fighting ends; no particular armistice is meant"
@@ -973,6 +976,9 @@
    "review": "unreviewed",
    "sources": [
     "End of the fighting in an Italian port; no particular armistice is meant"
+   ],
+   "excludes": [
+    "concetta_amato_peace0"
    ]
   },
   {
@@ -1195,7 +1201,7 @@
    "form": "diary",
    "safe_after_loss": false,
    "peacetime": true,
-   "text": "I am keeping a list of words. Everybody in the hut says \"bread\" differently, and \"girl\", and \"rain\". I put them down in columns, as she showed us. For \"rain\" I have already got nine.\n\nFor \"mother\" they all say nearly the same thing. I had to put it down only once.\n\nBepi asked what I was going to do with it. I do not know.",
+   "text": "I am keeping a list of words. Everybody in the hut says \"bread\" differently, and \"girl\", and \"rain\". I put them down in columns, as she showed us. For \"rain\" I have already got nine.\n\nFor \"mother\" they all say nearly the same thing. I had to put it down only once.\n\nBepi, the Venetian, asked what I was going to do with it. I do not know.",
    "review": "unreviewed",
    "sources": [
     "Everyday life of Sicilian soldiers; composite for an early Italian entry as well; exercise book"
@@ -1240,7 +1246,7 @@
    "form": "diary",
    "safe_after_loss": true,
    "peacetime": true,
-   "text": "Somebody asked what day it was, and nobody knew. We made a vote on it. It came out as Tuesday.\n\nI do still know what the moon is doing. When it is full, they will be out with the lamps at home, those who are left, the old men and the boys. The light has to be low over the water, and then you wait, and then all at once it is silver from below.\n\nI have tried to explain it to Bepi. He said, \"I know. I know.\" He looked away.",
+   "text": "Somebody asked what day it was, and nobody knew. We made a vote on it. It came out as Tuesday.\n\nI do still know what the moon is doing. When it is full, they will be out with the lamps at home, those who are left, the old men and the boys. The light has to be low over the water, and then you wait, and then all at once it is silver from below.\n\nI have tried to explain it to Bepi, the Venetian. He said, \"I know. I know.\" He looked away.",
    "review": "unreviewed",
    "sources": [
     "Everyday life of Sicilian soldiers; composite for an early Italian entry as well; 1917"
@@ -1283,7 +1289,7 @@
    "form": "diary",
    "safe_after_death": true,
    "peacetime": true,
-   "text": "The new school year. Forty-one of them, and benches for thirty. I sat them down according to size, and the small ones on the window sills, like flower pots.\n\nCarmelo can read already and does not say so. I noticed because he laughed at the wrong moment, that is, at the right moment, a line ahead of the others.\n\nI asked what they want to be. Fishermen, a priest, a tram, and one girl said, \"You.\" I had to turn to the board for a moment and look for the chalk.",
+   "text": "The new school year. Forty-one of them, and benches for thirty. I sat them down according to size, and the small ones on the window sills, like flower pots.\n\nI called the register, and at each name somebody else shouted \"Here!\" as well, until I had some sixty children in the room.\n\nI asked what they want to be. Fishermen, a priest, a tram, and one girl said, \"You.\" I had to turn to the board for a moment and look for the chalk.",
    "review": "unreviewed",
    "sources": [
     "Life in a Palermo school, 1914-15; composite"
@@ -1461,7 +1467,7 @@
    ],
    "form": "letter",
    "safe_after_loss": true,
-   "text": "Dear Signorina Maestra,\n\nIt is winter again and I am an old hand at it. I know now that you must not sit down, and that you have to move your toes and call them by their names.\n\nOne of the Calabrians sat down. He had said that he was warm. We rubbed him and shouted at him, and one of us hit him in the face so that he should be angry, and he was not angry.\n\nI have both blankets. The second one was his. Do not read that part.\n\nSalvatore",
+   "text": "Dear Signorina Maestra,\n\nThey have told us not to sit down in this cold, not even for a moment, and to keep an eye on each other.\n\nOne of the Calabrians sat down. He had said that he was warm. We rubbed him and shouted at him, and one of us hit him in the face so that he should be angry, and he was not angry.\n\nI have both blankets. The second one was his. Do not read that part.\n\nSalvatore",
    "review": "unreviewed",
    "sources": [
     "Winter of 1916-17, Italian front"
@@ -1479,6 +1485,9 @@
    "review": "unreviewed",
    "sources": [
     "Changed relations between soldiers and those who had urged them to war, Italy 1917-18"
+   ],
+   "excludes": [
+    "salvatore_greco_any5"
    ]
   },
   {
@@ -1525,6 +1534,9 @@
    "review": "unreviewed",
    "sources": [
     "An early or late end of the fighting in Palermo; no particular armistice is meant"
+   ],
+   "excludes": [
+    "concetta_amato_peace1"
    ]
   },
   {
@@ -1634,7 +1646,7 @@
     "unit_defended"
    ],
    "form": "diary",
-   "text": "The shelling stopped, and then I could hear that somebody was praying to San Francesco di Paola, very fast, the way you count money. Then they came.\n\nWe held on. I say \"we\". There are places where there is nobody, for ten metres or so, and we have stood up rifles there with hats on them.\n\nOne of the hats belongs to the man from Agrigento. I set it straight this morning when I went past.",
+   "text": "The shelling stopped, and then I could hear that somebody was praying to San Francesco di Paola, very fast, the way you count money. Then they came.\n\nWe held on. I say \"we\". There are places where there is nobody, for ten metres or so, and we have stood up rifles there with hats on them.\n\nOne of the hats belongs to a man from Messina. I set it straight this morning when I went past.",
    "review": "unreviewed",
    "sources": [
     "Shelling of Italian positions in the middle of the war"
@@ -1777,6 +1789,54 @@
    "review": "unreviewed",
    "sources": [
     "Free postcards for Italian soldiers (cartolina in franchigia), often with a few set words"
+   ]
+  },
+  {
+   "id": "salvatore_greco_back1",
+   "person": "salvatore_greco",
+   "earliest": "1914-08",
+   "latest": "1916-12",
+   "when": [
+    "retreating",
+    "heavy_loss"
+   ],
+   "form": "letter",
+   "text": "Dear Signorina Maestra,\n\nThey have pushed us out, and we have left very many there. I am not wounded. You can read that sentence to my mother.\n\nI lost my hat and my blanket, and I had the picture of Santa Rosalia inside the hat. I did pray to her that she should let me out of there. She must have taken it as payment.\n\nThe ones who came back do not look at each other. It is as if each of us had stolen something.\n\nSalvatore",
+   "review": "unreviewed",
+   "sources": [
+    "Italian units driven back with heavy losses in the first half of the war"
+   ]
+  },
+  {
+   "id": "salvatore_greco_back2",
+   "person": "salvatore_greco",
+   "earliest": "1916-03",
+   "latest": "1918-11",
+   "when": [
+    "retreating",
+    "heavy_loss"
+   ],
+   "form": "diary",
+   "text": "It went so fast. They were there, and then we were in the stream, up to our chests, holding up the rifles.\n\nI can swim. Most of them cannot. I took one across, and went back and took another one. The third one held on to me too tightly.\n\nI am sitting on the bank and my clothes are drying on me. They are asking for the names. I do not know what he was called. He had a grey scarf.",
+   "review": "unreviewed",
+   "sources": [
+    "Italian units driven back with heavy losses in the later war"
+   ]
+  },
+  {
+   "id": "salvatore_greco_back3",
+   "person": "salvatore_greco",
+   "earliest": "1914-10",
+   "latest": "1918-11",
+   "when": [
+    "retreating",
+    "heavy_loss"
+   ],
+   "form": "letter",
+   "text": "Dear Signorina Maestra,\n\nI am alive. We are somewhere else now. I shall not tell you how we got here.\n\nYou once had us write about \"The bravest thing that I have ever seen\". I wrote about my father and the shark. If you were to ask me today, then it would be a stretcher bearer, a small one, from Lecce. He did not come with us. He said that he had not finished.\n\nI do not know how it went on. I could see him for quite a long time.\n\nSalvatore",
+   "review": "unreviewed",
+   "sources": [
+    "After a costly retreat, Italian army"
    ]
   }
  ]

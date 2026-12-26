@@ -17,7 +17,7 @@
    ],
    "form": "letter",
    "safe_after_loss": true,
-   "text": "Dear Father,\n\nI am near {near} and in good health. They have not put me with the Prague regiment. They saw \"cooper\" on my paper and sent me to a works company, where they collect tradesmen from everywhere. There are eighty German words of command and I know seventy-six. As for the other four, I look at what my neighbour is doing.\n\nOn my right I have a Hungarian and on my left a Ruthenian, and we converse with our hands, chiefly about food.\n\nYou said at the station, \"Come back the way you left.\" I am trying to.\n\nPlease tell them at the brewery that the big vat needs a new hoop, the second from the bottom.\n\nVáclav",
+   "text": "Dear Father,\n\nI am near {near} and in good health. They have not put me with the Prague regiment. They saw \"cooper\" on my paper and sent me to a works company, where they collect tradesmen from everywhere. There are eighty German words of command and I know seventy-six. As for the other four, I look at what my neighbour is doing.\n\nOn my right I have István, a Hungarian, and on my left Ivan, a Ruthenian, and we converse with our hands.\n\nYou said at the station, \"Come back the way you left.\" I am trying to.\n\nPlease tell them at the brewery that the big vat needs a new hoop, the second from the bottom.\n\nVáclav",
    "review": "unreviewed",
    "sources": [
     "In August 1914 Prague's own regiment was almost wholly Czech; mixed companies such as Václav's are more likely in works, supply and rebuilt units. General knowledge, to be checked"
@@ -49,7 +49,7 @@
     "unit_attacked"
    ],
    "form": "diary",
-   "text": "Attack at seven. At half past seven it was over. I had not known that so much would go into thirty minutes.\n\nI roll barrels in my dreams. They come down the ramp and I must stop them, and there are more and more of them. Today it was like that, only that it was not barrels that came rolling back down the hill.\n\nThe colonel has telegraphed that the regiment has covered itself in honour. The Hungarian asked me what that meant. I looked for a gesture. I pulled a blanket up over my face.",
+   "text": "Attack at seven. At half past seven it was over. I had not known that so much would go into thirty minutes.\n\nI roll barrels in my dreams. They come down the ramp and I must stop them, and there are more and more of them. Today it was like that, only that it was not barrels.\n\nThe colonel has telegraphed that the regiment has covered itself in honour. The Hungarian asked me what that meant. I looked for a gesture. I pulled a blanket up over my face.",
    "review": "unreviewed",
    "sources": [
     "Austro-Hungarian offensives, soldiers' accounts"
@@ -248,6 +248,9 @@
    "review": "unreviewed",
    "sources": [
     "Withdrawals and dissolution, Austro-Hungarian army"
+   ],
+   "excludes": [
+    "vaclav_beran_retreat3"
    ]
   },
   {
@@ -270,13 +273,13 @@
    "id": "vaclav_beran_quiet2",
    "person": "vaclav_beran",
    "earliest": "1916-09",
-   "latest": "1917-06",
+   "latest": "1917-05",
    "when": [
     "quiet"
    ],
    "form": "letter",
    "safe_after_loss": false,
-   "text": "Dear Father,\n\nIf you get a green card from me on which it says in nine languages, \"I am well and all goes well with me,\" then do not be frightened. They have had it printed, and we are not allowed to add anything to it, not even a full stop. The Hungarian has sent home seven of them already. He says that it is the first time that he has been well in Romanian.\n\nIt is quiet here. I really am well. I am writing it by hand so that you will see the difference.\n\nVáclav",
+   "text": "Dear Father,\n\nIf you get a green card from me on which it says in nine languages that I am well and that all goes well with me, then do not be frightened. They have had it printed, and we are not allowed to add anything to it, not even a full stop. The Hungarian has sent home seven of them already. He says that it is the first time that he has been well in Romanian.\n\nIt is quiet here. I really am well. I am writing it by hand so that you will see the difference.\n\nVáclav",
    "review": "unreviewed",
    "sources": [
     "From 28 August 1916 the army issued pre-printed cards with \"I am well and all goes well with me\" in nine languages (ww1.habsburger.net)"
@@ -482,7 +485,7 @@
    "when": [],
    "form": "letter",
    "safe_after_loss": false,
-   "text": "Dear Father,\n\nI should introduce you. The Ruthenian is called Ivan. He has got a wooden flute and a goat at home that is called after the Archduchess, which nobody in the office is allowed to know. The Hungarian is István. We found out only last week that it is the same as Štěpán.\n\nWe three have one razor, one blanket too few and one mirror. In the morning each of us holds it for the next man.\n\nAt home I should have walked past both of them on the street.\n\nVáclav",
+   "text": "Dear Father,\n\nI should introduce you properly. Ivan, the Ruthenian, has got a wooden flute and a goat at home that is called after the Archduchess, which nobody in the office is allowed to know. István, the Hungarian, is a coachman, and he bows to every horse. We found out only last week that his name is the same as Štěpán.\n\nWe three have one razor, one blanket too few and one mirror. In the morning each of us holds it for the next man.\n\nAt home I should have walked past both of them on the street.\n\nVáclav",
    "review": "unreviewed",
    "sources": [
     "Friendship across languages in Austro-Hungarian units"
@@ -1452,10 +1455,10 @@
    ],
    "form": "letter",
    "safe_after_loss": true,
-   "text": "Dear Father,\n\nWe have taken their position. I am writing on one of their boxes.\n\nIt was very quick at the end. They had got up and gone, those who could, and there was a pot of tea on the stove, still hot. We looked at it. Somebody said that it might be poisoned. After a time a sergeant drank it, and then everybody wanted some.\n\nI have a cut on my chin and nothing else. We have been told to expect them back.\n\nVáclav",
+   "text": "Dear Father,\n\nWe have taken their position. It was quicker than anybody had expected, and nobody had told us what to do afterwards.\n\nSo we stood there. The lieutenant looked at his map and turned it the other way up. Then the shells began, theirs, they know exactly where it is, of course, for they dug it themselves. We lay down in it. I had somebody's boots against my head and I never found out whose they were.\n\nI have a cut on my chin and nothing else.\n\nVáclav",
    "review": "unreviewed",
    "sources": [
-    "Taking a position, Austro-Hungarian accounts"
+    "Captured positions were known to the guns of those who had dug them; Austro-Hungarian accounts, general knowledge"
    ]
   },
   {
@@ -1616,6 +1619,9 @@
    "review": "unreviewed",
    "sources": [
     "Withdrawals of the Austro-Hungarian army later in the war, in a game in which discipline holds"
+   ],
+   "excludes": [
+    "vaclav_beran_retreat2"
    ]
   },
   {
@@ -1646,6 +1652,54 @@
    "review": "unreviewed",
    "sources": [
     "Free field postcards of the Austro-Hungarian army"
+   ]
+  },
+  {
+   "id": "vaclav_beran_back1",
+   "person": "vaclav_beran",
+   "earliest": "1914-08",
+   "latest": "1916-12",
+   "when": [
+    "retreating",
+    "heavy_loss"
+   ],
+   "form": "letter",
+   "text": "Dear Father,\n\nThey have driven us out, and there are not many of us. I have all my limbs.\n\nAt the river there was one plank. A sergeant stood beside it and let us over one at a time, quite calmly, as if at the ferry. He sent back a man who had pushed in. When it was my turn he said, \"Mind, it's slippery.\"\n\nI looked round from the other side. He was still standing there, and there was nobody left on the bank but him.\n\nVáclav",
+   "review": "unreviewed",
+   "sources": [
+    "Austro-Hungarian units driven back with heavy losses, 1914-16"
+   ]
+  },
+  {
+   "id": "vaclav_beran_back2",
+   "person": "vaclav_beran",
+   "earliest": "1916-03",
+   "latest": "1918-11",
+   "when": [
+    "retreating",
+    "heavy_loss"
+   ],
+   "form": "diary",
+   "text": "We are out of it. I cannot say how it happened. There was smoke, and then there were strangers in our trench.\n\nI count things so as to fall asleep. Tonight I counted the ones who were at the soup yesterday. I went round the kettle from the left, face by face. I had to stop at the ladle.\n\nThe cook had brought up the full amount. He asked where he ought to go with it. He poured it out behind the barn, and then he sat down on the kettle.",
+   "review": "unreviewed",
+   "sources": [
+    "Austro-Hungarian units driven back with heavy losses late in the war"
+   ]
+  },
+  {
+   "id": "vaclav_beran_back3",
+   "person": "vaclav_beran",
+   "earliest": "1914-10",
+   "latest": "1918-11",
+   "when": [
+    "retreating",
+    "heavy_loss"
+   ],
+   "form": "letter",
+   "text": "Dear Father,\n\nI am alive, and I am writing on the lid of an ammunition box, because that is what I had in my hands when I stopped running.\n\nWe were beaten. The report will put it differently. I saw an officer burning papers in a bucket, and he was crying, from the smoke he said.\n\nThey are putting us together with what is left of another company. We are introducing ourselves. I would sooner not learn any more names just now.\n\nVáclav",
+   "review": "unreviewed",
+   "sources": [
+    "After a costly retreat, Austro-Hungarian accounts"
    ]
   }
  ]

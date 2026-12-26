@@ -9,6 +9,7 @@ hold. The tags are worked out here from what the month did to the person. Furthe
                         lost heavily, or in the month after
     "safe_after_death"  of a home person's: whether it may come once the soldier is dead
     "requires"          ids of letters of the pair without which it makes no sense
+    "excludes"          ids of other versions of it: only one of them is ever sent
     "establishes"       others require it, so it goes before anything else that fits
     "peacetime"         nothing in it needs a war
 
@@ -356,6 +357,7 @@ def _choose(state: GameState, person: dict, tags: set[str]) -> dict | None:
     fitting = [letter for letter in letters_of(person)
                if letter["id"] not in of_pair
                and of_pair.issuperset(letter.get("requires", ()))
+               and of_pair.isdisjoint(letter.get("excludes", ()))
                and letter["earliest"] <= state.date <= letter["latest"]
                and set(letter["when"]) <= tags
                and _suits_situation(person, letter, tags)

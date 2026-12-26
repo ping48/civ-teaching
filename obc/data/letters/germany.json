@@ -1412,7 +1412,7 @@
     "unit_attacked"
    ],
    "form": "letter",
-   "text": "Dear Mother,\n\nI am well, as far as that goes. We were in it for two days.\n\nThe post came up yesterday. There were parcels for men who are no longer here, and the rule is that they are shared out. I got a cake from somebody's wife in Freiberg. It had his name on it in sugar.\n\nI did not want to eat it, and I was hungry, and I ate it. Do not send me anything this month, please.\n\nYour Paul",
+   "text": "Dear Mother,\n\nI am well, as far as that goes. We were in it for two days.\n\nThe post came up yesterday. There were parcels for men who are no longer here, and the rule is that they are shared out. I got a cake from somebody's wife in Freiberg. It had his name on it, on a strip of paper under the string.\n\nI did not want to eat it, and I was hungry, and I ate it. Do not send me anything this month, please.\n\nYour Paul",
    "review": "unreviewed",
    "sources": [
     "As in the letters of many armies: roll call and distribution of dead men's parcels"
@@ -1445,7 +1445,7 @@
     "unit_defended"
    ],
    "form": "letter",
-   "text": "Dear Mother,\n\nThey came at us in great numbers and they did not get through. I am not hurt. You will hear it called a victory.\n\nI had not known how many a company can lose by staying where it is. We did not go one step forward or back. This morning there was room in the trench to lie down at full length.\n\nI have Schubert's pocket knife. I am to send it to his people, and I should like to clean it first.\n\nYour Paul",
+   "text": "Dear Mother,\n\nThey came at us in great numbers and they did not get through. I am not hurt. You will hear it called a victory.\n\nI had not known how many a company can lose by staying where it is. We did not go one step forward or back. This morning there was room in the trench to lie down at full length.\n\nI have Weise's pocket knife. I am to send it to his people, and I should like to clean it first.\n\nYour Paul",
    "review": "unreviewed",
    "sources": [
     "Costly defence in the first years; reassurance in field post"
@@ -1632,6 +1632,54 @@
    "review": "unreviewed",
    "sources": [
     "The short field postcard as a \"sign of life\" (Lebenszeichen) after heavy fighting"
+   ]
+  },
+  {
+   "id": "paul_hentschel_back1",
+   "person": "paul_hentschel",
+   "earliest": "1914-08",
+   "latest": "1916-12",
+   "when": [
+    "retreating",
+    "heavy_loss"
+   ],
+   "form": "letter",
+   "text": "Dear Mother,\n\nWe have been thrown back, and it cost us a great deal. I am whole.\n\nThere was no time for the wounded. I am writing that to you although I should not. One of them called me by my name, and I do not know from where he knew it. I said that somebody would come.\n\nWe have been sitting in a brickworks since then. I have my back against a kiln. It is cold, naturally, but all of us are sitting round it.\n\nYour Paul",
+   "review": "unreviewed",
+   "sources": [
+    "German infantry driven from a position with heavy losses, 1914-16"
+   ]
+  },
+  {
+   "id": "paul_hentschel_back2",
+   "person": "paul_hentschel",
+   "earliest": "1916-03",
+   "latest": "1918-11",
+   "when": [
+    "retreating",
+    "heavy_loss"
+   ],
+   "form": "diary",
+   "text": "They broke through on the left, and then they were behind us. Whoever could run, ran. I ran.\n\nI had always wondered what I would do. I threw away the pack, then the spade, then the bread. I kept the ticket punch. I do not know why my hand decided that.\n\nAt the roll call nobody asked anybody how he had got out. The sergeant wrote down the names. He spelled mine wrongly and I let him.",
+   "review": "unreviewed",
+   "sources": [
+    "German infantry driven back late in the war"
+   ]
+  },
+  {
+   "id": "paul_hentschel_back3",
+   "person": "paul_hentschel",
+   "earliest": "1914-10",
+   "latest": "1918-11",
+   "when": [
+    "retreating",
+    "heavy_loss"
+   ],
+   "form": "letter",
+   "text": "Dear Mother,\n\nI am not wounded and I am not taken prisoner. That is the news.\n\nWe were pushed out of our trench, and then out of the next one. My blanket is there, and your photograph with it, on the shelf. I went back a few steps for it and somebody pulled me away by the belt.\n\nWould you have another one made? The same one, please, with the brooch.\n\nYour Paul",
+   "review": "unreviewed",
+   "sources": [
+    "After a costly retreat, German accounts"
    ]
   }
  ]

@@ -65,7 +65,7 @@
     "unit_attacked"
    ],
    "form": "letter",
-   "text": "Dear Helena,\n\nWe have been in it again and I have come through. I do not know why I and not the others. There is no reason in it. When I measure a plank I know why I cut it here and not there.\n\nNikifor and I are the last in the platoon of those who came at the beginning. The new ones look at us as if we were relics. One touched my sleeve for luck.\n\nThe censor should know that I have not written where, or how many. I have only written that we are the last.\n\nYour Stanisław",
+   "text": "Dear Helena,\n\nWe have been in it again and I have come through. I do not know why I and not the others. There is no reason in it. When I measure a plank I know why I cut it here and not there.\n\nNikifor, Galim and I are the last in the platoon of those who came at the beginning. The new ones look at us as if we were relics. One touched my sleeve for luck.\n\nThe censor should know that I have not written where, or how many. I have only written that we are the last.\n\nYour Stanisław",
    "review": "unreviewed",
    "sources": [
     "Losses of the Russian army in the 1916 fighting; censorship of letters"
@@ -185,6 +185,9 @@
    "review": "unreviewed",
    "sources": [
     "Weakening Russian defence, 1917"
+   ],
+   "excludes": [
+    "stanislaw_wojcik_defended4"
    ]
   },
   {
@@ -250,6 +253,9 @@
    "review": "unreviewed",
    "sources": [
     "Collapse of Russian units in retreat, 1917"
+   ],
+   "excludes": [
+    "stanislaw_wojcik_retreat3"
    ]
   },
   {
@@ -315,6 +321,9 @@
    "review": "unreviewed",
    "sources": [
     "Soldiers waiting for the end, eastern front, 1917"
+   ],
+   "excludes": [
+    "stanislaw_wojcik_quiet5"
    ]
   },
   {
@@ -1376,7 +1385,7 @@
    ],
    "form": "letter",
    "safe_after_loss": false,
-   "text": "Dear Helena,\n\nOn Christmas Eve I broke a bit of ship's biscuit with Nikifor, in place of the wafer, and wished him health. For him it was not Christmas yet, theirs comes thirteen days later. He did not know the custom, but he did it very carefully, with both his hands.\n\nGalim had saved three lumps of sugar. He said that he did not know what the day was for but that he could see it was one.\n\nThe frost makes the trees crack like rifles.\n\nYour Stanisław",
+   "text": "Dear Helena,\n\nOn Christmas Eve I broke a bit of ship's biscuit with Nikifor, in place of the wafer, and wished him health. For him it was not Christmas yet, theirs comes thirteen days later. He did not know the custom, but he did it very carefully, with both his hands.\n\nGalim had saved three lumps of sugar. He said that he did not know what the day was for but that he could see it was one.\n\nI have your scarf round my ears. It is so cold that nobody wished to be the first to go to bed.\n\nYour Stanisław",
    "review": "unreviewed",
    "sources": [
     "First war winter on the eastern front; the Polish Christmas Eve wafer"
@@ -1396,6 +1405,9 @@
    "review": "unreviewed",
    "sources": [
     "Russian soldiers in a quiet sector, in a game in which discipline holds"
+   ],
+   "excludes": [
+    "stanislaw_wojcik_quiet4"
    ]
   },
   {
@@ -1408,10 +1420,13 @@
    ],
    "form": "letter",
    "safe_after_loss": true,
-   "text": "Dear Helena,\n\nThey came at us and we held. I am not hurt. My coat has three new holes, but it is so big that they went through where I was not.\n\nGalim keeps the list for the company now. He has very small handwriting, and he rules a line under each day.\n\nYou ask what I believe in now. I believe in the man next to me, up to a point, and in properly seasoned wood.\n\nYour Stanisław",
+   "text": "Dear Helena,\n\nThey came at us and we held. I am not hurt. My coat has three new holes, but it is so big that they went through where I was not.\n\nGalim has entered it in his list. He has very small handwriting, and he rules a line under each day.\n\nYou ask what I believe in now. I believe in the man next to me, up to a point, and in properly seasoned wood.\n\nYour Stanisław",
    "review": "unreviewed",
    "sources": [
     "Russian defence late in the war, in a game in which discipline holds"
+   ],
+   "excludes": [
+    "stanislaw_wojcik_defended3"
    ]
   },
   {
@@ -1428,6 +1443,9 @@
    "review": "unreviewed",
    "sources": [
     "Russian withdrawals of the later war, in a game in which discipline holds"
+   ],
+   "excludes": [
+    "stanislaw_wojcik_retreat2"
    ]
   },
   {
@@ -1482,7 +1500,7 @@
    ],
    "form": "diary",
    "safe_after_death": true,
-   "text": "The orders for grey have stopped. They have us weaving a check now, blue and brown, for skirts. I made mistakes in it the whole morning because I had to look.\n\nMen are coming to the gate and asking for their old places. At some of the looms there is a girl who has fed her mother for years on that loom. The foreman stands between them and scratches his head.\n\nToday he sent both of them home, and told them to come back on Monday.",
+   "text": "The orders for grey have stopped. They have us weaving a check now, blue and brown, for skirts. I made mistakes in it the whole morning because I had to look.\n\nMen are coming to the gate and asking for their old places. At some of the looms there is a girl now who has a mother to feed. The foreman stands between the two of them and scratches his head.\n\nToday he sent one such pair home, and told them to come back on Monday.",
    "review": "unreviewed",
    "sources": [
     "The first months after the end of the fighting, Russian capital"
@@ -1738,6 +1756,54 @@
    "review": "unreviewed",
    "sources": [
     "Letters after costly attacks late in the war, Russian army"
+   ]
+  },
+  {
+   "id": "stanislaw_wojcik_back1",
+   "person": "stanislaw_wojcik",
+   "earliest": "1914-08",
+   "latest": "1916-12",
+   "when": [
+    "retreating",
+    "heavy_loss"
+   ],
+   "form": "letter",
+   "text": "Dear Helena,\n\nWe have been driven out, and there are very few of us. I have both my hands.\n\nThey had told us that the bridge would hold until everybody was across. I looked at it as I ran, the trestles were good, only the braces had been nailed the wrong way. I thought, that will not hold. I was over by then.\n\nI did not call out. I had no breath. I think that I had no breath.\n\nYour Stanisław",
+   "review": "unreviewed",
+   "sources": [
+    "Russian units driven back with heavy losses in the first half of the war"
+   ]
+  },
+  {
+   "id": "stanislaw_wojcik_back2",
+   "person": "stanislaw_wojcik",
+   "earliest": "1916-03",
+   "latest": "1918-11",
+   "when": [
+    "retreating",
+    "heavy_loss"
+   ],
+   "form": "diary",
+   "text": "Three days on the road. In the first village we were given milk. In the second they had closed the shutters.\n\nAt the halts everyone looks round to see who is still there, and nobody says that he is doing it. Nikifor walks behind me. I can tell from the sound that it is him. He puts his feet down as if the ground belonged to somebody.\n\nI have the saw with me still, wrapped up in a shirt. There is nothing here that wants sawing.",
+   "review": "unreviewed",
+   "sources": [
+    "Russian units driven back with heavy losses in the later war"
+   ]
+  },
+  {
+   "id": "stanislaw_wojcik_back3",
+   "person": "stanislaw_wojcik",
+   "earliest": "1914-10",
+   "latest": "1918-11",
+   "when": [
+    "retreating",
+    "heavy_loss"
+   ],
+   "form": "letter",
+   "text": "Dear Helena,\n\nI am alive. We had to leave the trench, and with it everything that I had built there, and those who could not walk.\n\nI had put a door on the dugout, with a latch. I shut it after me when we ran. I do not know what I was thinking of. There was somebody in there who had asked me to leave it open, so that he could see out.\n\nI went back. It was only a few steps. I opened it for him.\n\nYour Stanisław",
+   "review": "unreviewed",
+   "sources": [
+    "After a costly retreat, Russian army"
    ]
   }
  ]

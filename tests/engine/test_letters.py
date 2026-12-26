@@ -162,6 +162,50 @@ def test_what_a_letter_requires_exists_and_can_have_come_before_it():
             assert not letter.get("establishes") or letter["id"] in required, letter["id"]
 
 
+def test_other_versions_of_a_letter_exclude_each_other():
+    for power in POWERS:
+        texts = {one["id"]: one for one in load_json(f"letters/{power}.json")["letters"]}
+        for letter in texts.values():
+            for other in letter.get("excludes", []):
+                assert texts[other]["person"] == letter["person"], (letter["id"], other)
+                assert letter["id"] in texts[other]["excludes"], (letter["id"], other)
+                assert other not in letter.get("requires", []), (letter["id"], other)
+
+
+def test_only_one_version_of_a_letter_is_sent():
+    state = at_war("france", "germany")
+    louise = people()["louise_vidal"]
+    state.date = "1915-06"
+    letters._send(state, louise, [], "louise_vidal_any2", "letter", "")
+    versions = {"louise_vidal_threat", "louise_vidal_threat0"}
+    for _ in range(2):
+        state.turn += 3
+        chosen = letters._choose(state, louise, {"city_threatened"})
+        letters._send(state, louise, [], chosen["id"], "letter", "")
+    assert len(versions & set(sent(state, "louise_vidal"))) == 1
+
+
+SHARED_WORDS = 8
+
+
+def passages(letter):
+    """Every run of so many words in a letter, but for the line that says to whom it goes."""
+    first, *rest = letter["text"].split("\n\n")
+    text = " ".join(rest if len(first.split()) <= 14 else [first, *rest])
+    words = re.findall(r"[^\W\d_]+", text.lower())
+    return {" ".join(words[at:at + SHARED_WORDS]) for at in range(len(words) - SHARED_WORDS + 1)}
+
+
+@pytest.mark.parametrize("pid", list(people()))
+def test_no_one_uses_the_same_passage_in_two_letters(pid):
+    seen = {}
+    for letter in letters_of(people()[pid]):
+        for passage in passages(letter):
+            for other in seen.setdefault(passage, []):
+                assert other in letter.get("excludes", []), (letter["id"], other, passage)
+            seen[passage].append(letter["id"])
+
+
 def test_nothing_overtakes_a_letter_that_others_build_on():
     assert next(one for one in letters_of(people()["louise_vidal"])
                 if one["id"] == "louise_vidal_any2")["establishes"]
@@ -276,16 +320,17 @@ def test_a_soldier_lost_with_his_army_in_the_first_month_has_still_been_heard_fr
     assert sent(state, soldier) == ["paul_hentschel_first", "notice"]
 
 
-@pytest.mark.parametrize("attacking", [True, False])
+@pytest.mark.parametrize("fought", [
+    {"attacking": True}, {"attacking": False}, {"attacking": False, "outcome": "retreated"}])
 @pytest.mark.parametrize("power", POWERS)
-def test_no_unfitting_letter_comes_out_of_a_war_of_slaughter(monkeypatch, power, attacking):
+def test_no_unfitting_letter_comes_out_of_a_war_of_slaughter(monkeypatch, power, fought):
     """An army that loses heavily every month, from the first to the last."""
     spare_everyone(monkeypatch)
     enemy = "france" if power != "france" else "germany"
     state = at_war(power, enemy)
     soldier, _ = pair(power)
     for _ in MONTHS:
-        battle(state, state.people[soldier]["unit"], f"{enemy}_3", attacking=attacking)
+        battle(state, state.people[soldier]["unit"], f"{enemy}_3", **fought)
         close(state)
     letters_sent = [record_of(soldier, one) for one in sent(state, soldier)]
     assert all(is_heavy(one) or one["safe_after_loss"] for one in letters_sent)

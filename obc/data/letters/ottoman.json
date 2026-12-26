@@ -242,7 +242,7 @@
    ],
    "form": "diary",
    "safe_after_loss": true,
-   "text": "We go back, and back, by night, for in the daytime the aeroplanes come. The road is full of things that one once needed. I saw a printing press lying in the ditch, with the letters scattered about in the dust. I picked up a yaa and a sin, for they are in my name.\n\nThe officer with the cough rode on my shoulders for the length of two prayers. He weighs less than the big tray.\n\nHe said, \"Leave me, Yusuf.\" I said that I was from the bazaar, and that we do not leave goods lying about.",
+   "text": "We go back, and back, by night, for in the daytime the aeroplanes come. The road is full of things that one once needed. I saw a printing press lying in the ditch, with the letters scattered about in the dust. I picked up a yaa and a sin, for they are in my name.\n\nOur officer, a boy with a cough, rode on my shoulders for the length of two prayers. He weighs less than the big tray.\n\nHe said, \"Leave me, Yusuf.\" I said that I was from the bazaar, and that we do not leave goods lying about.",
    "review": "unreviewed",
    "sources": [
     "Collapse and retreat of Ottoman forces, 1917-18"
@@ -536,7 +536,7 @@
    "when": [],
    "form": "diary",
    "safe_after_loss": true,
-   "text": "Mehmed has asked me what will become of us, of him and of me, if it comes to an end and there is a frontier between Konya and Damascus. I said there is no such thing. He said, \"There was no such thing as this, either,\" and waved his hand round at everything.\n\nI scratched a star on the back of his belt buckle, small, where the sergeant cannot see it. He has given me a button from his mother's jacket.\n\n\"So that we know each other,\" he said, \"in case they give us new coats.\"",
+   "text": "Mehmed, the man from Konya, has asked me what will become of us, of him and of me, if it comes to an end and there is a frontier between his village and Damascus. I said there is no such thing. He said, \"There was no such thing as this, either,\" and waved his hand round at everything.\n\nI scratched a star on the back of his belt buckle, small, where the sergeant cannot see it. He has given me a button from his mother's jacket.\n\n\"So that we know each other,\" he said, \"in case they give us new coats.\"",
    "review": "unreviewed",
    "sources": [
     "Ottoman soldiers in 1918"
@@ -601,7 +601,7 @@
    ],
    "form": "letter",
    "safe_after_loss": true,
-   "text": "To Salma, peace be upon you, and this time I mean it as it is written.\n\nIt is over. They told us in Turkish and in Arabic, and then the Kurd told it to himself in Kurdish.\n\nMehmed threw down his rifle, took his plough stick, and drew a furrow, straight across the whole parade ground. No one stopped him.\n\nIt will be a long way, and I think that I shall have to walk the most of it. Do not cook anything. Do not tell the quarter. Put the lamp in the window that needs mending.\n\nYusuf",
+   "text": "To Salma, peace be upon you, and this time I mean it as it is written.\n\nIt is over. They told us in Turkish and in Arabic, and then the Kurd told it to himself in Kurdish.\n\nMehmed, the man from Konya, threw down his rifle, took his plough stick, and drew a furrow, straight across the whole parade ground. No one stopped him.\n\nIt will be a long way, and I think that I shall have to walk the most of it. Do not cook anything. Do not tell the quarter. Put the lamp in the window that needs mending.\n\nYusuf",
    "review": "unreviewed",
    "sources": [
     "Ottoman soldiers at the end of the fighting; no particular armistice is meant"
@@ -617,7 +617,7 @@
    ],
    "form": "diary",
    "safe_after_loss": true,
-   "text": "On the road. We are not an army any longer, we are only a lot of men going in the same direction.\n\nAt the fork Mehmed had to go to the right. We had not thought about it beforehand. He gave me his spoon and I gave him mine, and so now each of us eats with the wrong one.\n\nI turned round after a hundred paces. He was turning round as well. We did that until the hill came.\n\nIn every village there are women standing at the roadside, looking into our faces, each of us, one after the other. I hold mine up so that they can see it properly.",
+   "text": "On the road. We are not an army any longer, we are only a lot of men going in the same direction.\n\nAt the fork Mehmed, the man from Konya, had to go to the right. We had not thought about it beforehand. He gave me his spoon and I gave him mine, and so now each of us eats with the wrong one.\n\nI turned round after a hundred paces. He was turning round as well. We did that until the hill came.\n\nIn every village there are women standing at the roadside, looking into our faces, each of us, one after the other. I hold mine up so that they can see it properly.",
    "review": "unreviewed",
    "sources": [
     "Ottoman soldiers walking home; new borders in prospect"
@@ -847,7 +847,8 @@
    "text": "Spoken by Salma, written by Nabil.\n\nThey come down from the mountains on foot, with whole families, to us, and we have nothing. They sit along the wall in the sun. In the evening fewer of them get up.\n\nI go past there with my cloth over my face. I had a crust in my sleeve, for Karim. A woman held out her hand, she did not say a word. I went by, Nabil, write it down, I went by, as far as the corner.\n\nThen I turned round. She had already closed her eyes. I put it into her hand all the same.",
    "review": "unreviewed",
    "sources": [
-    "Famine in greater Syria, 1915-18, worst in Mount Lebanon and on the coast; between a quarter and half a million deaths are estimated"
+    "Famine in greater Syria, 1915-18, worst in Mount Lebanon and on the coast; between a quarter and half a million deaths are estimated",
+    "By 1916 deported Armenians were also among the destitute in Damascus and southern Syria: a wartime article by Captain A. Ozanne calls the plight of the deportees there pitiable; the British Arab Bulletin of 1917 describes poor Armenian women and children selling bread in the streets of Damascus. The scene is modelled on all who starved there, and the letter does not say so"
    ]
   },
   {
@@ -949,6 +950,9 @@
    "review": "unreviewed",
    "sources": [
     "End of the fighting in Damascus; no particular armistice is meant"
+   ],
+   "excludes": [
+    "salma_nahhas_peace0"
    ]
   },
   {
@@ -1095,6 +1099,9 @@
    "review": "unreviewed",
    "sources": [
     "Peace for the bereaved in Damascus; no particular armistice is meant"
+   ],
+   "excludes": [
+    "salma_nahhas_mourn7"
    ]
   },
   {
@@ -1136,7 +1143,7 @@
    "form": "diary",
    "safe_after_loss": false,
    "peacetime": true,
-   "text": "I have been watching the ants. They have a road that goes right past my foot. Each one that comes stops before each one that goes and touches it, and then goes on. They do not leave out anybody. It must cost them half of the day.\n\nMehmed asked me what I was looking at. I showed him. He lay down on his belly beside me, the great ox, and we looked at it together until the evening call.",
+   "text": "I have been watching the ants. They have a road that goes right past my foot. Each one that comes stops before each one that goes and touches it, and then goes on. They do not leave out anybody. It must cost them half of the day.\n\nMehmed, the man from Konya, asked me what I was looking at. I showed him. He lay down on his belly beside me, the great ox, and we looked at it together until the evening call.",
    "review": "unreviewed",
    "sources": [
     "Everyday life of soldiers from Damascus"
@@ -1180,7 +1187,7 @@
    "when": [],
    "form": "diary",
    "safe_after_loss": false,
-   "text": "Today I could not find the word. I was talking to Mehmed and I wanted to say it in Arabic, the thing on which one strikes the metal, and it was gone. He waited. I showed him with my hands.\n\n\"Örs,\" he said, in Turkish. Yes. Örs. I went about with this the whole day like a man who has put down his keys somewhere.\n\nIt came to me in the night. Sindan. Sindan, sindan.",
+   "text": "Today I could not find the word. I was talking to Mehmed, the man from Konya, and I wanted to say it in Arabic, the thing on which one strikes the metal, and it was gone. He waited. I showed him with my hands.\n\n\"Örs,\" he said, in Turkish. Yes. Örs. I went about with this the whole day like a man who has put down his keys somewhere.\n\nIt came to me in the night. Sindan. Sindan, sindan.",
    "review": "unreviewed",
    "sources": [
     "Everyday life of soldiers from Damascus; 1917"
@@ -1421,6 +1428,9 @@
    "review": "unreviewed",
    "sources": [
     "An early end of the fighting, in Damascus; no particular armistice is meant"
+   ],
+   "excludes": [
+    "salma_nahhas_peace1"
    ]
   },
   {
@@ -1438,6 +1448,9 @@
    "review": "unreviewed",
    "sources": [
     "An early peace for the bereaved in Damascus; no particular armistice is meant"
+   ],
+   "excludes": [
+    "salma_nahhas_mourn5"
    ]
   },
   {
@@ -1482,7 +1495,7 @@
     "unit_attacked"
    ],
    "form": "letter",
-   "text": "To Salma, peace be upon you.\n\nTell the wife of the saddler that he spoke of her. Tell the mother of Anwar that I closed his eyes and turned him the right way. For the pomegranate man's son I have nothing to tell, for I did not find him.\n\nDo not tell them all on the same day.\n\nI am in health. I have been given another man's boots, and they fit me. I know who he was. I say his name when I put them on.\n\nYusuf",
+   "text": "To Salma, peace be upon you.\n\nTell the wife of the saddler that he spoke of her. Tell the mother of Anwar that I closed his eyes and turned him the right way. For the baker's son I have nothing to tell, for I did not find him.\n\nDo not tell them all on the same day.\n\nI am in health. I have been given another man's boots, and they fit me. I know who he was. I say his name when I put them on.\n\nYusuf",
    "review": "unreviewed",
    "sources": [
     "Losses among soldiers from one town"
@@ -1563,7 +1576,7 @@
     "unit_defended"
    ],
    "form": "diary",
-   "text": "We buried them where they had stood, for the ground was already open there. Thirty-four. I know that it was thirty-four because I handed down each of them.\n\nWe put a board at the end with writing on it. The one who can write a fine hand is lying there too, so I did it. I am a coppersmith. I am used to having a hammer for it.\n\nIt says, \"Here are men.\" I could not get any more on to the board.",
+   "text": "We buried them where they had stood, for the ground was already open there. Thirty-four. I know that it was thirty-four because I handed down each of them.\n\nWe put a board at the end with writing on it. Nobody else wanted to do the writing, so I did it. I am a coppersmith. I am used to having a hammer for it.\n\nIt says, \"Here are men.\" I could not get any more on to the board.",
    "review": "unreviewed",
    "sources": [
     "The night after a repulsed attack"
@@ -1674,6 +1687,54 @@
    "review": "unreviewed",
    "sources": [
     "Short cards, sometimes in another man's hand"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_back1",
+   "person": "yusuf_nahhas",
+   "earliest": "1914-08",
+   "latest": "1916-12",
+   "when": [
+    "retreating",
+    "heavy_loss"
+   ],
+   "form": "letter",
+   "text": "To Salma, peace be upon you.\n\nWe have been beaten and I am alive. I put both into one line because I have not much paper.\n\nI carried a man for as long as it was dark. I talked to him about the market. When it grew light I saw that I had been talking to myself for some time. I did not put him down at once. I went on until there was a tree.\n\nI am in health. My shoulders hurt.\n\nYusuf",
+   "review": "unreviewed",
+   "sources": [
+    "Ottoman units driven back with heavy losses in the first half of the war"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_back2",
+   "person": "yusuf_nahhas",
+   "earliest": "1916-03",
+   "latest": "1918-11",
+   "when": [
+    "retreating",
+    "heavy_loss"
+   ],
+   "form": "diary",
+   "text": "We were a line in the morning. At noon we were groups, and in the evening everybody walked by himself.\n\nI came to a well, and there were men from four regiments sitting round it. Nobody was in command. An old corporal let down the bucket and gave each of us to drink, in the order in which we had come, and he asked each one, \"From where?\" Not the regiment. The village.\n\nI said, \"Damascus.\" He nodded, and held the bucket for me.",
+   "review": "unreviewed",
+   "sources": [
+    "Ottoman units driven back with heavy losses in the later war"
+   ]
+  },
+  {
+   "id": "yusuf_nahhas_back3",
+   "person": "yusuf_nahhas",
+   "earliest": "1914-10",
+   "latest": "1918-11",
+   "when": [
+    "retreating",
+    "heavy_loss"
+   ],
+   "form": "letter",
+   "text": "To Salma, peace be upon you.\n\nI am not among the dead and I am not among the prisoners. If they read out something else to you, it is a mistake in the writing.\n\nWe had to leave the place, and a great many of us stayed behind in it. I had my tools in a bag, the small hammer, the shears, the tin. The bag is there too.\n\nI keep feeling for the strap on my shoulder. Do not tell my master about the hammer. It was his.\n\nYusuf",
+   "review": "unreviewed",
+   "sources": [
+    "After a costly retreat, Ottoman army"
    ]
   }
  ]

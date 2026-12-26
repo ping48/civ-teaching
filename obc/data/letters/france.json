@@ -243,7 +243,7 @@
    ],
    "form": "diary",
    "safe_after_loss": true,
-   "text": "We have lost the hill, the wood and the road behind the wood. We dig, we are told to leave it, we dig again.\n\nAn artilleryman was leading a blind horse, talking to it the whole way about the kerbs and the holes. \"Mind, there's a step.\" He never raised his voice, with everything that was coming down.\n\nI thought that if I ever have a class again, I will tell them about him, and leave out the name of the general.",
+   "text": "We have lost the first line, the second line and the road behind it. We dig, we are told to leave it, we dig again.\n\nAn artilleryman was leading a blind horse, talking to it the whole way about the kerbs and the holes. \"Mind, there's a step.\" He never raised his voice, with everything that was coming down.\n\nI thought that if I ever have a class again, I will tell them about him, and leave out the name of the general.",
    "review": "unreviewed",
    "sources": [
     "French withdrawals of the later war"
@@ -702,6 +702,9 @@
    "review": "unreviewed",
    "sources": [
     "Women's authority at work and changed households in wartime France"
+   ],
+   "excludes": [
+    "louise_vidal_boss"
    ]
   },
   {
@@ -854,6 +857,9 @@
    "review": "unreviewed",
    "sources": [
     "Hunger in a wartime French city; composite for a game in which it becomes severe, which it did not in the real France"
+   ],
+   "excludes": [
+    "louise_vidal_severe0"
    ]
   },
   {
@@ -908,6 +914,9 @@
    "review": "unreviewed",
    "sources": [
     "Refugees and civilians near the front in France, modelled on the north and east; no fighting came near Toulouse in the real war"
+   ],
+   "excludes": [
+    "louise_vidal_threat0"
    ]
   },
   {
@@ -961,6 +970,9 @@
    "review": "unreviewed",
    "sources": [
     "End of fighting in a French city; no particular armistice is meant"
+   ],
+   "excludes": [
+    "louise_vidal_peace0"
    ]
   },
   {
@@ -1048,6 +1060,9 @@
    "review": "unreviewed",
    "sources": [
     "Return of a dead soldier's effects to the family, France"
+   ],
+   "excludes": [
+    "louise_vidal_mourn0"
    ]
   },
   {
@@ -1414,6 +1429,9 @@
    "review": "unreviewed",
    "sources": [
     "Women's authority at work in wartime France; for a widow"
+   ],
+   "excludes": [
+    "louise_vidal_any5"
    ]
   },
   {
@@ -1430,6 +1448,9 @@
    "review": "unreviewed",
    "sources": [
     "Refugees and civilians near the front in France, modelled on the north and east; no fighting came near Toulouse in the real war"
+   ],
+   "excludes": [
+    "louise_vidal_threat"
    ]
   },
   {
@@ -1446,6 +1467,9 @@
    "review": "unreviewed",
    "sources": [
     "Hunger in a wartime French city; composite for a game in which it becomes severe, which it did not in the real France"
+   ],
+   "excludes": [
+    "louise_vidal_severe1"
    ]
   },
   {
@@ -1463,6 +1487,9 @@
    "review": "unreviewed",
    "sources": [
     "End of fighting in a French city; no particular armistice is meant"
+   ],
+   "excludes": [
+    "louise_vidal_peace1"
    ]
   },
   {
@@ -1510,6 +1537,9 @@
    "review": "unreviewed",
    "sources": [
     "Return of a dead soldier's effects to the family, France"
+   ],
+   "excludes": [
+    "louise_vidal_mourn2"
    ]
   },
   {
@@ -1546,7 +1576,7 @@
   {
    "id": "emile_vidal_heavy6",
    "person": "emile_vidal",
-   "earliest": "1915-05",
+   "earliest": "1915-10",
    "latest": "1918-11",
    "when": [
     "unit_attacked_heavy_loss",
@@ -1586,7 +1616,7 @@
    ],
    "form": "letter",
    "safe_after_loss": true,
-   "text": "My dear Louise,\n\nWe have taken the piece of ground that they wanted. I am in it and I am whole.\n\nI had an idea that I should feel something when we got there. It is a ditch with their things in it. There was a letter, half written, with the pen lying on it. I cannot read their language, but I could see that it began with a name.\n\nI have put it in an envelope and I shall give it to the chaplain. We are being shelled a little, by our own side I think.\n\nÉmile",
+   "text": "My dear Louise,\n\nWe have taken the piece of ground that they wanted. I am in it and I am whole.\n\nI looked for my watch, so as to enter the time in the report. It had stopped at ten to six. I asked the others. None of us could agree whether it had taken twenty minutes or the whole of the morning. In the end I wrote \"morning\".\n\nThe captain shook hands with those of us he could find. There is nothing here to see. It is a field with holes in it, like the one that we came from.\n\nÉmile",
    "review": "unreviewed",
    "sources": [
     "Taking a position, French accounts"
@@ -1711,10 +1741,10 @@
    ],
    "form": "diary",
    "safe_after_loss": true,
-   "text": "Toulouse. The captain called me in and shut the door, and he said it with his cap in his hand.\n\nThere are men from the north in the company who have had this from the beginning. I had always been sorry for them, in passing. One of them came and sat by me this evening. He did not say anything. He gave me half of his tobacco, and he showed me how he does it, he writes to his wife on Sundays and puts it in a tin.\n\nI have asked the cook for a tin.",
+   "text": "Toulouse. The captain called me in and shut the door, and he said it with his cap in his hand.\n\nNo letter goes there now and none comes. I had one in my pocket, stamped. He offered to keep it for me.\n\nRoques came and sat by me this evening. He gave me half of his tobacco. He told me that his father was at sea, and that his mother used to write to him every Sunday and put it in a tin until the boat came in. She had read them all out to him, one after the other, at the kitchen table.\n\nI have asked the cook for a tin.",
    "review": "unreviewed",
    "sources": [
-    "Composite for a game in which Toulouse is held by the enemy, which did not happen in the real war; modelled on soldiers from the occupied north, who had no post from home"
+    "Composite for a game in which Toulouse is held by the enemy, which did not happen in the real war"
    ]
   },
   {
@@ -1745,6 +1775,54 @@
    "review": "unreviewed",
    "sources": [
     "French field cards (carte de franchise militaire), free of postage"
+   ]
+  },
+  {
+   "id": "emile_vidal_back1",
+   "person": "emile_vidal",
+   "earliest": "1914-08",
+   "latest": "1916-12",
+   "when": [
+    "retreating",
+    "heavy_loss"
+   ],
+   "form": "letter",
+   "text": "My dear Louise,\n\nI am whole. We have been thrown out of our position, and half of the company is still there.\n\nI was told to bring back my men. I brought back nine. The commandant asked where the rest were, and I pointed. I could not think of the word for it, me, and I stood there with my arm stretched out like a signpost.\n\nHe pulled my arm down himself. He did it quite gently. I have slept for two hours.\n\nÉmile",
+   "review": "unreviewed",
+   "sources": [
+    "French units driven back with heavy losses in the first half of the war"
+   ]
+  },
+  {
+   "id": "emile_vidal_back2",
+   "person": "emile_vidal",
+   "earliest": "1916-03",
+   "latest": "1918-11",
+   "when": [
+    "retreating",
+    "heavy_loss"
+   ],
+   "form": "diary",
+   "text": "We came back through the guns. The gunners were standing beside them with their sleeves rolled up, and they looked past us to see how many more were coming. Then they saw that there were no more, and began to harness the horses.\n\nI have lost my notebook, with all the names in it. I have been trying to write them down again from memory, in the order in which they stood. There are gaps. I know the faces that belong in them.",
+   "review": "unreviewed",
+   "sources": [
+    "French units driven back with heavy losses in the later war"
+   ]
+  },
+  {
+   "id": "emile_vidal_back3",
+   "person": "emile_vidal",
+   "earliest": "1914-10",
+   "latest": "1918-11",
+   "when": [
+    "retreating",
+    "heavy_loss"
+   ],
+   "form": "letter",
+   "text": "My dear Louise,\n\nYou will hear that we have lost ground. I am not hurt, and I have nothing left except what I am wearing.\n\nA farmer's wife let us sleep in her kitchen, on the tiles. There were twelve of us and she stepped over us with a lamp. She asked if they would come as far as here. Nobody answered, and we all pretended to be asleep.\n\nIn the morning she had gone. She had left the coffee on the stove, and the key on the table.\n\nÉmile",
+   "review": "unreviewed",
+   "sources": [
+    "After a costly retreat, French army"
    ]
   }
  ]

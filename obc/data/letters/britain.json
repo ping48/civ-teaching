@@ -963,6 +963,9 @@
    "review": "unreviewed",
    "sources": [
     "Military hospitals after the fighting ended; long recoveries"
+   ],
+   "excludes": [
+    "nora_kearney_peace3"
    ]
   },
   {
@@ -1398,6 +1401,9 @@
    "review": "unreviewed",
    "sources": [
     "Military hospitals after the fighting ended; long recoveries"
+   ],
+   "excludes": [
+    "nora_kearney_peace2"
    ]
   },
   {
@@ -1459,10 +1465,10 @@
    ],
    "form": "letter",
    "safe_after_loss": true,
-   "text": "Dear Nora,\n\nWe were sent to take a place and we took it, and I am sitting in it with a cup of tea. I am not hurt.\n\nThey had pictures up, and a clock. The clock was going. Nobody liked to stop it. It is a quarter of an hour fast by ours.\n\nSome of the lads are singing. I am not, I have a sore throat from shouting, and I could not tell you what I shouted. There is a fellow of theirs lying by the door with his hand under his cheek. We are waiting for somebody to take him.\n\nTom",
+   "text": "Dear Nora,\n\nWe were sent to take a place and we took it, and I am sitting in it. I am not hurt.\n\nIt is no use to anybody that I can see. There was a fellow with us who drove a cab at home, and he walked up and down it from one end to the other and said, \"Is this it?\" He was very civil about it. He seemed to think that there had been some mistake with the address.\n\nThe rations have come up for the lot of us that started. We can have as much jam as we like.\n\nTom",
    "review": "unreviewed",
    "sources": [
-    "Taking a position, British accounts"
+    "Taking a position, British accounts; rations drawn for the number who had set out"
    ]
   },
   {
@@ -1532,7 +1538,7 @@
   {
    "id": "tom_kearney_card1",
    "person": "tom_kearney",
-   "earliest": "1914-08",
+   "earliest": "1914-09",
    "latest": "1918-11",
    "when": [
     "heavy_loss"
@@ -1544,7 +1550,7 @@
    "text": "[Printed. All lines crossed out but two:]\n\nI am quite well.\n\nLetter follows at first opportunity.\n\nT. Kearney",
    "review": "unreviewed",
    "sources": [
-    "The British Field Service Post Card (Army Form A2042): printed sentences, of which those not wanted were crossed out; nothing might be added but date and signature (Canadian War Museum; Emory University)"
+    "The British Field Service Post Card (Army Form A2042): printed sentences, of which those not wanted were crossed out; nothing might be added but date and signature. A New Zealand newspaper printed its text on 24 September 1914 (Papers Past), so it was in use by then; also Canadian War Museum, Emory University"
    ]
   },
   {
@@ -1640,6 +1646,54 @@
    "review": "unreviewed",
    "sources": [
     "Plain cards sent home in place of a letter after heavy fighting"
+   ]
+  },
+  {
+   "id": "tom_kearney_back1",
+   "person": "tom_kearney",
+   "earliest": "1914-08",
+   "latest": "1916-12",
+   "when": [
+    "retreating",
+    "heavy_loss"
+   ],
+   "form": "letter",
+   "text": "Dear Nora,\n\nThey have put us out of it, and there was a high price on it. I am sound.\n\nWe were told to get back as best we could. I got in with some gunners, and then with some fellows from Wales, and by night I was on my own on a road with a cow. I was never so glad of anybody. I kept a hand on her until it got light.\n\nI found our own crowd this morning. There was no trouble finding room to sit.\n\nTom",
+   "review": "unreviewed",
+   "sources": [
+    "British units driven back with heavy losses in the first half of the war"
+   ]
+  },
+  {
+   "id": "tom_kearney_back2",
+   "person": "tom_kearney",
+   "earliest": "1916-03",
+   "latest": "1918-11",
+   "when": [
+    "retreating",
+    "heavy_loss"
+   ],
+   "form": "diary",
+   "text": "We were to hold on for an hour so that the others could get away. It was a good bit more than an hour.\n\nThen someone said go, and we went, and I had a lad by the sleeve who would not leave off firing. There was nothing in the rifle. He was only working the bolt.\n\nI got him down to the road. He is asleep now with his boots in the ditch. I have taken the rifle off him. His hand is still going, very small, over and back.",
+   "review": "unreviewed",
+   "sources": [
+    "British units driven back with heavy losses in the later war"
+   ]
+  },
+  {
+   "id": "tom_kearney_back3",
+   "person": "tom_kearney",
+   "earliest": "1914-10",
+   "latest": "1918-11",
+   "when": [
+    "retreating",
+    "heavy_loss"
+   ],
+   "form": "letter",
+   "text": "Dear Nora,\n\nI am all right. I want you to have that from me, for you will hear bad news of the battalion and it will be true.\n\nWe were pushed back and we left men lying who were not dead. You will know what that means, better than Mam. I cannot get by it. I keep going back over the ground to see could I have managed one more.\n\nDo not write anything kind to me about it. Tell me what you had for your dinner.\n\nTom",
+   "review": "unreviewed",
+   "sources": [
+    "After a costly retreat, British army"
    ]
   }
  ]
