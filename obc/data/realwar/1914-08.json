@@ -1,0 +1,202 @@
+{
+  "date": "1914-08",
+  "general": {
+    "summary": "Within a week the quarrel over Serbia became a war between most of the great powers of Europe, as Germany declared war on Russia and France and Britain declared war on Germany. German armies marched through neutral Belgium into northern France, and in the east they surrounded and defeated a Russian army at Tannenberg. In Belgium and northern France German soldiers killed thousands of civilians.",
+    "why": "Germany expected to fight France and Russia at once, so its plan was to beat France in about six weeks, before Russia was ready. The quickest way led round the French forts and through Belgium, although the great powers, Prussia among them, had promised in 1839 to respect that country's neutrality. The attack on Belgium brought Britain in: it settled an argument in the British cabinet, though many ministers also feared a Germany that ruled the whole continent. Russia attacked earlier than Germany had expected, to help France. Machine guns and fast-firing guns killed men who attacked in the open in numbers that no army had expected."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "Germany sent most of its army west through Belgium, and a smaller one stopped the Russians in East Prussia. From 5 August German troops shot civilians and burned towns in Belgium and northern France: 674 people were killed in Dinant on 23 August, and from 25 August Leuven was burned with its university library and about 248 people were killed.",
+      "why": "The soldiers believed that civilians were shooting at them, as armed civilians had done in the war of 1870. The historians John Horne and Alan Kramer, who studied the archives of both sides, found that this belief was wrong: there was hardly any such resistance. Officers ordered many of the killings as punishment and to frighten others. By the end of the autumn about 6,500 civilians had been killed in Belgium and France."
+    },
+    "austria": {
+      "summary": "Austria-Hungary invaded Serbia and was thrown back at the battle of Cer. During this invasion its soldiers killed about 3,500 to 4,000 Serbian civilians, among them many in the town of Šabac and in the Mačva district.",
+      "why": "Its army was divided between Serbia and Russia and was too weak in both places. Its soldiers had been told that the Serbian population was hostile, and orders and the commanders' tolerance allowed hostages to be shot and villages to be burned. The historian Anton Holzer writes that this violence was planned at a high level and was not only the work of soldiers out of control."
+    },
+    "ottoman": {
+      "summary": "The Ottoman Empire signed a secret alliance with Germany on 2 August, called up its army and declared itself neutral. On 10 August it let two German warships, the Goeben and the Breslau, into the Dardanelles.",
+      "why": "Its leaders feared Russia and wanted a strong protector, but the ministers did not agree and the army was not ready. Britain had just taken over two new warships that it was building for the Ottoman navy, which made many people angry."
+    },
+    "france": {
+      "summary": "France attacked in Lorraine and in the Ardennes and was beaten back everywhere. About 27,000 French soldiers were killed on 22 August alone, more than on any other day in France's history.",
+      "why": "The French generals believed in fast attacks and did not expect the main German blow to come so far north. The infantry often attacked without help from its own guns."
+    },
+    "britain": {
+      "summary": "Britain declared war on 4 August, after German troops had entered Belgium. It sent a small professional army to France, which fought at Mons on 23 August and then had to retreat with the French.",
+      "why": "Britain had no large army because it relied on its navy. The war minister, Lord Kitchener, expected a long war and asked for volunteers, and hundreds of thousands came forward. The navy also began to cut Germany off from trade by sea."
+    },
+    "russia": {
+      "summary": "Russia invaded East Prussia and Austrian Galicia. In the last days of August one of its armies was surrounded at Tannenberg, and over 90,000 of its men were taken prisoner.",
+      "why": "Russia had promised France to attack early and did so before its supplies were ready. Its two armies in East Prussia did not help each other, and the Germans could listen to their radio messages. Against Austria-Hungary, further south, the Russians were winning."
+    },
+    "italy": {
+      "summary": "Italy declared itself neutral at the beginning of August.",
+      "why": "It said that its alliance with Germany and Austria-Hungary was for defence and that its allies had attacked. Its long coast also lay open to the British and French fleets, and most Italians did not want to fight."
+    }
+  },
+  "atrocity_notes": [
+    {
+      "told_in": "germany",
+      "countries": [
+        "germany",
+        "belgium",
+        "france"
+      ],
+      "text": "From 5 August the German army shot civilians and burned towns in Belgium and northern France, saying that civilians had fired on it; historians have found hardly any evidence of that. In Dinant 674 people were killed on 23 August, and in Leuven about 248 from 25 August, when the university library was burned. By the end of the autumn about 6,500 civilians had been killed."
+    },
+    {
+      "told_in": "austria",
+      "countries": [
+        "austria",
+        "serbia"
+      ],
+      "text": "During its first invasion of Serbia the Austro-Hungarian army shot hostages, burned villages and killed about 3,500 to 4,000 civilians."
+    }
+  ],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "france",
+      "britain",
+      "russia",
+      "serbia",
+      "belgium"
+    ],
+    "truces": [],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "belgium",
+      "ypres": "belgium",
+      "lille": "france",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "russia",
+      "lodz": "russia",
+      "brest_litovsk": "russia",
+      "vilna": "russia",
+      "riga": "russia",
+      "lemberg": "austria",
+      "przemysl": "austria",
+      "czernowitz": "austria",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "serbia",
+      "nish": "serbia",
+      "uskub": "serbia",
+      "bucharest": "romania",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "ottoman",
+      "trebizond": "ottoman",
+      "kars": "russia",
+      "batum": "russia",
+      "baghdad": "ottoman",
+      "basra": "ottoman",
+      "jerusalem": "ottoman",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [],
+    "us_at_war": false
+  },
+  "because": {
+    "city:brussels": "Belgium's army was far too small to stop the German armies and withdrew to Antwerp"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1914'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1914",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'German atrocities of 1914'",
+      "url": "https://en.wikipedia.org/wiki/German_atrocities_of_1914",
+      "seen": "page read",
+      "for": "Dinant 674, Leuven 248, dates; Horne and Kramer's finding that the francs-tireurs were a delusion"
+    },
+    {
+      "title": "History.com, 'Germans burn Belgian town of Louvain'",
+      "url": "https://www.history.com/this-day-in-history/August-25/germans-burn-belgian-town-of-louvain",
+      "seen": "page read",
+      "for": "Leuven from 25 August; 5,521 civilians killed in Belgium and 896 in France, about 6,400 in all; Dinant 674"
+    },
+    {
+      "title": "The Brussels Times, 'Today in History: The Rape of Belgium'",
+      "url": "https://www.brusselstimes.com/belgium-unlocked/629825/today-in-history-the-rape-of-belgium",
+      "seen": "page read",
+      "for": "about 6,500 civilians killed; it gives 612 for Dinant"
+    },
+    {
+      "title": "EBSCO Research Starters, 'Analysis: US Report on German Atrocities in Belgium'",
+      "url": "https://www.ebsco.com/research-starters/history/analysis-us-report-german-atrocities-belgium/",
+      "seen": "page read",
+      "for": "over 5,000 Belgian civilians, over 600 at Dinant, over 200 at Leuven"
+    },
+    {
+      "title": "The World of the Habsburgs (Schloss Schönbrunn), 'War crimes: the Habsburg army between soldateska and court martial'",
+      "url": "https://ww1.habsburger.net/en/chapters/war-crimes-habsburg-army-between-soldateska-and-court-martial",
+      "seen": "page read",
+      "for": "Šabac; the orders; Anton Holzer's judgement"
+    },
+    {
+      "title": "Wikipedia, 'Serbian campaign (1914)'",
+      "url": "https://en.wikipedia.org/wiki/Serbian_campaign_(1914)",
+      "seen": "page read",
+      "for": "3,500 to 4,000 Serbian civilians killed (after Alan Kramer)"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Tannenberg 1914'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/tannenberg-1914",
+      "seen": "page read",
+      "for": "over 90,000 prisoners; the radio messages; the early Russian attack"
+    },
+    {
+      "title": "Wikipedia, 'Battle of the Frontiers'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_the_Frontiers",
+      "seen": "page read",
+      "for": "75,000 French dead in August, 27,000 on 22 August"
+    },
+    {
+      "title": "Swissinfo/AFP, 'A slaughter, then oblivion, mark France's deadliest day in World War One'",
+      "url": "https://www.swissinfo.ch/eng/a-slaughter-then-oblivion-mark-france-s-deadliest-day-in-world-war-one/40561886",
+      "seen": "search summary only",
+      "for": "27,000 French dead on 22 August"
+    },
+    {
+      "title": "Wikipedia, 'Ottoman entry into World War I'",
+      "url": "https://en.wikipedia.org/wiki/Ottoman_entry_into_World_War_I",
+      "seen": "page read",
+      "for": "the alliance, the neutrality, the seized warships"
+    },
+    {
+      "title": "Wikipedia, 'Recruitment to the British Army during World War I'",
+      "url": "https://en.wikipedia.org/wiki/Recruitment_to_the_British_Army_during_World_War_I",
+      "seen": "page read",
+      "for": "Kitchener's calls for volunteers"
+    }
+  ]
+}

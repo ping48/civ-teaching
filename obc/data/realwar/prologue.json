@@ -1,0 +1,313 @@
+{
+  "steps": {
+    "blank_cheque": {
+      "label": "28 June to 4 July 1914",
+      "general": {
+        "summary": "On 28 June 1914 Gavrilo Princip, a Bosnian Serb aged nineteen, shot dead Archduke Franz Ferdinand, the heir to the throne of Austria-Hungary, and his wife Sophie in Sarajevo. Vienna soon learned that a Serbian officer had helped the group to get its weapons.",
+        "why": "Princip and his friends wanted the South Slav lands to be free of Austria-Hungary. A murder did not have to lead to a great war: there had been several crises in the Balkans since 1908, and none had become one. But each crisis had left the governments more afraid of looking weak, and by 1914 the great powers stood in two groups, with Germany and Austria-Hungary on one side and France and Russia on the other. Historians still disagree about how much the war that followed was the fault of a few governments and how much of the whole system."
+      },
+      "by_country": {
+        "germany": {
+          "summary": "Germany had become the strongest industrial country on the continent, and its army was growing.",
+          "why": "Its generals feared that Russia, which was building up its army and railways, would be too strong to beat in a few years. Some of them said that if war had to come, it had better come soon."
+        },
+        "austria": {
+          "summary": "Austria-Hungary lost the heir to its throne. Its leaders began to discuss how to act against Serbia.",
+          "why": "They believed that Serbia was stirring up the South Slavs inside the empire. The army chief, Conrad von Hötzendorf, wanted war at once, while the Hungarian prime minister, István Tisza, was against it."
+        },
+        "ottoman": {
+          "summary": "The Ottoman Empire was recovering from the Balkan Wars of 1912 and 1913, in which it had lost nearly all its land in Europe.",
+          "why": "Its leaders feared that the great powers would divide up what was left. They were looking for a strong ally to protect them."
+        },
+        "france": {
+          "summary": "France had been allied with Russia since the 1890s.",
+          "why": "France had lost a war to Germany in 1871, and Germany now had far more people. The French leaders thought that they would be alone against Germany without Russia."
+        },
+        "britain": {
+          "summary": "Britain had friendly agreements with France and Russia but no treaty that bound it to fight for them. Its government was mostly busy with Ireland, where a civil war seemed possible.",
+          "why": "Britain relied on its navy and had only a small army. It had promised in 1839, together with other powers, to protect the neutrality of Belgium."
+        },
+        "russia": {
+          "summary": "Russia saw itself as the protector of Serbia and of the other Slav peoples of the Balkans.",
+          "why": "In 1909 it had given way when Austria-Hungary took over Bosnia, and its leaders remembered this as a humiliation. At home there were many strikes, and the government feared to look weak."
+        },
+        "italy": {
+          "summary": "Italy was allied with Germany and Austria-Hungary, but many Italians saw Austria-Hungary as an old enemy.",
+          "why": "Hundreds of thousands of Italian speakers lived under Austrian rule around Trento and Trieste. The alliance was meant for defence, and it required the partners to consult each other about the Balkans."
+        }
+      }
+    },
+    "ultimatum": {
+      "label": "5 to 22 July 1914",
+      "general": {
+        "summary": "On 5 and 6 July the German Kaiser, Wilhelm II, and his chancellor, Theobald von Bethmann Hollweg, promised to support Austria-Hungary whatever it did about Serbia. This promise was later called the 'blank cheque'. For two weeks afterwards little could be seen from outside, and the Kaiser went on his yearly sailing holiday.",
+        "why": "Vienna did not dare to act alone, because Russia might come to Serbia's help. Berlin feared to lose its only firm ally, and many there thought that Russia would back down, or that a war was better now than later. Historians disagree about the promise: some see a government ready to risk a great war, and others a gamble that the quarrel would stay small. Either way, it meant that the next decision would be taken in Vienna and not in Berlin."
+      },
+      "by_country": {
+        "germany": {
+          "summary": "Germany promised Austria-Hungary its full support and urged it to act quickly.",
+          "why": "The Kaiser and his chancellor thought that a quick blow against Serbia, while Europe was still shocked by the murder, would not spread. They did not ask to approve Vienna's plans first."
+        },
+        "austria": {
+          "summary": "Austria-Hungary sent a diplomat, Count Hoyos, to Berlin and got the promise it wanted. On 7 July its ministers met to decide what to do.",
+          "why": "Most of them wanted war with Serbia. Tisza, the Hungarian prime minister, warned that Russia would join in, and he insisted that demands had to be made first."
+        },
+        "ottoman": {
+          "summary": "The Ottoman navy minister, Cemal Pasha, visited France to look for an alliance and came home without one.",
+          "why": "France did not want to offend its ally Russia, which had its own hopes for Constantinople and the straits."
+        },
+        "france": {
+          "summary": "President Raymond Poincaré and Prime Minister René Viviani travelled to Russia and arrived on 20 July.",
+          "why": "The visit had been planned before the murder. In St Petersburg the two governments assured each other that they would keep to their alliance."
+        },
+        "britain": {
+          "summary": "Britain watched and saw no great danger yet.",
+          "why": "The foreign secretary, Sir Edward Grey, had helped to settle an earlier Balkan crisis in 1912 and 1913 by working together with Germany. He hoped that this could be done again."
+        },
+        "russia": {
+          "summary": "Russia received the French leaders and warned that it would not accept an attack on Serbia's independence.",
+          "why": "Its foreign minister, Sergei Sazonov, had heard rumours that Vienna was planning something harsh."
+        },
+        "italy": {
+          "summary": "Italy let its allies know that it expected something in return if Austria-Hungary took land in the Balkans.",
+          "why": "The alliance treaty said so. But Austria-Hungary discussed its plans with Germany and not with Italy."
+        }
+      }
+    },
+    "mobilization": {
+      "label": "23 to 27 July 1914",
+      "general": {
+        "summary": "On 23 July Austria-Hungary gave Serbia a list of harsh demands with a limit of 48 hours: an ultimatum. Serbia accepted most of them but refused to let Austro-Hungarian officials take part in an inquiry on its soil, and on 25 July Vienna broke off relations. Russia decided to support Serbia and secretly began to prepare its army.",
+        "why": "The ultimatum was written so that Serbia would find it very hard to accept, because Vienna wanted a reason for war. Serbia hoped for Russian help, and its answer was careful and partly evasive; historians disagree about how much it really gave way. Russia's leaders believed that if they gave way again, as in 1909, no one would trust them any more. Britain proposed a conference of four powers, but Germany would not press Austria-Hungary to accept one."
+      },
+      "by_country": {
+        "germany": {
+          "summary": "Germany told the other powers that the quarrel concerned only Austria-Hungary and Serbia. It turned down the British idea of a conference.",
+          "why": "Berlin still hoped to keep the war small. It did not want its ally to be outvoted by other governments."
+        },
+        "austria": {
+          "summary": "Austria-Hungary delivered the ultimatum on 23 July and rejected Serbia's answer two days later. It called up the part of its army that was meant for Serbia.",
+          "why": "It waited until the French leaders had left Russia, so that France and Russia could not easily agree on an answer. Its leaders had already decided that only war would end the danger they saw in Serbia."
+        },
+        "ottoman": {
+          "summary": "On 22 July the war minister, Enver Pasha, offered Germany an alliance. The German ambassador at first turned him down.",
+          "why": "The ambassador thought that a weak ally would be a burden. The Kaiser soon ordered that the offer should be considered after all."
+        },
+        "france": {
+          "summary": "The leaders of France were at sea, on the way home from Russia, and were hard to reach.",
+          "why": "The French ambassador in St Petersburg assured Russia of French support. Historians dispute how far he went beyond his orders."
+        },
+        "britain": {
+          "summary": "Britain proposed that it, Germany, France and Italy should help to settle the quarrel. After a naval exercise its fleet was kept together.",
+          "why": "Grey thought that powers without a direct interest could find a way out. But he could not say what Britain would do in a war, because its ministers did not agree."
+        },
+        "russia": {
+          "summary": "On 24 and 25 July Russia's ministers and the Tsar decided to support Serbia. The army began secret preparations on 26 July.",
+          "why": "The country was so large that its army needed much longer to gather than others. The generals therefore wanted to begin early, though this alarmed Germany."
+        },
+        "italy": {
+          "summary": "Italy complained that it had not been consulted, and said that it was not bound to help in a war started in this way.",
+          "why": "The alliance promised help to a partner that was attacked, not to one that attacked."
+        }
+      }
+    },
+    "declarations": {
+      "label": "28 to 31 July 1914",
+      "general": {
+        "summary": "On 28 July Austria-Hungary declared war on Serbia, and the next day it shelled Belgrade. On 30 July the Tsar ordered the whole Russian army to mobilize, which means to call up its men and move them to the borders. On 31 July Germany demanded that Russia stop within twelve hours.",
+        "why": "Each army had a timetable that could not easily be changed, and each government feared to be the last one ready. Germany's plan was the most rigid: it meant beating France quickly before the slow Russian army had gathered, so for Germany mobilizing meant attacking almost at once. In the last days there were attempts to stop. Britain and Germany both spoke of a halt in Belgrade, and the Tsar once took back his order, but by then the generals were pressing hard. Historians weigh these days very differently: some stress the decisions in Vienna and Berlin, and others also stress Russia's early mobilization."
+      },
+      "by_country": {
+        "germany": {
+          "summary": "Germany declared on 31 July that war was about to break out. It sent ultimatums to Russia and to France.",
+          "why": "The chancellor had tried for a day or two to hold Vienna back, once he understood that Britain might fight. When Russia mobilized, the generals said that no more time could be lost."
+        },
+        "austria": {
+          "summary": "Austria-Hungary declared war on Serbia by telegram on 28 July. On 31 July it mobilized its whole army.",
+          "why": "Its leaders wanted the war to begin before anyone could arrange talks. Now they had to face Russia as well, although their army was not strong enough for two fronts."
+        },
+        "ottoman": {
+          "summary": "The Ottoman leaders secretly worked out a treaty with Germany against Russia.",
+          "why": "Russia was the neighbour they feared most. Britain was at the same time about to take over two warships that it had been building for the Ottoman navy and that had been paid for."
+        },
+        "france": {
+          "summary": "France told Russia that it would keep to the alliance. It held its troops about ten kilometres back from the German border. In Paris a nationalist murdered the Socialist leader Jean Jaurès, who had worked for peace.",
+          "why": "The government wanted to show its own people, and Britain, that France was not the attacker."
+        },
+        "britain": {
+          "summary": "Britain sent its fleet to its war stations but did not say what it would do.",
+          "why": "Most of the ministers were against joining a war on the continent. Germany asked Britain to promise to stay neutral, and Grey refused."
+        },
+        "russia": {
+          "summary": "The Tsar ordered general mobilization, took it back when the Kaiser wrote to him, and ordered it again on 30 July.",
+          "why": "His generals told him that mobilizing only against Austria-Hungary was not workable."
+        },
+        "italy": {
+          "summary": "Italy made no promise to fight and went on asking what it would be given.",
+          "why": "Its army was not ready and its coasts lay open to the British navy. Few Italians wanted to fight on Austria-Hungary's side."
+        }
+      }
+    }
+  },
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "france",
+      "britain",
+      "russia",
+      "serbia",
+      "belgium"
+    ],
+    "truces": [],
+    "controllers": {
+      "brussels": "belgium",
+      "antwerp": "belgium",
+      "ypres": "belgium",
+      "lille": "france",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "russia",
+      "lodz": "russia",
+      "brest_litovsk": "russia",
+      "vilna": "russia",
+      "riga": "russia",
+      "lemberg": "austria",
+      "przemysl": "austria",
+      "czernowitz": "austria",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "serbia",
+      "nish": "serbia",
+      "uskub": "serbia",
+      "bucharest": "romania",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "ottoman",
+      "trebizond": "ottoman",
+      "kars": "russia",
+      "batum": "russia",
+      "baghdad": "ottoman",
+      "basra": "ottoman",
+      "jerusalem": "ottoman",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [],
+    "us_at_war": false
+  },
+  "because": {
+    "war:germany": "it had promised to back Austria-Hungary, and its war plan meant attacking France through Belgium as soon as Russia mobilized",
+    "war:austria": "it had declared war on Serbia on 28 July 1914, sure of Germany's support",
+    "war:russia": "it had mobilized to support Serbia, and Germany declared war on it on 1 August 1914",
+    "war:france": "it was allied with Russia, and Germany declared war on it on 3 August 1914",
+    "war:britain": "Germany had invaded Belgium, whose neutrality Britain had promised to protect, and because the government feared a Germany that ruled the continent",
+    "war:serbia": "Austria-Hungary blamed it for the murder at Sarajevo and declared war on it",
+    "war:belgium": "Germany wanted to march through it to attack France, and Belgium refused",
+    "war:ottoman": "its leaders were divided and its army was not ready, although they had signed a secret alliance with Germany",
+    "war:italy": "it said that its alliance with Germany and Austria-Hungary was only for defence, and most Italians did not want to fight",
+    "war:bulgaria": "it was worn out by the Balkan Wars of 1912 and 1913 and waited to see which side would win",
+    "war:romania": "its king favoured Germany while most of its politicians favoured France, and it waited to see which side would win",
+    "war:greece": "its king and its prime minister disagreed about which side to favour",
+    "war:usa": "President Woodrow Wilson and most Americans saw the war as Europe's affair",
+    "fighting:germany": "its government still hoped to win and would not give up the land its army held",
+    "fighting:austria": "it depended on Germany and could not make peace without it",
+    "fighting:ottoman": "its leaders had tied themselves to Germany and feared that the Allies would divide up the empire",
+    "fighting:france": "German troops stood on French land, and France had promised its allies not to make peace alone",
+    "fighting:britain": "it had promised its allies not to make peace alone and would not leave Belgium in German hands",
+    "fighting:russia": "the Tsar had promised France and Britain not to make peace alone",
+    "fighting:serbia": "it was defending its own land",
+    "fighting:belgium": "its king and army fought on from the last corner of the country",
+    "government:germany": "most parties, even the Social Democrats, had agreed to support the government in wartime",
+    "government:austria": "most of its peoples still obeyed the old emperor, and the army and the police were strong",
+    "government:ottoman": "the leaders of the ruling party controlled the army and the police and allowed no opposition",
+    "government:france": "nearly all parties had joined in a 'sacred union' to defend the country",
+    "government:britain": "nearly all parties supported the war",
+    "government:russia": "the Tsar still had the army behind him, and the war had quietened the strikes for a time",
+    "government:italy": "king and parliament still had enough support"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "Wikipedia, 'July Crisis'",
+      "url": "https://en.wikipedia.org/wiki/July_Crisis",
+      "seen": "page read",
+      "for": "the course of the crisis, 28 June to 4 August; Tisza and Conrad; Hoyos in Berlin; the Tsar's orders; Grey's proposals"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Juli-Krise 1914'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/juli-krise-1914",
+      "seen": "page read",
+      "for": "the same dates; the ultimatum meant to be unacceptable; the 12-hour ultimatum to Russia"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Der Weg in den Krieg'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/weg-in-den-krieg",
+      "seen": "page read",
+      "for": "the fears of Russia's growing army; 'better now than later'"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1914'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1914",
+      "seen": "page read",
+      "for": "5-6 July, 20-23 July, 23, 25, 27, 28-31 July; Jaurès"
+    },
+    {
+      "title": "Wikipedia, 'Causes of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Causes_of_World_War_I",
+      "seen": "page read",
+      "for": "how historians disagree"
+    },
+    {
+      "title": "Stephen Van Evera, MIT course handout, 'The Origins of World War I: Part 2'",
+      "url": "https://web.mit.edu/17.423/www/Mar14.html",
+      "seen": "page read",
+      "for": "the disputed questions: what Berlin expected, the Russian mobilization"
+    },
+    {
+      "title": "Wikipedia, 'Ottoman entry into World War I'",
+      "url": "https://en.wikipedia.org/wiki/Ottoman_entry_into_World_War_I",
+      "seen": "page read",
+      "for": "Enver's offer of 22 July; Cemal in France; the two warships"
+    },
+    {
+      "title": "Wikipedia, 'Italian entry into World War I'",
+      "url": "https://en.wikipedia.org/wiki/Italian_entry_into_World_War_I",
+      "seen": "page read",
+      "for": "the alliance as defensive; not consulted; compensation in the Balkans; the open coast"
+    },
+    {
+      "title": "Wikipedia, 'Gavrilo Princip'",
+      "url": "https://en.wikipedia.org/wiki/Gavrilo_Princip",
+      "seen": "page read",
+      "for": "his age and aims; weapons from the Black Hand, with ties to Serbian military intelligence"
+    },
+    {
+      "title": "Wikipedia, 'British entry into World War I'",
+      "url": "https://en.wikipedia.org/wiki/British_entry_into_World_War_I",
+      "seen": "page read",
+      "for": "a cabinet against war until the last days"
+    },
+    {
+      "title": "Wikipedia, 'Russian entry into World War I'",
+      "url": "https://en.wikipedia.org/wiki/Russian_entry_into_World_War_I",
+      "seen": "page read",
+      "for": "the preparations of 25-26 July and the two mobilization orders"
+    },
+    {
+      "title": "1914-1918-online, Annika Mombauer, 'July Crisis 1914'",
+      "url": "https://encyclopedia.1914-1918-online.net/article/july-crisis-1914/",
+      "seen": "search summary only",
+      "for": "that the question has divided historians for a hundred years (the site did not answer when the page was opened)"
+    }
+  ]
+}

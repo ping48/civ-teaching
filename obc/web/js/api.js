@@ -37,6 +37,11 @@ export async function railway(id, unitId) {
   return request(`${gamePath(id)}/rail/${encodeURIComponent(unitId)}`);
 }
 
+/** What really happened in a month that has begun in the game, like view.realwar. */
+export async function getRealMonth(id, month) {
+  return request(`${gamePath(id)}/realwar/${encodeURIComponent(month)}`);
+}
+
 /** {events, view} */
 export async function act(id, action) {
   return request(`${gamePath(id)}/actions`, action);

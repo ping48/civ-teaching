@@ -1,0 +1,198 @@
+{
+  "date": "1914-12",
+  "general": {
+    "summary": "The Serbian army threw the Austro-Hungarians out of Serbia and won back Belgrade on 15 December, less than two weeks after losing it. On 16 December German warships shelled the English towns of Scarborough, Hartlepool and Whitby. At Christmas about 100,000 British and German soldiers stopped fighting for a day or longer, met between the trenches, sang and exchanged small gifts.",
+    "why": "The war was not over by Christmas, as many people had hoped, and neither side had a plan for a long one. All the armies had lost huge numbers of men, and the shells made in peacetime were used up. The truce at Christmas was not agreed by any government: it began with songs and shouts from trench to trench. The commanders forbade it to happen again. The governments thought instead about how to find new ways round the deadlock."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "Germany took Lodz on 6 December. Its navy shelled three towns on the English coast, where about 100 people were killed, most of them civilians.",
+      "why": "The navy hoped to draw part of the stronger British fleet into a trap. In parliament one member, the Socialist Karl Liebknecht, voted against more money for the war."
+    },
+    "austria": {
+      "summary": "Austria-Hungary took Belgrade on 2 December and was driven out of Serbia by the 15th. In Galicia it stopped the Russians at Limanowa, south-east of Cracow.",
+      "why": "Its soldiers in Serbia were exhausted, frozen and short of supplies. By the end of the year the empire had lost at least 750,000 men, killed, wounded or captured, and some estimates are higher."
+    },
+    "ottoman": {
+      "summary": "In the last days of December Enver Pasha led an attack through snowy mountains against the Russians at Sarikamish.",
+      "why": "He wanted to surround them and win back the lands lost to Russia in 1878. Many of his men had no winter clothes, and thousands froze to death on the march."
+    },
+    "france": {
+      "summary": "France began new attacks in Artois and, on 20 December, in Champagne. They gained almost nothing.",
+      "why": "Joffre wanted to keep the Germans busy and to free French land. He did not yet have the heavy guns that were needed against trenches."
+    },
+    "britain": {
+      "summary": "The shelling of its coast shocked Britain. British soldiers took part in the Christmas truce.",
+      "why": "The government used the raid to call for more volunteers. People were also angry with their own navy, which had not prevented it."
+    },
+    "russia": {
+      "summary": "Russia gave up Lodz but held Warsaw. In the Caucasus its army was attacked at Sarikamish.",
+      "why": "It was desperately short of rifles and shells. In occupied Galicia Russian officials persecuted Jews and leading Ukrainians, many of whom were arrested or sent to Russia."
+    },
+    "italy": {
+      "summary": "Italy asked Austria-Hungary for land in return for staying neutral, and its troops occupied the port of Vlorë in Albania.",
+      "why": "The alliance treaty promised Italy something if Austria-Hungary gained ground in the Balkans. Vienna did not want to give up any of its own land."
+    }
+  },
+  "atrocity_notes": [
+    {
+      "told_in": "germany",
+      "countries": [
+        "germany",
+        "britain"
+      ],
+      "text": "On 16 December German warships shelled Scarborough, Hartlepool and Whitby in England. About 100 people were killed, most of them civilians."
+    },
+    {
+      "told_in": "russia",
+      "countries": [
+        "russia",
+        "austria"
+      ],
+      "text": "In the part of Austrian Galicia that it occupied, the Russian army arrested and sent away thousands of people, above all Jews and leading Ukrainians, whom it held to be disloyal."
+    }
+  ],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "russia",
+      "serbia",
+      "belgium"
+    ],
+    "truces": [],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "russia",
+      "lodz": "germany",
+      "brest_litovsk": "russia",
+      "vilna": "russia",
+      "riga": "russia",
+      "lemberg": "russia",
+      "przemysl": "austria",
+      "czernowitz": "russia",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "serbia",
+      "nish": "serbia",
+      "uskub": "serbia",
+      "bucharest": "romania",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "ottoman",
+      "trebizond": "ottoman",
+      "kars": "russia",
+      "batum": "russia",
+      "baghdad": "ottoman",
+      "basra": "britain",
+      "jerusalem": "ottoman",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [],
+    "us_at_war": false
+  },
+  "because": {
+    "city:lodz": "the Germans attacked again in November, and the Russians, short of shells, drew back towards Warsaw",
+    "city:belgrade": "the Serbian army counter-attacked at the river Kolubara and drove the exhausted invaders out",
+    "city:cracow": "Austria-Hungary stopped the Russians at Limanowa in December 1914"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1914'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1914",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Christmas truce'",
+      "url": "https://en.wikipedia.org/wiki/Christmas_truce",
+      "seen": "page read",
+      "for": "roughly 100,000 men; the orders against it"
+    },
+    {
+      "title": "Wikipedia, 'Battle of Kolubara'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Kolubara",
+      "seen": "page read",
+      "for": "Belgrade lost and won back; frost and exhaustion"
+    },
+    {
+      "title": "History of War (J. Rickard), '15 December 1914'",
+      "url": "https://www.historyofwar.org/firstworldwar/daybyday/1914_12_15.html",
+      "seen": "page read",
+      "for": "the liberation of Belgrade; the raid on the English coast"
+    },
+    {
+      "title": "Wikipedia, 'Raid on Scarborough, Hartlepool and Whitby'",
+      "url": "https://en.wikipedia.org/wiki/Raid_on_Scarborough,_Hartlepool_and_Whitby",
+      "seen": "page read",
+      "for": "86 civilians killed (122 in another count) at Hartlepool alone in the article's figures; hence 'about 100'"
+    },
+    {
+      "title": "Wikipedia, 'Battle of Sarikamish'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Sarikamish",
+      "seen": "page read",
+      "for": "the plan, the winter, the frozen soldiers"
+    },
+    {
+      "title": "Wikipedia, 'Russian occupation of Eastern Galicia, 1914–1915'",
+      "url": "https://en.wikipedia.org/wiki/Russian_occupation_of_Eastern_Galicia,_1914–1915",
+      "seen": "page read",
+      "for": "arrests and deportations of Jews and Ukrainians"
+    },
+    {
+      "title": "Wikipedia, 'Italian entry into World War I'",
+      "url": "https://en.wikipedia.org/wiki/Italian_entry_into_World_War_I",
+      "seen": "page read",
+      "for": "Sonnino's demands of December 1914"
+    },
+    {
+      "title": "Wikipedia, 'First Battle of Champagne'",
+      "url": "https://en.wikipedia.org/wiki/First_Battle_of_Champagne",
+      "seen": "page read",
+      "for": "20 December"
+    },
+    {
+      "title": "Wikipedia, '1914 in Italy'",
+      "url": "https://en.wikipedia.org/wiki/1914_in_Italy",
+      "seen": "page read",
+      "for": "Vlorë"
+    },
+    {
+      "title": "Table of Austro-Hungarian losses (Spartacus Educational, austria-forum.org and others)",
+      "url": "https://spartacus-educational.com/FWWaustriaA.htm",
+      "seen": "search summary only",
+      "for": "750,000 casualties in 1914; other counts are higher"
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "date": "1914-10",
+  "general": {
+    "summary": "In the west each army tried to get round the northern end of the other, until the front reached the sea in Belgium. Antwerp fell to the Germans on 9 October, and a great battle began around the town of Ypres. On 29 October Ottoman warships shelled Russian ports on the Black Sea, and the Ottoman Empire was in the war.",
+    "why": "This 'race to the sea' was not really a race to the coast: both sides were looking for an open flank, a place where the enemy's line ended. When none was left, there was one unbroken front from the North Sea to Switzerland. The only way forward was then straight at trenches defended by machine guns. In Constantinople a small group around the war minister, Enver Pasha, wanted war because it hoped to win back lost land from Russia with German help. The cabinet was divided and was not asked before the ships sailed."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "Germany took Antwerp and Lille and attacked in Flanders with new divisions full of young volunteers. In Poland it advanced close to Warsaw and had to turn back.",
+      "why": "Falkenhayn wanted the harbours on the Channel, through which Britain supplied its army. The new divisions had been trained for only a few weeks."
+    },
+    "austria": {
+      "summary": "Austria-Hungary went forward again for a short time and reached its besieged fortress of Przemyśl, but then lost ground once more.",
+      "why": "It could now attack only when German troops helped it. Thousands of its Ruthenian citizens were locked up in camps such as Thalerhof near Graz, where about a third of roughly 7,000 prisoners died of typhus in the following winter."
+    },
+    "ottoman": {
+      "summary": "On 29 October Ottoman ships under a German admiral, Wilhelm Souchon, attacked Odessa, Sevastopol and other Russian ports.",
+      "why": "Enver Pasha had arranged the attack with the Germans. Ministers who wanted peace were faced with a war that had already begun, and the grand vizier threatened to resign but stayed."
+    },
+    "france": {
+      "summary": "France fought beside the British and Belgians to hold the line in Flanders. Lille was lost to the Germans on 12 and 13 October.",
+      "why": "Lille and the occupied north held much of France's coal and industry. About two million French people now lived under German military rule."
+    },
+    "britain": {
+      "summary": "The British army moved north to Flanders and met the main German attack at Ypres.",
+      "why": "It stood there to protect the ports on the Channel. If they had been lost, supplies and new troops could have reached France only by a much longer way."
+    },
+    "russia": {
+      "summary": "Russia stopped the German advance near Warsaw. At the end of the month its ports on the Black Sea were shelled by Ottoman ships.",
+      "why": "Russia had more men than its enemies in Poland and moved armies to the Vistula in time. War with the Ottoman Empire now shut its main sea route for trade, and it needed yet another army in the Caucasus."
+    },
+    "italy": {
+      "summary": "Italy began to spend more money on its army, which was short of guns, uniforms and trained officers.",
+      "why": "The government did not want to be caught unready, whichever side it might have to face. The war against Libya in 1911 and 1912 had used up much of its equipment."
+    }
+  },
+  "atrocity_notes": [
+    {
+      "told_in": "austria",
+      "countries": [
+        "austria"
+      ],
+      "text": "Austria-Hungary interned thousands of its own Ruthenian (Ukrainian) citizens on suspicion of siding with Russia. In the camp of Thalerhof about a third of some 7,000 prisoners died of typhus in the winter of 1914-15."
+    }
+  ],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "russia",
+      "serbia",
+      "belgium"
+    ],
+    "truces": [],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "russia",
+      "lodz": "russia",
+      "brest_litovsk": "russia",
+      "vilna": "russia",
+      "riga": "russia",
+      "lemberg": "russia",
+      "przemysl": "austria",
+      "czernowitz": "austria",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "serbia",
+      "nish": "serbia",
+      "uskub": "serbia",
+      "bucharest": "romania",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "ottoman",
+      "trebizond": "ottoman",
+      "kars": "russia",
+      "batum": "russia",
+      "baghdad": "ottoman",
+      "basra": "ottoman",
+      "jerusalem": "ottoman",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [],
+    "us_at_war": false
+  },
+  "because": {
+    "war:ottoman": "a group around the war minister, Enver Pasha, wanted to win back land from Russia with German help and sent the fleet to attack Russian ports",
+    "city:antwerp": "heavy German guns destroyed its forts",
+    "city:lille": "the French had few troops there when the front moved north",
+    "city:ypres": "British, French and Belgian troops held on there to protect the Channel ports",
+    "city:calais": "the German attack was stopped at Ypres and on the flooded land by the river Yser",
+    "city:czernowitz": "the Russians had moved troops north to defend Poland",
+    "city:warsaw": "Russia brought armies to the Vistula in time and drove back the first German advance"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1914'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1914",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Wettlauf zum Meer 1914'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/wettlauf-zum-meer-1914",
+      "seen": "page read",
+      "for": "Falkenhayn's aim; Antwerp on 9 October; the flooding at Nieuwpoort"
+    },
+    {
+      "title": "Wikipedia, 'Race to the Sea'",
+      "url": "https://en.wikipedia.org/wiki/Race_to_the_Sea",
+      "seen": "page read",
+      "for": "flanking moves, not a race to the coast"
+    },
+    {
+      "title": "Wikipedia, 'Siege of Antwerp (1914)'",
+      "url": "https://en.wikipedia.org/wiki/Siege_of_Antwerp_(1914)",
+      "seen": "page read",
+      "for": "the forts and the surrender of 9 October"
+    },
+    {
+      "title": "Wikipedia, 'Black Sea raid'",
+      "url": "https://en.wikipedia.org/wiki/Black_Sea_raid",
+      "seen": "page read",
+      "for": "Enver, Souchon, the divided cabinet, 29 October"
+    },
+    {
+      "title": "Wikipedia, 'German occupation of north-east France during World War I'",
+      "url": "https://en.wikipedia.org/wiki/German_occupation_of_north-east_France_during_World_War_I",
+      "seen": "page read",
+      "for": "about two million inhabitants"
+    },
+    {
+      "title": "Wikipedia, 'Battle of the Vistula River'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_the_Vistula_River",
+      "seen": "page read",
+      "for": "the advance towards Warsaw and the retreat"
+    },
+    {
+      "title": "Wikipedia, 'Thalerhof internment camp'",
+      "url": "https://en.wikipedia.org/wiki/Thalerhof_internment_camp",
+      "seen": "page read",
+      "for": "a third of roughly 7,000 internees died of typhus (general wiki only)"
+    },
+    {
+      "title": "Wikipedia, 'Duchy of Bukovina'",
+      "url": "https://en.wikipedia.org/wiki/Duchy_of_Bukovina",
+      "seen": "page read",
+      "for": "Czernowitz changing hands; that it was retaken about 21 October comes from a search summary of a history of its Jewish community"
+    }
+  ]
+}

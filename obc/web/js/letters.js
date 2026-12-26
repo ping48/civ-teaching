@@ -2,6 +2,7 @@
 // over the map on which the letters of a month arrive.
 
 import { button, byId, element, monthName } from "./dom.js";
+import { realWarButton } from "./realwar.js";
 
 const COMPOSITE = "Composite character \u2013 written for this game in the spirit of real letters "
   + "and diaries";
@@ -36,7 +37,8 @@ export function letterPaper(letter) {
     element("div", { className: "words" }, ...text.split("\n\n").map((part) =>
       element("p", {}, part))),
     month ? element("p", { className: "real-context" },
-      `What was happening: see "In the real war", ${monthName(month)}.`) : "",
+      `What was really happening ${month === letter.date ? "this month" : "then"}: `,
+      realWarButton(`See "In the real war", ${monthName(month)}`, month)) : "",
     element("footer", {},
       element("p", {}, COMPOSITE),
       quotation ? element("p", {}, `Real words quoted here: ${quotation.source}`) : ""));

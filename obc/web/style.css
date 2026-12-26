@@ -206,6 +206,7 @@ select { padding: 0.35em; font: inherit; }
 .paper .words { font: 1.1rem/1.6 Georgia, "Times New Roman", serif; }
 .paper .words p { margin: 0 0 0.75em; white-space: pre-line; }
 .paper .real-context { margin: 12px 0 0; padding: 6px 12px; border-left: 5px solid #3d5a73; background: #e2e9ee; font: 0.95rem/1.4 Georgia, "Times New Roman", serif; }
+.paper .real-context button { padding: 0.1em 0.5em; background: #f3f7fa; }
 .paper footer { margin-top: 16px; padding-top: 8px; border-top: 1px solid var(--line); color: var(--faded); font-size: 0.82rem; }
 .paper footer p { margin: 0 0 4px; }
 .paper.notice { margin: 14px; padding: 18px 26px 10px; border: 2px solid var(--ink); outline: 1px solid var(--ink); outline-offset: 3px; background: #ecebe4; }
@@ -238,9 +239,37 @@ select { padding: 0.35em; font: inherit; }
 /* Real history never looks like the game's own news. */
 .real-war, .measure .real { border-left: 5px solid #3d5a73; background: #e2e9ee; }
 .real-war { margin: 18px 0; padding: 12px 16px; font-family: Georgia, "Times New Roman", serif; }
-#story .real-war h2 { margin-top: 0; }
+#story .real-war h2, .real-war h2 { margin-top: 0; }
+.real-war h2 { color: #26455e; }
+.real-war h2:focus { outline: none; }
+.real-war h2 span { display: block; font-size: 0.88em; font-weight: 400; }
+#panels .real-war h3, #story .real-war h3, .real-war h3 { margin: 0.9em 0 0.3em; color: #26455e; }
+.real-war li { margin-bottom: 0.5em; padding-left: 10px; border-left: 2px solid #8ba4b8; }
+.real-war details { margin: 0 0 0.7em; }
+.real-war details summary { width: max-content; color: #26455e; font-weight: 600; cursor: pointer; }
+.real-war details p { margin: 0.3em 0 0; }
+.real-war button { background: #f3f7fa; }
 .measure .real { padding: 2px 10px; }
-#real-war .real-war { max-height: 220px; margin: 0; overflow-y: auto; }
+#real-war .real-war { max-height: 235px; margin: 0; overflow-y: auto; font-size: 0.95rem; }
+/* Whatever is scrolled into view, it keeps saying what it is. */
+#real-war { position: relative; }
+#real-war .real-war h2 { position: sticky; top: -12px; margin: -12px 0 0.4em; padding: 10px 0 4px; background: #e2e9ee; }
+#real-war > button { position: absolute; top: 8px; right: 22px; padding: 0.1em 0.6em; font-size: 0.88rem; background: #f3f7fa; }
+.deciding #real-war { display: none; }
+
+#real-war-card {
+  width: min(700px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  border: 1px solid #26455e;
+  background: #e2e9ee;
+  color: var(--ink);
+  box-shadow: 0 10px 40px rgb(47 42 34 / 45%);
+}
+#real-war-card::backdrop { background: rgb(47 42 34 / 40%); }
+#real-war-card .real-war { margin: 0; padding: 20px 28px 8px; font-size: 1.08rem; line-height: 1.55; }
+#real-war-card > .error { padding: 20px 28px 0; }
+#real-war-card .buttons { justify-content: flex-end; padding: 10px 28px 16px; }
 
 #tooltip {
   position: fixed;

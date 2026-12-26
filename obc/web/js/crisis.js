@@ -2,6 +2,7 @@
 
 import { button, element, listed, monthName } from "./dom.js";
 import { inText } from "./places.js";
+import { realWarPanel } from "./realwar.js";
 
 /** What the other powers did in the step before this one, as far as the player heard. */
 export function newsOfTheLastStep({ country, events }) {
@@ -86,6 +87,9 @@ export function crisisPage(view, choose) {
           `${consequences.join(". ")}.`) : "",
       ], () => choose(option.id)));
     })),
+    realWarPanel(view.realwar, view.you.name, element("p", { className: "hint" },
+      "This is what had really happened before this step. In your game it may have gone another "
+      + "way.")),
   ];
 }
 

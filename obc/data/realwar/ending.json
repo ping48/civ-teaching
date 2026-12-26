@@ -1,0 +1,127 @@
+{
+  "war": {
+    "label": "How the real war ended",
+    "general": {
+      "summary": "The fighting in the west stopped at eleven o'clock on 11 November 1918. Between nine and eleven million soldiers were dead, and several million civilians had died of violence, hunger and disease. The German, Austro-Hungarian, Russian and Ottoman empires all came to an end during the war or in the years just after it.",
+      "why": "The Central Powers were worn out. Their soldiers and people were hungry, their allies gave up one after another in the autumn of 1918, and American troops were arriving in France in great numbers. The treaty with Germany, signed at Versailles in June 1919, made it give up land, pay for damage and accept responsibility for the war. Many Germans thought this unjust. Historians disagree about how far the treaties led to the next world war and how far later decisions did."
+    },
+    "by_country": {
+      "germany": {
+        "summary": "Germany asked for an armistice, a stop to the fighting, in October 1918. In November revolution broke out, the Kaiser gave up his throne, and Germany became a republic.",
+        "why": "Its army was being driven back and its people were hungry. Germany lost Alsace and Lorraine to France and much land in the east to the new Poland. The army's leaders let civilian politicians sign the armistice and were quick to blame them for the defeat, which was not true."
+      },
+      "austria": {
+        "summary": "Austria-Hungary fell apart in October and November 1918. In its place stood Austria, Hungary and Czechoslovakia, and other parts went to Poland, Romania, Yugoslavia and Italy.",
+        "why": "Hunger and four years of losses had destroyed the empire's hold on its peoples. When it was clear that the war was lost, the leaders of the Czechs, Poles, South Slavs and Hungarians set up their own states. Emperor Karl gave up his part in the government on 11 November."
+      },
+      "ottoman": {
+        "summary": "The Ottoman Empire signed an armistice at Mudros on 30 October 1918. It lost all its Arab lands, and Allied troops occupied Constantinople.",
+        "why": "Its armies in Palestine and Syria had been defeated, and Bulgaria's surrender had cut it off from Germany. Turkish nationalists under Mustafa Kemal refused to accept the first peace treaty and won a war against Greece, and in 1923 Turkey became a republic. At least 600,000 Armenians, and by many estimates a million or more, had been killed or had died in the genocide of 1915 and 1916."
+      },
+      "france": {
+        "summary": "France won back Alsace and Lorraine. About 1.4 million of its soldiers were dead, and much of the north lay in ruins.",
+        "why": "Most of the fighting in the west had taken place on French land. That helps to explain why France demanded so much from Germany in the peace treaty: it wanted to be sure that it would not be invaded again."
+      },
+      "britain": {
+        "summary": "Britain ended the war on the winning side, with about 750,000 dead from the United Kingdom and some 200,000 from the rest of its empire.",
+        "why": "It had lost no land and took control of Palestine and Iraq. But it was deep in debt, above all to the United States, and in Ireland a war for independence began in 1919."
+      },
+      "russia": {
+        "summary": "Russia had left the war in March 1918, after two revolutions. While the rest of Europe celebrated the armistice, it was in the middle of a civil war.",
+        "why": "The Bolsheviks under Lenin had promised peace, bread and land and seized power in November 1917. The civil war and the hunger that followed killed millions of people. Finland, Poland and the Baltic countries became independent."
+      },
+      "italy": {
+        "summary": "Italy ended the war on the winning side and gained Trento, Trieste and other land. About 650,000 of its soldiers had died.",
+        "why": "In 1915 it had been promised more than it got, and nationalists spoke of a 'mutilated victory'. Anger over this, poverty and fear of revolution helped Benito Mussolini and his Fascists to take power in 1922."
+      }
+    }
+  },
+  "peace_1914": {
+    "label": "1914 to 1918",
+    "general": {
+      "summary": "In the real summer of 1914 no one stepped back in time. Austria-Hungary declared war on Serbia on 28 July, Germany declared war on Russia on 1 August and on France on 3 August, and Britain declared war on Germany on 4 August. The war lasted until 11 November 1918 and cost the lives of nine to eleven million soldiers and several million civilians.",
+      "why": "No single step made the war certain, but each one made the next harder to avoid. Germany promised Austria-Hungary its support whatever it did, Austria-Hungary chose war with Serbia, Russia called up its army to protect Serbia, and Germany's war plan then meant an attack on France through Belgium. Every government feared that giving way would cost it its friends or its power, and none of them understood how long and how terrible the war would be. Historians still disagree about how to share out the responsibility. Many give the largest part to the leaders in Vienna and Berlin, and others stress that all the great powers took risks."
+    }
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Waffenstillstand 1918'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/waffenstillstand-1918",
+      "seen": "page read",
+      "for": "the German request, the armistice of 11 November, the army leaders shifting the blame"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Juli-Krise 1914'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/juli-krise-1914",
+      "seen": "page read",
+      "for": "the declarations of war of 1914"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1918'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1918",
+      "seen": "page read",
+      "for": "the end of the war and the revolution"
+    },
+    {
+      "title": "Wikipedia, 'Treaty of Versailles'",
+      "url": "https://en.wikipedia.org/wiki/Treaty_of_Versailles",
+      "seen": "page read",
+      "for": "its terms; the debate about it"
+    },
+    {
+      "title": "Wikipedia, 'Dissolution of Austria-Hungary'",
+      "url": "https://en.wikipedia.org/wiki/Dissolution_of_Austria-Hungary",
+      "seen": "page read",
+      "for": "the successor states; Karl's declaration of 11 November"
+    },
+    {
+      "title": "Wikipedia, 'Armistice of Mudros'",
+      "url": "https://en.wikipedia.org/wiki/Armistice_of_Mudros",
+      "seen": "page read",
+      "for": "30 October 1918; the occupation of Constantinople; Lausanne 1923"
+    },
+    {
+      "title": "Wikipedia, 'Partition of the Ottoman Empire'",
+      "url": "https://en.wikipedia.org/wiki/Partition_of_the_Ottoman_Empire",
+      "seen": "page read",
+      "for": "the mandates"
+    },
+    {
+      "title": "Wikipedia, 'World War I casualties'",
+      "url": "https://en.wikipedia.org/wiki/World_War_I_casualties",
+      "seen": "page read",
+      "for": "military and civilian dead"
+    },
+    {
+      "title": "Wikipedia, 'Causes of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Causes_of_World_War_I",
+      "seen": "page read",
+      "for": "how historians disagree"
+    },
+    {
+      "title": "United States Holocaust Memorial Museum, 'The Armenian Genocide (1915-16): Overview'",
+      "url": "https://encyclopedia.ushmm.org/content/en/article/the-armenian-genocide-1915-16-overview",
+      "seen": "page read",
+      "for": "at least 664,000 and possibly as many as 1.2 million Armenian dead; other estimates are higher"
+    },
+    {
+      "title": "Wikipedia, 'Mutilated victory'",
+      "url": "https://en.wikipedia.org/wiki/Mutilated_victory",
+      "seen": "page read",
+      "for": "what Italy had been promised and what it got"
+    },
+    {
+      "title": "Wikipedia, 'Russian Civil War'",
+      "url": "https://en.wikipedia.org/wiki/Russian_Civil_War",
+      "seen": "page read",
+      "for": "7 to 12 million deaths and casualties, mostly civilians"
+    },
+    {
+      "title": "Wikipedia, 'Irish War of Independence'",
+      "url": "https://en.wikipedia.org/wiki/Irish_War_of_Independence",
+      "seen": "page read",
+      "for": "1919"
+    }
+  ]
+}

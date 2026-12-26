@@ -19,7 +19,7 @@ from starlette.types import Scope
 
 import obc.bots  # noqa: F401 -- lets the computer powers answer offers
 from obc.bots.bot import crisis_choice, take_bot_turn
-from obc.engine import movement, turn
+from obc.engine import movement, realwar, turn
 from obc.engine.actions import IllegalAction, apply_action, parse_action
 from obc.engine.content import load_json
 from obc.engine.fog import visible_hexes
@@ -135,6 +135,18 @@ def create_app(store: Store) -> FastAPI:
         if state.phase != "war":
             return []
         return movement.rail_destinations(state, unit, visible_hexes(state, state.player))
+
+    @app.get("/api/games/{game_id}/realwar/{month}")
+    def real_month(game_id: str, month: str) -> dict:
+        """What really happened in a month that has begun in the game, as the view tells it
+        of the current one. The differences are only known for now, and left empty."""
+        with lock(game_id):
+            state = load(game_id)
+        if month not in realwar.months() or state.phase == "crisis":
+            raise Refused(404, "There is no account of that month.")
+        if month > state.date:
+            raise Refused(404, "That month has not come yet.")
+        return realwar.realwar_for(month, state.player) | {"divergences": []}
 
     @app.post("/api/games/{game_id}/actions")
     def act(game_id: str, action: dict) -> dict:

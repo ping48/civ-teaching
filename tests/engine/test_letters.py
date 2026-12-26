@@ -654,3 +654,62 @@ def test_end_turn_brings_letters():
     end_turn(state, lambda state, country: None)
     assert letters_for_player(state)
     assert all(one["date"] == "1914-08" for one in letters_for_player(state))
+
+
+# The pointer to the real war
+
+
+def delivered(country, enemy, date, monkeypatch):
+    """What the country's people have been sent by the end of this month, as the player gets it."""
+    spare_everyone(monkeypatch)
+    state = at_war(country, enemy)
+    state.date = date
+    close(state)
+    return state
+
+
+def ottoman_august(date, country):
+    """A stand-in for the data: one atrocity, that of August 1915."""
+    return (date, country) == ("1915-08", "ottoman")
+
+
+@pytest.mark.parametrize("country, enemy, date, pointer", [
+    ("ottoman", "russia", "1915-08", "1915-08"),
+    ("ottoman", "russia", "1914-12", None),
+    ("britain", "germany", "1915-08", None),
+])
+def test_a_letter_from_a_month_with_an_atrocity_points_to_the_real_war(
+        monkeypatch, country, enemy, date, pointer):
+    monkeypatch.setattr(letters.realwar, "has_atrocity_concerning", ottoman_august)
+    received = letters_received(delivered(country, enemy, date, monkeypatch))
+    assert received and {one["see_realwar"] for one in received} == {pointer}
+
+
+def test_the_pointer_is_stored_with_the_letter_and_survives_saving(monkeypatch):
+    monkeypatch.setattr(letters.realwar, "has_atrocity_concerning", ottoman_august)
+    state = delivered("ottoman", "russia", "1915-08", monkeypatch)
+    # Whatever is written about the month later, a letter once delivered stays as it is.
+    monkeypatch.setattr(letters.realwar, "has_atrocity_concerning", lambda date, country: False)
+    again = GameState.from_dict(json.loads(json.dumps(state.to_dict())))
+    assert {one["see_realwar"] for one in letters_received(again)} == {"1915-08"}
+
+
+def test_a_letter_of_1914_from_a_german_soldier_points_to_the_real_august(monkeypatch):
+    received = letters_received(delivered("germany", "france", "1914-08", monkeypatch))
+    assert received and all(one["see_realwar"] == "1914-08" for one in received)
+
+
+def test_a_pointer_set_by_hand_goes_before_the_months_own(monkeypatch):
+    monkeypatch.setattr(letters.realwar, "has_atrocity_concerning", lambda date, country: True)
+    state = at_war("ottoman", "russia")
+    state.date = "1917-10"
+    [salma] = [p for p in people().values() if p["id"] == "salma_nahhas"]
+    letters._send(state, salma, [], "salma_nahhas_any6", "letter", "A page has come.")
+    assert letters_received(state)[0]["see_realwar"] == "1915-08"
+
+
+def test_an_official_notice_points_nowhere(monkeypatch):
+    monkeypatch.setattr(letters.realwar, "has_atrocity_concerning", lambda date, country: True)
+    state = at_war("germany", "france")
+    letters._send_notice(state, people()[pair("germany")[0]], [])
+    assert letters_received(state)[0]["see_realwar"] is None

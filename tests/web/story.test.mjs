@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { howItBegan, newsOfTheLastStep, optionConsequences } from "../../obc/web/js/crisis.js";
-import { REAL_WAR_CAME, warsLeft } from "../../obc/web/js/ending.js";
+import { REAL_FIGURES, warsLeft } from "../../obc/web/js/ending.js";
 
 const NAMES = { germany: "Germany", austria: "Austria-Hungary", ottoman: "Ottoman Empire",
   france: "France", britain: "Britain", russia: "Russia", italy: "Italy", serbia: "Serbia" };
@@ -94,7 +94,7 @@ test("a peace of 1914 does not hide a war that a small country is in", () => {
 });
 
 test("the real figures are said to cover the country's own part in the war", () => {
-  assert.match(REAL_WAR_CAME, /figures below for the real country cover its whole part in that war\.$/);
+  assert.match(REAL_FIGURES, /figures below for the real country cover its whole part in the real war\.$/);
   // Italy came in only in 1915, and Russia left before the end.
-  assert.doesNotMatch(REAL_WAR_CAME, /all of those years/);
+  assert.doesNotMatch(REAL_FIGURES, /19\d\d/); // the history itself comes from the server
 });

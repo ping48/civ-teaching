@@ -1,0 +1,191 @@
+{
+  "date": "1914-09",
+  "general": {
+    "summary": "Between 5 and 12 September French and British armies stopped the Germans at the river Marne, east of Paris, and pushed them back to the river Aisne. There both sides began to dig trenches. In the east the Russians were driven out of East Prussia, but they took Lemberg and most of Austrian Galicia.",
+    "why": "The German soldiers had marched for a month, were worn out and had run ahead of their supplies. Two of their armies drifted apart, and French and British troops moved into the gap. France could bring men from other parts of the front by train, while the Germans had to walk. Historians disagree about whether the German plan could ever have worked, and about how much its commanders spoiled it by changing it. The failure mattered greatly either way, because Germany now had the war on two fronts that it had tried to avoid."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "Germany's armies retreated from the Marne, and General Falkenhayn took the place of Moltke as commander. Its troops went on killing civilians and burning villages in northern France in the first days of the month, and on 19 September their shells set the cathedral of Reims on fire.",
+      "why": "Moltke had lost touch with his armies and lost his nerve. The government did not tell the public that the plan had failed. In secret the chancellor's office listed what Germany would demand after victory, including control over Belgium."
+    },
+    "austria": {
+      "summary": "Austria-Hungary lost Lemberg on 3 September and had to retreat far to the west. Its army lost over 300,000 men in Galicia, killed, wounded or captured.",
+      "why": "Its commander, Conrad, had attacked the larger Russian army while part of his own was still on the way from Serbia. Many experienced officers were lost, and they could not be replaced. In the retreat soldiers and military courts executed many civilians, above all Ruthenians (Ukrainians), whom they suspected of helping Russia."
+    },
+    "ottoman": {
+      "summary": "The Ottoman government, still neutral, announced the end of the 'capitulations', the old treaties that gave foreigners special rights. At the end of the month the Dardanelles were closed to all ships.",
+      "why": "The European powers were at war and could not stop it. Closing the straits cut Russia off from its easiest sea route to its allies."
+    },
+    "france": {
+      "summary": "France won the battle of the Marne at a cost of about 250,000 dead, wounded and missing. The government had left Paris for Bordeaux on 2 September.",
+      "why": "The French commander, Joseph Joffre, stayed calm in the retreat and moved troops by rail to where they were needed. But the Germans kept much of the industrial north and east."
+    },
+    "britain": {
+      "summary": "The small British army took part in the battle of the Marne and in the fighting on the Aisne. On 5 September Britain, France and Russia promised each other not to make peace alone.",
+      "why": "Each of the three feared that one of the others might leave the war if it was offered good terms. The promise made the alliance firmer, and it also made an early peace harder."
+    },
+    "russia": {
+      "summary": "Russia drove the Austrians out of eastern Galicia and began to surround the fortress of Przemyśl. In East Prussia it was beaten again, at the Masurian Lakes.",
+      "why": "Russia had many more men than Austria-Hungary in Galicia. In East Prussia the Germans were better led and could move their troops quickly by rail."
+    },
+    "italy": {
+      "summary": "Italy stayed neutral. A noisy minority began to call for war against Austria-Hungary, while most people wanted peace.",
+      "why": "The German defeat at the Marne showed that the Central Powers might not win. That made it easier for Italy's leaders to think of changing sides."
+    }
+  },
+  "atrocity_notes": [
+    {
+      "told_in": "germany",
+      "countries": [
+        "germany",
+        "france",
+        "belgium"
+      ],
+      "text": "In the first days of September German troops still shot civilians and burned villages in northern France. In August and September together they killed about 900 civilians in France and more than 5,500 in Belgium."
+    },
+    {
+      "told_in": "austria",
+      "countries": [
+        "austria"
+      ],
+      "text": "As it retreated through Galicia, the Austro-Hungarian army hanged or shot many of the empire's own civilians, above all Ruthenians (Ukrainians), on suspicion of helping Russia. The numbers are uncertain and run into the thousands."
+    }
+  ],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "france",
+      "britain",
+      "russia",
+      "serbia",
+      "belgium"
+    ],
+    "truces": [],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "belgium",
+      "ypres": "belgium",
+      "lille": "france",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "russia",
+      "lodz": "russia",
+      "brest_litovsk": "russia",
+      "vilna": "russia",
+      "riga": "russia",
+      "lemberg": "russia",
+      "przemysl": "austria",
+      "czernowitz": "russia",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "serbia",
+      "nish": "serbia",
+      "uskub": "serbia",
+      "bucharest": "romania",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "ottoman",
+      "trebizond": "ottoman",
+      "kars": "russia",
+      "batum": "russia",
+      "baghdad": "ottoman",
+      "basra": "ottoman",
+      "jerusalem": "ottoman",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [],
+    "us_at_war": false
+  },
+  "because": {
+    "city:paris": "French and British armies stopped the Germans at the river Marne in September 1914",
+    "city:reims": "the Germans gave the city up after the battle of the Marne and dug in just outside it",
+    "city:verdun": "its ring of forts held and the Germans went round it",
+    "city:nancy": "French troops beat off the German attacks on the hills east of the city",
+    "city:lemberg": "the Russian armies in Galicia were much larger than the Austro-Hungarian ones",
+    "city:czernowitz": "the Austro-Hungarian army had to withdraw from the east of the empire",
+    "city:konigsberg": "the German army in East Prussia defeated the Russians at Tannenberg and the Masurian Lakes",
+    "city:cracow": "the Russian advance through Galicia did not get that far",
+    "city:warsaw": "the Germans had sent most of their army to the west"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1914'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1914",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Marne 1914'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/marne",
+      "seen": "page read",
+      "for": "the gap of about 40 km between two German armies; the retreat to the Aisne"
+    },
+    {
+      "title": "Wikipedia, 'First Battle of the Marne'",
+      "url": "https://en.wikipedia.org/wiki/First_Battle_of_the_Marne",
+      "seen": "page read",
+      "for": "casualties (250,000 French, 12,733 British, 298,000 German estimated); exhaustion; Joffre's use of the railways"
+    },
+    {
+      "title": "Wikipedia, 'Battle of Galicia'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Galicia",
+      "seen": "page read",
+      "for": "Austro-Hungarian losses: 324,000 (Buttar) to about 420,000 (Herwig); Lemberg"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Septemberprogramm 1914'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/innenpolitik/septemberprogramm",
+      "seen": "page read",
+      "for": "the secret war aims of 9 September"
+    },
+    {
+      "title": "The World of the Habsburgs, 'War crimes: the Habsburg army between soldateska and court martial'",
+      "url": "https://ww1.habsburger.net/en/chapters/war-crimes-habsburg-army-between-soldateska-and-court-martial",
+      "seen": "page read",
+      "for": "executions of the empire's own civilians; estimates of 11,400 to 36,000 condemned early in the war"
+    },
+    {
+      "title": "History.com, 'Germans burn Belgian town of Louvain'",
+      "url": "https://www.history.com/this-day-in-history/August-25/germans-burn-belgian-town-of-louvain",
+      "seen": "page read",
+      "for": "5,521 civilians killed in Belgium, 896 in France"
+    },
+    {
+      "title": "Wikipedia, 'Capitulations of the Ottoman Empire'",
+      "url": "https://en.wikipedia.org/wiki/Capitulations_of_the_Ottoman_Empire",
+      "seen": "page read",
+      "for": "their abolition on 8 or 9 September"
+    },
+    {
+      "title": "History of War (J. Rickard), '3 September 1914'",
+      "url": "https://www.historyofwar.org/firstworldwar/daybyday/1914_09_03.html",
+      "seen": "page read",
+      "for": "the fall of Lemberg"
+    }
+  ]
+}

@@ -17,6 +17,7 @@ Every number is in rules.json -> people.
 
 from random import Random
 
+from obc.engine import realwar
 from obc.engine.combat import nearest_city
 from obc.engine.content import load_json, load_rules
 from obc.engine.fog import visible_hexes
@@ -64,7 +65,8 @@ def assign_people(state: GameState) -> None:
             "awaits_mourning": False,  # the news of the death is not yet answered
             "tags": [],  # of the last month
             "untold": [],  # tags of the first month's battle, which the first letter left out
-            "inbox": [],  # what has been sent: {"letter", "turn", "date", "place", "near"}
+            # what has been sent: {"letter", "turn", "date", "place", "near", "see_realwar"}
+            "inbox": [],
         }
         if person["role"] == "soldier":
             _join_army(state, person, person["starts_with"])
@@ -124,7 +126,7 @@ def letters_received(state: GameState) -> list[dict]:
                 "turn": sent["turn"], "date": sent["date"], "place": sent["place"],
                 "text": source["text"].format(**_fillings(person, sent)),
                 "composite": True, "quotation": source.get("quotation"),
-                "see_realwar": source.get("see_realwar"),
+                "see_realwar": sent.get("see_realwar"),
             })
     return sorted(received, key=lambda one: (one["turn"], one["kind"] == "notice",
                                              one["role"] == "soldier"))
@@ -404,9 +406,22 @@ def _send(state: GameState, person: dict, month: list[Event], letter: str, kind:
         unit = state.units.get(record["unit"])
         place = f"{'at the front ' if unit and _is_at_front(state, unit) else ''}near {near}"
     record["inbox"].append({"letter": letter, "turn": state.turn, "date": state.date,
-                            "place": place, "near": near})
+                            "place": place, "near": near,
+                            "see_realwar": _real_month(state, person, letter)})
     return Event(kind, state.turn, [person["country"]], text,
                  {"person": person["id"], "letter": letter})
+
+
+def _real_month(state: GameState, person: dict, letter: str) -> str | None:
+    """The month of real history that the letter card points to: the one its record names, or
+    its own if the country committed or suffered an atrocity in it. The letter says nothing
+    of that, and must not stand alone. An official notice is not written by anyone."""
+    if letter == NOTICE:
+        return None
+    named = next(one.get("see_realwar") for one in letters_of(person) if one["id"] == letter)
+    if named or not realwar.has_atrocity_concerning(state.date, person["country"]):
+        return named
+    return state.date
 
 
 def _scene(state: GameState, record: dict, month: list[Event]) -> Hex:

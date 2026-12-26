@@ -8,7 +8,7 @@ judgement only once the game is over.
 from hashlib import sha256
 from math import ceil
 
-from obc.engine import crisis, economy, homefront, judgement, letters, research
+from obc.engine import crisis, economy, homefront, judgement, letters, realwar, research
 from obc.engine.actions import why_not_entrench, why_not_stop
 from obc.engine.content import load_json, load_rules, policies_of
 from obc.engine.fog import view_for
@@ -92,7 +92,7 @@ def game_view(state: GameState) -> dict:
         "letters": letters.letters_for_player(state),
         "letters_received": letters.letters_received(state),
         "people": _people(state),
-        "realwar": None,
+        "realwar": _realwar(state),
         "decisions": _decisions(state),
         "proposals": [p for p in state.proposals if player in (p["from"], p["to"])],
         "research": _research(state),
@@ -140,6 +140,18 @@ def visible_events(state: GameState, events: list[Event]) -> list[dict]:
             seen.append({"kind": event.kind, "turn": event.turn, "text": event.text,
                          "data": data})
     return seen
+
+
+def _realwar(state: GameState) -> dict:
+    """What really happened: up to this step of the crisis, in this month of the war, or at
+    the end; and where the player's war has gone another way."""
+    if state.phase == "crisis":
+        account = realwar.prologue_for(state, state.player)
+    elif state.phase == "ended":
+        account = realwar.ending_for(state, state.player)
+    else:
+        account = realwar.realwar_for(state.date, state.player)
+    return account | {"divergences": realwar.divergences(state, state.player)}
 
 
 def _people(state: GameState) -> list[dict]:

@@ -8,7 +8,7 @@ from fastapi.testclient import TestClient
 
 from obc.bots.bot import crisis_choice, take_bot_turn
 from obc.__main__ import main
-from obc.engine import crisis, economy, homefront, naval, turn
+from obc.engine import crisis, economy, homefront, letters, naval, realwar, turn
 from obc.engine.actions import apply_action, parse_action
 from obc.engine.fog import visible_hexes
 from obc.engine.hexgrid import neighbors
@@ -62,7 +62,7 @@ def test_create_then_view_is_crisis_for_chosen_country(client):
     assert (view["phase"], view["country"], view["turn"]) == ("crisis", "france", 0)
     assert view["crisis"]["options"] and view["crisis"]["chosen"] is None
     assert view["letters"] == view["letters_received"] == view["people"] == []
-    assert view["realwar"] is None
+    assert view["realwar"]["label"] == "28 June to 4 July 1914"  # what came before the first step
     assert view["events"] == [] and view["decisions"] == [] and view["proposals"] == []
     assert [g["id"] for g in client.get("/api/games").json()] == [game_id]
 
@@ -854,3 +854,68 @@ def test_a_soldier_is_not_reported_dead_before_the_notice_comes(client, store):
     view = client.post(f"/api/games/{game_id}/end-turn", json={"turn": view["turn"]}).json()["view"]
     assert view["people"][0]["alive"] is False
     assert view["letters"][-1]["kind"] == "notice"
+
+
+# In the real war
+
+
+def real_months(client, game_id, *dates) -> list:
+    return [client.get(f"/api/games/{game_id}/realwar/{date}") for date in dates]
+
+
+def test_the_view_tells_of_the_real_war_in_each_part_of_the_game(client, store):
+    game_id = new_game(client, "ottoman")
+    view = to_war(client, store, game_id)
+    account = realwar.realwar_for("1914-08", "ottoman")
+    assert view["realwar"] == account | {"divergences": []}
+    state = store.load(game_id)
+    state.cities["paris"].controller = "germany"
+    state.date = "1914-10"
+    assert any("Paris" in text for text in game_view(state)["realwar"]["divergences"])
+    state.phase, state.ending = "ended", "player_stopped"
+    assert game_view(state)["realwar"]["label"] == "How the real war ended"
+    state.ending = "peace_1914"
+    ended = game_view(state)["realwar"]
+    assert "28 July" in ended["general"]["summary"] and ended["divergences"] == []
+
+
+def test_each_step_of_the_crisis_brings_its_own_real_history(client, store):
+    game_id = new_game(client)
+    labels = []
+    while store.load(game_id).phase == "crisis":
+        labels.append(client.get(f"/api/games/{game_id}").json()["realwar"]["label"])
+        client.post(f"/api/games/{game_id}/actions", json=historical(store.load(game_id)))
+    assert len(set(labels)) == 4
+
+
+def test_a_past_month_can_be_read_and_a_coming_one_cannot(client, store):
+    game_id = new_game(client, "ottoman")
+    assert real_months(client, game_id, "1914-08")[0].status_code == 404  # not begun yet
+    to_war(client, store, game_id)
+    state = store.load(game_id)
+    state.date = "1914-10"
+    store.save(game_id, state)
+    past, now, coming, before, nonsense = real_months(
+        client, game_id, "1914-08", "1914-10", "1914-11", "1914-07", "..%2Fprologue")
+    assert past.json() == realwar.realwar_for("1914-08", "ottoman") | {"divergences": []}
+    assert now.status_code == 200
+    for refused in (coming, before, nonsense):
+        assert refused.status_code == 404
+    assert "has not come yet" in coming.json()["error"]
+
+
+def test_a_letter_of_1917_leads_to_the_real_august_of_1915(client, store):
+    """The pointer on a page of Salma's diary, from the store to the text."""
+    game_id = new_game(client, "ottoman")
+    to_war(client, store, game_id)
+    state = store.load(game_id)
+    state.date, state.turn = "1917-10", 39
+    letters._send(state, letters.people()["salma_nahhas"], [], "salma_nahhas_any6", "letter", "A page.")
+    store.save(game_id, state)
+    received = client.get(f"/api/games/{game_id}").json()["letters_received"]
+    pointer = next(one["see_realwar"] for one in received if one["letter"] == "salma_nahhas_any6")
+    [account] = real_months(client, game_id, pointer)
+    assert account.status_code == 200 and account.json()["label"] == "August 1915"
+    if "1915-08" in realwar._written():
+        told = account.json()["yours"]
+        assert "Armenian" in told["summary"] + told["why"]

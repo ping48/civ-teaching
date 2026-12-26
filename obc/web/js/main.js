@@ -14,7 +14,8 @@ import { canAct, describeArmy, holderOf, homeOf, placeName, sameHex, unitAt } fr
 import { describeSelection } from "./selection.js";
 import { createPanels } from "./panels.js";
 import { awaitsOrders } from "./panels/strip.js";
-import { realWarPanel } from "./realwar.js";
+import { closeRealWar, isReadingRealWar, openRealWar, READ_REAL_WAR, realWarButton,
+  realWarPanel } from "./realwar.js";
 import { openStart } from "./start.js";
 
 const FIGURES = [
@@ -56,6 +57,7 @@ async function openFromAddress() {
   underWay = null; // an order for a game that was left is no longer waited for
   clearNotice();
   closeLetters();
+  closeRealWar();
   showTooltip(null);
   byId("game").hidden = true;
   byId("page").hidden = true;
@@ -271,9 +273,34 @@ function focusHeading() {
 
 function showDrawer() {
   panels.render(view, Boolean(underWay));
-  byId("real-war").replaceChildren(realWarPanel(view.realwar));
+  showRealWar();
   byId("page").inert = Boolean(underWay);
   showSelection();
+}
+
+/** Draw it again only when it has changed, so as not to fold up what is being read. */
+function showRealWar() {
+  const box = byId("real-war");
+  const account = view.phase === "war" ? JSON.stringify([gameId, view.realwar]) : "";
+  if (box.dataset.account === account) return;
+  box.dataset.account = account;
+  box.replaceChildren(...(account ? [realWarPanel(view.realwar, view.you.name),
+    realWarButton("Read larger", view.date)] : []));
+}
+
+/** Open the account of any month so far, over a letter if one is open. */
+async function readRealWar(month) {
+  if (view.phase === "war" && month === view.date) {
+    openRealWar(realWarPanel(view.realwar, view.you.name));
+    return;
+  }
+  const id = gameId;
+  try {
+    const account = await api.getRealMonth(id, month);
+    if (gameId === id) openRealWar(realWarPanel(account, view.you.name));
+  } catch (error) {
+    if (gameId === id) openRealWar(element("p", { className: "error" }, error.message));
+  }
 }
 
 /** Describe in the drawer what is picked. */
@@ -323,10 +350,11 @@ function clearNotice() {
 
 // ---- Keys and buttons
 
+document.addEventListener(READ_REAL_WAR, ({ detail }) => readRealWar(detail));
 byId("end-turn").addEventListener("click", (event) => panels.askToEnd({ clicks: event.detail }));
 
 document.addEventListener("keydown", (event) => {
-  if (!view || isReading()) return;
+  if (!view || isReading() || isReadingRealWar()) return;
   const control = event.target.closest("button, a, input, select");
   const action = keyAction({
     key: event.key,

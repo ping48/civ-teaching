@@ -1,0 +1,184 @@
+{
+  "date": "1914-11",
+  "general": {
+    "summary": "The first battle of Ypres ended in the middle of the month without a breakthrough, and winter came over a front that hardly moved again for more than three years. Russia, Britain and France declared war on the Ottoman Empire. Britain declared the whole North Sea a war zone and tightened its blockade, which means that it stopped ships carrying goods to Germany.",
+    "why": "At Ypres both sides ran out of men and shells before either could win. Britain could not beat Germany quickly on land, so it used its navy to cut off food and raw materials. Many experts in international law held that food for civilians should not be stopped, and neutral countries protested. Britain answered that Germany had broken the law first, and Germany in turn used the blockade to justify its own war against merchant ships. The Sultan called on all Muslims to join a holy war against the Allies, but few outside the empire followed him."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "Germany lost about 80,000 men, killed, wounded or missing, around Ypres, among them many young volunteers, and gave up the attack there. In Poland it attacked again towards Lodz.",
+      "why": "At Langemarck about 2,000 soldiers were killed on 10 November. The army's report made a heroic story of it, and that story hid how badly the attack had been prepared."
+    },
+    "austria": {
+      "summary": "Austria-Hungary invaded Serbia for the third time in three months. In Galicia the Russians came close to Cracow and surrounded Przemyśl again.",
+      "why": "Its general in the south, Potiorek, wanted to repair his earlier defeats. His men went into the mountains in winter without enough supplies."
+    },
+    "ottoman": {
+      "summary": "The Ottoman Empire was now at war with Russia, Britain and France. British and Indian troops landed at the head of the Persian Gulf and took Basra around 22 November.",
+      "why": "The empire was large, had few railways and had to defend borders in the Caucasus, Mesopotamia, Palestine and at the straits all at once."
+    },
+    "france": {
+      "summary": "France held its line in Flanders and the east. Its losses since August were far higher than any army had expected.",
+      "why": "The army had begun the war with costly attacks in the open. Now it faced an enemy dug in on French soil, and its leaders felt that they had to attack in order to drive him out."
+    },
+    "britain": {
+      "summary": "At Ypres the old professional British army was largely used up, with about 54,000 dead, wounded and missing. Britain took Basra to protect the oil fields in nearby Persia, which supplied its navy.",
+      "why": "The new armies of volunteers were still being trained and would not be ready for months. Until then troops from India helped to hold the line in France."
+    },
+    "russia": {
+      "summary": "Russia fought the Germans around Lodz and marched into the Ottoman Empire in the Caucasus, where it was soon stopped.",
+      "why": "The Russian army was running short of shells and rifles. Its factories could not make enough, and the way for supplies through the Black Sea was closed."
+    },
+    "italy": {
+      "summary": "In Italy a new government was formed, still under Antonio Salandra, with Sidney Sonnino as foreign minister.",
+      "why": "The old cabinet had quarrelled over the cost of the army. Sonnino began to look at what each side might offer."
+    }
+  },
+  "atrocity_notes": [
+    {
+      "told_in": "britain",
+      "countries": [
+        "britain",
+        "germany"
+      ],
+      "text": "Britain declared the North Sea a war zone and began to stop even food on its way to Germany. Over the whole war hunger and the illnesses it brought killed several hundred thousand German civilians; estimates run from about 300,000 to 763,000."
+    }
+  ],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "russia",
+      "serbia",
+      "belgium"
+    ],
+    "truces": [],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "russia",
+      "lodz": "russia",
+      "brest_litovsk": "russia",
+      "vilna": "russia",
+      "riga": "russia",
+      "lemberg": "russia",
+      "przemysl": "austria",
+      "czernowitz": "russia",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "serbia",
+      "nish": "serbia",
+      "uskub": "serbia",
+      "bucharest": "romania",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "ottoman",
+      "trebizond": "ottoman",
+      "kars": "russia",
+      "batum": "russia",
+      "baghdad": "ottoman",
+      "basra": "britain",
+      "jerusalem": "ottoman",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [],
+    "us_at_war": false
+  },
+  "because": {
+    "city:basra": "British and Indian troops landed there to protect the oil fields of nearby Persia",
+    "city:czernowitz": "the Russians had won back the upper hand in Galicia",
+    "city:cracow": "the Russian armies were at the end of their strength when they came near it"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1914'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1914",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'First Battle of Ypres'",
+      "url": "https://en.wikipedia.org/wiki/First_Battle_of_Ypres",
+      "seen": "page read",
+      "for": "German casualties about 80,000; British 54,105 at Ypres"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Langemarck 1914'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/langemarck-1914",
+      "seen": "page read",
+      "for": "over 2,000 killed on 10 November; the legend"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Seeblockade'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/seeblockade",
+      "seen": "page read",
+      "for": "2 November; the breach of international law; hunger"
+    },
+    {
+      "title": "Wikipedia, 'Blockade of Germany (1914–1919)'",
+      "url": "https://en.wikipedia.org/wiki/Blockade_of_Germany_(1914–1919)",
+      "seen": "page read",
+      "for": "food as contraband; the dispute over 763,000 and 424,000 deaths"
+    },
+    {
+      "title": "Wikipedia, 'World War I casualties'",
+      "url": "https://en.wikipedia.org/wiki/World_War_I_casualties",
+      "seen": "page read",
+      "for": "the estimate of about 300,000 deaths from the blockade (Winter)"
+    },
+    {
+      "title": "Wikipedia, 'Mesopotamian campaign'",
+      "url": "https://en.wikipedia.org/wiki/Mesopotamian_campaign",
+      "seen": "page read",
+      "for": "Basra and the oil fields"
+    },
+    {
+      "title": "Wikipedia, 'Ottoman Empire in World War I'",
+      "url": "https://en.wikipedia.org/wiki/Ottoman_Empire_in_World_War_I",
+      "seen": "page read",
+      "for": "the call to holy war, 11 and 14 November"
+    },
+    {
+      "title": "Wikipedia, '1914 in Italy'",
+      "url": "https://en.wikipedia.org/wiki/1914_in_Italy",
+      "seen": "page read",
+      "for": "the cabinet's quarrel over army spending, 31 October"
+    },
+    {
+      "title": "Wikipedia, 'Salandra II Cabinet'",
+      "url": "https://en.wikipedia.org/wiki/Salandra_II_Cabinet",
+      "seen": "page read",
+      "for": "the new government of 5 November"
+    }
+  ]
+}
