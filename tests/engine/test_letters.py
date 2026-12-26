@@ -744,6 +744,27 @@ def test_a_letter_of_1914_from_a_german_soldier_points_to_the_real_august(monkey
     assert received and all(one["see_realwar"] == "1914-08" for one in received)
 
 
+@pytest.mark.parametrize("country, enemy, date, pointer", [
+    ("ottoman", "russia", "1915-08", "1915-08"),
+    ("germany", "france", "1915-05", "1915-05"),  # the Lusitania
+    ("italy", "austria", "1915-08", None),
+])
+def test_the_real_data_decide_which_letters_point_to_their_month(
+        monkeypatch, country, enemy, date, pointer):
+    received = letters_received(delivered(country, enemy, date, monkeypatch))
+    assert received and {one["see_realwar"] for one in received} == {pointer}
+
+
+def test_a_letter_from_an_older_save_has_the_pointer_of_its_record():
+    """Before pointers were stored with a letter, the inbox had no such entry."""
+    state = at_war("ottoman", "russia")
+    state.date = "1917-10"
+    letters._send(state, people()["salma_nahhas"], [], "salma_nahhas_any6", "letter", "A page has come.")
+    [sent] = [one for one in state.people["salma_nahhas"]["inbox"]]
+    del sent["see_realwar"]
+    assert letters_received(state)[0]["see_realwar"] == "1915-08"
+
+
 def test_a_pointer_set_by_hand_goes_before_the_months_own(monkeypatch):
     monkeypatch.setattr(letters.realwar, "has_atrocity_concerning", lambda date, country: True)
     state = at_war("ottoman", "russia")

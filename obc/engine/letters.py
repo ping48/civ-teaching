@@ -127,7 +127,8 @@ def letters_received(state: GameState) -> list[dict]:
                 "turn": sent["turn"], "date": sent["date"], "place": sent["place"],
                 "text": source["text"].format(**_fillings(person, sent)),
                 "composite": True, "quotation": source.get("quotation"),
-                "see_realwar": sent.get("see_realwar"),
+                # A game saved before the pointer was stored has only what the record says.
+                "see_realwar": sent.get("see_realwar", source.get("see_realwar")),
             })
     return sorted(received, key=lambda one: (one["turn"], one["kind"] == "notice",
                                              one["role"] == "soldier"))
