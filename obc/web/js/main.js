@@ -94,7 +94,8 @@ async function order(send, report = notify, monthEnded = false) {
   try {
     const { events, view: changed } = await send(id);
     if (underWay !== mine) return;
-    const sameMonth = view.phase === "war" && changed.turn === view.turn;
+    const sameMonth = view.phase === "war" && changed.phase === "war"
+      && changed.turn === view.turn; // else a page or the feed tells the news
     show(changed);
     if (monthEnded) openLetters(view.letters);
     if (!sameMonth && view.phase === "war") panels.open("month");
