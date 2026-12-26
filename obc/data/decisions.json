@@ -308,7 +308,7 @@
        {"id": "rest_only", "label": "Improve leave and food, and pardon everyone", "effects": {"army_morale": 9, "food": -2, "stability": -3}},
        {"id": "discipline_only", "label": "Rely on military courts and change nothing else", "effects": {"army_morale": -4, "stability": 1, "will": -3}}],
      "review": "unreviewed",
-     "sources": ["May-June 1917: mutinies spread through many French divisions after the Aisne offensive", "15 May 1917: General Pétain takes command; he improves leave and food and limits attacks, while military courts pass several hundred death sentences", "Most of the death sentences of 1917 were not carried out: counts of the executions run from about 30 (Rolland) to 43 or more (Pedroncini) (web-checked)"]},
+     "sources": ["May-June 1917: mutinies spread through many French divisions after the Aisne offensive", "15 May 1917: General Pétain takes command; he improves leave and food and limits attacks, while military courts pass several hundred death sentences", "Most of the death sentences of 1917 were not carried out: counts of the executions run from about 26 to 50 (web-checked)"]},
     {"id": "france_stockholm", "country": "france", "from": "1917-06", "until": "1917-08",
      "condition": {"at_war": true},
      "title": "A peace conference in Stockholm",
