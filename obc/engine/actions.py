@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 
-from obc.engine import combat, crisis, diplomacy, economy, homefront, movement, research
+from obc.engine import combat, crisis, diplomacy, economy, homefront, judgement, movement, research
 from obc.engine.content import NEUTRAL, SEA, load_rules
 from obc.engine.fog import visible_hexes
 from obc.engine.hexgrid import Hex, distance
@@ -420,6 +420,7 @@ def why_not_stop(state: GameState, country: str) -> str | None:
 
 def _stop(state: GameState, country: str) -> Event:
     _check(why_not_stop(state, country))
+    judgement.record_month(state)
     state.phase, state.ending = "ended", "player_stopped"
     return Event("player_stopped", state.turn, ["*"],
                  f"The story of {state.countries[country].in_text()} ends here, with the country "

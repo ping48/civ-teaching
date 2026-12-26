@@ -11,7 +11,7 @@
     },
     "austria": {
       "summary": "Austro-Hungarian troops occupied the south of Ukraine and took grain there.",
-      "why": "The people in Vienna were still hungry, because there were too few trains and the Ukrainian peasants hid their grain. Peasants who resisted were punished severely."
+      "why": "The people in Vienna were still hungry, because there were too few trains and the Ukrainian peasants hid their grain."
     },
     "ottoman": {
       "summary": "By the treaty with Russia the Ottoman Empire was to get Kars, Ardahan and Batum, which it had lost in 1878. Its troops took back Erzurum on 12 March; as they advanced they killed Armenians, and retreating Armenian units killed Muslims.",
@@ -61,7 +61,7 @@
         "austria",
         "russia"
       ],
-      "text": "German and Austro-Hungarian troops occupied Ukraine and took grain there. They punished peasants who resisted."
+      "text": "German and Austro-Hungarian troops occupied Ukraine and took grain there."
     }
   ],
   "facts": {

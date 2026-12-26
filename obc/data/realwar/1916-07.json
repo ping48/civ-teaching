@@ -1,7 +1,7 @@
 {
   "date": "1916-07",
   "general": {
-    "summary": "On 1 July the British and French attacked on the river Somme in northern France; on that one day the British army had 57,470 casualties, men killed, wounded or missing, and 19,240 of them were dead. In the Syrian desert the Ottoman government had the camps around Deir ez-Zor emptied, and gendarmes and armed bands began to murder the Armenians who were still alive there. It was the last great wave of the Armenian genocide, and by the end of the year it had killed about 200,000 people.",
+    "summary": "On 1 July the British and French attacked on the river Somme in northern France; on that one day the British army had 57,470 casualties, men killed, wounded or missing, and 19,240 of them were dead. In the Syrian desert the Ottoman government had the camps around Deir ez-Zor emptied, and gendarmes and armed bands murdered the Armenians who were still alive there. It was the last great wave of the Armenian genocide, and by the end of the year it had killed about 200,000 people.",
     "why": "The British had fired for a week and believed that the German trenches were destroyed. But many shells did not explode, few were of the right kind to reach deep shelters, and the barbed wire was often uncut. The Germans came up from their shelters and shot down the attackers, many of whom had been told to walk forward in lines. Further south the French and some British units had more guns for each metre of front and reached their goals. The battle went on, because the generals wanted to wear the German army down and to help Verdun, and in that it partly succeeded; historians still disagree about whether it was worth the price."
   },
   "by_country": {
@@ -14,7 +14,7 @@
       "why": "German officers took over the command of more and more of its front. Its army needed the help, but many Austro-Hungarian officers felt humiliated."
     },
     "ottoman": {
-      "summary": "At Deir ez-Zor the new governor, Salih Zeki, had the Armenians in the camps led out in groups, and from the end of July gendarmes and armed bands murdered them along the river Khabur, women and children too. With them the genocide killed most of the empire's Armenians: historians count between 600,000 and 1.5 million dead, commonly about a million or more.",
+      "summary": "At Deir ez-Zor the new governor, Salih Zeki, had the Armenians in the camps led out in groups, and gendarmes and armed bands murdered them, above all from the end of July, along the river Khabur, women and children too. With them the genocide killed most of the empire's Armenians: historians count between 600,000 and 1.5 million dead, commonly about a million or more.",
       "why": "The government in Constantinople gave the order to clear the camps. An earlier governor, Ali Suad, had tried to feed and house people, and the government had moved him away. The Turkish state rejects the word genocide and says that the deportations were a wartime measure; most historians of the subject and more than thirty governments use it. Further north-east the Russians took the town of Erzincan."
     },
     "france": {
@@ -40,7 +40,7 @@
         "ottoman"
       ],
       "genocide": true,
-      "text": "In July the Ottoman governor of Deir ez-Zor, Salih Zeki, began to have the camps emptied. From the end of the month gendarmes and armed bands under his orders murdered the Armenians along the river Khabur. By the end of the year they had killed about 200,000 people. In the whole genocide most historians count between 600,000 and 1.5 million dead."
+      "text": "In July the Ottoman governor of Deir ez-Zor, Salih Zeki, began to have the camps emptied. Gendarmes and armed bands under his orders murdered the Armenians along the river Khabur, above all from the end of the month. By the end of the year they had killed about 200,000 people. In the whole genocide most historians count between 600,000 and 1.5 million dead."
     },
     {
       "countries": [
@@ -205,6 +205,12 @@
       "url": "https://genocide-museum.am/eng/28_April_20.php",
       "seen": "passages read",
       "for": "appointed on 26 April 1916; about 192,750 killed; his sentence of 1920"
+    },
+    {
+      "title": "Armenian National Institute, 'Chronology of the Armenian Genocide'",
+      "url": "https://www.armenian-genocide.org/1916-1.html",
+      "seen": "page read",
+      "for": "21 May 1916: 16,500 people of one convoy already reported killed on the Khabur, so the killing there did not begin in July"
     }
   ]
 }

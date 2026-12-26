@@ -122,7 +122,7 @@ def game_view(state: GameState) -> dict:
     if state.phase == "ended":
         verdict = judgement.judge(state, player)
         view["verdict"] = {"country": verdict.country, "measures": verdict.measures,
-                           "summary": verdict.summary}
+                           "how_it_fought": verdict.how_it_fought, "summary": verdict.summary}
     return view
 
 

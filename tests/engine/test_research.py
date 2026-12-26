@@ -4,6 +4,7 @@ from obc.engine import economy, research
 from obc.engine.actions import SetQueue, SetResearch, apply_action, parse_action
 from obc.engine.combat import offensive_modifier, resolve_attack
 from obc.engine.content import load_json, load_rules
+from obc.engine.dates import month_after
 from obc.engine.research import available_techs, effect_total, month_end_research
 from tests.helpers import refused, tiny_state, war_start
 
@@ -25,11 +26,6 @@ def home(*, industry=40):
 
 def months(state, count, country="germany"):
     return [e for _ in range(count) for e in month_end_research(state, country)]
-
-
-def next_month(date):
-    year, month = map(int, date.split("-"))
-    return f"{year + month // 12}-{month % 12 + 1:02d}"
 
 
 def test_tree_is_valid():
@@ -148,7 +144,7 @@ def test_offensive_research_reaches_the_breakthrough_level_in_early_1918(country
             chosen = next(t for t in order if t not in nation.research_done)
             apply_action(state, country, SetResearch(chosen))
         month_end_research(state, country)
-        state.date = next_month(state.date)
+        state.date = month_after(state.date)
     reached = state.date  # the first month the country fights with it
 
     assert "1917-12" <= reached <= "1918-04"
@@ -257,7 +253,7 @@ def test_months_to_finish_agrees_with_what_happens():
         months_taken = 0
         while tech_id not in s.countries["germany"].research_done:
             month_end_research(s, "germany")
-            s.date = next_month(s.date)
+            s.date = month_after(s.date)
             months_taken += 1
         assert months_taken == expected > 1
 

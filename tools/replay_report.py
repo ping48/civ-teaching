@@ -13,10 +13,10 @@ from obc.bots.bot import crisis_choice, respond_to_proposal, take_bot_turn
 from obc.engine import diplomacy
 from obc.engine.content import load_json, load_lines
 from obc.engine.hexgrid import Hex, offset_to_axial
+from obc.engine.realwar import CENTRAL
 from obc.engine.state import GameState
 from obc.engine.turn import continue_crisis, end_turn, new_game
 
-CENTRAL = {"germany", "austria", "ottoman", "bulgaria"}
 WEST_LAND = "GFL"  # letters of map_owners.txt: Germany, France, Belgium
 WEST_LAST_COL = 17  # of the map; German land further east is not the western front
 

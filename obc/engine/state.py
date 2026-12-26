@@ -15,6 +15,11 @@ def in_text(name: str, at_start: bool = False) -> str:
     return f"{'The' if at_start else 'the'} {name}"
 
 
+def listed(names: list[str]) -> str:
+    """\"A\", \"A and B\" or \"A, B and C\"."""
+    return names[0] if len(names) == 1 else f"{', '.join(names[:-1])} and {names[-1]}"
+
+
 @dataclass
 class Tile:
     terrain: str  # a letter of map.txt: . sea, p plain, f forest, h hills, m mountain, s marsh, d desert
@@ -90,6 +95,8 @@ class Country:
     blockaded_months: int = 0  # without a break
     has_fought: bool = False  # has been belligerent at some time in this game
     fighting_at_month_start: bool = False
+    # Everyone it has been at war with at some time in this month.
+    enemies_this_month: set[str] = field(default_factory=set)
 
     def in_text(self, at_start: bool = False) -> str:
         return in_text(self.name, at_start)
@@ -146,6 +153,9 @@ class GameState:
     deserted_months: dict[str, int] = field(default_factory=dict)
     minor_rules_fired: list[str] = field(default_factory=list)  # ids of minors.json rules
     secret_alliances: list[str] = field(default_factory=list)  # "a|b" of allies who hide it
+    # For each month of the war that is over, what the player's country did in it: "at_war" and
+    # "attacked", and "beside": country that fought beside it -> men it lost in that month
+    months_of_war: list[dict] = field(default_factory=list)
     # Length of events when End Turn was last pressed, or before the last step of the
     # crisis: from there on is what the player has not read yet.
     events_at_end_turn: int = 0
@@ -194,7 +204,7 @@ class GameState:
         for name, kind in (("cities", City), ("units", Unit)):
             d[name] = {i: kind(**v | {"hex": tuple(v["hex"])}) for i, v in d[name].items()}
         d["countries"] = {
-            i: Country(**v | {name: set(v[name]) for name in _COUNTRY_SETS})
+            i: Country(**v | {name: set(v.get(name, ())) for name in _COUNTRY_SETS})
             for i, v in d["countries"].items()
         }
         d["events"] = [Event(**e) for e in d["events"]]
@@ -202,7 +212,7 @@ class GameState:
 
 
 _COUNTRY_SETS = ("at_war_with", "allies", "research_done", "ceasefires",
-                 "cities_lost", "cities_taken")
+                 "cities_lost", "cities_taken", "enemies_this_month")
 
 
 def pair_key(a: str, b: str) -> str:

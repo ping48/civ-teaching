@@ -4,11 +4,12 @@ The real figures are in outcomes.json, the weights in rules.json -> judgement.
 The player hears of all this only when the game is over.
 """
 
-from calendar import month_name
+from collections import Counter
 from collections.abc import Callable
 from dataclasses import dataclass
 
 from obc.engine.content import load_json, load_rules
+from obc.engine.dates import month_in_words
 from obc.engine.state import GameState
 
 _HUNGER = [  # each level as a value, and as what "your people" did
@@ -30,6 +31,7 @@ class Verdict:
     # "sentence". The values: men lost; hunger from 0 to 4; cities held, more or
     # fewer than in 1914; whether the government survived.
     measures: list[dict]
+    how_it_fought: str | None  # beside those it fought with; None if there is nothing to say
     summary: str
     rank_value: float  # hidden, for comparing games later; never shown
 
@@ -41,8 +43,71 @@ def judge(state: GameState, country: str) -> Verdict:
     real = load_json("outcomes.json")["countries"][country]
     measures = [_dead(state, country, real), _hunger(state, country, real),
                 _territory(state, country, real), _government(state, country, real)]
-    return Verdict(country, measures, _summarize(state, country, measures),
+    return Verdict(country, measures, _how_it_fought(state, country), _summarize(state, country, measures),
                    _rank_value(country, *measures))
+
+
+def record_month(state: GameState) -> None:
+    """Note what the player's country has done in this month. To be called when the month's
+    fighting is over, before the losses of the next are counted from here."""
+    enemies = state.countries[state.player].enemies_this_month
+    state.months_of_war.append({
+        "at_war": bool(enemies),
+        "attacked": any(event.kind == "battle" and event.turn == state.turn
+                        and event.data["attacker"] == state.player for event in state.events),
+        "beside": {other.id: other.dead_military - other.dead_military_at_month_start
+                   for other in state.countries.values()
+                   if other.id not in enemies | {state.player}
+                   and other.enemies_this_month & enemies}})
+
+
+def _how_it_fought(state: GameState, country: str) -> str | None:
+    """How often the country's armies attacked while it was at war, and what those who fought
+    beside it lost. It describes and does not judge."""
+    months = state.months_of_war
+    # A game saved before this was recorded has gaps, of which nothing true can be said.
+    if state.ending == "peace_1914" or country != state.player or len(months) != state.turn:
+        return None
+    at_war = sum(month["at_war"] for month in months)
+    attacked = sum(month["attacked"] for month in months)
+    if not at_war:
+        return f"Your country was not at war in any of the {_months(len(months))} of this game."
+    if at_war == 1:
+        text = ("Your country was at war for 1 month, and its armies "
+                f"{'attacked' if attacked else 'made no attack'}.")
+    else:
+        how_often = ("made no attack in the" if not attacked
+                     else "attacked in every one of the" if attacked == at_war
+                     else f"attacked in {attacked} of the")
+        text = f"Your armies {how_often} {at_war} months your country was at war."
+
+    beside = Counter()
+    for month in months:
+        beside.update(month["beside"])
+    own = _about(state.countries[country].dead_military)
+    if not beside:
+        return f"{text} No other country fought beside it. It lost {own}."
+    [(most, its_dead)] = beside.most_common(1)
+    name = state.countries[most].in_text()
+    if len(beside) == 1:
+        others = f"{name}, fighting beside you, lost {_about(its_dead)}"
+    else:
+        others = f"the countries fighting beside you lost {_about(beside.total())}"
+        if its_dead:
+            others += f", {name} the most with {_about(its_dead)}"
+    return f"{text} In that time {others}; your own country lost {own}."
+
+
+def _months(count: int) -> str:
+    return "1 month" if count == 1 else f"{count} months"
+
+
+def _about(men: int) -> str:
+    if not men:
+        return "no men"
+    rounded = round(men, -3)
+    return (f"about {rounded / 1_000_000:.1f} million men" if rounded >= 1_000_000
+            else f"about {rounded:,} men")
 
 
 def _measure(key: str, label: str, yours: int, real: int, better: bool,
@@ -71,8 +136,7 @@ def _hunger(state: GameState, country: str, real: dict) -> dict:
                      _hunger_level(country, real["hunger_dead"]))
     sentence = f"Your people {_HUNGER[level][1]}."
     if level:
-        months = "1 month" if nation.hunger_months == 1 else f"{nation.hunger_months} months"
-        sentence += (f" Food was short for {months}, and hunger and the illnesses it brings "
+        sentence += (f" Food was short for {_months(nation.hunger_months)}, and hunger and the illnesses it brings "
                      f"killed about {nation.dead_civilian:,} people.")
     return _measure("hunger", "Hunger at home", level, really, level < really,
                     lambda value: _HUNGER[value][0],
@@ -127,8 +191,7 @@ def _government(state: GameState, country: str, real: dict) -> dict:
 
 
 def _summarize(state: GameState, country: str, measures: list[dict]) -> str:
-    year, month = state.date.split("-")
-    date = f"{month_name[int(month)]} {year}"
+    date = month_in_words(state.date)
     parts = [{
         "peace_1914": "The great powers stepped back in the summer of 1914, and the great war "
                       "did not come.",

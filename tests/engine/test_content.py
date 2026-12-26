@@ -266,15 +266,19 @@ def test_disputed_cities_have_their_1914_owners():
 
 
 @pytest.mark.parametrize("did", ["italy_unready_army", "italy_article_seven",
-                                 "italy_message_to_london", "ottoman_straits"])
+                                 "italy_message_to_london", "italy_two_offers", "ottoman_straits"])
 def test_what_a_neutral_government_really_did_had_its_price_at_home(did):
     entry = _decision({"decisions.json": load_json("decisions.json")}, did)
     home = {"will", "stability", "munitions", "food", "army_morale", "manpower"}
     real = next(o for o in entry["options"] if o.get("historical"))
-    assert min(value for key, value in real["effects"].items() if key in home) < 0
+    at_home = {key: value for key, value in real["effects"].items() if key in home}
+    if "secret" in real["label"]:  # nobody at home is told
+        assert not at_home
+    else:
+        assert min(at_home.values()) < 0
     # Staying out is never made to look worse for people at home than the road to war.
     if entry["country"] == "italy":
         others = [o["effects"].get("will", 0) for o in entry["options"] if not o.get("historical")]
-        assert max(others) >= real["effects"].get("will", 0)
+        assert max(others) >= real["effects"].get("will", 0) <= 0
     # The game may have gone another way: no decision can take this war for granted.
     assert "at war with Serbia" not in entry["text"]

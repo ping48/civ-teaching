@@ -35,6 +35,7 @@ def test_every_field_that_starts_empty_survives_saving():
     s = build_start_state("france", 1)
     s.unrestricted_since, s.us_war_since, s.proposals_made = 30, 32, 4
     s.ceasefire_notices = {"austria|italy": 3}
+    s.months_of_war = [{"at_war": True, "attacked": False, "beside": {"britain": 3000}}]
     s.ceasefire_notices_by = {"austria|italy": "italy"}
     s.ceasefire_causes = {"austria|italy": "austria", "france|italy": None}
     s.deserted_months = {"italy|austria|germany": 1}
@@ -46,6 +47,7 @@ def test_every_field_that_starts_empty_survives_saving():
     france.decisions, france.policies_changed = {"france_joffre": "petain"}, {"rationing": 5}
     france.will_fraction, france.stability_fraction = -0.35, 0.25
     france.dead_military_at_month_start, france.blockaded_months = 1000, 7
+    france.enemies_this_month = {"germany"}
     france.has_fought = france.fighting_at_month_start = True
     for kind, filled in ((GameState, s), (Country, france)):
         for f in fields(kind):  # a field added later has to be filled above

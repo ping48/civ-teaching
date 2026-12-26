@@ -19,6 +19,7 @@ from obc.bots.bot import crisis_choice, respond_to_proposal, take_bot_turn
 from obc.engine import realwar
 from obc.engine.actions import Action, apply_action, parse_action
 from obc.engine.content import load_json
+from obc.engine.dates import month_in_words
 from obc.engine.state import GameState
 from obc.server.app import create_app
 from obc.server.store import Store
@@ -136,7 +137,7 @@ def checked_view(view: dict) -> dict:
 
 def assert_tells_the_real_month(view: dict) -> None:
     panel = view["realwar"]
-    assert panel["label"] == realwar.in_words(view["date"])
+    assert panel["label"] == month_in_words(view["date"])
     for part in (panel["general"], panel["yours"]):
         assert part["summary"] and part["why"], view["date"]
 

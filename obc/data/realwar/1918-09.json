@@ -119,7 +119,8 @@
     "city:jerusalem": "the British had held it since December 1917 and now conquered the rest of Palestine",
     "fighting:germany": "its army leaders asked for an armistice only in the last days of the month",
     "city:damascus": "British and Arab troops reached it only on 1 October",
-    "city:aleppo": "the British and Arab troops had not yet got so far north"
+    "city:aleppo": "the British and Arab troops had not yet got so far north",
+    "government:austria": "Emperor Karl still had a government in Vienna, which was asking for peace talks, although Britain and the United States had already recognized a council of Czechs and Slovaks abroad"
   },
   "review": "unreviewed",
   "sources": [
@@ -218,6 +219,12 @@
       "url": "https://macau.uni-kiel.de/receive/macau_mods_00004096?lang=en",
       "seen": "passages read",
       "for": "the view that the Ottoman government meant to continue the genocide until the end of the war (abstract only)"
+    },
+    {
+      "title": "Wikipedia, 'Czechoslovak National Council'",
+      "url": "https://en.wikipedia.org/wiki/Czechoslovak_National_Council",
+      "seen": "passages read",
+      "for": "British recognition on 9 August and American recognition in September 1918"
     }
   ]
 }

@@ -12,10 +12,9 @@ from obc.engine.content import DATA_DIR, load_json
 from obc.engine.letters import letters_of, people
 from obc.engine.state import Event, GameState
 from obc.engine.turn import end_turn, new_game
-from tests.helpers import war_start
-from tools.replay_report import august_1914, great_powers
+from tests.helpers import POWERS, war_start
+from tools.replay_report import august_1914
 
-POWERS = set(great_powers())
 STEPS = [step["id"] for step in load_json("crisis.json")["steps"]]
 MONTHS = realwar.months()
 PROLOGUE = load_json("realwar/prologue.json")
@@ -43,10 +42,10 @@ def test_every_month_and_prologue_present_with_all_seven_countries():
     assert len(MONTHS) == 52
     assert set(PROLOGUE["steps"]) == set(STEPS)
     for step in PROLOGUE["steps"].values():
-        assert set(step["by_country"]) == POWERS
-    assert set(ENDING["war"]["by_country"]) == POWERS
+        assert set(step["by_country"]) == set(POWERS)
+    assert set(ENDING["war"]["by_country"]) == set(POWERS)
     for date in MONTHS:
-        assert set(FILES[date]["by_country"]) == POWERS, date
+        assert set(FILES[date]["by_country"]) == set(POWERS), date
         assert FILES[date]["date"] == date
 
 
@@ -159,7 +158,7 @@ def test_a_reader_gets_the_world_and_the_own_country():
 @pytest.mark.parametrize("date", MONTHS)
 def test_every_atrocity_of_the_month_reaches_every_reader(date):
     texts = [note["text"] for note in FILES[date]["atrocity_notes"]]
-    for country in sorted(POWERS):
+    for country in POWERS:
         assert realwar.realwar_for(date, country)["atrocity_notes"] == texts
 
 
@@ -179,10 +178,8 @@ def test_the_genocide_is_named_in_every_month_that_tells_of_it():
             open_texts = [*texts, FILES[date]["general"]["summary"],
                           FILES[date]["by_country"]["ottoman"]["summary"]]
             assert any("genocide" in text for text in open_texts), date
-    # In May and June 1916 the camps were emptied towards Deir ez-Zor; the killing is told
-    # in the months around them.
     height = {date for date in MONTHS if "1915-02" <= date <= "1916-09"}
-    assert marked >= height - {"1916-05", "1916-06"}
+    assert marked >= height
     assert marked >= {"1916-12", "1917-01", "1917-03", "1918-02", "1918-03", "1918-04",
                       "1918-05", "1918-07", "1918-09", "1918-10", "1918-11"}
 
@@ -261,7 +258,7 @@ GIVES_AWAY = {
 }
 
 
-@pytest.mark.parametrize("country", sorted(POWERS))
+@pytest.mark.parametrize("country", POWERS)
 def test_the_prologue_never_tells_ahead_of_its_step(country):
     """The step's own text is what had happened, and been said, before it."""
     state = new_game(country, 1)
@@ -292,12 +289,12 @@ def as_it_was(date: str, player: str = "germany") -> GameState:
     state.player, state.date = player, date
     before = MONTHS.index(date)
     facts = (FILES[MONTHS[before - 1]] if before else PROLOGUE)["facts"]
-    central = {"germany", "austria", "ottoman", "bulgaria"}
     for cid, nation in state.countries.items():
         nation.belligerent = cid in facts["belligerents"] and cid not in facts["truces"]
         nation.has_fought = cid in facts["belligerents"] or cid in facts["truces"]
         nation.at_war_with = {c for c in facts["belligerents"]
-                              if nation.belligerent and (c in central) != (cid in central)}
+                              if nation.belligerent
+                              and (c in realwar.CENTRAL) != (cid in realwar.CENTRAL)}
         nation.government = "successor" if cid in facts["governments_fallen"] else "original"
     for cid, holder in facts["controllers"].items():
         state.cities[cid].controller = holder
@@ -305,7 +302,7 @@ def as_it_was(date: str, player: str = "germany") -> GameState:
 
 
 def test_a_game_that_stands_as_the_war_did_has_no_differences():
-    for player in sorted(POWERS):
+    for player in POWERS:
         for date in MONTHS:
             assert realwar.divergences(as_it_was(date, player), player) == [], date
     assert realwar.divergences(august_1914(1), "france") == []

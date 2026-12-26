@@ -11,7 +11,7 @@ from collections import Counter, defaultdict
 
 from obc.engine.combat import nearest_city
 from obc.engine.content import load_rules
-from obc.engine.state import Event, GameState, pair_key
+from obc.engine.state import Event, GameState, listed, pair_key
 
 PLACES = 2  # cities named in one line
 
@@ -39,10 +39,10 @@ def _front(state: GameState, battles: list[dict], month: list[Event]) -> Event:
     taken = {one: _cities_taken(state, month, one, two) for one, two in ((first, other),
                                                                          (other, first))}
     if len(attacks) == 1 and taken[first]:
-        text += f" and took {_listed(taken[first])}"
-        rest = [f"{b.in_text(True)} took {_listed(taken[other])}"] if taken[other] else []
+        text += f" and took {listed(taken[first])}"
+        rest = [f"{b.in_text(True)} took {listed(taken[other])}"] if taken[other] else []
     elif any(taken.values()):
-        rest = [f"{state.countries[one].in_text(True)} took {_listed(cities)}"
+        rest = [f"{state.countries[one].in_text(True)} took {listed(cities)}"
                 for one, cities in taken.items() if cities]
     elif any(battle["took_hex"] for battle in battles):
         if len(attacks) == 1:
@@ -61,7 +61,7 @@ def _places(state: GameState, battles: list[dict]) -> str:
     for battle in battles:
         city = nearest_city(state, tuple(battle["target"])).name
         lost[city] += _cost(battle)
-    return _listed([city for city, _ in lost.most_common(PLACES)])
+    return listed([city for city, _ in lost.most_common(PLACES)])
 
 
 def _cities_taken(state: GameState, month: list[Event], taker: str, loser: str) -> list[str]:
@@ -82,10 +82,6 @@ def _weight(battles: list[dict]) -> str:
     if lost >= rules["very_heavy_fighting"]:
         return "very heavy fighting"
     return "heavy fighting" if lost >= rules["heavy_fighting"] else "limited fighting"
-
-
-def _listed(names: list[str]) -> str:
-    return names[0] if len(names) == 1 else f"{', '.join(names[:-1])} and {names[-1]}"
 
 
 def _left_war(state: GameState, month: list[Event]) -> list[Event]:

@@ -6,7 +6,7 @@ the first month end at which all its checks hold.
 
 from obc.engine import diplomacy
 from obc.engine.content import load_json, load_rules
-from obc.engine.state import Event, GameState
+from obc.engine.state import Event, GameState, listed
 
 
 def month_end_minors(state: GameState) -> list[Event]:
@@ -88,7 +88,7 @@ def _join(state: GameState, country: str, partners: list[str]) -> list[Event]:
     for partner in fighting:
         nation.allies.add(partner)
         state.countries[partner].allies.add(country)
-    names = " and ".join(state.countries[p].in_text() for p in fighting)
+    names = listed([state.countries[p].in_text() for p in fighting])
     events.append(Event("minor_joins", state.turn, ["*"],
                         f"{nation.in_text(True)} has joined the war on the side of {names}.",
                         {"country": country, "allies": fighting}))

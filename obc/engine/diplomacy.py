@@ -187,6 +187,7 @@ def start_war(state: GameState, a: str, b: str) -> None:
     for one, other in ((a, b), (b, a)):
         nation = state.countries[one]
         nation.at_war_with.add(other)
+        nation.enemies_this_month.add(other)
         nation.ceasefires.discard(other)
         nation.allies.discard(other)
         nation.belligerent = nation.has_fought = True

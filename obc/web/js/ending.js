@@ -42,6 +42,8 @@ export function endingPage(view, playAgain) {
         element("div", { className: "real" }, element("dt", {}, real),
           element("dd", {}, measure.real_text))),
       element("p", {}, measure.sentence))),
+    ...(verdict.how_it_fought ? [element("p", { className: "narrative" }, verdict.how_it_fought)]
+      : []),
     element("h2", {}, "In short"),
     element("p", { className: "narrative" }, verdict.summary),
     ...(view.letters_received.length ? [element("h2", {}, "The letters you received"),

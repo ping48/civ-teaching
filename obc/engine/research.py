@@ -7,6 +7,7 @@ industry that becomes research points.
 # economy imports this module too, so only the module is imported here.
 from obc.engine import economy
 from obc.engine.content import load_json, load_rules
+from obc.engine.dates import months_between
 from obc.engine.state import Country, Event, GameState
 
 
@@ -83,18 +84,13 @@ def months_to_finish(state: GameState, country: str, tech_id: str) -> int | None
         return None
     done = nation.research_progress if nation.research_current == tech_id else 0
     # Work is counted at the end of a month, so this month is one of them.
-    return max(-(-(tech["cost"] - done) // work), _months_until(state, tech["earliest"]) + 1, 1)
+    return max(-(-(tech["cost"] - done) // work), months_between(state.date, tech["earliest"]) + 1, 1)
 
 
 def is_far_off(state: GameState, tech_id: str) -> bool:
     """Whether it will be long before the technology can be finished at all."""
-    return (_months_until(state, technologies()[tech_id]["earliest"])
+    return (months_between(state.date, technologies()[tech_id]["earliest"])
             > load_rules()["research"]["far_off_months"])
-
-
-def _months_until(state: GameState, date: str) -> int:
-    (year, month), (now_year, now_month) = (map(int, d.split("-")) for d in (date, state.date))
-    return (year - now_year) * 12 + month - now_month
 
 
 def month_end_research(state: GameState, country: str) -> list[Event]:

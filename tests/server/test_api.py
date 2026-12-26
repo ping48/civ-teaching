@@ -17,8 +17,7 @@ from obc.engine.state import Event
 from obc.server.app import create_app
 from obc.server.store import Store
 from obc.server.view import consequences, game_view
-
-POWERS = {"germany", "austria", "ottoman", "france", "britain", "russia", "italy"}
+from tests.helpers import POWERS
 
 
 @pytest.fixture
@@ -52,7 +51,7 @@ def to_war(client, store, game_id) -> dict:
 
 def test_countries_are_the_seven_playable_with_briefings(client):
     countries = client.get("/api/countries").json()
-    assert {c["id"] for c in countries} == POWERS
+    assert {c["id"] for c in countries} == set(POWERS)
     assert all(c["name"] and c["briefing"].count(". ") >= 1 for c in countries)
 
 
@@ -333,7 +332,7 @@ def test_a_foreign_army_takes_no_orders_by_either_id_but_can_be_attacked(client,
     assert "battle" in {e["kind"] for e in response.json()["events"]}
 
 
-@pytest.mark.parametrize("player", sorted(POWERS - {"germany", "ottoman"}))
+@pytest.mark.parametrize("player", [p for p in POWERS if p not in ("germany", "ottoman")])
 def test_secret_alliance_does_not_reach_the_client(client, store, player):
     game_id = new_game(client, player)
     bodies = [client.get(f"/api/games/{game_id}").text]
@@ -393,7 +392,7 @@ def positions_of_the_historical_options(client, store) -> list[int]:
     """Where the real choice stands in every crisis step of every power and in
     every decision, checking that each order holds on a second fetch."""
     positions = []
-    for player in sorted(POWERS):
+    for player in POWERS:
         game_id = new_game(client, player)
         while (state := store.load(game_id)).phase == "crisis":
             options = client.get(f"/api/games/{game_id}").json()["crisis"]["options"]
@@ -582,7 +581,7 @@ def test_resume_mid_crisis_and_mid_turn_matches_uninterrupted_play(tmp_path):
 
 def test_every_decision_says_what_its_options_do_in_words_only(client, store):
     seen = {}
-    for player in sorted(POWERS):
+    for player in POWERS:
         game_id = new_game(client, player)
         state = store.load(game_id)
         state.phase = "war"

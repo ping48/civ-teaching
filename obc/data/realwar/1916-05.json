@@ -14,7 +14,7 @@
       "why": "Conrad hoped to reach the plain and cut off the whole Italian army on the Isonzo. The mountains slowed his guns and supplies."
     },
     "ottoman": {
-      "summary": "On 6 May Cemal Pasha had 21 Arab politicians, writers and officers hanged in public in Beirut and Damascus. In Mount Lebanon people were dying of hunger in very great numbers.",
+      "summary": "On 6 May Cemal Pasha had 21 Arab politicians, writers and officers hanged in public in Beirut and Damascus, and in Mount Lebanon people were dying of hunger in very great numbers. The Armenian genocide went on: about 16,500 people of one convoy were reported killed on the river Khabur, and by one report 80,000 had starved to death around Damascus.",
       "why": "He accused them of plotting with France. Many Arabs had been loyal to the empire until then, and these executions turned some of them against it. Historians disagree about how much each cause of the famine counted: the blockade by Britain and France, the army's seizing of grain, Cemal Pasha's refusal to let enough grain into Mount Lebanon, or merchants who held it back."
     },
     "france": {
@@ -48,6 +48,13 @@
         "france"
       ],
       "text": "The famine in Mount Lebanon and Syria was killing people in great numbers: Britain and France blockaded the coast, the Ottoman army took grain, and Cemal Pasha let little of it into Mount Lebanon. By 1918 about 100,000 to 200,000 of the 400,000 people of Mount Lebanon had died, and in the whole of Syria perhaps as many as 500,000."
+    },
+    {
+      "countries": [
+        "ottoman"
+      ],
+      "genocide": true,
+      "text": "The Armenian genocide went on. On 21 May news came that of 19,000 Armenians in one convoy, deported by the Ottoman government, about 16,500 had been killed on the banks of the river Khabur, north-east of Deir ez-Zor. By one report, in the New York Times of 24 May, 80,000 Armenians had died of starvation around Damascus."
     }
   ],
   "facts": {
@@ -186,6 +193,12 @@
       "url": "https://www.environmentandsociety.org/arcadia/was-capitalism-crisis-mount-lebanons-world-war-i-famine",
       "seen": "passages read",
       "for": "how historians disagree about the causes of the famine; aid refused passage through the blockade"
+    },
+    {
+      "title": "Armenian National Institute, 'Chronology of the Armenian Genocide'",
+      "url": "https://www.armenian-genocide.org/1916-1.html",
+      "seen": "page read",
+      "for": "21 May: 16,500 of 19,000 deported people in one caravan reported killed on the Khabur; 24 May: the New York Times reports 80,000 Armenians dead of starvation around Damascus. Both are reports of the time, not later counts"
     }
   ]
 }

@@ -1,7 +1,11 @@
 import pytest
 
+from obc.engine.actions import Attack, Stop, apply_action
 from obc.engine.content import build_start_state, load_json, load_rules
-from obc.engine.judgement import judge
+from obc.engine.diplomacy import start_war
+from obc.engine.judgement import judge, record_month
+from obc.engine.turn import end_turn
+from tests.helpers import tiny_state, war_start
 
 OUTCOMES = load_json("outcomes.json")["countries"]
 POWERS = list(OUTCOMES)
@@ -264,3 +268,94 @@ def test_no_verdict_before_the_end_and_judging_changes_nothing():
     before = state.to_dict()
     judge(state, "germany")
     assert state.to_dict() == before
+
+
+# How the country fought
+
+
+def fought(*months, player="britain", dead=0, ending="armistice_1918"):
+    """A game that has ended after these months, each (attacked, {beside: men lost}) or None
+    for a month of peace; and what is said of them."""
+    state = ended(player, ending)
+    state.turn = len(months)
+    state.months_of_war = [
+        {"at_war": month is not None, "attacked": bool(month and month[0]),
+         "beside": month[1] if month else {}} for month in months]
+    state.countries[player].dead_military = dead
+    return judge(state, player).how_it_fought
+
+
+def test_how_the_country_fought_beside_one_other():
+    assert fought(*[(True, {"france": 100_000})] * 3, *[(False, {"france": 200_000})] * 8,
+                  dead=40_000) == (
+        "Your armies attacked in 3 of the 11 months your country was at war. In that time "
+        "France, fighting beside you, lost about 1.9 million men; your own country lost about "
+        "40,000 men.")
+
+
+def test_how_the_country_fought_beside_several():
+    text = fought((False, {"ottoman": 900_000, "austria": 412_400}),
+                  (False, {"ottoman": 100_000}), player="germany")
+    assert text == (
+        "Your armies made no attack in the 2 months your country was at war. In that time the "
+        "countries fighting beside you lost about 1.4 million men, the Ottoman Empire the most "
+        "with about 1.0 million men; your own country lost no men.")
+
+
+def test_how_a_country_fought_alone():
+    assert fought((True, {}), (True, {}), dead=12_000) == (
+        "Your armies attacked in every one of the 2 months your country was at war. No other "
+        "country fought beside it. It lost about 12,000 men.")
+
+
+def test_a_country_that_left_the_war_is_told_only_of_its_own_part():
+    text = fought((True, {"france": 5_000}), None, None, dead=3_000, ending="player_stopped")
+    assert text.startswith("Your country was at war for 1 month, and its armies attacked. ")
+    assert "France, fighting beside you, lost about 5,000 men" in text
+
+
+def test_a_country_that_never_fought():
+    assert fought(None, None, None) == (
+        "Your country was not at war in any of the 3 months of this game.")
+
+
+def test_nothing_is_said_of_a_peace_of_1914_or_of_an_older_saved_game():
+    assert fought(ending="peace_1914") is None
+    state = ended("britain")
+    state.turn = 52
+    assert judge(state, "britain").how_it_fought is None
+
+
+def test_the_months_of_war_are_recorded_as_they_are_played():
+    """Germany and Austria-Hungary against France. Germany attacks in the first month and
+    stops fighting in the second; the player then ends the game in the third."""
+    state = tiny_state(["pppp"], ["GGFF"], [("g", "germany", 1, 0), ("f", "france", 2, 0)],
+                       cities=[("a", 0, 0), ("b", 3, 0)])
+    start_war(state, "germany", "france")
+    start_war(state, "austria", "france")
+    apply_action(state, "germany", Attack("g", state.units["f"].hex, "probe"))
+    record_month(state)
+    lost = state.countries["germany"].dead_military
+    assert state.months_of_war == [{"at_war": True, "attacked": True, "beside": {"austria": 0}}]
+    state.turn = 2
+    state.stop_fighting("germany", "france")
+    record_month(state)
+    assert state.months_of_war[1] == {"at_war": True, "attacked": False, "beside": {"austria": 0}}
+    state.turn = 3
+    state.countries["germany"].enemies_this_month = set()
+    apply_action(state, "germany", Stop())
+    assert state.months_of_war[2] == {"at_war": False, "attacked": False, "beside": {}}
+    assert len(state.months_of_war) == state.turn and lost
+
+
+def test_a_month_that_ends_is_recorded_with_the_losses_of_that_month_alone():
+    state = war_start("britain", 1)
+    state.date, state.turn = "1914-08", 1
+    start_war(state, "britain", "germany")
+    start_war(state, "france", "germany")
+    state.countries["france"].dead_military = 7_000
+    end_turn(state, lambda state, country: None)
+    end_turn(state, lambda state, country: None)
+    first, second = state.months_of_war
+    assert first["at_war"] and second["at_war"] and not first["attacked"]
+    assert (first["beside"]["france"], second["beside"]["france"]) == (7_000, 0)

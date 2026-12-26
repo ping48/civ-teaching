@@ -7,10 +7,11 @@ in rules.json -> turn.
 
 from collections.abc import Callable
 
-from obc.engine import (crisis, diplomacy, economy, homefront, letters, minors, movement,
-                        naval, news, research)
+from obc.engine import (crisis, diplomacy, economy, homefront, judgement, letters, minors,
+                        movement, naval, news, research)
 from obc.engine.actions import Entrench, IllegalAction, apply_action
 from obc.engine.content import build_start_state, load_rules
+from obc.engine.dates import month_after
 from obc.engine.state import Event, GameState
 
 TURN_ORDER = ["germany", "austria", "ottoman", "france", "britain", "russia", "italy",
@@ -59,7 +60,7 @@ def end_turn(state: GameState, take_bot_turn: Callable[[GameState, str], None]) 
     elif state.date >= load_rules()["turn"]["last_month"]:
         _end_game(state, "armistice_1918", "An armistice has been signed. The guns fall silent.")
     else:
-        state.date = _month_after(state.date)
+        state.date = month_after(state.date)
         state.turn += 1
         _open_month(state)
     return state.events[already_logged:]
@@ -76,10 +77,12 @@ def _dig_in(state: GameState, country: str) -> None:
 
 def _close_month(state: GameState) -> None:
     movement.refresh_supply(state)
-    for month_end in (economy.month_end_economy, research.month_end_research,
-                      homefront.month_end_homefront):
+    for month_end in (economy.month_end_economy, research.month_end_research):
         for country in TURN_ORDER:
             state.events.extend(month_end(state, country))
+    judgement.record_month(state)  # the last men are lost, and the count begins anew below
+    for country in TURN_ORDER:
+        state.events.extend(homefront.month_end_homefront(state, country))
     # Diplomacy may restart a war, and the small countries go by who is at war.
     for month_end in (naval.month_end_naval, diplomacy.month_end_diplomacy,
                       minors.month_end_minors):
@@ -101,6 +104,7 @@ def _open_month(state: GameState) -> list[Event]:
         movement.reset_moves(state, country)
         nation = state.countries[country]
         nation.fighting_at_month_start = nation.belligerent
+        nation.enemies_this_month = set(nation.at_war_with)
         events += homefront.offer_decisions(state, country)
     state.events += events
     return events
@@ -109,8 +113,3 @@ def _open_month(state: GameState) -> list[Event]:
 def _end_game(state: GameState, ending: str, text: str) -> None:
     state.phase, state.ending = "ended", ending
     state.events.append(Event(ending, state.turn, ["*"], text, {}))
-
-
-def _month_after(date: str) -> str:
-    year, month = map(int, date.split("-"))
-    return f"{year + month // 12}-{month % 12 + 1:02}"

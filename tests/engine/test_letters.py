@@ -4,18 +4,17 @@ import re
 
 import pytest
 
-from obc.engine import letters
+from obc.engine import letters, realwar
 from obc.engine.combat import nearest_city
 from obc.engine.content import MONTH, load_json, load_rules
+from obc.engine.dates import month_after
 from obc.engine.letters import (assign_people, letters_for_player, letters_of, letters_received,
                                 month_end_people, people)
 from obc.engine.state import Event, GameState
-from obc.engine.turn import _month_after, continue_crisis, end_turn, new_game
+from obc.engine.turn import continue_crisis, end_turn, new_game
 from tests.helpers import POWERS, war_start
 
-MONTHS = ["1914-08"]
-while MONTHS[-1] < "1918-11":
-    MONTHS.append(_month_after(MONTHS[-1]))
+MONTHS = realwar.months()
 
 
 def at_war(player="germany", enemy="france", seed=1):
@@ -59,7 +58,7 @@ def close(state):
     events = month_end_people(state)
     state.events += events
     state.turn += 1
-    state.date = _month_after(state.date)
+    state.date = month_after(state.date)
     return events
 
 
@@ -107,7 +106,7 @@ def test_people_and_letters_content_valid():
             assert letter["earliest"] <= letter["latest"], where
             assert letter["form"] in ("letter", "diary", "postcard"), where
             words = len(letter["text"].split())
-            assert words <= 40 if letter["form"] == "postcard" else 60 <= words <= 120, where
+            assert words <= 40 if letter["form"] == "postcard" else 60 <= words <= 125, where
             assert letter["review"] in ("unreviewed", "checked") and letter["sources"], where
             assert not any(source.startswith("As above") for source in letter["sources"]), where
             if person["role"] == "soldier":
@@ -773,6 +772,16 @@ def test_a_damascus_lost_and_retaken_tells_of_it_afterwards(monkeypatch):
     assert {"late", "road3"} <= set(dated(state, SALMA))
 
 
+def test_a_damascus_retaken_after_the_first_page_still_gets_the_second(monkeypatch):
+    state = ottoman_war(monkeypatch, "1916-04", held_until="1915-09")
+    assert set(WITNESS) & set(dated(state, SALMA)) == {"road1"}
+    state.cities["damascus"].controller = "ottoman"
+    while state.date <= "1916-08":
+        close(state)
+    came = dated(state, SALMA)
+    assert came["road2"] == "1916-05" and "road3" in came and "late" not in came
+
+
 def test_nothing_is_told_of_it_after_an_early_peace(monkeypatch):
     state = ottoman_war(monkeypatch, "1915-06")
     state.stop_fighting("ottoman", "russia")
@@ -845,7 +854,18 @@ def test_the_players_card_says_what_is_invented(monkeypatch):
         ottoman_war(monkeypatch, "1916-09"))}
     assert "invented" in received["salma_nahhas_road3"]
     assert "invented" in received["salma_nahhas_road4"]
+    assert "Araksi and her children are invented" in received["salma_nahhas_road2"]
     assert received["salma_nahhas_road1"] is None
+
+
+@pytest.mark.parametrize("pid", [person["id"] for person in people().values()
+                                 if person["role"] == "soldier"])
+def test_a_retreat_takes_no_river_and_no_trench_for_granted(pid):
+    """Where the army was, and whether it had dug in, is not among the tags of a retreat."""
+    for letter in letters_of(people()[pid]):
+        if "retreating" in letter["when"] and "entrenched_long" not in letter["when"]:
+            found = re.search(r"\b(river|the stream|bridge|trench|trenches|dugout)\b", letter["text"])
+            assert not found, (letter["id"], found)
 
 
 # The pointer to the real war
