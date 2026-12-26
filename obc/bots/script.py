@@ -17,7 +17,9 @@ month from August 1914 to November 1918. An intent has a "kind" and:
     queue         emphasis: "armies", "munitions", "food" or "factory"; stands until the next
     declare_war   target: only to join friends who are fighting the target
     join_war      side ("entente" or "central"), against (countries; all its enemies if
-                  left out): declare war, and leave the alliances with the other side
+                  left out): declare war, leave the alliances with the other side, and make
+                  the alliances the script has offered this side, which the rules did not
+                  allow while the country was allied to its enemies
     propose       to, kind of offer as "offer", terms; with "armistice" true, a ceasefire
                   the country wants even if it could fight on: it also takes one from
                   that enemy, once the enemy is ready to stop
@@ -133,7 +135,13 @@ def _join_war(state: GameState, country: str, intent: dict) -> list[Action]:
         return []
     old_allies = [ally for ally in others
                   if ally in state.countries[country].allies and ally not in targets]
-    return [*map(DeclareWar, targets), *map(BreakAlliance, old_allies)]
+    months = load_json(f"scripts/{country}.json")["months"]
+    offered = {past["to"] for month, intents in months.items() if month <= state.date
+               for past in intents if past["kind"] == "propose" and past["offer"] == "alliance"}
+    new_allies = [partner for partner in partners
+                  if partner in offered and partner not in state.countries[country].allies]
+    return [*map(DeclareWar, targets), *map(BreakAlliance, old_allies),
+            *(Propose(partner, "alliance", {}) for partner in new_allies)]
 
 
 def _propose(state: GameState, country: str, intent: dict) -> list[Action]:

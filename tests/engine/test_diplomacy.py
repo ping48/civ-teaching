@@ -2,15 +2,17 @@ import re
 
 import pytest
 
-from obc.engine import diplomacy
-from obc.engine.actions import (Attack, DeclareWar, EndCeasefire, IllegalAction, Propose, Respond,
-                                apply_action, parse_action)
+from obc.bots.bot import respond_to_proposal
+from obc.engine import crisis, diplomacy
+from obc.engine.actions import (Attack, BreakAlliance, CrisisChoice, DeclareWar, EndCeasefire,
+                                IllegalAction, Propose, Respond, apply_action, parse_action)
 from obc.engine.content import load_rules
 from obc.engine.diplomacy import (all_at_peace, break_alliance, declare_war, make_peace,
                                   month_end_diplomacy, start_war)
 from obc.engine.hexgrid import offset_to_axial as at
 from obc.engine.homefront import cost_of_peace, month_end_homefront
 from obc.engine.minors import month_end_minors
+from obc.engine.turn import continue_crisis, new_game
 from tests.helpers import refused, tiny_state, war_start
 
 RULES = load_rules()["diplomacy"]
@@ -81,15 +83,14 @@ def test_refusing_the_call_costs_stability_and_everyones_trust():
                                      for c, t in trust.items()}
 
 
-def test_a_call_against_a_new_ally_no_longer_stands():
+def test_a_call_to_arms_cannot_be_dodged_by_an_alliance_with_the_attacker():
     s = war_start("france", 1)
     apply_action(s, "germany", DeclareWar("russia"))
     says(True)
-    apply_action(s, "france", Propose("germany", "alliance", {}))
-    call = s.proposals[0]["id"]
-    assert "no longer" in refused(s, "france", Respond(call, True))
-    apply_action(s, "france", Respond(call, False))  # an ally of both sides stays out
-    assert s.countries["france"].allies == {"russia", "germany"}
+    assert "both sides" in refused(s, "france", Propose("germany", "alliance", {}))
+    apply_action(s, "france", Respond(s.proposals[0]["id"], False))
+    apply_action(s, "france", Propose("germany", "alliance", {}))  # now it has left Russia
+    assert s.countries["france"].allies == {"germany"}
 
 
 def test_a_bot_ally_may_refuse():
@@ -167,6 +168,95 @@ def test_the_end_of_a_secret_alliance_is_told_only_to_the_two():
     [event] = lapsed(s)
     assert sorted(event.visible_to) == ["germany", "russia"]
     assert s.secret_alliances == []
+
+
+def test_the_breaking_of_a_secret_alliance_is_told_only_to_the_two():
+    for secret in (True, False):
+        s = front(allies=[("germany", "russia")])
+        s.secret_alliances = ["germany|russia"] if secret else []
+        [event] = apply_action(s, "germany", BreakAlliance("russia"))
+        assert event.kind == "alliance_broken"
+        assert event.visible_to == (["germany", "russia"] if secret else ["*"])
+        assert s.secret_alliances == []
+
+
+# The ally of both sides of a war
+
+BOTH_SIDES = " You cannot be the ally of both sides of a war."
+
+
+def italy_in_august_1914(player="italy"):
+    """The real July Crisis: Italy is neutral, and still allied to the Central Powers."""
+    s = new_game(player, 1)
+    while s.phase == "crisis":
+        apply_action(s, player, CrisisChoice(crisis.historical_choice(s, player)))
+        continue_crisis(s, crisis.historical_choice)
+    assert s.countries["italy"].allies == {"germany", "austria"}
+    return s
+
+
+def test_italy_must_leave_the_triple_alliance_before_it_can_ally_with_france():
+    says(True)
+    s = italy_in_august_1914()
+    offer = Propose("france", "alliance", {})
+    assert refused(s, "italy", offer) == (
+        "You are allied to a country at war with France." + BOTH_SIDES)
+    apply_action(s, "italy", BreakAlliance("germany"))
+    refused(s, "italy", offer)  # Austria-Hungary is at war with France too
+    apply_action(s, "italy", BreakAlliance("austria"))
+    apply_action(s, "italy", offer)
+    assert s.countries["italy"].allies == {"france"}
+
+
+def test_france_accepts_an_italy_that_has_left_its_enemies():
+    diplomacy.set_responder(respond_to_proposal)
+    s = italy_in_august_1914()
+    stability = s.countries["italy"].stability
+    for old in ("germany", "austria"):
+        apply_action(s, "italy", BreakAlliance(old))
+    [event] = apply_action(s, "italy", Propose("france", "alliance", {}))
+    assert event.text == "Italy and France are now allies."
+    assert s.countries["italy"].stability == stability - 2 * RULES["betrayal_stability"]
+
+
+def test_no_one_can_ally_with_the_ally_of_an_enemy():
+    s = italy_in_august_1914("france")
+    assert refused(s, "france", Propose("italy", "alliance", {})) == (
+        "Italy is allied to a country at war with you." + BOTH_SIDES)
+
+
+def test_a_secret_ally_of_the_other_side_is_not_named_but_still_binds():
+    says(True)
+    s = front(war=[("germany", "austria")], allies=[("france", "austria")])
+    s.secret_alliances = ["austria|france"]
+    [event] = apply_action(s, "germany", Propose("france", "alliance", {}))
+    assert event.kind == "proposal_declined"
+    assert "ustria" not in event.text and "secret" not in event.text
+    assert "france" not in s.countries["germany"].allies
+
+
+def test_an_offer_cannot_be_accepted_by_a_friend_of_the_enemy():
+    s = front(allies=[("germany", "austria")])
+    apply_action(s, "france", Propose("germany", "alliance", {}))
+    [offer] = s.proposals
+    start_war(s, "austria", "france")
+    assert refused(s, "germany", Respond(offer["id"], True)) == (
+        "You are allied to a country at war with France." + BOTH_SIDES)
+    s.countries["germany"].allies.clear()
+    apply_action(s, "germany", Respond(offer["id"], True))
+    assert s.countries["germany"].allies == {"france"}
+
+
+def test_an_ally_of_two_countries_keeps_only_one_when_they_go_to_war():
+    for attacker, target in (("germany", "france"), ("france", "germany")):
+        s = war_start("italy", 1)
+        for friend in ("germany", "france"):
+            s.countries["italy"].allies.add(friend)
+            s.countries[friend].allies.add("italy")
+        apply_action(s, attacker, DeclareWar(target))
+        assert target in s.countries["italy"].allies  # the one attacked
+        assert attacker not in s.countries["italy"].allies
+        assert not s.countries["italy"].at_war_with
 
 
 def test_an_alliance_that_lapses_sends_guest_armies_home():

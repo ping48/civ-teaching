@@ -318,6 +318,9 @@ def test_the_war_widens_on_the_real_dates():
     assert "ottoman" in s.countries["britain"].at_war_with
     assert declared["italy", "austria"] == 10  # May 1915
     assert s.countries["italy"].allies == {"france", "britain", "russia"}
+    # The treaty of April 1915. The rules want the old alliances ended first.
+    signed = [e.turn for e in s.events if e.kind == "alliance" and "italy" in e.data["countries"]]
+    assert signed == [10, 10, 10]
     assert "germany" not in s.countries["italy"].at_war_with
     assert s.countries["britain"].policies["blockade"] == "on"
     assert s.countries["germany"].policies["submarines"] == "restricted"
@@ -673,7 +676,16 @@ def test_a_refusal_does_not_give_a_secret_ally_away():
     # A neutral that trusts the sender this much would accept, so there is no wording of
     # its own to match: the one reason a neutral ever gives has to do.
     assert refusal(100, allied=True, secret=True) == refusal(low, allied=False, secret=False)
-    assert refusal(100, allied=True, secret=False) == "does not want to be drawn into your war"
+
+
+def test_a_government_does_not_mind_that_someone_has_left_its_enemies():
+    s = tiny_state(["pp"], ["GF"], [], war=[("france", "austria")],
+                   allies=[("germany", "austria"), ("germany", "russia")])
+    s.countries["france"].trust["germany"] = RULES["alliance_trust"]
+    apply_action(s, "germany", BreakAlliance("austria"))
+    assert respond_to_proposal(s, "france", offer("alliance"))
+    apply_action(s, "germany", BreakAlliance("russia"))  # no enemy of France: that counts
+    assert not respond_to_proposal(s, "france", offer("alliance"))
 
 
 @pytest.mark.parametrize("sender", ["france", "russia", "britain"])

@@ -19,7 +19,6 @@ from obc.engine import crisis, diplomacy, homefront, research
 from obc.engine.actions import (Action, AnswerDecision, Attack, DeclareWar, Entrench,
                                 IllegalAction, Move, Propose, SetResearch, apply_action)
 from obc.engine.content import load_json, load_rules
-from obc.engine.fog import is_secret_alliance
 from obc.engine.hexgrid import distance, neighbors
 from obc.engine.state import GameState
 from obc.engine.turn import TURN_ORDER
@@ -156,7 +155,7 @@ def _help_friends(state: GameState, country: str, guards: Collection[str]) -> No
     """Send free armies where help has been promised, this month or the last."""
     for event in state.events:
         if (event.kind == "proposal_accepted" and event.data["offer"] == "help_request"
-                and event.turn >= state.turn - 1 and event.visible_to[1] == country):
+                and event.turn >= state.turn - 1 and event.data["accepted_by"] == country):
             _follow(state, country, {"kind": "defend", **event.data["terms"]}, guards)
 
 
@@ -270,12 +269,14 @@ def why_not_accept(state: GameState, country: str, proposal: dict) -> str | None
             return None if trust >= rules["call_trust"] else distrust
         case "alliance":
             other = state.countries[sender]
-            friends_attacked = other.at_war_with & (nation.allies | {country})
-            if friends_attacked:
-                # A secret alliance must not show, so it answers like a neutral with none.
-                if all(is_secret_alliance(state, country, friend) for friend in friends_attacked):
-                    return distrust
-                return "does not want to be drawn into your war"
+            # The rules refuse an offer to a friend of the enemy. Only a secret one gets as
+            # far as this: it must not show, so the answer is that of a neutral with none.
+            if diplomacy.friends_at_war_with(state, country, sender):
+                return distrust
+            # It does not hold against anyone that they have left its enemies.
+            trust += load_rules()["diplomacy"]["betrayal_trust"] * sum(
+                event.kind == "alliance_broken" and event.data["country"] == sender
+                and event.data["ally"] in nation.at_war_with for event in state.events)
             if other.at_war_with & nation.at_war_with:
                 trust += rules["common_enemy_trust"]
             return None if trust >= rules["alliance_trust"] else distrust
