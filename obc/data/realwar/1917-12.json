@@ -1,0 +1,179 @@
+{
+  "date": "1917-12",
+  "general": {
+    "summary": "Russia signed an armistice with the Central Powers on 15 December, and peace talks began at Brest-Litovsk. Romania had stopped fighting some days before. British troops entered Jerusalem, and the United States declared war on Austria-Hungary.",
+    "why": "Lenin needed peace at any price, because his government had no army that would fight and he had promised it to the people. The Allies refused to take part in the talks. The Bolsheviks also published the Tsar's secret treaties, in which the Allies had divided up other people's lands. That embarrassed the Allies, and it was one of the reasons why President Wilson soon stated his own aims for peace. For the Allies it was a dark winter: Russia was out, Italy had been beaten, France was exhausted, and the Americans were not yet there."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "Germany began peace talks with Russia and moved troops from the east to the west.",
+      "why": "The generals wanted to keep Poland, Lithuania and Courland under German control. They did not care much for the principle of peace without conquests on which the Russians insisted."
+    },
+    "austria": {
+      "summary": "Austria-Hungary's foreign minister, Czernin, went to Brest-Litovsk with one aim above all: peace and grain.",
+      "why": "Vienna was close to starving. Czernin even threatened to make a separate peace with Russia if the Germans asked for too much."
+    },
+    "ottoman": {
+      "summary": "The Ottoman army lost Jerusalem on 9 December after more than 400 years of Ottoman rule. In the Caucasus an armistice with the Russians was signed at Erzincan.",
+      "why": "The army gave the city up without fighting inside it, so that its holy places would not be damaged. The Russian army in the Caucasus was dissolving, and the government in Constantinople saw a chance to win land there."
+    },
+    "france": {
+      "summary": "France went over to the defence and prepared for a German attack in the spring.",
+      "why": "It had lost its Russian ally and had no more reserves of young men. Pétain had defences built in several lines, one behind the other."
+    },
+    "britain": {
+      "summary": "General Allenby walked into Jerusalem on 11 December. Food was short in Britain, and people queued for meat, butter and tea.",
+      "why": "He went on foot to show respect for a city that is holy to Jews, Christians and Muslims. The submarines had not starved Britain, thanks to convoys and to more fields under the plough, but supplies were uneven."
+    },
+    "russia": {
+      "summary": "Russia stopped fighting. The Bolsheviks set up a secret police, the Cheka, and Finland declared its independence.",
+      "why": "The government wanted to break all resistance, and the Cheka soon arrested and shot people without trial. Generals and politicians who opposed the Bolsheviks gathered in the south, and a civil war began."
+    },
+    "italy": {
+      "summary": "Italy held the Piave and Monte Grappa against further attacks. British and French divisions stood behind its front.",
+      "why": "The government promised the soldiers, most of whom were poor farm workers, land and help after the war. It founded an office for former soldiers and gave every soldier a life insurance."
+    }
+  },
+  "atrocity_notes": [],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "russia",
+      "italy",
+      "serbia",
+      "belgium",
+      "bulgaria",
+      "romania",
+      "greece",
+      "usa"
+    ],
+    "truces": [
+      "russia",
+      "romania"
+    ],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "germany",
+      "lodz": "germany",
+      "brest_litovsk": "germany",
+      "vilna": "germany",
+      "riga": "germany",
+      "lemberg": "austria",
+      "przemysl": "austria",
+      "czernowitz": "austria",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "austria",
+      "nish": "bulgaria",
+      "uskub": "bulgaria",
+      "bucharest": "germany",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "russia",
+      "trebizond": "russia",
+      "kars": "russia",
+      "batum": "russia",
+      "baghdad": "britain",
+      "basra": "britain",
+      "jerusalem": "britain",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [
+      "russia"
+    ],
+    "us_at_war": true
+  },
+  "because": {
+    "fighting:russia": "the new Bolshevik government had stopped the fighting in December 1917 but had not yet agreed to a peace",
+    "city:jerusalem": "the British broke through at Beersheba and Gaza, and the Ottoman army gave the city up without fighting in it",
+    "city:brest_litovsk": "the German army had held it since 1915 and now invited the Russians there for peace talks"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1917'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1917",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Armistice between Russia and the Central Powers'",
+      "url": "https://en.wikipedia.org/wiki/Armistice_between_Russia_and_the_Central_Powers",
+      "seen": "page read",
+      "for": "15 December"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1917'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1917",
+      "seen": "page read",
+      "for": "5, 9, 15, 20 and 22 December"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Friede von Brest-Litowsk 1918'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/friede-von-brest-litowsk-1918",
+      "seen": "page read",
+      "for": "the aims of the two sides"
+    },
+    {
+      "title": "Wikipedia, 'Battle of Jerusalem'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Jerusalem",
+      "seen": "page read",
+      "for": "the surrender; Allenby on foot"
+    },
+    {
+      "title": "Wikipedia, 'October Revolution'",
+      "url": "https://en.wikipedia.org/wiki/October_Revolution",
+      "seen": "page read",
+      "for": "the first measures"
+    },
+    {
+      "title": "Wikipedia, 'Treaty of London (1915)'",
+      "url": "https://en.wikipedia.org/wiki/Treaty_of_London_(1915)",
+      "seen": "page read",
+      "for": "the secret treaties published by the Bolsheviks"
+    },
+    {
+      "title": "Wikipedia, 'U-boat campaign of World War I'",
+      "url": "https://en.wikipedia.org/wiki/U-boat_campaign_of_World_War_I",
+      "seen": "page read",
+      "for": "convoys"
+    },
+    {
+      "title": "Wikipedia, 'Ottokar Czernin'",
+      "url": "https://en.wikipedia.org/wiki/Ottokar_Czernin",
+      "seen": "page read",
+      "for": "Brest-Litovsk"
+    }
+  ]
+}

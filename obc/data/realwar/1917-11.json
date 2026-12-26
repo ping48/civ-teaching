@@ -1,0 +1,192 @@
+{
+  "date": "1917-11",
+  "general": {
+    "summary": "On 7 November the Bolsheviks under Lenin seized power in Petrograd. They promised peace, land and bread, and at once asked all the countries at war for an armistice. The battle of Passchendaele ended, and on 20 November the British attacked at Cambrai with nearly 400 tanks.",
+    "why": "The Provisional Government had put off the two things that most people wanted, peace and land, and hardly anyone was ready to defend it any more. The Bolsheviks were a small party, but they were well organized and had the support of many workers and soldiers in the big cities. The event is called the October Revolution, because it was still October by the old Russian calendar. On 2 November the British foreign secretary, Arthur Balfour, promised to support a 'national home for the Jewish people' in Palestine, as long as the rights of the other people living there were not harmed. That promise and those made to the Arabs were hard to fit together, and the conflict over the land has lasted to this day."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "Germany's leaders welcomed the revolution in Russia and got ready for talks. At Cambrai a German counter-attack won back most of what had been lost to the tanks.",
+      "why": "Ludendorff now planned to bring his armies from the east and win in the west in the spring of 1918, before too many Americans arrived."
+    },
+    "austria": {
+      "summary": "Austro-Hungarian and German troops stopped at the river Piave, about 30 kilometres from Venice. In the occupied Italian provinces the armies took food and animals from the people.",
+      "why": "Their soldiers were tired and far ahead of their supplies. Nearly a million Italians were now under occupation, and they went hungry for a year, because the armies lived off the land."
+    },
+    "ottoman": {
+      "summary": "The Ottoman army lost Gaza and retreated through Palestine towards Jerusalem.",
+      "why": "It was short of men, food and trucks. The new army group arrived too late and piece by piece."
+    },
+    "france": {
+      "summary": "Georges Clemenceau, 76 years old, became prime minister on 16 November.",
+      "why": "He promised to do only one thing: 'I wage war.' He had people arrested who called for a compromise peace. The Allies also set up a council in Versailles to plan the war together."
+    },
+    "britain": {
+      "summary": "Canadian troops took what was left of Passchendaele. The battle had cost each side between about 200,000 and 300,000 men, killed, wounded or missing, for a gain of about eight kilometres.",
+      "why": "At Cambrai the tanks broke the German line in a few hours, and church bells rang in Britain for the first time in the war. But half of the tanks were lost or broke down on the first day, and there were no fresh troops to follow."
+    },
+    "russia": {
+      "summary": "The Bolsheviks overthrew the Provisional Government in Petrograd on 7 and 8 November. They declared that the land belonged to those who worked on it.",
+      "why": "In Petrograd few people died, but there was heavy fighting in Moscow. In the elections for a national assembly soon afterwards the Bolsheviks won only about a quarter of the votes; most peasants voted for another Socialist party. Lenin had no intention of giving up power because of that."
+    },
+    "italy": {
+      "summary": "The Italian army held the line on the river Piave and on Monte Grappa. General Armando Diaz replaced Cadorna.",
+      "why": "The defeat had cost Italy nearly 300,000 prisoners and thousands of guns. Boys of eighteen were sent to the front. Diaz improved food, leave and rest, and the soldiers now defended their own country."
+    }
+  },
+  "atrocity_notes": [
+    {
+      "told_in": "austria",
+      "countries": [
+        "austria",
+        "germany",
+        "italy"
+      ],
+      "text": "In the parts of northern Italy that they had occupied, the Austro-Hungarian and German armies took harvests and animals from about 900,000 people, who suffered hunger and violence for a year."
+    }
+  ],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "russia",
+      "italy",
+      "serbia",
+      "belgium",
+      "bulgaria",
+      "romania",
+      "greece",
+      "usa"
+    ],
+    "truces": [],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "germany",
+      "lodz": "germany",
+      "brest_litovsk": "germany",
+      "vilna": "germany",
+      "riga": "germany",
+      "lemberg": "austria",
+      "przemysl": "austria",
+      "czernowitz": "austria",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "austria",
+      "nish": "bulgaria",
+      "uskub": "bulgaria",
+      "bucharest": "germany",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "russia",
+      "trebizond": "russia",
+      "kars": "russia",
+      "batum": "russia",
+      "baghdad": "britain",
+      "basra": "britain",
+      "jerusalem": "ottoman",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [
+      "russia"
+    ],
+    "us_at_war": true
+  },
+  "because": {
+    "city:venice": "the Italians, helped by British and French troops, stopped the enemy at the river Piave",
+    "city:lille": "the attacks near Ypres and at Cambrai did not break the German front",
+    "government:russia": "the first revolution had overthrown the Tsar in March, and in November the Bolsheviks took power from the government that had followed him"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1917'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1917",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'October Revolution'",
+      "url": "https://en.wikipedia.org/wiki/October_Revolution",
+      "seen": "page read",
+      "for": "7 and 8 November; the causes; the decree on land"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Russische Revolution'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/russische-revolution",
+      "seen": "page read",
+      "for": "the seizure of power; the fighting in Moscow"
+    },
+    {
+      "title": "Wikipedia, 'Balfour Declaration'",
+      "url": "https://en.wikipedia.org/wiki/Balfour_Declaration",
+      "seen": "page read",
+      "for": "the text and its conditions"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Cambrai 1917'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/die-schlacht-bei-cambrai-1917",
+      "seen": "page read",
+      "for": "378 tanks and 98 supply tanks; about 95,000 losses"
+    },
+    {
+      "title": "Wikipedia, 'Battle of Cambrai (1917)'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Cambrai_(1917)",
+      "seen": "page read",
+      "for": "the tanks after the first day"
+    },
+    {
+      "title": "Wikipedia, 'Western Front (World War I)'",
+      "url": "https://en.wikipedia.org/wiki/Western_Front_(World_War_I)",
+      "seen": "page read",
+      "for": "487,000 losses on both sides at Passchendaele"
+    },
+    {
+      "title": "Wikipedia, 'Battle of Caporetto'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Caporetto",
+      "seen": "page read",
+      "for": "the end of the retreat"
+    },
+    {
+      "title": "1914-1918-online, 'Occupation during and after the War (Italy)'",
+      "url": "https://encyclopedia.1914-1918-online.net/article/occupation-during-and-after-the-war-italy/",
+      "seen": "search summary only",
+      "for": "about 900,000 people under occupation; the seizing of the harvest"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1917'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1917",
+      "seen": "page read",
+      "for": "Clemenceau, Diaz, the Russian offer of 28 November"
+    }
+  ]
+}

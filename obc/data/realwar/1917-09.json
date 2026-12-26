@@ -1,0 +1,177 @@
+{
+  "date": "1917-09",
+  "general": {
+    "summary": "German troops took Riga on 3 September, and the way to Petrograd seemed open. In Russia General Kornilov sent troops towards the capital, and the government had to ask the Bolsheviks for help to stop him. Near Ypres the British made some progress in better weather.",
+    "why": "At Riga the Germans tried out a new way of attacking. After a short, very heavy bombardment with much gas, small groups of well-trained men slipped past the strong points and left them to those who followed. In Petrograd the affair of Kornilov changed everything. People now believed that the generals wanted to end the revolution, Kerensky looked weak, and the Bolsheviks came out as its defenders. Within weeks they had a majority in the soviets of Petrograd and Moscow."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "Germany took Riga. A new party, the Fatherland Party, called for victory and large conquests.",
+      "why": "It was founded with the help of the army command to answer the peace resolution. Soon it claimed to have hundreds of thousands of members, while many workers wanted peace at almost any price."
+    },
+    "austria": {
+      "summary": "Austria-Hungary and Germany secretly prepared an attack on Italy.",
+      "why": "German divisions came by night in trains to the upper Isonzo. The aim was only to relieve the front for the winter; nobody expected what followed."
+    },
+    "ottoman": {
+      "summary": "The new German-led army group was sent to Palestine instead of Baghdad.",
+      "why": "The British there were preparing an attack, and the railway could not supply an army in both places. Most of the divisions had already lost many of their men on the way, through illness and desertion."
+    },
+    "france": {
+      "summary": "The Socialists left the government, and Paul Painlevé became prime minister.",
+      "why": "The Socialists were angry that the government had refused passports for the peace conference in Stockholm. The old unity of 1914 was breaking."
+    },
+    "britain": {
+      "summary": "Britain attacked near Ypres in short steps behind heavy shellfire and took a few kilometres of the ridge.",
+      "why": "General Plumer attacked only as far as his guns could protect the men. The method worked while the ground was dry, but each step cost thousands of lives."
+    },
+    "russia": {
+      "summary": "Russia lost Riga. General Kornilov's march on Petrograd failed because railway workers stopped his trains and his soldiers would not fight.",
+      "why": "The Russian soldiers at Riga were outnumbered in guns and had little will to resist. The Bolshevik leader Trotsky, who had been in prison, was elected head of the soviet of Petrograd."
+    },
+    "italy": {
+      "summary": "Italy ended its attack and went over to the defence.",
+      "why": "Its army was worn out. Reports of German troops on the Isonzo reached Cadorna, but he did not believe that a large attack was coming so late in the year."
+    }
+  },
+  "atrocity_notes": [
+    {
+      "told_in": "germany",
+      "countries": [
+        "germany",
+        "russia"
+      ],
+      "text": "At Riga the German army fired very large numbers of gas shells before its attack."
+    }
+  ],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "russia",
+      "italy",
+      "serbia",
+      "belgium",
+      "bulgaria",
+      "romania",
+      "greece",
+      "usa"
+    ],
+    "truces": [],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "germany",
+      "lodz": "germany",
+      "brest_litovsk": "germany",
+      "vilna": "germany",
+      "riga": "germany",
+      "lemberg": "austria",
+      "przemysl": "austria",
+      "czernowitz": "austria",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "austria",
+      "nish": "bulgaria",
+      "uskub": "bulgaria",
+      "bucharest": "germany",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "russia",
+      "trebizond": "russia",
+      "kars": "russia",
+      "batum": "russia",
+      "baghdad": "britain",
+      "basra": "britain",
+      "jerusalem": "ottoman",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [
+      "russia"
+    ],
+    "us_at_war": true
+  },
+  "because": {
+    "city:riga": "the Germans crossed the river Dvina after a heavy bombardment with gas, and many Russian soldiers no longer wanted to fight"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1917'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1917",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Battle of Jugla'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Jugla",
+      "seen": "page read",
+      "for": "the new way of attacking"
+    },
+    {
+      "title": "Wikipedia, 'Kornilov affair'",
+      "url": "https://en.wikipedia.org/wiki/Kornilov_affair",
+      "seen": "page read",
+      "for": "how it began and why it failed"
+    },
+    {
+      "title": "Wikipedia, 'October Revolution'",
+      "url": "https://en.wikipedia.org/wiki/October_Revolution",
+      "seen": "page read",
+      "for": "the growth of the Bolsheviks"
+    },
+    {
+      "title": "Wikipedia, 'Reichstag Peace Resolution'",
+      "url": "https://en.wikipedia.org/wiki/Reichstag_Peace_Resolution",
+      "seen": "page read",
+      "for": "the Fatherland Party as the answer to it"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Piave-Durchbruch 1917'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/piave-durchbruch-1917",
+      "seen": "page read",
+      "for": "why Karl asked for German help"
+    },
+    {
+      "title": "Wikipedia, 'Battle of Passchendaele'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Passchendaele",
+      "seen": "page read",
+      "for": "the September battles"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1917'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1917",
+      "seen": "page read",
+      "for": "Riga, 3 September; Painlevé; Trotsky, 21 September"
+    }
+  ]
+}

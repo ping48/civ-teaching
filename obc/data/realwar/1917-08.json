@@ -1,0 +1,175 @@
+{
+  "date": "1917-08",
+  "general": {
+    "summary": "Rain turned the battlefield near Ypres into a swamp, and the British attack got stuck. Pope Benedict XV asked all the governments to make peace without conquests, and none of them accepted. In Turin in northern Italy a protest about bread grew into a rising that the army put down.",
+    "why": "It was one of the wettest Augusts for many years, and the shelling had destroyed the ditches that drained the land around Ypres. The Pope proposed to go back to the borders of 1914 and to settle quarrels by courts instead of armies. Germany would not clearly promise to give up Belgium, and the Allies suspected that the plan would help Germany. President Wilson answered that no one could trust the rulers of Germany to keep a promise. But the Pope's words about a 'useless slaughter' were remembered by many people, above all in Italy."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "In the navy at Wilhelmshaven sailors protested against bad food and against the war. Two of them, Max Reichpietsch and Albin Köbis, were shot in September.",
+      "why": "The large warships hardly ever left the harbour, the sailors were hungry and bored, and the officers ate much better. The navy's leaders punished them so severely because they were afraid of a revolution like the one in Russia."
+    },
+    "austria": {
+      "summary": "Austria-Hungary was pushed back on the Isonzo by the eleventh Italian attack and took back Czernowitz in the east.",
+      "why": "Its army on the Isonzo was so weak that the commanders feared that the next attack would break it. Karl therefore asked the Kaiser for German troops."
+    },
+    "ottoman": {
+      "summary": "The new army group for the recapture of Baghdad was gathered around Aleppo.",
+      "why": "The generals argued about whether it should go to Baghdad or to Palestine. Mustafa Kemal, one of the commanders, wrote that the country was exhausted and that the war served Germany's interests; he soon gave up his post. Around him in Syria people were still starving."
+    },
+    "france": {
+      "summary": "France attacked at Verdun with many guns and a limited goal, and won back hills lost in 1916.",
+      "why": "Pétain wanted to show the soldiers that an attack could succeed at a bearable cost."
+    },
+    "britain": {
+      "summary": "Britain went on attacking in the mud near Ypres and gained very little.",
+      "why": "Guns sank into the ground, and wounded men drowned in shell holes. Haig believed that the Germans were suffering even more."
+    },
+    "russia": {
+      "summary": "General Kornilov, the new commander of the Russian army, wanted to restore order by force. The government met politicians and generals in Moscow and found no agreement.",
+      "why": "The right wanted a strong man and the left wanted the soviets to rule. Kerensky stood between them and lost the trust of both. In the countryside peasants were already taking the land."
+    },
+    "italy": {
+      "summary": "Italy attacked for the eleventh time on the Isonzo and gained about ten kilometres. In Turin dozens of people were killed when the army put down the bread riots.",
+      "why": "The army won ground but lost more than 100,000 men, killed, wounded or captured. In Turin women had found the bakeries empty on 22 August, and workers joined them with calls for peace."
+    }
+  },
+  "atrocity_notes": [],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "russia",
+      "italy",
+      "serbia",
+      "belgium",
+      "bulgaria",
+      "romania",
+      "greece",
+      "usa"
+    ],
+    "truces": [],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "germany",
+      "lodz": "germany",
+      "brest_litovsk": "germany",
+      "vilna": "germany",
+      "riga": "russia",
+      "lemberg": "austria",
+      "przemysl": "austria",
+      "czernowitz": "austria",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "austria",
+      "nish": "bulgaria",
+      "uskub": "bulgaria",
+      "bucharest": "germany",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "russia",
+      "trebizond": "russia",
+      "kars": "russia",
+      "batum": "russia",
+      "baghdad": "britain",
+      "basra": "britain",
+      "jerusalem": "ottoman",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [
+      "russia"
+    ],
+    "us_at_war": true
+  },
+  "because": {
+    "city:czernowitz": "the Russian army there retreated after its last offensive had collapsed",
+    "government:italy": "the army put down the unrest in Turin, and parliament feared a defeat more than it disliked the government"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1917'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1917",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Battle of Passchendaele'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Passchendaele",
+      "seen": "page read",
+      "for": "the weather and the ground"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Gegenoffensive in Galizien 1917'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/gegenoffensive-in-galizien-1917",
+      "seen": "page read",
+      "for": "Czernowitz, 2 August"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1917'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1917",
+      "seen": "page read",
+      "for": "1 August (the Pope), 2 to 25 August (the navy), 21 to 25 August (Turin)"
+    },
+    {
+      "title": "Wikipedia, 'Peace efforts during World War I'",
+      "url": "https://en.wikipedia.org/wiki/Peace_efforts_during_World_War_I",
+      "seen": "page read",
+      "for": "the Pope's proposals and the answers"
+    },
+    {
+      "title": "Wikipedia, 'Eleventh Battle of the Isonzo'",
+      "url": "https://en.wikipedia.org/wiki/Eleventh_Battle_of_the_Isonzo",
+      "seen": "page read",
+      "for": "the gains"
+    },
+    {
+      "title": "Accounts of the Turin rising of August 1917 (museotorino.it; 1914-1918-online, 'Social Conflict and Control, Protest and Repression (Italy)')",
+      "url": "https://encyclopedia.1914-1918-online.net/article/social_conflict_and_control_protest_and_repression_italy",
+      "seen": "search summary only",
+      "for": "women's protests from 22 August; the exact number of dead was not confirmed"
+    },
+    {
+      "title": "Wikipedia, 'Kornilov affair'",
+      "url": "https://en.wikipedia.org/wiki/Kornilov_affair",
+      "seen": "page read",
+      "for": "his appointment"
+    },
+    {
+      "title": "Wikipedia, 'Kerensky offensive'",
+      "url": "https://en.wikipedia.org/wiki/Kerensky_offensive",
+      "seen": "page read",
+      "for": "the state of the Russian army"
+    }
+  ]
+}

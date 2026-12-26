@@ -1,0 +1,191 @@
+{
+  "date": "1917-07",
+  "general": {
+    "summary": "Russia attacked in Galicia on 1 July. After a few days of success its army fell apart, and by the end of the month it was in full retreat. In Berlin a majority in parliament voted for a peace without conquests, and on 31 July the British began a great attack near Ypres that is known as Passchendaele.",
+    "why": "Kerensky had hoped that a victory would save the new Russia. But only some units were willing to fight, and when the Germans struck back on 19 July, whole divisions left the front. In the German parliament Catholics, Liberals and Social Democrats saw that the submarines had not beaten Britain and that people wanted peace. Their resolution had little effect, because Hindenburg and Ludendorff had just forced the chancellor out and now controlled the government. Both sides therefore went on fighting, although millions of people on both sides wanted to stop."
+  },
+  "by_country": {
+    "germany": {
+      "summary": "The chancellor, Bethmann Hollweg, was pushed out of office, and the parliament passed its peace resolution on 19 July by 212 votes to 126. Near Ypres the army used a new weapon, mustard gas, for the first time on 12 July.",
+      "why": "The generals wanted a chancellor who would obey them. Mustard gas burned the skin and the eyes and stayed on the ground for days, so masks alone did not protect against it. The Allies copied it as soon as they could."
+    },
+    "austria": {
+      "summary": "Austro-Hungarian and German troops drove the Russians out of eastern Galicia. Emperor Karl pardoned hundreds of political prisoners.",
+      "why": "He hoped that the Czechs in particular would forgive the harsh treatment of the first war years. Many German-speaking Austrians were angry about it."
+    },
+    "ottoman": {
+      "summary": "On 6 July the Arab rebels took Aqaba on the Red Sea.",
+      "why": "They came from the desert side, where no attack was expected. The British could now bring them weapons by sea, and they became the right wing of the British army that was to enter Palestine."
+    },
+    "france": {
+      "summary": "France stayed on the defensive while its army recovered from the mutinies.",
+      "why": "Pétain told his allies only a part of what had happened. He wanted to wait for tanks and Americans before he tried another large attack."
+    },
+    "britain": {
+      "summary": "On 31 July the British attacked near Ypres in heavy rain. On 7 July German aeroplanes had again bombed London and killed more than 50 people.",
+      "why": "Haig wanted to reach the Belgian coast, where German submarines had their bases, and he thought that Germany was near its end. Lloyd George doubted this but did not forbid the attack."
+    },
+    "russia": {
+      "summary": "The 'Kerensky offensive' failed. In Petrograd armed soldiers and workers demonstrated against the government on 16 and 17 July; hundreds of people were killed or wounded, and Lenin had to flee.",
+      "why": "Soldiers did not want to die for a war that they no longer understood, and peasants wanted to be at home when the land was divided. Kerensky became head of the government and brought back the death penalty at the front, but he could hardly enforce it."
+    },
+    "italy": {
+      "summary": "Italy prepared the largest of its attacks on the Isonzo.",
+      "why": "Its factories now made far more guns than in 1915. But food was short at home, and the soldiers' anger at Cadorna's hard discipline was growing."
+    }
+  },
+  "atrocity_notes": [
+    {
+      "told_in": "germany",
+      "countries": [
+        "germany",
+        "britain"
+      ],
+      "text": "On 12 July the German army used mustard gas for the first time, near Ypres. On 7 July German aeroplanes bombed London and killed more than 50 people."
+    }
+  ],
+  "facts": {
+    "belligerents": [
+      "germany",
+      "austria",
+      "ottoman",
+      "france",
+      "britain",
+      "russia",
+      "italy",
+      "serbia",
+      "belgium",
+      "bulgaria",
+      "romania",
+      "greece",
+      "usa"
+    ],
+    "truces": [],
+    "controllers": {
+      "brussels": "germany",
+      "antwerp": "germany",
+      "ypres": "belgium",
+      "lille": "germany",
+      "reims": "france",
+      "verdun": "france",
+      "paris": "france",
+      "calais": "france",
+      "nancy": "france",
+      "metz": "germany",
+      "strasbourg": "germany",
+      "warsaw": "germany",
+      "lodz": "germany",
+      "brest_litovsk": "germany",
+      "vilna": "germany",
+      "riga": "russia",
+      "lemberg": "austria",
+      "przemysl": "austria",
+      "czernowitz": "russia",
+      "cracow": "austria",
+      "konigsberg": "germany",
+      "belgrade": "austria",
+      "nish": "bulgaria",
+      "uskub": "bulgaria",
+      "bucharest": "germany",
+      "trieste": "austria",
+      "trent": "austria",
+      "venice": "italy",
+      "constantinople": "ottoman",
+      "gallipoli": "ottoman",
+      "erzurum": "russia",
+      "trebizond": "russia",
+      "kars": "russia",
+      "batum": "russia",
+      "baghdad": "britain",
+      "basra": "britain",
+      "jerusalem": "ottoman",
+      "damascus": "ottoman",
+      "aleppo": "ottoman",
+      "salonika": "greece"
+    },
+    "governments_fallen": [
+      "russia"
+    ],
+    "us_at_war": true
+  },
+  "because": {
+    "city:lemberg": "the Russian attack of July 1917 broke down after a few days",
+    "government:germany": "the generals had brought in a chancellor of their own choice, and the parties did not dare to break with them",
+    "government:ottoman": "the ruling party controlled the army and the police and had silenced everyone who might oppose it"
+  },
+  "review": "unreviewed",
+  "sources": [
+    {
+      "title": "German Historical Museum (LeMO), 'Jahreschronik 1917'",
+      "url": "https://www.dhm.de/lemo/jahreschronik/1917",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
+      "url": "https://ww1.nam.ac.uk/timeline/",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Timeline of World War I'",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
+      "seen": "page read",
+      "for": "dates of the month's main events"
+    },
+    {
+      "title": "Wikipedia, 'Kerensky offensive'",
+      "url": "https://en.wikipedia.org/wiki/Kerensky_offensive",
+      "seen": "page read",
+      "for": "the attack and its collapse"
+    },
+    {
+      "title": "German Historical Museum (LeMO), 'Gegenoffensive in Galizien 1917'",
+      "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/gegenoffensive-in-galizien-1917",
+      "seen": "page read",
+      "for": "the German and Austro-Hungarian attack from 19 July"
+    },
+    {
+      "title": "Wikipedia, 'July Days'",
+      "url": "https://en.wikipedia.org/wiki/July_Days",
+      "seen": "page read",
+      "for": "Petrograd"
+    },
+    {
+      "title": "Wikipedia, 'February Revolution'",
+      "url": "https://en.wikipedia.org/wiki/February_Revolution",
+      "seen": "page read",
+      "for": "hundreds of protesters killed in the July Days"
+    },
+    {
+      "title": "Wikipedia, 'Reichstag Peace Resolution'",
+      "url": "https://en.wikipedia.org/wiki/Reichstag_Peace_Resolution",
+      "seen": "page read",
+      "for": "its content and its effect"
+    },
+    {
+      "title": "Wikipedia, 'Mustard gas'",
+      "url": "https://en.wikipedia.org/wiki/Mustard_gas",
+      "seen": "page read",
+      "for": "12 July 1917"
+    },
+    {
+      "title": "Wikipedia, 'German bombing of Britain, 1914–1918'",
+      "url": "https://en.wikipedia.org/wiki/German_bombing_of_Britain,_1914–1918",
+      "seen": "page read",
+      "for": "the raid of 7 July"
+    },
+    {
+      "title": "Wikipedia, 'Battle of Passchendaele'",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Passchendaele",
+      "seen": "page read",
+      "for": "the beginning and the aims"
+    },
+    {
+      "title": "Wikipedia, 'Arab Revolt'",
+      "url": "https://en.wikipedia.org/wiki/Arab_Revolt",
+      "seen": "page read",
+      "for": "Aqaba"
+    }
+  ]
+}
