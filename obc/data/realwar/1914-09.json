@@ -7,7 +7,7 @@
   "by_country": {
     "germany": {
       "summary": "Germany's armies retreated from the Marne, and General Falkenhayn took the place of Moltke as commander. Its troops went on killing civilians and burning villages in northern France in the first days of the month, and on 19 September their shells set the cathedral of Reims on fire.",
-      "why": "Moltke had lost touch with his armies and lost his nerve. The government did not tell the public that the plan had failed. In secret the chancellor's office listed what Germany would demand after victory, including control over Belgium."
+      "why": "Moltke had lost touch with his armies and lost his nerve. In secret the chancellor's office listed what Germany would demand after victory, including control over Belgium."
     },
     "austria": {
       "summary": "Austria-Hungary lost Lemberg on 3 September and had to retreat far to the west. Its army lost over 300,000 men in Galicia, killed, wounded or captured.",
@@ -130,7 +130,7 @@
     {
       "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
       "url": "https://ww1.nam.ac.uk/timeline/",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "dates of the month's main events"
     },
     {
@@ -148,19 +148,19 @@
     {
       "title": "Wikipedia, 'First Battle of the Marne'",
       "url": "https://en.wikipedia.org/wiki/First_Battle_of_the_Marne",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "casualties (250,000 French, 12,733 British, 298,000 German estimated); exhaustion; Joffre's use of the railways"
     },
     {
       "title": "Wikipedia, 'Battle of Galicia'",
       "url": "https://en.wikipedia.org/wiki/Battle_of_Galicia",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "Austro-Hungarian losses: 324,000 (Buttar) to about 420,000 (Herwig); Lemberg"
     },
     {
       "title": "German Historical Museum (LeMO), 'Septemberprogramm 1914'",
       "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/innenpolitik/septemberprogramm",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the secret war aims of 9 September"
     },
     {
@@ -178,8 +178,14 @@
     {
       "title": "Wikipedia, 'Capitulations of the Ottoman Empire'",
       "url": "https://en.wikipedia.org/wiki/Capitulations_of_the_Ottoman_Empire",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "their abolition on 8 or 9 September"
+    },
+    {
+      "title": "Getty and Smithsonian Magazine on the shelling of Reims cathedral",
+      "url": "https://www.getty.edu/news/bombing-the-cathedral-of-rheims",
+      "seen": "search summary only",
+      "for": "the fire of 19 September"
     },
     {
       "title": "History of War (J. Rickard), '3 September 1914'",

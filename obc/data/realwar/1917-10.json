@@ -15,7 +15,7 @@
     },
     "ottoman": {
       "summary": "On 31 October British, Australian and New Zealand troops took Beersheba in southern Palestine by surprise.",
-      "why": "The new British commander, Edmund Allenby, had tricked the defenders into expecting an attack at Gaza. Beersheba's wells were vital for an army with thousands of horses."
+      "why": "The defenders expected the main attack at Gaza again, but the new British commander, Edmund Allenby, struck further inland first. Beersheba's wells were vital for an army with thousands of horses."
     },
     "france": {
       "summary": "French troops took the fort of La Malmaison on the Chemin des Dames and with it the ridge on which so many had died in the spring.",
@@ -124,7 +124,7 @@
     {
       "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
       "url": "https://ww1.nam.ac.uk/timeline/",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "dates of the month's main events"
     },
     {
@@ -136,13 +136,13 @@
     {
       "title": "Wikipedia, 'Battle of Caporetto'",
       "url": "https://en.wikipedia.org/wiki/Battle_of_Caporetto",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the attack, the gas, Cadorna's decisions"
     },
     {
       "title": "German Historical Museum (LeMO), 'Piave-Durchbruch 1917'",
       "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/piave-durchbruch-1917",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "seven German divisions; Udine; almost 300,000 prisoners"
     },
     {
@@ -154,25 +154,25 @@
     {
       "title": "Wikipedia, 'Luigi Cadorna'",
       "url": "https://en.wikipedia.org/wiki/Luigi_Cadorna",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the shootings"
     },
     {
       "title": "Wikipedia, 'Battle of Passchendaele'",
       "url": "https://en.wikipedia.org/wiki/Battle_of_Passchendaele",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "October and the debate about going on"
     },
     {
       "title": "Wikipedia, 'October Revolution'",
       "url": "https://en.wikipedia.org/wiki/October_Revolution",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the decision of the Bolshevik leaders"
     },
     {
       "title": "Wikipedia, 'Battle of Beersheba (1917)'",
       "url": "https://en.wikipedia.org/wiki/Battle_of_Beersheba_(1917)",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "31 October"
     }
   ]

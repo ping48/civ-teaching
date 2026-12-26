@@ -117,12 +117,12 @@
       "title": "German Historical Museum (LeMO), 'Jahreschronik 1917'",
       "url": "https://www.dhm.de/lemo/jahreschronik/1917",
       "seen": "page read",
-      "for": "dates of the month's main events"
+      "for": "dates of the month's main events; Pétain as the man who prevented a collapse; Kerensky as minister of war on 18 May"
     },
     {
       "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
       "url": "https://ww1.nam.ac.uk/timeline/",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "dates of the month's main events"
     },
     {
@@ -134,49 +134,43 @@
     {
       "title": "Wikipedia, '1917 French Army mutinies'",
       "url": "https://en.wikipedia.org/wiki/1917_French_Army_mutinies",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "nearly half of the divisions; 3,400 trials, 554 death sentences, 26 to 49 executions"
-    },
-    {
-      "title": "German Historical Museum (LeMO), 'Jahreschronik 1917'",
-      "url": "https://www.dhm.de/lemo/jahreschronik/1917",
-      "seen": "page read",
-      "for": "Pétain as the man who prevented a collapse; Kerensky as minister of war on 18 May"
     },
     {
       "title": "Wikipedia, 'U-boat campaign of World War I'",
       "url": "https://en.wikipedia.org/wiki/U-boat_campaign_of_World_War_I",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "convoys"
     },
     {
       "title": "German Historical Museum (LeMO), 'U-Boot-Krieg'",
       "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/u-boot-krieg",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "5,554 merchant ships sunk; the effect of convoys"
     },
     {
       "title": "Wikipedia, 'Battle of Arras (1917)'",
       "url": "https://en.wikipedia.org/wiki/Battle_of_Arras_(1917)",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "about 160,000 British losses"
     },
     {
       "title": "Wikipedia, 'Tenth Battle of the Isonzo'",
       "url": "https://en.wikipedia.org/wiki/Tenth_Battle_of_the_Isonzo",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "about 157,000 to 160,000 Italian losses"
     },
     {
       "title": "Wikipedia, 'Kerensky offensive'",
       "url": "https://en.wikipedia.org/wiki/Kerensky_offensive",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the state of the Russian army"
     },
     {
       "title": "The World of the Habsburgs (Schloss Schönbrunn)",
       "url": "https://ww1.habsburger.net/en/chapters/refugees",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the crisis of the monarchy under Karl"
     }
   ]

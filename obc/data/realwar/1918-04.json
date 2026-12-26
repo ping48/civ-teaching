@@ -128,12 +128,12 @@
       "title": "German Historical Museum (LeMO), 'Jahreschronik 1918'",
       "url": "https://www.dhm.de/lemo/jahreschronik/1918",
       "seen": "page read",
-      "for": "dates of the month's main events"
+      "for": "dates of the month's main events; 8, 13 and 14 April"
     },
     {
       "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
       "url": "https://ww1.nam.ac.uk/timeline/",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "dates of the month's main events"
     },
     {
@@ -145,50 +145,44 @@
     {
       "title": "German Historical Museum (LeMO), 'Frühjahrsoffensive 1918'",
       "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/fruehjahrsoffensive-1918",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the attack of 9 April"
     },
     {
       "title": "Wikipedia, 'German spring offensive'",
       "url": "https://en.wikipedia.org/wiki/German_spring_offensive",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the losses; the changes of target"
     },
     {
       "title": "Wikipedia, 'Finnish Civil War'",
       "url": "https://en.wikipedia.org/wiki/Finnish_Civil_War",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "about 38,000 dead; 12,500 dead in the camps"
     },
     {
       "title": "Wikipedia, 'Sixtus Affair'",
       "url": "https://en.wikipedia.org/wiki/Sixtus_Affair",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the publication of the letter"
     },
     {
       "title": "Wikipedia, 'Ottokar Czernin'",
       "url": "https://en.wikipedia.org/wiki/Ottokar_Czernin",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "his resignation"
     },
     {
       "title": "Wikipedia, 'Conscription Crisis of 1918'",
       "url": "https://en.wikipedia.org/wiki/Conscription_Crisis_of_1918",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "Ireland"
     },
     {
       "title": "Wikipedia, 'Caucasus campaign'",
       "url": "https://en.wikipedia.org/wiki/Caucasus_campaign",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "Batum and Kars"
-    },
-    {
-      "title": "German Historical Museum (LeMO), 'Jahreschronik 1918'",
-      "url": "https://www.dhm.de/lemo/jahreschronik/1918",
-      "seen": "page read",
-      "for": "8, 13 and 14 April"
     }
   ]
 }

@@ -19,7 +19,7 @@
     },
     "france": {
       "summary": "France held Verdun at the price of tens of thousands of men every month.",
-      "why": "Soldiers called it 'the mill' because it ground up one unit after another. The government could not give the city up without shaking the confidence of the whole country."
+      "why": "Soldiers on both sides called the battle 'the blood mill' and 'the hell of Verdun'. The government could not give the city up without shaking the confidence of the whole country."
     },
     "britain": {
       "summary": "Britain sent more divisions to France and took over more of the front. A third attempt to save the men in Kut failed on 8 March.",
@@ -126,7 +126,7 @@
     {
       "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
       "url": "https://ww1.nam.ac.uk/timeline/",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "dates of the month's main events"
     },
     {
@@ -138,37 +138,37 @@
     {
       "title": "German Historical Museum (LeMO), 'Verdun 1916'",
       "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/verdun-1916",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the fighting on both banks"
     },
     {
       "title": "Wikipedia, 'Battle of Verdun'",
       "url": "https://en.wikipedia.org/wiki/Battle_of_Verdun",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the losses per month"
     },
     {
       "title": "Wikipedia, 'Lake Naroch offensive'",
       "url": "https://en.wikipedia.org/wiki/Lake_Naroch_offensive",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the losses of the first days"
     },
     {
       "title": "Wikipedia, 'Brusilov offensive'",
       "url": "https://en.wikipedia.org/wiki/Brusilov_offensive",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the German losses at Lake Naroch about one fifth of the Russian"
     },
     {
       "title": "Wikipedia, 'SS Sussex'",
       "url": "https://en.wikipedia.org/wiki/SS_Sussex",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "at least 50 dead, perhaps 80 to 100; no American killed"
     },
     {
       "title": "Wikipedia, 'Armenian genocide'",
       "url": "https://en.wikipedia.org/wiki/Armenian_genocide",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the clearing of the camps; Ras al-Ayn"
     },
     {
@@ -180,13 +180,13 @@
     {
       "title": "Wikipedia, 'Fifth Battle of the Isonzo'",
       "url": "https://en.wikipedia.org/wiki/Fifth_Battle_of_the_Isonzo",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "9 to 15 March"
     },
     {
       "title": "Wikipedia, 'Siege of Kut'",
       "url": "https://en.wikipedia.org/wiki/Siege_of_Kut",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the attempt of 8 March"
     }
   ]

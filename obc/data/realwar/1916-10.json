@@ -7,7 +7,7 @@
   "by_country": {
     "germany": {
       "summary": "From October the German army deported about 60,000 Belgian men to Germany and forced about 60,000 more to work close to the front in Belgium and France. About 2,500 of them died of hunger, cold and disease.",
-      "why": "Ludendorff and the big companies wanted the workers. The governor of Belgium, Bissing, had warned that it would do more harm than good, and in fact most of the men could not or would not do useful work. In the same month the army counted its Jewish soldiers, because anti-Jewish groups claimed that Jews avoided the front; the result, which did not support this, was kept secret."
+      "why": "Ludendorff and the big companies wanted the workers. But the deported men did little to help German industry, and many of them refused to work. In the same month the army counted its Jewish soldiers, because anti-Jewish groups claimed that Jews avoided the front; the result, which did not support this, was kept secret."
     },
     "austria": {
       "summary": "Count Stürgkh was killed by Friedrich Adler on 21 October. With German help the army drove the Romanians out of Transylvania.",
@@ -120,7 +120,7 @@
     {
       "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
       "url": "https://ww1.nam.ac.uk/timeline/",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "dates of the month's main events"
     },
     {
@@ -132,7 +132,7 @@
     {
       "title": "Wikipedia, 'German occupation of Belgium during World War I'",
       "url": "https://en.wikipedia.org/wiki/German_occupation_of_Belgium_during_World_War_I",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "deportations from October 1916 to March 1917; as many as 120,000 workers sent to Germany by the end of the war, about 2,500 dead; about 62,000 forced to work near the front"
     },
     {
@@ -144,37 +144,37 @@
     {
       "title": "German Historical Museum (LeMO), 'Judenzählung 1916'",
       "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/innenpolitik/judenzaehlung-1916",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the order of 11 October; the hidden result"
     },
     {
       "title": "Wikipedia, 'Karl von Stürgkh'",
       "url": "https://en.wikipedia.org/wiki/Karl_von_Stürgkh",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "his rule without parliament; his death on 21 October"
     },
     {
       "title": "Wikipedia, 'Battle of Verdun'",
       "url": "https://en.wikipedia.org/wiki/Battle_of_Verdun",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "24 October"
     },
     {
       "title": "Wikipedia, 'Romania in World War I'",
       "url": "https://en.wikipedia.org/wiki/Romania_in_World_War_I",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the campaign"
     },
     {
       "title": "German Historical Museum (LeMO), 'Brussilow-Offensive 1916'",
       "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/brussilow-offensive-1916",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "Russian troops moved to Romania"
     },
     {
       "title": "Wikipedia, 'Battle of the Somme'",
       "url": "https://en.wikipedia.org/wiki/Battle_of_the_Somme",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the battles of October"
     }
   ]

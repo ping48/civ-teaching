@@ -119,12 +119,12 @@
       "title": "German Historical Museum (LeMO), 'Jahreschronik 1918'",
       "url": "https://www.dhm.de/lemo/jahreschronik/1918",
       "seen": "page read",
-      "for": "dates of the month's main events"
+      "for": "dates of the month's main events; 14 and 29 September"
     },
     {
       "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
       "url": "https://ww1.nam.ac.uk/timeline/",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "dates of the month's main events"
     },
     {
@@ -136,56 +136,50 @@
     {
       "title": "Wikipedia, 'Vardar offensive'",
       "url": "https://en.wikipedia.org/wiki/Vardar_offensive",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the breakthrough and the armistice of 29 September"
     },
     {
       "title": "Wikipedia, 'Battle of Megiddo (1918)'",
       "url": "https://en.wikipedia.org/wiki/Battle_of_Megiddo_(1918)",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the destruction of the Ottoman armies"
     },
     {
       "title": "Wikipedia, 'September Days'",
       "url": "https://en.wikipedia.org/wiki/September_Days",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "10,000 to 30,000 Armenians killed; the first two or three days"
     },
     {
       "title": "Wikipedia, 'March Days'",
       "url": "https://en.wikipedia.org/wiki/March_Days",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the killings of March 1918, of which very different numbers are given"
     },
     {
       "title": "Wikipedia, 'Battle of Baku'",
       "url": "https://en.wikipedia.org/wiki/Battle_of_Baku",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the capture of the city"
     },
     {
       "title": "German Historical Museum (LeMO), 'Waffenstillstand 1918'",
       "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/waffenstillstand-1918",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "29 September; the army shifting the responsibility"
     },
     {
       "title": "Wikipedia, 'Hundred Days Offensive'",
       "url": "https://en.wikipedia.org/wiki/Hundred_Days_Offensive",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the Hindenburg Line"
     },
     {
       "title": "Wikipedia, 'Meuse–Argonne offensive'",
       "url": "https://en.wikipedia.org/wiki/Meuse–Argonne_offensive",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the American part"
-    },
-    {
-      "title": "German Historical Museum (LeMO), 'Jahreschronik 1918'",
-      "url": "https://www.dhm.de/lemo/jahreschronik/1918",
-      "seen": "page read",
-      "for": "14 and 29 September"
     }
   ]
 }

@@ -74,7 +74,7 @@ def test_every_file_is_reviewed_or_says_that_it_is_not_and_has_sources(name):
     assert len(FILES[name]["sources"]) >= 2
     for source in FILES[name]["sources"]:
         assert set(source) == {"title", "url", "seen", "for"}
-        assert source["seen"] in ("page read", "search summary only")
+        assert source["seen"] in ("page read", "passages read", "search summary only")
         assert source["title"] and source["for"] and source["url"].startswith("https://")
 
 

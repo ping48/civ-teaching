@@ -116,73 +116,61 @@
       "title": "German Historical Museum (LeMO), 'Jahreschronik 1918'",
       "url": "https://www.dhm.de/lemo/jahreschronik/1918",
       "seen": "page read",
-      "for": "dates of the month's main events"
+      "for": "dates of the month's main events; 7, 16, 25 and 27 May"
     },
     {
       "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
       "url": "https://ww1.nam.ac.uk/timeline/",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "dates of the month's main events"
     },
     {
       "title": "Wikipedia, 'Timeline of World War I'",
       "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
       "seen": "page read",
-      "for": "dates of the month's main events"
+      "for": "dates of the month's main events; the clash at Chelyabinsk on 14 May; Sardarabad"
     },
     {
       "title": "German Historical Museum (LeMO), 'Frühjahrsoffensive 1918'",
       "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/fruehjahrsoffensive-1918",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "27 to 30 May; 5,200 guns against 1,400"
     },
     {
       "title": "Wikipedia, 'Third Battle of the Aisne'",
       "url": "https://en.wikipedia.org/wiki/Third_Battle_of_the_Aisne",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the front lines too full; the British divisions resting there"
     },
     {
       "title": "Wikipedia, 'Treaty of Bucharest (1918)'",
       "url": "https://en.wikipedia.org/wiki/Treaty_of_Bucharest_(1918)",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the terms: the oil leased for 90 years (another page says 99)"
     },
     {
       "title": "Wikipedia, 'Battle of Sardarabad'",
       "url": "https://en.wikipedia.org/wiki/Battle_of_Sardarabad",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the battle and its meaning"
     },
     {
       "title": "Wikipedia, 'Armenian genocide'",
       "url": "https://en.wikipedia.org/wiki/Armenian_genocide",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "nearly 100,000 Armenians killed in the Caucasus by the Turkish army"
     },
     {
       "title": "Wikipedia, 'Caucasus campaign'",
       "url": "https://en.wikipedia.org/wiki/Caucasus_campaign",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the quarrel between Germany and the Ottoman Empire"
     },
     {
       "title": "Wikipedia, 'Second Battle of the Piave River'",
       "url": "https://en.wikipedia.org/wiki/Second_Battle_of_the_Piave_River",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the Italian knowledge of the attack"
-    },
-    {
-      "title": "German Historical Museum (LeMO), 'Jahreschronik 1918'",
-      "url": "https://www.dhm.de/lemo/jahreschronik/1918",
-      "seen": "page read",
-      "for": "7, 16, 25 and 27 May"
-    },
-    {
-      "title": "Wikipedia, 'Timeline of World War I'",
-      "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_I",
-      "seen": "page read",
-      "for": "the clash at Chelyabinsk on 14 May; Sardarabad"
     }
   ]
 }

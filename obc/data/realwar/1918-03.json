@@ -23,7 +23,7 @@
     },
     "britain": {
       "summary": "The British front near the Somme broke on 21 March. In two weeks Britain lost about 178,000 men, killed, wounded or captured.",
-      "why": "It had taken over a long piece of front from the French shortly before, and it was short of men; Lloyd George had held troops back in Britain because he feared that Haig would waste them. Dense fog hid the attackers."
+      "why": "It had taken over a long piece of front from the French shortly before, and it was short of men; many soldiers had been kept in Britain, and Lloyd George and the generals blamed each other for that. Dense fog hid the attackers."
     },
     "russia": {
       "summary": "Russia left the war. By the treaty it lost about a third of its people, half of its industry and most of its coal mines.",
@@ -128,12 +128,12 @@
       "title": "German Historical Museum (LeMO), 'Jahreschronik 1918'",
       "url": "https://www.dhm.de/lemo/jahreschronik/1918",
       "seen": "page read",
-      "for": "dates of the month's main events"
+      "for": "dates of the month's main events; 3 March: 25 per cent of the people by its figures; 21 and 26 March"
     },
     {
       "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
       "url": "https://ww1.nam.ac.uk/timeline/",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "dates of the month's main events"
     },
     {
@@ -145,49 +145,43 @@
     {
       "title": "Wikipedia, 'Treaty of Brest-Litovsk'",
       "url": "https://en.wikipedia.org/wiki/Treaty_of_Brest-Litovsk",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "34 per cent of the people, 54 per cent of the industrial land, 89 per cent of the coalfields, by its figures; Kars, Ardahan and Batum"
-    },
-    {
-      "title": "German Historical Museum (LeMO), 'Jahreschronik 1918'",
-      "url": "https://www.dhm.de/lemo/jahreschronik/1918",
-      "seen": "page read",
-      "for": "3 March: 25 per cent of the people by its figures; 21 and 26 March"
     },
     {
       "title": "German Historical Museum (LeMO), 'Friede von Brest-Litowsk 1918'",
       "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/friede-von-brest-litowsk-1918",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "almost a third of the people and more than half of industry"
     },
     {
       "title": "German Historical Museum (LeMO), 'Frühjahrsoffensive 1918'",
       "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/fruehjahrsoffensive-1918",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "71 divisions; the advance; the lack of supplies"
     },
     {
       "title": "Wikipedia, 'German spring offensive'",
       "url": "https://en.wikipedia.org/wiki/German_spring_offensive",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the aims, the storm troops, the losses"
     },
     {
       "title": "Wikipedia, 'Paris Gun'",
       "url": "https://en.wikipedia.org/wiki/Paris_Gun",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "250 killed in all; 91 in the church on 29 March"
     },
     {
       "title": "Wikipedia, 'Caucasus campaign'",
       "url": "https://en.wikipedia.org/wiki/Caucasus_campaign",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the Ottoman advance"
     },
     {
       "title": "Wikipedia, 'Operation Michael'",
       "url": "https://en.wikipedia.org/wiki/Operation_Michael",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "177,739 British losses; about 239,000 German and 77,000 French"
     }
   ]

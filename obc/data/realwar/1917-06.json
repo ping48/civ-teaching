@@ -19,7 +19,7 @@
     },
     "france": {
       "summary": "The mutinies in the French army slowly ended.",
-      "why": "Pétain visited about 90 divisions, listened to complaints and let more men go home on leave. The government refused French Socialists passports for a peace conference in Stockholm, because it feared the effect on the soldiers."
+      "why": "Pétain visited the units, talked to the men and let more of them go home on leave. The government refused French Socialists passports for a peace conference in Stockholm, because it feared the effect on the soldiers."
     },
     "britain": {
       "summary": "On 7 June the British blew up 19 huge mines under the German trenches at Messines and took the ridge. The explosion killed several thousand German soldiers.",
@@ -118,12 +118,12 @@
       "title": "German Historical Museum (LeMO), 'Jahreschronik 1917'",
       "url": "https://www.dhm.de/lemo/jahreschronik/1917",
       "seen": "page read",
-      "for": "dates of the month's main events"
+      "for": "dates of the month's main events; Greece, 12 and 27 June; the first American division, 26 June; Stockholm"
     },
     {
       "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
       "url": "https://ww1.nam.ac.uk/timeline/",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "dates of the month's main events"
     },
     {
@@ -135,56 +135,50 @@
     {
       "title": "Wikipedia, 'Greece during World War I'",
       "url": "https://en.wikipedia.org/wiki/Greece_during_World_War_I",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the split in the country; the abdication; the declaration of war (27 to 30 June, sources differ)"
     },
     {
       "title": "Wikipedia, 'German bombing of Britain, 1914–1918'",
       "url": "https://en.wikipedia.org/wiki/German_bombing_of_Britain,_1914–1918",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the raid of 13 June: 162 dead"
     },
     {
       "title": "Wikipedia, 'Operation Türkenkreuz'",
       "url": "https://en.wikipedia.org/wiki/Operation_Türkenkreuz",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "18 children killed in the school at Poplar"
     },
     {
       "title": "Wikipedia, 'Battle of Messines (1917)'",
       "url": "https://en.wikipedia.org/wiki/Battle_of_Messines_(1917)",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "19 mines"
     },
     {
       "title": "Wikipedia, '1917 French Army mutinies'",
       "url": "https://en.wikipedia.org/wiki/1917_French_Army_mutinies",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "how they ended"
     },
     {
       "title": "Wikipedia, 'Battle of Mount Ortigara'",
       "url": "https://en.wikipedia.org/wiki/Battle_of_Mount_Ortigara",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "10 to 29 June"
     },
     {
       "title": "Wikipedia, 'Arab Revolt'",
       "url": "https://en.wikipedia.org/wiki/Arab_Revolt",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the move north"
     },
     {
       "title": "Wikipedia, 'Kerensky offensive'",
       "url": "https://en.wikipedia.org/wiki/Kerensky_offensive",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "its preparation"
-    },
-    {
-      "title": "German Historical Museum (LeMO), 'Jahreschronik 1917'",
-      "url": "https://www.dhm.de/lemo/jahreschronik/1917",
-      "seen": "page read",
-      "for": "Greece, 12 and 27 June; the first American division, 26 June; Stockholm"
     }
   ]
 }

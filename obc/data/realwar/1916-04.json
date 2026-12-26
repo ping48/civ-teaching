@@ -7,7 +7,7 @@
   "by_country": {
     "germany": {
       "summary": "At Easter German soldiers took about 20,000 people, three women for every man, from their homes in Lille, Roubaix and Tourcoing and sent them to do farm work in the Ardennes. The navy had to call its submarines back from attacking merchant ships.",
-      "why": "The army lacked workers and food in the occupied land, and it blamed the British blockade. Families were given only an hour or so to say goodbye. The protests of French officials and of neutral countries had some effect, and most of those taken could go home in the autumn."
+      "why": "The army lacked workers and food in the occupied land, and it blamed the British blockade. French officials, the government in Paris and neutral countries protested."
     },
     "austria": {
       "summary": "Austria-Hungary completed its preparations against Italy, held up by late snow.",
@@ -133,7 +133,7 @@
     {
       "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
       "url": "https://ww1.nam.ac.uk/timeline/",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "dates of the month's main events"
     },
     {
@@ -145,7 +145,7 @@
     {
       "title": "Wikipedia, 'Siege of Kut'",
       "url": "https://en.wikipedia.org/wiki/Siege_of_Kut",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "29 April; around 13,000 prisoners; about 30,000 lost in the attempts to relieve them"
     },
     {
@@ -157,13 +157,13 @@
     {
       "title": "Wikipedia, 'Easter Rising'",
       "url": "https://en.wikipedia.org/wiki/Easter_Rising",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "485 killed, 260 of them civilians; 16 executed"
     },
     {
       "title": "Wikipedia, 'German occupation of north-east France during World War I'",
       "url": "https://en.wikipedia.org/wiki/German_occupation_of_north-east_France_during_World_War_I",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "about 20,000 people taken in April 1916, three women for every man"
     },
     {
@@ -175,19 +175,19 @@
     {
       "title": "Wikipedia, 'Brusilov offensive'",
       "url": "https://en.wikipedia.org/wiki/Brusilov_offensive",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "Brusilov's plan"
     },
     {
       "title": "Wikipedia, 'Armenian genocide'",
       "url": "https://en.wikipedia.org/wiki/Armenian_genocide",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "200,000 people killed between March and October 1916 in the region of Deir ez-Zor"
     },
     {
       "title": "Wikipedia, 'Battle of Asiago'",
       "url": "https://en.wikipedia.org/wiki/Battle_of_Asiago",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the Italian defences"
     }
   ]

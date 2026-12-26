@@ -19,7 +19,7 @@
     },
     "france": {
       "summary": "French troops attacked south of Amiens and on the Aisne.",
-      "why": "France had been bled white, and its generals now relied on guns and tanks to spare their men. Clemenceau promised to fight to the last quarter of an hour."
+      "why": "France had been bled white, and its generals now relied on guns and tanks to spare their men."
     },
     "britain": {
       "summary": "The British army, with strong Canadian and Australian forces, won at Amiens and went on attacking for the rest of the month.",
@@ -114,12 +114,12 @@
       "title": "German Historical Museum (LeMO), 'Jahreschronik 1918'",
       "url": "https://www.dhm.de/lemo/jahreschronik/1918",
       "seen": "page read",
-      "for": "dates of the month's main events"
+      "for": "dates of the month's main events; 9, 14, 28 and 30 August"
     },
     {
       "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
       "url": "https://ww1.nam.ac.uk/timeline/",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "dates of the month's main events"
     },
     {
@@ -131,43 +131,37 @@
     {
       "title": "Wikipedia, 'Battle of Amiens (1918)'",
       "url": "https://en.wikipedia.org/wiki/Battle_of_Amiens_(1918)",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the secrecy, the tanks, the 'black day'"
     },
     {
       "title": "German Historical Museum (LeMO), 'Amiens 1918'",
       "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/die-schlacht-bei-amiens-1918",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "360 heavy and 96 light British tanks, 90 French"
     },
     {
       "title": "Wikipedia, 'Hundred Days Offensive'",
       "url": "https://en.wikipedia.org/wiki/Hundred_Days_Offensive",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the attacks of August"
     },
     {
       "title": "Wikipedia, 'Battle of Baku'",
       "url": "https://en.wikipedia.org/wiki/Battle_of_Baku",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the beginning of the attack"
     },
     {
       "title": "Wikipedia, 'Red Terror'",
       "url": "https://en.wikipedia.org/wiki/Red_Terror",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the decree of 5 September and its background"
-    },
-    {
-      "title": "German Historical Museum (LeMO), 'Jahreschronik 1918'",
-      "url": "https://www.dhm.de/lemo/jahreschronik/1918",
-      "seen": "page read",
-      "for": "9, 14, 28 and 30 August"
     },
     {
       "title": "Wikipedia, 'Flight over Vienna'",
       "url": "https://en.wikipedia.org/wiki/Flight_over_Vienna",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "9 August"
     }
   ]

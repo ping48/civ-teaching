@@ -120,12 +120,12 @@
       "title": "German Historical Museum (LeMO), 'Jahreschronik 1918'",
       "url": "https://www.dhm.de/lemo/jahreschronik/1918",
       "seen": "page read",
-      "for": "dates of the month's main events"
+      "for": "dates of the month's main events; 1, 9, 10, 18 and 26 February"
     },
     {
       "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
       "url": "https://ww1.nam.ac.uk/timeline/",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "dates of the month's main events"
     },
     {
@@ -137,43 +137,37 @@
     {
       "title": "Wikipedia, 'Treaty of Brest-Litovsk'",
       "url": "https://en.wikipedia.org/wiki/Treaty_of_Brest-Litovsk",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the end of the talks; 'no war, no peace'"
     },
     {
       "title": "German Historical Museum (LeMO), 'Friede von Brest-Litowsk 1918'",
       "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/friede-von-brest-litowsk-1918",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the 'Bread Peace' of 9 February; the German advance"
-    },
-    {
-      "title": "German Historical Museum (LeMO), 'Jahreschronik 1918'",
-      "url": "https://www.dhm.de/lemo/jahreschronik/1918",
-      "seen": "page read",
-      "for": "1, 9, 10, 18 and 26 February"
     },
     {
       "title": "Wikipedia, 'Caucasus campaign'",
       "url": "https://en.wikipedia.org/wiki/Caucasus_campaign",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the Ottoman advance after the Russian withdrawal"
     },
     {
       "title": "Wikipedia, 'German spring offensive'",
       "url": "https://en.wikipedia.org/wiki/German_spring_offensive",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the forces left in the east"
     },
     {
       "title": "Wikipedia, 'Representation of the People Act 1918'",
       "url": "https://en.wikipedia.org/wiki/Representation_of_the_People_Act_1918",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "votes for men over 21 and women over 30"
     },
     {
       "title": "Wikipedia, 'Cattaro mutiny'",
       "url": "https://en.wikipedia.org/wiki/Cattaro_mutiny",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the mutiny; four sailors shot"
     }
   ]

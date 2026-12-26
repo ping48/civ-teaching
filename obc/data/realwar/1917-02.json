@@ -7,10 +7,10 @@
   "by_country": {
     "germany": {
       "summary": "Germany began to sink all ships around Britain. In France it laid waste the land that its army was leaving and deported about 125,000 people from it.",
-      "why": "Some German officers protested against the destruction. The high command wanted to make sure that the Allies could not attack across the empty land."
+      "why": "The high command wanted to make sure that the Allies could not attack across the empty land."
     },
     "austria": {
-      "summary": "In Austria-Hungary schools and theatres were closed because there was no coal. Emperor Karl secretly looked for a way to peace.",
+      "summary": "In Austria-Hungary food and coal were running out. Emperor Karl secretly looked for a way to peace.",
       "why": "Karl's wife, Zita, had brothers in the Belgian army, and through them he hoped to reach the French government without the Germans knowing."
     },
     "ottoman": {
@@ -127,7 +127,7 @@
     {
       "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
       "url": "https://ww1.nam.ac.uk/timeline/",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "dates of the month's main events"
     },
     {
@@ -139,55 +139,55 @@
     {
       "title": "German Historical Museum (LeMO), 'Siegfriedstellung'",
       "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/siegfriedstellung",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the withdrawal; 125,000 people removed; 13 divisions freed"
     },
     {
       "title": "Wikipedia, 'Operation Alberich'",
       "url": "https://en.wikipedia.org/wiki/Operation_Alberich",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the destruction and the deportation"
     },
     {
       "title": "Wikipedia, 'Toplica Uprising'",
       "url": "https://en.wikipedia.org/wiki/Toplica_Uprising",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "its cause and about 20,000 dead"
     },
     {
       "title": "German Historical Museum (LeMO), 'U-Boot-Krieg'",
       "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/u-boot-krieg",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the beginning on 1 February"
     },
     {
       "title": "German Historical Museum (LeMO), 'Kriegseintritt der USA 1917'",
       "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/kriegseintritt-der-usa-1917",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "3 February"
     },
     {
       "title": "Wikipedia, 'Sixtus Affair'",
       "url": "https://en.wikipedia.org/wiki/Sixtus_Affair",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the first contacts"
     },
     {
       "title": "Wikipedia, 'Siege of Kut'",
       "url": "https://en.wikipedia.org/wiki/Siege_of_Kut",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the town retaken on 23 or 24 February"
     },
     {
       "title": "Wikipedia, 'SS Mendi'",
       "url": "https://en.wikipedia.org/wiki/SS_Mendi",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "616 South Africans among 646 dead"
     },
     {
       "title": "Wikipedia, 'February Revolution'",
       "url": "https://en.wikipedia.org/wiki/February_Revolution",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the shortages in Petrograd"
     }
   ]

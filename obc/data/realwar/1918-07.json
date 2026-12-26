@@ -19,7 +19,7 @@
     },
     "france": {
       "summary": "France stopped the Germans at Reims and attacked on the Marne on 18 July.",
-      "why": "It used many small, fast tanks that came out of the woods without a long bombardment before. Foch was made a marshal of France."
+      "why": "It used many small, fast tanks that came out of the woods without a long bombardment before."
     },
     "britain": {
       "summary": "British divisions helped on the Marne, and Australian and American troops tried out new methods in a small attack at Hamel.",
@@ -107,12 +107,12 @@
       "title": "German Historical Museum (LeMO), 'Jahreschronik 1918'",
       "url": "https://www.dhm.de/lemo/jahreschronik/1918",
       "seen": "page read",
-      "for": "dates of the month's main events"
+      "for": "dates of the month's main events; 15 July: the fall of Conrad; 6 July: the rising in Moscow"
     },
     {
       "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
       "url": "https://ww1.nam.ac.uk/timeline/",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "dates of the month's main events"
     },
     {
@@ -124,38 +124,32 @@
     {
       "title": "Wikipedia, 'Second Battle of the Marne'",
       "url": "https://en.wikipedia.org/wiki/Second_Battle_of_the_Marne",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the knowledge of the attack; the tanks; 18 July"
     },
     {
       "title": "German Historical Museum (LeMO), 'Amiens 1918'",
       "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/die-schlacht-bei-amiens-1918",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "18 July; the state of the German army"
     },
     {
       "title": "Wikipedia, 'German spring offensive'",
       "url": "https://en.wikipedia.org/wiki/German_spring_offensive",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the fall in German strength from 5.1 to 4.2 million in six months"
     },
     {
       "title": "Wikipedia, 'Murder of the Romanov family'",
       "url": "https://en.wikipedia.org/wiki/Murder_of_the_Romanov_family",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the night of 16 to 17 July and the reasons"
     },
     {
       "title": "Wikipedia, 'Spanish flu'",
       "url": "https://en.wikipedia.org/wiki/Spanish_flu",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the illness in the armies"
-    },
-    {
-      "title": "German Historical Museum (LeMO), 'Jahreschronik 1918'",
-      "url": "https://www.dhm.de/lemo/jahreschronik/1918",
-      "seen": "page read",
-      "for": "15 July: the fall of Conrad; 6 July: the rising in Moscow"
     }
   ]
 }

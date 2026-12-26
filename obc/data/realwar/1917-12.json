@@ -11,7 +11,7 @@
     },
     "austria": {
       "summary": "Austria-Hungary's foreign minister, Czernin, went to Brest-Litovsk with one aim above all: peace and grain.",
-      "why": "Vienna was close to starving. Czernin even threatened to make a separate peace with Russia if the Germans asked for too much."
+      "why": "Vienna was close to starving, and Czernin was afraid that the talks would fail because the Germans asked for too much."
     },
     "ottoman": {
       "summary": "The Ottoman army lost Jerusalem on 9 December after more than 400 years of Ottoman rule. In the Caucasus an armistice with the Russians was signed at Erzincan.",
@@ -113,12 +113,12 @@
       "title": "German Historical Museum (LeMO), 'Jahreschronik 1917'",
       "url": "https://www.dhm.de/lemo/jahreschronik/1917",
       "seen": "page read",
-      "for": "dates of the month's main events"
+      "for": "dates of the month's main events; 5, 9, 15, 20 and 22 December"
     },
     {
       "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
       "url": "https://ww1.nam.ac.uk/timeline/",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "dates of the month's main events"
     },
     {
@@ -130,49 +130,43 @@
     {
       "title": "Wikipedia, 'Armistice between Russia and the Central Powers'",
       "url": "https://en.wikipedia.org/wiki/Armistice_between_Russia_and_the_Central_Powers",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "15 December"
-    },
-    {
-      "title": "German Historical Museum (LeMO), 'Jahreschronik 1917'",
-      "url": "https://www.dhm.de/lemo/jahreschronik/1917",
-      "seen": "page read",
-      "for": "5, 9, 15, 20 and 22 December"
     },
     {
       "title": "German Historical Museum (LeMO), 'Friede von Brest-Litowsk 1918'",
       "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/friede-von-brest-litowsk-1918",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the aims of the two sides"
     },
     {
       "title": "Wikipedia, 'Battle of Jerusalem'",
       "url": "https://en.wikipedia.org/wiki/Battle_of_Jerusalem",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the surrender; Allenby on foot"
     },
     {
       "title": "Wikipedia, 'October Revolution'",
       "url": "https://en.wikipedia.org/wiki/October_Revolution",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the first measures"
     },
     {
       "title": "Wikipedia, 'Treaty of London (1915)'",
       "url": "https://en.wikipedia.org/wiki/Treaty_of_London_(1915)",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the secret treaties published by the Bolsheviks"
     },
     {
       "title": "Wikipedia, 'U-boat campaign of World War I'",
       "url": "https://en.wikipedia.org/wiki/U-boat_campaign_of_World_War_I",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "convoys"
     },
     {
       "title": "Wikipedia, 'Ottokar Czernin'",
       "url": "https://en.wikipedia.org/wiki/Ottokar_Czernin",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "Brest-Litovsk"
     }
   ]

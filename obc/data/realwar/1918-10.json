@@ -131,12 +131,12 @@
       "title": "German Historical Museum (LeMO), 'Jahreschronik 1918'",
       "url": "https://www.dhm.de/lemo/jahreschronik/1918",
       "seen": "page read",
-      "for": "dates of the month's main events"
+      "for": "dates of the month's main events; 1 to 30 October"
     },
     {
       "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
       "url": "https://ww1.nam.ac.uk/timeline/",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "dates of the month's main events"
     },
     {
@@ -148,67 +148,61 @@
     {
       "title": "German Historical Museum (LeMO), 'Waffenstillstand 1918'",
       "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/waffenstillstand-1918",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the exchange of notes with Wilson"
-    },
-    {
-      "title": "German Historical Museum (LeMO), 'Jahreschronik 1918'",
-      "url": "https://www.dhm.de/lemo/jahreschronik/1918",
-      "seen": "page read",
-      "for": "1 to 30 October"
     },
     {
       "title": "Wikipedia, 'Dissolution of Austria-Hungary'",
       "url": "https://en.wikipedia.org/wiki/Dissolution_of_Austria-Hungary",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "16 October; the new states"
     },
     {
       "title": "Wikipedia, 'Armistice of Mudros'",
       "url": "https://en.wikipedia.org/wiki/Armistice_of_Mudros",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "30 October; the resignation of Talaat's cabinet"
     },
     {
       "title": "Wikipedia, 'Battle of Megiddo (1918)'",
       "url": "https://en.wikipedia.org/wiki/Battle_of_Megiddo_(1918)",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "Damascus on 1 October and the advance to Aleppo"
     },
     {
       "title": "Wikipedia, 'Armenian genocide'",
       "url": "https://en.wikipedia.org/wiki/Armenian_genocide",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "100,000 to 150,000 Armenians freed by the British advance of 1917 and 1918"
     },
     {
       "title": "Wikipedia, 'RMS Leinster'",
       "url": "https://en.wikipedia.org/wiki/RMS_Leinster",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "564 dead"
     },
     {
       "title": "Wikipedia, 'German Revolution of 1918–1919'",
       "url": "https://en.wikipedia.org/wiki/German_Revolution_of_1918–1919",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the sailors' refusal"
     },
     {
       "title": "Wikipedia, 'Battle of Vittorio Veneto'",
       "url": "https://en.wikipedia.org/wiki/Battle_of_Vittorio_Veneto",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "24 October"
     },
     {
       "title": "Wikipedia, 'Spanish flu'",
       "url": "https://en.wikipedia.org/wiki/Spanish_flu",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "estimates of the dead from 17 to 50 million, possibly 100 million"
     },
     {
       "title": "Wikipedia, 'German occupation of north-east France during World War I'",
       "url": "https://en.wikipedia.org/wiki/German_occupation_of_north-east_France_during_World_War_I",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "Lille freed; the health of the people"
     }
   ]

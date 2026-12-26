@@ -15,7 +15,7 @@
     },
     "ottoman": {
       "summary": "The new army group for the recapture of Baghdad was gathered around Aleppo.",
-      "why": "The generals argued about whether it should go to Baghdad or to Palestine. Mustafa Kemal, one of the commanders, wrote that the country was exhausted and that the war served Germany's interests; he soon gave up his post. Around him in Syria people were still starving."
+      "why": "The generals argued about whether it should go to Baghdad or to Palestine. Mustafa Kemal, one of the commanders, soon warned the government in a report how bad the situation was, but it did not listen. Around him in Syria people were still starving."
     },
     "france": {
       "summary": "France attacked at Verdun with many guns and a limited goal, and won back hills lost in 1916.",
@@ -109,12 +109,12 @@
       "title": "German Historical Museum (LeMO), 'Jahreschronik 1917'",
       "url": "https://www.dhm.de/lemo/jahreschronik/1917",
       "seen": "page read",
-      "for": "dates of the month's main events"
+      "for": "dates of the month's main events; 1 August (the Pope), 2 to 25 August (the navy), 21 to 25 August (Turin)"
     },
     {
       "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
       "url": "https://ww1.nam.ac.uk/timeline/",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "dates of the month's main events"
     },
     {
@@ -126,31 +126,25 @@
     {
       "title": "Wikipedia, 'Battle of Passchendaele'",
       "url": "https://en.wikipedia.org/wiki/Battle_of_Passchendaele",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the weather and the ground"
     },
     {
       "title": "German Historical Museum (LeMO), 'Gegenoffensive in Galizien 1917'",
       "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/gegenoffensive-in-galizien-1917",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "Czernowitz, 2 August"
-    },
-    {
-      "title": "German Historical Museum (LeMO), 'Jahreschronik 1917'",
-      "url": "https://www.dhm.de/lemo/jahreschronik/1917",
-      "seen": "page read",
-      "for": "1 August (the Pope), 2 to 25 August (the navy), 21 to 25 August (Turin)"
     },
     {
       "title": "Wikipedia, 'Peace efforts during World War I'",
       "url": "https://en.wikipedia.org/wiki/Peace_efforts_during_World_War_I",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the Pope's proposals and the answers"
     },
     {
       "title": "Wikipedia, 'Eleventh Battle of the Isonzo'",
       "url": "https://en.wikipedia.org/wiki/Eleventh_Battle_of_the_Isonzo",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the gains"
     },
     {
@@ -162,13 +156,19 @@
     {
       "title": "Wikipedia, 'Kornilov affair'",
       "url": "https://en.wikipedia.org/wiki/Kornilov_affair",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "his appointment"
+    },
+    {
+      "title": "Wikipedia, 'Mustafa Kemal Atatürk'",
+      "url": "https://en.wikipedia.org/wiki/Mustafa_Kemal_Atatürk",
+      "seen": "passages read",
+      "for": "his report to Talaat Pasha and the quarrel with Falkenhayn"
     },
     {
       "title": "Wikipedia, 'Kerensky offensive'",
       "url": "https://en.wikipedia.org/wiki/Kerensky_offensive",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the state of the Russian army"
     }
   ]

@@ -7,7 +7,7 @@
   "by_country": {
     "germany": {
       "summary": "Germany decided on unrestricted submarine warfare. It also sent a secret message to Mexico, offering an alliance against the United States.",
-      "why": "Hindenburg and Ludendorff threatened to resign if the chancellor said no. In the cities people were living on turnips in one of the coldest winters for years, and that made the leaders desperate for a quick end."
+      "why": "Hindenburg and Ludendorff put the chancellor under great pressure. In the cities people were living on turnips in one of the coldest winters for years, and that made the leaders desperate for a quick end."
     },
     "austria": {
       "summary": "Austria-Hungary agreed to the submarine war, although Emperor Karl was against it.",
@@ -19,7 +19,7 @@
     },
     "france": {
       "summary": "General Nivelle prepared a great attack for the spring.",
-      "why": "He told ministers, officers and even visitors about his plan, and the Germans soon learned of it. After Verdun and the Somme the soldiers longed to believe him."
+      "why": "The plan was badly kept secret, and the Germans soon learned of it. After Verdun and the Somme the soldiers longed to believe him."
     },
     "britain": {
       "summary": "The new government under Lloyd George agreed to put the British army in France under Nivelle's general direction for the spring attack.",
@@ -109,7 +109,7 @@
     {
       "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
       "url": "https://ww1.nam.ac.uk/timeline/",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "dates of the month's main events"
     },
     {
@@ -121,13 +121,13 @@
     {
       "title": "German Historical Museum (LeMO), 'U-Boot-Krieg'",
       "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/u-boot-krieg",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the decision and the hopes behind it"
     },
     {
       "title": "Wikipedia, 'U-boat campaign of World War I'",
       "url": "https://en.wikipedia.org/wiki/U-boat_campaign_of_World_War_I",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the navy's calculation: 600,000 tons a month and five to six months"
     },
     {
@@ -139,25 +139,25 @@
     {
       "title": "German Historical Museum (LeMO), 'Kohlrübenwinter 1916/17'",
       "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/alltagsleben/kohlruebenwinter-191617",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "hunger in Germany"
     },
     {
       "title": "Wikipedia, 'Peace efforts during World War I'",
       "url": "https://en.wikipedia.org/wiki/Peace_efforts_during_World_War_I",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "Wilson's notes and speech"
     },
     {
       "title": "Wikipedia, 'Nivelle offensive'",
       "url": "https://en.wikipedia.org/wiki/Nivelle_offensive",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the plan and the loss of secrecy"
     },
     {
       "title": "Wikipedia, 'February Revolution'",
       "url": "https://en.wikipedia.org/wiki/February_Revolution",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the strikes and shortages before it"
     }
   ]

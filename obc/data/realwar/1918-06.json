@@ -15,7 +15,7 @@
     },
     "ottoman": {
       "summary": "On 4 June the Ottoman Empire made peace with the new states of Armenia, Georgia and Azerbaijan. Its army then moved on towards Baku.",
-      "why": "The treaty left Armenia only a small, crowded piece of land. In Palestine the army was starving, and more soldiers had deserted than were left at the front."
+      "why": "The treaty left Armenia only a small, crowded piece of land. In Palestine the army was starving, and soldiers were deserting in very great numbers."
     },
     "france": {
       "summary": "France held the Germans on the Marne and on the river Matz, now with American help.",
@@ -107,12 +107,12 @@
       "title": "German Historical Museum (LeMO), 'Jahreschronik 1918'",
       "url": "https://www.dhm.de/lemo/jahreschronik/1918",
       "seen": "page read",
-      "for": "dates of the month's main events"
+      "for": "dates of the month's main events; 12, 14 to 25 and 28 June"
     },
     {
       "title": "National Army Museum (London), 'First World War in Focus: Timeline'",
       "url": "https://ww1.nam.ac.uk/timeline/",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "dates of the month's main events"
     },
     {
@@ -124,13 +124,13 @@
     {
       "title": "Wikipedia, 'Second Battle of the Piave River'",
       "url": "https://en.wikipedia.org/wiki/Second_Battle_of_the_Piave_River",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the flood, the bridges, the hour of the attack"
     },
     {
       "title": "Wikipedia, 'Battle of Vittorio Veneto'",
       "url": "https://en.wikipedia.org/wiki/Battle_of_Vittorio_Veneto",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "11,643 killed, 80,852 wounded and 25,547 captured in June"
     },
     {
@@ -142,44 +142,38 @@
     {
       "title": "Wikipedia, 'Richard von Kühlmann'",
       "url": "https://en.wikipedia.org/wiki/Richard_von_Kühlmann",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the foreign minister's fall (June and July 1918)"
     },
     {
       "title": "Wikipedia, 'Battle of Belleau Wood'",
       "url": "https://en.wikipedia.org/wiki/Battle_of_Belleau_Wood",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the American troops"
     },
     {
       "title": "Wikipedia, 'German spring offensive'",
       "url": "https://en.wikipedia.org/wiki/German_spring_offensive",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the last attacks"
     },
     {
       "title": "Wikipedia, 'Spanish flu'",
       "url": "https://en.wikipedia.org/wiki/Spanish_flu",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the first wave; how it got its name"
     },
     {
       "title": "German Historical Museum (LeMO), 'Spanische Grippe'",
       "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/alltagsleben/spanische-grippe",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the spread at the front"
     },
     {
       "title": "Wikipedia, 'Caucasus campaign'",
       "url": "https://en.wikipedia.org/wiki/Caucasus_campaign",
-      "seen": "page read",
+      "seen": "passages read",
       "for": "the Treaty of Batum, 4 June"
-    },
-    {
-      "title": "German Historical Museum (LeMO), 'Jahreschronik 1918'",
-      "url": "https://www.dhm.de/lemo/jahreschronik/1918",
-      "seen": "page read",
-      "for": "12, 14 to 25 and 28 June"
     }
   ]
 }
