@@ -34,6 +34,12 @@ test("real words are shown with their source", () => {
   assert.ok(text.includes("A real book, 1916"));
 });
 
+test("a note on what is invented stands under the letter, if there is one", () => {
+  const note = "The <i>headman</i> is invented.";
+  assert.ok(letterPaper(letter({ reader_note: note })).textContent.includes(note));
+  assert.ok(!letterPaper(letter()).textContent.includes("null"));
+});
+
 test("text from the server stays text", () => {
   assert.ok(letterPaper(letter({ text: "<b>no</b>" })).textContent.includes("<b>no</b>"));
 });

@@ -741,7 +741,7 @@ def test_salma_tells_of_the_deportations_in_their_time(monkeypatch, dead_from):
     pages = [page for page in WITNESS if dead_from != "1915-06" or page != "post"]
     assert [one for one in came if one in WITNESS] == pages  # to a dead man goes no letter
     assert (came["road1"], came["road2"], came["road3"], came["road4"]) == (
-        "1915-08", "1915-09", "1916-01", "1916-07")
+        "1915-08", "1915-09", "1916-01", "1916-09")
     assert "any8" in came and "any6" not in came
 
 
@@ -749,8 +749,44 @@ def test_salma_tells_nothing_of_it_in_a_game_without_an_ottoman_war(monkeypatch)
     state = ottoman_war(monkeypatch, "1918-11", war_from="never")
     assert not any("see_realwar" in record_of(pid, one)
                    for pid in pair("ottoman") for one in sent(state, pid))
-    late = ottoman_war(monkeypatch, "1918-11", war_from="1917-02")
-    assert not any("see_realwar" in record_of(SALMA, one) for one in sent(late, SALMA))
+
+
+@pytest.mark.parametrize("war_from, pages", [
+    ("1915-11", {"road1": "1915-12", "road2": "1916-01", "road3": "1916-02", "road4": "1916-09"}),
+    ("1915-12", {"late": "1916-01", "road3": "1916-02", "road4": "1916-09"}),
+    ("1916-03", {"late": "1916-04", "road3": "1916-05", "road4": "1916-09"}),
+    ("1916-09", {"road4": "1916-10"}),
+    ("1917-02", {})])
+def test_what_salma_tells_if_the_war_begins_late(monkeypatch, war_from, pages):
+    """The girl who prays in Armenian comes in any case, in one of her two versions."""
+    came = dated(ottoman_war(monkeypatch, "1917-12", war_from=war_from), SALMA)
+    assert {page: date for page, date in came.items() if page in {*WITNESS, "late"}} == pages
+    assert ("any8" in came, "any6" in came) == ("road3" in pages, "road3" not in pages)
+
+
+def test_a_damascus_lost_and_retaken_tells_of_it_afterwards(monkeypatch):
+    state = ottoman_war(monkeypatch, "1916-01", held_until="1915-08")
+    assert not {*WITNESS, "late"} & set(dated(state, SALMA))
+    state.cities["damascus"].controller = "ottoman"
+    for _ in range(3):
+        close(state)
+    assert {"late", "road3"} <= set(dated(state, SALMA))
+
+
+def test_nothing_is_told_of_it_after_an_early_peace(monkeypatch):
+    state = ottoman_war(monkeypatch, "1915-06")
+    state.stop_fighting("ottoman", "russia")
+    while state.date <= "1917-12":
+        close(state)
+    assert not any("see_realwar" in record_of(SALMA, one) for one in sent(state, SALMA))
+
+
+def test_a_costly_battle_and_such_a_page_can_share_a_month(monkeypatch):
+    state = ottoman_war(monkeypatch, "1915-07")
+    battle(state, state.people["yusuf_nahhas"]["unit"], "russia_5")
+    close(state)
+    assert is_heavy(record_of("yusuf_nahhas", sent(state, "yusuf_nahhas")[-1]))
+    assert sent(state, SALMA)[-1] == "salma_nahhas_road1"
 
 
 def test_no_page_comes_out_of_a_damascus_in_other_hands(monkeypatch):
@@ -783,15 +819,33 @@ def test_whoever_can_tell_of_an_atrocity_has_all_letters_marked():
                 assert "see_realwar" not in letter or letter["safe_after_loss"], letter["id"]
 
 
-def test_yusuf_tells_of_the_road_only_from_erzurum(monkeypatch):
-    for city, is_told in (("erzurum", True), ("damascus", False)):
-        spare_everyone(monkeypatch)
-        state = at_war("ottoman", "russia")
-        state.date = "1915-05"
-        state.units[state.people["yusuf_nahhas"]["unit"]].hex = state.cities[city].hex
+@pytest.mark.parametrize("steps, holder, is_told", [
+    (0, "ottoman", True), (1, "ottoman", True), (2, "ottoman", False), (0, "russia", False)])
+def test_yusuf_tells_of_the_road_only_beside_an_ottoman_erzurum(
+        monkeypatch, steps, holder, is_told):
+    spare_everyone(monkeypatch)
+    state = at_war("ottoman", "russia")
+    state.date = "1915-05"
+    erzurum = state.cities["erzurum"]
+    state.units[state.people["yusuf_nahhas"]["unit"]].hex = next(
+        place for place, tile in state.tiles.items() if tile.terrain != "."
+        and letters.distance(place, erzurum.hex) == steps
+        and nearest_city(state, place) is erzurum)
+    erzurum.controller = holder
+    for _ in range(2):
         close(state)
+    assert "yusuf_nahhas_pots" not in sent(state, "yusuf_nahhas")  # May and June
+    for _ in range(2):
         close(state)
-        assert ("yusuf_nahhas_pots" in sent(state, "yusuf_nahhas")) is is_told
+    assert ("yusuf_nahhas_pots" in sent(state, "yusuf_nahhas")) is is_told
+
+
+def test_the_players_card_says_what_is_invented(monkeypatch):
+    received = {one["letter"]: one["reader_note"] for one in letters_received(
+        ottoman_war(monkeypatch, "1916-09"))}
+    assert "invented" in received["salma_nahhas_road3"]
+    assert "invented" in received["salma_nahhas_road4"]
+    assert received["salma_nahhas_road1"] is None
 
 
 # The pointer to the real war

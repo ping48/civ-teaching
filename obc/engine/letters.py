@@ -16,6 +16,7 @@ hold. The tags are worked out here from what the month did to the person. Furthe
     "establishes"       others require it, or it must not be missed: it goes before anything
                         else that fits
     "peacetime"         nothing in it needs a war
+    "reader_note"       for the letter card: what in it is invented and what is recorded
 
 Every number is in rules.json -> people.
 """
@@ -26,7 +27,7 @@ from obc.engine import realwar
 from obc.engine.combat import nearest_city
 from obc.engine.content import load_json, load_rules
 from obc.engine.fog import visible_hexes
-from obc.engine.hexgrid import Hex, distance
+from obc.engine.hexgrid import Hex, distance, neighbors
 from obc.engine.homefront import is_in_mutiny, is_on_strike
 from obc.engine.state import Country, Event, GameState, Unit
 
@@ -134,6 +135,7 @@ def letters_received(state: GameState) -> list[dict]:
                 "turn": sent["turn"], "date": sent["date"], "place": sent["place"],
                 "text": source["text"].format(**_fillings(person, sent)),
                 "composite": True, "quotation": source.get("quotation"),
+                "reader_note": source.get("reader_note"),
                 # A game saved before the pointer was stored has only what the record says.
                 "see_realwar": sent.get("see_realwar", source.get("see_realwar")),
             })
@@ -214,7 +216,9 @@ def _soldier_tags(state: GameState, person: dict, month: list[Event]) -> set[str
     if unit is None:
         return tags
 
-    tags.add(f"near_{nearest_city(state, unit.hex).id}")
+    city = nearest_city(state, unit.hex)
+    if city.controller == nation.id and unit.hex in (city.hex, *neighbors(city.hex)):
+        tags.add(f"near_{city.id}")
     in_mountains = state.tiles[unit.hex].terrain == "m"
     if in_mountains:
         tags.add("in_mountains")
@@ -385,7 +389,9 @@ def _choose(state: GameState, person: dict, tags: set[str]) -> dict | None:
         return None
     order = SOLDIER_TAGS if person["role"] == "soldier" else HOME_TAGS
     best = min(fitting, key=lambda letter: (
-        not letter.get("establishes"), -len(letter["when"]), min(map(order.index, letter["when"]), default=len(order)),
+        not letter.get("establishes"), -len(letter["when"]),
+        min(map(order.index, letter["when"]), default=len(order)),
+        -len(letter.get("requires", ())),  # rather the version that builds on what was sent
         letter["latest"], letter["id"]))
     if not record["inbox"] or record["awaits_mourning"] or best.get("establishes"):
         return best

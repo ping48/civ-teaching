@@ -27,7 +27,8 @@ export function letterOf(event, view) {
 
 /** The sheet itself. An official notice is a form: it looks like no one's hand. */
 export function letterPaper(letter) {
-  const { kind, name, role, age, from, text, quotation, see_realwar: month } = letter;
+  const { kind, name, role, age, from, text, quotation, reader_note: note,
+    see_realwar: month } = letter;
   const isNotice = kind === "notice";
   return element("article", { className: `paper ${kind}` },
     element("h2", { tabIndex: -1 }, letterTitle(letter)),
@@ -42,6 +43,7 @@ export function letterPaper(letter) {
       realWarButton(`See "In the real war", ${monthName(month)}`, month)) : "",
     element("footer", {},
       element("p", {}, COMPOSITE),
+      note ? element("p", {}, note) : "",
       quotation ? element("p", {}, `Real words quoted here: ${quotation.source}`) : ""));
 }
 

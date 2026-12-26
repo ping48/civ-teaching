@@ -724,14 +724,13 @@
    "form": "diary",
    "safe_after_death": true,
    "safe_after_loss": true,
+   "establishes": true,
    "see_realwar": "1915-08",
-   "requires": [
-    "salma_nahhas_road1"
-   ],
    "text": "Spoken by Salma, written by Nabil.\n\nI have taken in a girl, she is about nine. She was sitting by the gate of the khan and people were walking round her. She says her prayers in Armenian. So I know whose child she is, and by which road they were brought here. The whole city knows it.\n\nShe does not tell me her name. The neighbours say, give her one of ours, it will be easier for her. I have said no. Somebody gave her a name and she still has it. Every evening I ask her. I say mine, and Karim says his, and we wait.\n\nShe will not have the lamp put out. So it stays on.",
    "review": "unreviewed",
    "sources": [
-    "Armenians deported by the Ottoman government were brought through Damascus from August 1915, thousands of them by that autumn (report in the Bryce documents, 1916). Orphans of the Armenian genocide were taken into Muslim households in Syria, and many were given new names and brought up as Muslims (1914-1918-online, \"Orphans (Ottoman Empire/Middle East)\"). Salma is invented; to be checked with special care"
+    "Armenians deported by the Ottoman government were brought through Damascus from August 1915, thousands of them by that autumn (report in the Bryce documents, 1916). Orphans of the Armenian genocide were taken into Muslim households in Syria, and many were given new names and brought up as Muslims (1914-1918-online, \"Orphans (Ottoman Empire/Middle East)\"). Salma is invented; to be checked with special care",
+    "Ü. Kurt, \"Cultural Erasure: The Absorption and Forced Conversion of Armenian Women and Children, 1915-1916\", Études arméniennes contemporaines 7 (2016), read in part: children taken into Arab, Kurdish and Turkish families; news from Damascus in 1916 of Armenians pressed to convert and to change their names"
    ],
    "excludes": [
     "salma_nahhas_any8"
@@ -858,7 +857,7 @@
    "id": "salma_nahhas_severe1",
    "person": "salma_nahhas",
    "earliest": "1914-11",
-   "latest": "1917-01",
+   "latest": "1916-12",
    "when": [
     "hunger_severe"
    ],
@@ -1797,8 +1796,11 @@
    "text": "Spoken by Salma, written by Nabil.\n\nSoldiers drove people through the city today, many hundreds, on foot. They are Armenians, driven out of their towns in the north, every one of them. The headman says that they had risen against the government. Those whom I saw were old women, and children. A boy had a smaller child on his back. I hardly saw a young man.\n\nThey made no noise. A woman sat down by our fountain, and a gendarme whipped her until she got up.\n\nThey are being taken to the open ground at Qadem, where there is no shade.\n\nI was holding the water jug the whole time. I did not go across to her with it.",
    "review": "unreviewed",
    "sources": [
-    "J. Bryce and A. Toynbee (eds), The Treatment of Armenians in the Ottoman Empire (1916), Project Gutenberg 69630, document 143, report of a foreign resident at Damascus, 20 September to 3 October 1915, read in full: from 12 August two or three convoys a week, of a few hundred to two thousand Armenians, marched through the city to the open ground at Kahdem (Qadem); old people and children, hardly any young men or women; a boy of about ten with a smaller child on his back; few tents; guards whipped those who fell behind; the governor said that they were exiled for uprisings",
+    "J. Bryce and A. Toynbee (eds), The Treatment of Armenians in the Ottoman Empire (1916), Project Gutenberg 69630, document 143, report of a foreign resident at Damascus, 20 September to 3 October 1915, read in full: from 12 August two or three convoys a week, of a few hundred to two thousand Armenians, marched through the city to the open ground at Kahdem (Qadem), which had few trees and very few tents; old people and children, hardly any young men or women; a boy of about ten with a smaller child on his back; the governor-general said that they were exiled for uprisings. That guards whipped those who fell behind was told to him; he did not see it",
     "Salma, Nabil and the scene are invented. Unreviewed: to be checked with special care"
+   ],
+   "excludes": [
+    "salma_nahhas_late"
    ]
   },
   {
@@ -1815,14 +1817,18 @@
     "salma_nahhas_road1"
    ],
    "see_realwar": "1915-07",
-   "text": "Spoken by Salma, written by Nabil.\n\nA woman from Harput came in to us for water. Nabil, who has Turkish from school, told me what she said.\n\nThe gendarmes called the men to have their names written down. They roped them together, led them away and killed them. Her husband, and her son, who was sixteen. The women and children were driven on for two months. Armed bands robbed them and carried off girls, and the gendarmes stood by. Whoever could not go on was beaten, shot, or left lying. Water had to be paid for. Her two small ones died. She was not allowed to bury them.\n\nNabil asked if he should write this. I said, all of it.",
+   "text": "Spoken by Salma, written by Nabil.\n\nA woman from Harput came in for water. Her name is Araksi. Nabil has Turkish from school.\n\nThe gendarmes called the men to write down their names. They roped them together, led them away and killed them, her husband too, and her son of sixteen. The women and children were driven on for two months. Gendarmes and armed bands robbed them and took girls by force. Whoever could not go on, the gendarmes beat, shot, or left lying. Her last gold paid for the train from Aleppo.\n\n\"Write down Hagop and Nazeli,\" she said. \"They were small. I was not allowed to bury them.\"\n\nNabil asked if he should. I said, all of it.",
    "review": "unreviewed",
    "sources": [
-    "J. Bryce and A. Toynbee (eds), The Treatment of Armenians in the Ottoman Empire (1916), Project Gutenberg 69630, document 68, narrative of an Armenian woman deported from near Harput in July 1915, opening read: the men called to a khan to be registered, those over sixteen taken too, led away roped together and killed, the women beaten and driven on",
-    "J. Bryce and A. Toynbee (eds), The Treatment of Armenians in the Ottoman Empire (1916), Project Gutenberg 69630, document 78, letter of Mary Graffam from Malatia, 1915, read: gendarmes standing back while villagers robbed the convoy, girls carried off, the dead and dying left on the road, water bought",
-    "Fa'iz El-Ghusein, Martyred Armenia (written 1916 by an Arab lawyer of Damascus), Project Gutenberg 19986, read in part: gendarmes sold the way to water, beat those who lagged, shot or abandoned the sick; mothers had to leave their children",
-    "J. Bryce and A. Toynbee (eds), The Treatment of Armenians in the Ottoman Empire (1916), Project Gutenberg 69630, document 143, report of a foreign resident at Damascus, 20 September to 3 October 1915, read in full: the camp director at Qadem said that people came from almost all the Armenian provinces",
-    "The woman and her family are a composite of these accounts. Salma, Nabil and the scene are invented. Unreviewed: to be checked with special care"
+    "J. Bryce and A. Toynbee (eds), The Treatment of Armenians in the Ottoman Empire (1916), Project Gutenberg 69630, document 68, narrative of an Armenian woman deported from near Harput in July 1915, opening read: the men called to a khan to be registered, those over sixteen taken too, seen roped together and killed; the gendarmes beat the women and drove them on",
+    "J. Bryce and A. Toynbee (eds), The Treatment of Armenians in the Ottoman Empire (1916), Project Gutenberg 69630, document 78, letter of Mary Graffam from Malatia, 1915, read: gendarmes let villagers rob the convoy and were themselves \"the worst\"; girls carried off; the dead and dying left on the road",
+    "Fa'iz El-Ghusein, Martyred Armenia (written 1916 by an Arab lawyer of Damascus), Project Gutenberg 19986, read in part: gendarmes searched and robbed the convoys, beat those who lagged, shot or abandoned the sick, and gave girls away for money",
+    "J. Bryce and A. Toynbee (eds), The Treatment of Armenians in the Ottoman Empire (1916), Project Gutenberg 69630, document 117, report of 16 November 1915, read in part: the Armenians were mostly not allowed to bury their relatives",
+    "J. Bryce and A. Toynbee (eds), The Treatment of Armenians in the Ottoman Empire (1916), Project Gutenberg 69630, document 118, itinerary of a foreign traveller, September and October 1915, read: from Aleppo those who could pay were sent to Damascus by train, those without money towards Deir ez-Zor. So a robbed woman from Harput in Damascus was possible, not typical; J. Bryce and A. Toynbee (eds), The Treatment of Armenians in the Ottoman Empire (1916), Project Gutenberg 69630, document 143, has the camp director at Qadem say that people came from almost all the Armenian provinces",
+    "Araksi, Hagop and Nazeli are invented names, and she is a composite of these accounts. Salma, Nabil and the scene are invented. Unreviewed: to be checked with special care"
+   ],
+   "excludes": [
+    "salma_nahhas_late"
    ]
   },
   {
@@ -1839,7 +1845,7 @@
     "salma_nahhas_road2"
    ],
    "see_realwar": "1915-09",
-   "text": "To Yusuf from Salma, by the hand of Nabil.\n\nWe are in health. Karim is in health. There is water in the fountain.\n\nThere are many strangers in the city. I have nothing more to say about that.\n\nNabil has dipped the pen three times, and three times I have told him something else instead. Your master asks after you. Somebody asked us for water, and I gave her some.\n\nYou always knew that something was the matter from how I put down the cups. I am putting them down quietly.\n\nWhen you are home, ask me about this autumn. Do not ask me in a letter.",
+   "text": "To Yusuf from Salma, by the hand of Nabil.\n\nWe are in health. Karim is in health. There is water in the fountain.\n\nThere are many strangers in the city. I have nothing more to say about that.\n\nNabil has dipped the pen three times, and three times I have told him something else instead. Your master asks after you.\n\nYou always knew that something was the matter from how I put down the cups. I am putting them down quietly.\n\nWhen you are home, ask me about this autumn. Do not ask me in a letter.",
    "review": "unreviewed",
    "sources": [
     "Letters to Ottoman soldiers passed the military censor; what cannot be said is the subject of this one. General knowledge, to be checked",
@@ -1856,39 +1862,35 @@
    "safe_after_death": true,
    "safe_after_loss": true,
    "establishes": true,
-   "requires": [
-    "salma_nahhas_road2"
-   ],
    "see_realwar": "1916-01",
-   "text": "Spoken by Salma, written by Nabil.\n\nNobody may help the Armenians. It is a crime now. The headman went from door to door and said it quietly.\n\nUmm Riyad puts bread on the wall after dark. In the morning it is gone. The dyer took a boy of seven, because the father begged him to. In the market they are selling girls, of twelve, of thirteen, for two silver pieces. I know men who went there.\n\nAt noon a girl stood at our door. She had the fever, I could see it. I have Karim. I shut the door. I stood behind it. It was a long time before she went away.",
+   "reader_note": "The headman's round and the people of the street are invented. Witnesses at the time reported that helping the Armenians was treated as a crime, and that girls were sold in Damascus.",
+   "text": "Spoken by Salma, written by Nabil.\n\nIt has been a crime since the autumn to help the Armenians. The headman has been round again to say so.\n\nI have not seen one of us give them anything. Umm Riyad puts bread out after dark, and has told only me. The dyer took a boy of seven, because the father begged him to. He carries the wood now. In the market they are selling girls, of twelve, of thirteen, for two silver pieces. The grain dealer bought one.\n\nAt noon a girl stood at our door. She had the fever. I have Karim. I shut the door. I stood behind it. It was a long time before she went away.",
    "review": "unreviewed",
    "sources": [
-    "J. Bryce and A. Toynbee (eds), The Treatment of Armenians in the Ottoman Empire (1916), Project Gutenberg 69630, document 118, itinerary of a foreign traveller, autumn 1915, read: in Damascus it was considered a criminal offence to aid the Armenians, and hundreds were dying every day",
-    "J. Bryce and A. Toynbee (eds), The Treatment of Armenians in the Ottoman Empire (1916), Project Gutenberg 69630, document 143, report of a foreign resident at Damascus, 20 September to 3 October 1915, read in full: girls and boys were bought by people who wished to help, at the parents' own entreaty; some Muslims gave them money",
-    "Report by a resident of Syria, 27 November 1916, British National Archives FO 371/2783 (armenian-genocide.org), read: typhus among the deportees; girls of twelve to fourteen sold, from two mejidiyes, in a market that the writer saw in Damascus",
-    "How the ban was made known in the quarters is not documented; the headman's round is invented. Salma, Nabil and the scene are invented. Unreviewed: to be checked with special care"
+    "J. Bryce and A. Toynbee (eds), The Treatment of Armenians in the Ottoman Empire (1916), Project Gutenberg 69630, document 118, itinerary of a foreign traveller, September and October 1915, read: \"in no instance did I see any Moslem giving alms to Armenians, it being considered a criminal offence for anyone to aid them\", said of Aleppo and Damascus in autumn 1915; hundreds were dying every day. That the ban still held in January 1916 is assumed",
+    "J. Bryce and A. Toynbee (eds), The Treatment of Armenians in the Ottoman Empire (1916), Project Gutenberg 69630, document 143, report of a foreign resident at Damascus, 20 September to 3 October 1915, read in full: parents begged people to take their children as servants, so that they might have homes; the writer had also heard of kindnesses by Muslims who pitied them, and overheard a soldier say that he had given two medjidiyes. Umm Riyad stands for these few",
+    "Report by a resident of Syria, 27 November 1916, British National Archives FO 371/2783 (armenian-genocide.org), read: typhus among the deportees; girls of twelve to fourteen sold, from two medjidiyes, in a market that the writer saw in Damascus",
+    "How the ban was made known in the quarters was not found; the headman's round is invented. Salma, Nabil and the scene are invented. Unreviewed: to be checked with special care"
    ]
   },
   {
    "id": "salma_nahhas_road4",
    "person": "salma_nahhas",
-   "earliest": "1916-07",
+   "earliest": "1916-09",
    "latest": "1916-12",
    "when": [],
    "form": "diary",
    "safe_after_death": true,
    "safe_after_loss": true,
    "establishes": true,
-   "requires": [
-    "salma_nahhas_road2"
-   ],
    "see_realwar": "1916-07",
-   "text": "Spoken by Salma, written by Nabil.\n\nThe camel driver who brings Abu Salim his wool has been on the Euphrates. He did not touch his coffee.\n\nThe Armenians had been told that they were to live there, by Deir ez-Zor. Now the camps are being emptied. The people are led out, some hundreds at a time, to the river Khabur, and there the gendarmes and bands of horsemen kill them. The women as well, and the children. He did not let his camels drink from the river.\n\nI asked him if any had got away. He had met two children on the road. They ran from him.\n\nI do not know where they took the woman from Harput.",
+   "reader_note": "The camel driver is invented, and so is the way in which the news came to Damascus. That the Armenians in the camps were killed near the river Khabur, from August 1916, is recorded.",
+   "text": "Spoken by Salma, written by Nabil.\n\nThe camel driver who brings Abu Salim his wool is back from the Euphrates. He was there in August. He did not touch his coffee.\n\nThe Armenians had been told that they were to live there, by Deir ez-Zor. Now the camps are being emptied. Gendarmes and bands of horsemen lead the people out, some hundreds at a time, to the river Khabur, and kill them there. The women as well, and the children. He did not let his camels drink from the river.\n\nI asked him if any had got away. He had met two children on the road. They ran from him.",
    "review": "unreviewed",
    "sources": [
-    "K. Mouradian, \"Genocide and Humanitarian Resistance in Ottoman Syria, 1915-1916\", Études arméniennes contemporaines 7 (2016), read in part: the camps on the Euphrates were emptied in spring and early summer 1916, the people marched towards Deir ez-Zor, and gendarmes and Circassian bands killed tens of thousands there and around Ras al-Ayn; strangers were kept out",
-    "Chronology of the Armenian Genocide, 1916 (armenian-genocide.org), search summary only: killings on the river Khabur",
-    "That such news reached Damascus by a camel driver is invented; no source for how it came there was found. Salma, Nabil and the scene are invented. Unreviewed: to be checked with special care"
+    "K. Mouradian, \"Genocide and Humanitarian Resistance in Ottoman Syria, 1915-1916\", Études arméniennes contemporaines 7 (2016), read in part: the camps on the Euphrates were emptied in spring and early summer 1916 and the people marched towards Deir ez-Zor; the massacres there are dated August to October 1916; gendarmes and Circassian bands killed tens of thousands there and around Ras al-Ayn; an order of February 1916 kept foreigners and non-Muslim merchants out of the region",
+    "Chronology of the Armenian Genocide, 1916 (Armenian National Institute, armenian-genocide.org), page read: killings near the Khabur, reported on 14 August and 7 September 1916",
+    "That such news reached Damascus by a camel driver, and when, is invented; no source for how it came there was found. Salma, Nabil and the scene are invented. Unreviewed: to be checked with special care"
    ]
   },
   {
@@ -1905,10 +1907,11 @@
     "salma_nahhas_road3"
    ],
    "see_realwar": "1915-08",
-   "text": "Spoken by Salma, written by Nabil.\n\nI have taken in a girl, she is about nine. She was sitting by the gate of the khan and people were walking round her. I walked round her too. I got as far as the fountain. I shut the door on one of them once, and I have gone on hearing it. So I went back.\n\nShe says her prayers in Armenian. She does not tell me her name. The neighbours say, give her one of ours, it will be easier for her. I have said no. Somebody gave her a name and she still has it. Every evening I ask her. I say mine, and Karim says his, and we wait.",
+   "text": "Spoken by Salma, written by Nabil.\n\nI have taken in a girl, she is about nine. She was sitting by the gate of the khan and people were walking round her. I walked round her too. I once shut the door on one of them, and I have gone on hearing it. I went back.\n\nShe says her prayers in Armenian. So I know whose child she is, and by which road they were brought here. The whole city knows it.\n\nThe neighbours say, give her one of our names. I have said no. Somebody gave her a name and she still has it. Every evening I ask her. I say mine, Karim says his, and we wait.",
    "review": "unreviewed",
    "sources": [
-    "Armenians deported by the Ottoman government were brought through Damascus from August 1915, thousands of them by that autumn (report in the Bryce documents, 1916). Orphans of the Armenian genocide were taken into Muslim households in Syria, and many were given new names and brought up as Muslims (1914-1918-online, \"Orphans (Ottoman Empire/Middle East)\"). Salma is invented; to be checked with special care"
+    "Armenians deported by the Ottoman government were brought through Damascus from August 1915, thousands of them by that autumn (report in the Bryce documents, 1916). Orphans of the Armenian genocide were taken into Muslim households in Syria, and many were given new names and brought up as Muslims (1914-1918-online, \"Orphans (Ottoman Empire/Middle East)\"). Salma is invented; to be checked with special care",
+    "Ü. Kurt, \"Cultural Erasure: The Absorption and Forced Conversion of Armenian Women and Children, 1915-1916\", Études arméniennes contemporaines 7 (2016), read in part: children taken into Arab, Kurdish and Turkish families; news from Damascus in 1916 of Armenians pressed to convert and to change their names"
    ],
    "excludes": [
     "salma_nahhas_any6"
@@ -1917,7 +1920,7 @@
   {
    "id": "yusuf_nahhas_pots",
    "person": "yusuf_nahhas",
-   "earliest": "1915-06",
+   "earliest": "1915-07",
    "latest": "1915-09",
    "when": [
     "near_erzurum"
@@ -1926,11 +1929,12 @@
    "safe_after_loss": true,
    "establishes": true,
    "see_realwar": "1915-06",
-   "text": "In my little book of prayers.\n\nOx-carts have been coming back to Erzurum for days, empty. The Armenians of the city had been sent away in them.\n\nA young cavalryman sat down at my fire. He had been at the gorge of Kemah. They were ordered to shoot at the Armenians there, at the women and the children too, and it went on for four hours. \"I only pretended,\" he said. Then he said that it had made no difference to them.\n\nToday a sergeant brought me copper pots and wanted the writing hammered out. I cannot read it. They are names, I think. I told him that I had no charcoal left. He took them to somebody else.",
+   "reader_note": "The cavalryman and the pots are invented. The killing of the Armenians in the gorge of Kemah in June 1915 is recorded, and so is a young soldier who said that he had not really fired.",
+   "text": "In my little book of prayers.\n\nOx-carts have been coming back to Erzurum for days, empty. The Armenians of the city had been sent away in them.\n\nA young cavalryman from Hama sat down at my fire, one of ours. In June, at the gorge of Kemah, they were ordered to shoot at the Armenians, the women and children too, and it went on for four hours. He had aimed too high, he told me, on purpose. Then he said that it had made no difference to them.\n\nToday a sergeant brought me copper pots and wanted the writing hammered out. They are names, I think. I said that I had no charcoal left. He took them to somebody else.",
    "review": "unreviewed",
    "sources": [
-    "J. Bryce and A. Toynbee (eds), The Treatment of Armenians in the Ottoman Empire (1916), Project Gutenberg 69630, document 62, statement of two Danish Red Cross nurses at Erzincan, read in part: soldiers told them of the killing of a convoy in the gorge of Kemah in June 1915; it took four hours, and a young soldier said that he had only pretended to fire",
-    "J. Bryce and A. Toynbee (eds), The Treatment of Armenians in the Ottoman Empire (1916), Project Gutenberg 69630, document 53, interview with the missionary R. Stapleton of Erzurum, read: the Armenians of the city were deported from 16 June to 28 July; their ox-carts, about 3,000, were brought back empty",
+    "J. Bryce and A. Toynbee (eds), The Treatment of Armenians in the Ottoman Empire (1916), Project Gutenberg 69630, document 62, statement of two Danish Red Cross nurses at Erzincan, read in part: soldiers told them of the killing of a convoy in the gorge of Kemah in June 1915; it took four hours, and one young soldier told them that he had not really fired. The cavalryman is modelled on him; that he comes from Hama, and his words, are invented",
+    "J. Bryce and A. Toynbee (eds), The Treatment of Armenians in the Ottoman Empire (1916), Project Gutenberg 69630, document 53, interview with the missionary R. Stapleton of Erzurum, read: the Armenians of the city were deported from 16 June to 28 July; the large convoy of 19 June had to leave its ox-carts at Erzincan, and about 3,000 were brought back empty",
     "The pots with Armenian writing are invented, after the many accounts of plunder. Yusuf is invented. Unreviewed: to be checked with special care"
    ]
   },
@@ -1948,6 +1952,7 @@
    "requires": [
     "salma_nahhas_road1"
    ],
+   "see_realwar": "1915-08",
    "text": "Spoken by Salma, written by Nabil.\n\nThey come down from the mountains on foot, with whole families, to us, and we have nothing. They sit along the wall in the sun, and the Armenians sit there with them, those who have crept away from Qadem. In the evening fewer of them get up.\n\nI go past there with my cloth over my face. I had a crust in my sleeve, for Karim. A woman held out her hand, she did not say a word. I went by, Nabil, write it down, I went by, as far as the corner.\n\nThen I turned round. She had already closed her eyes. I put it into her hand all the same.",
    "review": "unreviewed",
    "sources": [
@@ -1956,6 +1961,31 @@
    ],
    "excludes": [
     "salma_nahhas_severe1"
+   ]
+  },
+  {
+   "id": "salma_nahhas_late",
+   "person": "salma_nahhas",
+   "earliest": "1915-12",
+   "latest": "1916-08",
+   "when": [],
+   "form": "diary",
+   "safe_after_death": true,
+   "safe_after_loss": true,
+   "establishes": true,
+   "see_realwar": "1915-08",
+   "text": "Spoken by Salma, written by Nabil.\n\nIn the autumn soldiers drove the Armenians through our streets, on foot, two and three times a week. Old women, children, hardly a young man. I did not have it written down.\n\nMany are still here. One of them came in for water. Her name is Araksi. In Harput the gendarmes roped the men together and killed them, her husband too, and her son of sixteen. On the road gendarmes and armed bands robbed the women and took girls by force. Whoever could not go on, they beat, or shot, or left lying.\n\n\"Write down Hagop and Nazeli,\" she said. \"They were small. I was not allowed to bury them.\"",
+   "review": "unreviewed",
+   "sources": [
+    "For a war that begins too late for the pages of autumn 1915: she tells in 1916 what happened then",
+    "Chronology of the Armenian Genocide, 1916 (Armenian National Institute, armenian-genocide.org), page read: in February 1916 about 100,000 deported Armenians were said to be between Damascus and Maan. No source was found for convoys marching through the city as late as 1916, so none is described",
+    "J. Bryce and A. Toynbee (eds), The Treatment of Armenians in the Ottoman Empire (1916), Project Gutenberg 69630, document 143, report of a foreign resident at Damascus, 20 September to 3 October 1915, read in full: the convoys of autumn 1915 and the open ground at Qadem",
+    "J. Bryce and A. Toynbee (eds), The Treatment of Armenians in the Ottoman Empire (1916), Project Gutenberg 69630, documents 68, 78, 117 and 118, as for the page on Araksi's road (road2)",
+    "Araksi, Hagop and Nazeli are invented names. Salma, Nabil and the scene are invented. Unreviewed: to be checked with special care"
+   ],
+   "excludes": [
+    "salma_nahhas_road1",
+    "salma_nahhas_road2"
    ]
   }
  ]
